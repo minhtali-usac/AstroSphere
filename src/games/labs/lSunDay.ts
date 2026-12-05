@@ -2,11 +2,14 @@
 //
 // Vòm trời nhìn nghiêng như hình trong SGK (Nam bên trái, Bắc bên phải, Đông phía trước), đường đi của Mặt Trời theo
 // ngày và vĩ độ, một cây cọc đo bóng ở giữa sân, và biểu đồ độ dài ban ngày trong cả năm.
+//
+// Hiệu năng: mọi thứ chỉ đổi theo ngày và nơi quan sát (mặt đất, đường đi, vạch giờ, ba ngày đặc biệt, biểu đồ) nằm
+// trong lớp tĩnh; mỗi khung hình chỉ vẽ màu trời, cọc, bóng và Mặt Trời. Đường đi tính bằng bảng cos/sin góc giờ.
 
 import { cosD, sinD, tanD } from '../../astro/math';
 import { h } from '../../ui/dom';
 import { fmt, G } from '../text';
-import { alpha, ddmm, disc, duration, hhmm, label, line, mix, vn, type LabDef } from './core';
+import { alpha, clamp01, ddmm, disc, duration, hhmm, label, line, mix, NO_DASH, vn, type LabDef } from './core';
 import { altAz, dayInfo, dayMonth, doyOf, jdOfDay, riseHourAngle, sunDecOfDay } from './model';
 import { PLACES, placeChips } from './places';
 
@@ -19,6 +22,21 @@ const SPECIAL = [
   { doy: doyOf(20, 3), key: 'equinox' },
   { doy: doyOf(22, 12), key: 'winter' },
 ] as const;
+const D2R = Math.PI / 180;
+const CV = Math.cos(VIEW * D2R);
+const SV = Math.sin(VIEW * D2R);
+/** cos, sin của góc giờ −180°…180°, bước 2°. */
+const HA_C = Float64Array.from({ length: 181 }, (_, i) => Math.cos((2 * i - 180) * D2R));
+const HA_S = Float64Array.from({ length: 181 }, (_, i) => Math.sin((2 * i - 180) * D2R));
+const DASH_BELOW = [3, 5];
+const DASH_REF = [5, 4];
+const DASH_GRID = [4, 4];
+const DASH_MERIDIAN = [2, 4];
+/** Lề của biểu đồ độ dài ngày (px). */
+const CL = 46;
+const CR = 12;
+const CT = 26;
+const CB = 26;
 
 /** Hướng mọc, ví dụ «Đông lệch Bắc 25°». */
 function riseDir(az: number): string {
@@ -35,61 +53,63 @@ export const sunDayLab: LabDef = {
   build(kit) {
     const C = kit.colors;
     const st = { lat: PLACES.hn.lat as number, doy: doyOf(20, 3), hour: 7, gnomon: true, refs: true };
+    /** Ngày đang vẽ (khi chạy cả năm, `doy` lẻ; đường đi và Mặt Trời dùng cùng một ngày tròn). */
+    const dayNow = () => Math.round(st.doy);
     let R = 1;
     let CX = 0;
     let CY = 0;
+    // Điểm (Bắc, Đông, thiên đỉnh) trên vòm → màn hình, ghi vào (px, py): không cấp phát.
+    let px = 0;
+    let py = 0;
     const P = (n0: number, e0: number, u: number) => {
-      const n = n0 * cosD(VIEW) - e0 * sinD(VIEW);
-      const e = n0 * sinD(VIEW) + e0 * cosD(VIEW);
-      return { x: CX + R * n, y: CY + R * (K * e - Q * u) };
+      const n = n0 * CV - e0 * SV;
+      const e = n0 * SV + e0 * CV;
+      px = CX + R * n;
+      py = CY + R * (K * e - Q * u);
     };
-    const S = (alt: number, az: number) => P(cosD(alt) * cosD(az), cosD(alt) * sinD(az), sinD(alt));
+    const S = (alt: number, az: number) => {
+      P(cosD(alt) * cosD(az), cosD(alt) * sinD(az), sinD(alt));
+      return { x: px, y: py };
+    };
+    const geom = (w: number, hgt: number) => {
+      R = Math.min(w * 0.4, hgt * 0.62);
+      CX = w / 2;
+      CY = hgt * 0.7;
+    };
 
+    /** Đường đi trong ngày của vật có xích vĩ `dec`: phần trên (above) hoặc dưới chân trời. */
     const pathOf = (g: CanvasRenderingContext2D, dec: number, above: boolean) => {
+      const sp = sinD(st.lat);
+      const cp = cosD(st.lat);
+      const sd = sinD(dec);
+      const cd = cosD(dec);
       g.beginPath();
       let pen = false;
-      for (let ha = -180; ha <= 180; ha += 2) {
-        const { alt, az } = altAz(dec, ha, st.lat);
-        if (above !== alt >= 0) {
+      for (let i = 0; i < 181; i++) {
+        const ch = HA_C[i];
+        const u = sp * sd + cp * cd * ch;
+        if (above !== u >= 0) {
           pen = false;
           continue;
         }
-        const p = S(alt, az);
-        if (pen) g.lineTo(p.x, p.y);
-        else g.moveTo(p.x, p.y);
+        P(cp * sd - sp * cd * ch, -cd * HA_S[i], u);
+        if (pen) g.lineTo(px, py);
+        else g.moveTo(px, py);
         pen = true;
       }
     };
 
-    const dome = kit.view(T.domeAria, 16 / 10, (g, w, hgt) => {
-      R = Math.min(w * 0.4, hgt * 0.62);
-      CX = w / 2;
-      CY = hgt * 0.7;
-      const dec = sunDecOfDay(st.doy);
-      const ha = 15 * (st.hour - 12);
-      const sunPos = altAz(dec, ha, st.lat);
-      const day = Math.max(0, Math.min(1, (sunPos.alt + 4) / 10));
-      // Vòm trời.
-      const ry = R * Math.hypot(K, Q);
-      g.beginPath();
-      g.ellipse(CX, CY, R, ry, 0, Math.PI, 0);
-      g.ellipse(CX, CY, R, R * K, 0, 0, Math.PI, false);
-      g.closePath();
-      const grad = g.createLinearGradient(0, CY - ry, 0, CY);
-      grad.addColorStop(0, mix(C.zenithNight, C.zenithDay, day));
-      grad.addColorStop(1, mix(C.horizonNight, C.horizonDay, day * 0.8));
-      g.fillStyle = grad;
-      g.fill();
-      g.strokeStyle = alpha(C.text, 0.25);
-      g.lineWidth = 1;
-      g.stroke();
+    // Lớp tĩnh của vòm: đường đi dưới chân trời, mặt đất, kinh tuyến, ba ngày đặc biệt, đường đi hôm nay, hướng.
+    const scene = (g: CanvasRenderingContext2D, w: number, hgt: number) => {
+      geom(w, hgt);
+      const dec = sunDecOfDay(dayNow());
       // Đường đi dưới chân trời (mờ) vẽ trước mặt đất.
       pathOf(g, dec, false);
       g.strokeStyle = alpha(C.sun, 0.25);
-      g.setLineDash([3, 5]);
+      g.setLineDash(DASH_BELOW);
       g.lineWidth = 1.5;
       g.stroke();
-      g.setLineDash([]);
+      g.setLineDash(NO_DASH);
       // Mặt đất.
       g.beginPath();
       g.ellipse(CX, CY, R, R * K, 0, 0, Math.PI * 2);
@@ -99,19 +119,20 @@ export const sunDayLab: LabDef = {
       g.lineWidth = 2;
       g.stroke();
       const [pn, pe, ps, pw] = [0, 90, 180, 270].map((az) => S(0, az));
-      line(g, pn.x, pn.y, ps.x, ps.y, alpha(C.horizon, 0.5), 1, [4, 4]);
-      line(g, pe.x, pe.y, pw.x, pw.y, alpha(C.horizon, 0.5), 1, [4, 4]);
+      line(g, pn.x, pn.y, ps.x, ps.y, alpha(C.horizon, 0.5), 1, DASH_GRID);
+      line(g, pe.x, pe.y, pw.x, pw.y, alpha(C.horizon, 0.5), 1, DASH_GRID);
       // Kinh tuyến trời, thiên đỉnh, sao Bắc Cực.
       g.beginPath();
       for (let a = 0; a <= 180; a += 3) {
         const p = S(a <= 90 ? a : 180 - a, a <= 90 ? 0 : 180);
-        a ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y);
+        if (a) g.lineTo(p.x, p.y);
+        else g.moveTo(p.x, p.y);
       }
       g.strokeStyle = alpha(C.text, 0.22);
       g.lineWidth = 1;
-      g.setLineDash([2, 4]);
+      g.setLineDash(DASH_MERIDIAN);
       g.stroke();
-      g.setLineDash([]);
+      g.setLineDash(NO_DASH);
       const z = S(90, 0);
       disc(g, z.x, z.y, 3, C.text);
       label(g, T.zenith, z.x + 8, z.y - 10, C.muted, 13, 'left');
@@ -127,9 +148,9 @@ export const sunDayLab: LabDef = {
           pathOf(g, d, true);
           g.strokeStyle = alpha(C.sun, 0.35);
           g.lineWidth = 1.2;
-          g.setLineDash([5, 4]);
+          g.setLineDash(DASH_REF);
           g.stroke();
-          g.setLineDash([]);
+          g.setLineDash(NO_DASH);
           const H = riseHourAngle(d, st.lat);
           if (H > 0 && H < 180) {
             const p = S(0, altAz(d, -H, st.lat).az);
@@ -148,18 +169,6 @@ export const sunDayLab: LabDef = {
         disc(g, q.x, q.y, 2.2, C.sun);
         if (hr % 3 === 0) label(g, `${hr}h`, q.x, q.y - 11, alpha(C.sun, 0.9), 12);
       }
-      // Cọc và bóng.
-      const stick = 0.22;
-      const base = P(0, 0, 0);
-      if (st.gnomon) {
-        if (sunPos.alt > 0.5) {
-          const len = Math.min(1.05, stick / tanD(sunPos.alt));
-          const tip = P(-len * cosD(sunPos.az), -len * sinD(sunPos.az), 0);
-          line(g, base.x, base.y, tip.x, tip.y, alpha(C.bg, 0.85), 5);
-        }
-        const top = P(0, 0, stick);
-        line(g, base.x, base.y, top.x, top.y, C.figure, 4);
-      }
       // Hướng.
       const out = (p: { x: number; y: number }, f: number) => ({ x: CX + (p.x - CX) * f, y: CY + (p.y - CY) * f });
       for (const [p, name, f] of [
@@ -171,71 +180,118 @@ export const sunDayLab: LabDef = {
         const q = out(p, f);
         label(g, name, q.x, q.y, C.dir, 15, 'center', true);
       }
-      // Mặt Trời.
-      const sp = S(sunPos.alt, sunPos.az);
-      if (sunPos.alt >= 0) {
-        const glow = g.createRadialGradient(sp.x, sp.y, 0, sp.x, sp.y, 30);
-        glow.addColorStop(0, alpha(C.sun, 0.6));
-        glow.addColorStop(1, alpha(C.sun, 0));
-        disc(g, sp.x, sp.y, 30, glow);
-        disc(g, sp.x, sp.y, 11, C.sun);
-      } else {
+    };
+
+    const dome = kit.view(
+      T.domeAria,
+      16 / 10,
+      (g, w, hgt, layer) => {
+        geom(w, hgt);
+        const doy = dayNow();
+        const dec = sunDecOfDay(doy);
+        const sunPos = altAz(dec, 15 * (st.hour - 12), st.lat);
+        const day = clamp01((sunPos.alt + 4) / 10);
+        // Vòm trời: màu theo độ cao Mặt Trời.
+        const ry = R * Math.hypot(K, Q);
         g.beginPath();
-        g.arc(sp.x, sp.y, 9, 0, Math.PI * 2);
-        g.strokeStyle = alpha(C.sun, 0.6);
-        g.lineWidth = 1.5;
+        g.ellipse(CX, CY, R, ry, 0, Math.PI, 0);
+        g.ellipse(CX, CY, R, R * K, 0, 0, Math.PI, false);
+        g.closePath();
+        const grad = g.createLinearGradient(0, CY - ry, 0, CY);
+        grad.addColorStop(0, mix(C.zenithNight, C.zenithDay, day));
+        grad.addColorStop(1, mix(C.horizonNight, C.horizonDay, day * 0.8));
+        g.fillStyle = grad;
+        g.fill();
+        g.strokeStyle = alpha(C.text, 0.25);
+        g.lineWidth = 1;
         g.stroke();
-      }
-      const { d, m } = dayMonth(jdOfDay(st.doy));
-      dome.setLabel(fmt(T.aria, { date: ddmm(d, m), time: hhmm(st.hour), alt: vn(sunPos.alt) }));
+        layer('scene');
+        // Cọc và bóng.
+        if (st.gnomon) {
+          P(0, 0, 0);
+          const bx = px;
+          const by = py;
+          if (sunPos.alt > 0.5) {
+            const len = Math.min(1.05, 0.22 / tanD(sunPos.alt));
+            P(-len * cosD(sunPos.az), -len * sinD(sunPos.az), 0);
+            line(g, bx, by, px, py, alpha(C.bg, 0.85), 5);
+          }
+          P(0, 0, 0.22);
+          line(g, bx, by, px, py, C.figure, 4);
+        }
+        // Mặt Trời.
+        const sp = S(sunPos.alt, sunPos.az);
+        if (sunPos.alt >= 0) {
+          const glow = g.createRadialGradient(sp.x, sp.y, 0, sp.x, sp.y, 30);
+          glow.addColorStop(0, alpha(C.sun, 0.6));
+          glow.addColorStop(1, alpha(C.sun, 0));
+          disc(g, sp.x, sp.y, 30, glow);
+          disc(g, sp.x, sp.y, 11, C.sun);
+        } else {
+          g.beginPath();
+          g.arc(sp.x, sp.y, 9, 0, Math.PI * 2);
+          g.strokeStyle = alpha(C.sun, 0.6);
+          g.lineWidth = 1.5;
+          g.stroke();
+        }
+        const { d, m } = dayMonth(jdOfDay(doy));
+        dome.setLabel(fmt(T.aria, { date: ddmm(d, m), time: hhmm(st.hour), alt: vn(sunPos.alt) }));
 
-      const info = dayInfo(st.lat, dec);
-      write('rise', info.polar === 'day' ? T.noSet : info.polar === 'night' ? T.noRise : hhmm(info.rise));
-      write('set', info.polar ? '—' : hhmm(info.set));
-      write('len', duration(info.hours));
-      write('noon', info.noonAlt <= 0 ? T.belowHorizon : fmt(info.noonNorth ? T.noonNorth : T.noonSouth, { a: vn(info.noonAlt, 1) }));
-      write('dir', riseDir(info.riseAz));
-      write('now', sunPos.alt >= 0 ? fmt(T.nowUp, { a: vn(sunPos.alt) }) : T.nowDown);
-      write(
-        'shadow',
-        info.noonAlt <= 0 ? '—' : Math.abs(st.lat - dec) < 0.6 ? T.shadowNone : st.lat > dec ? T.shadowNorth : T.shadowSouth,
-      );
-    }, 'main');
+        const info = dayInfo(st.lat, dec);
+        write('rise', info.polar === 'day' ? T.noSet : info.polar === 'night' ? T.noRise : hhmm(info.rise));
+        write('set', info.polar ? '—' : hhmm(info.set));
+        write('len', duration(info.hours));
+        write('noon', info.noonAlt <= 0 ? T.belowHorizon : fmt(info.noonNorth ? T.noonNorth : T.noonSouth, { a: vn(info.noonAlt, 1) }));
+        write('dir', riseDir(info.riseAz));
+        write('now', sunPos.alt >= 0 ? fmt(T.nowUp, { a: vn(sunPos.alt) }) : T.nowDown);
+        write('shadow', info.noonAlt <= 0 ? '—' : Math.abs(st.lat - dec) < 0.6 ? T.shadowNone : st.lat > dec ? T.shadowNorth : T.shadowSouth);
+      },
+      'main',
+      { scene: { key: () => `${st.lat}|${st.refs}|${dayNow()}`, draw: scene } },
+    );
 
-    // Biểu đồ độ dài ngày trong năm.
-    const chart = kit.view(T.chartAria, 16 / 7, (g, w, hgt) => {
-      const L = 46;
-      const Rm = 12;
-      const Tp = 26;
-      const B = 26;
-      const X = (doy: number) => L + ((doy - 1) / 364) * (w - L - Rm);
-      const Y = (hours: number) => Tp + (1 - hours / 24) * (hgt - Tp - B);
-      label(g, T.chartTitle, L, 12, C.muted, 13, 'left', true);
+    // Biểu đồ độ dài ngày trong năm: lưới và đường cong trong lớp tĩnh (đổi theo nơi quan sát), mỗi khung chỉ vẽ mốc ngày.
+    const X = (doy: number, w: number) => CL + ((doy - 1) / 364) * (w - CL - CR);
+    const Y = (hours: number, hgt: number) => CT + (1 - hours / 24) * (hgt - CT - CB);
+    const grid = (g: CanvasRenderingContext2D, w: number, hgt: number) => {
+      label(g, T.chartTitle, CL, 12, C.muted, 13, 'left', true);
       for (const hr of [0, 6, 12, 18, 24]) {
-        line(g, L, Y(hr), w - Rm, Y(hr), alpha(C.text, hr === 12 ? 0.35 : 0.1), 1, hr === 12 ? [4, 4] : null);
-        label(g, `${hr}h`, L - 8, Y(hr), C.subtle, 12, 'right');
+        line(g, CL, Y(hr, hgt), w - CR, Y(hr, hgt), alpha(C.text, hr === 12 ? 0.35 : 0.1), 1, hr === 12 ? DASH_GRID : null);
+        label(g, `${hr}h`, CL - 8, Y(hr, hgt), C.subtle, 12, 'right');
       }
       for (let m = 1; m <= 12; m++) {
-        const x = X(doyOf(1, m));
-        line(g, x, Y(0), x, Y(0) + 4, C.subtle);
-        label(g, `${m}`, X(doyOf(15, m)), hgt - 10, C.subtle, 12);
+        const x = X(doyOf(1, m), w);
+        line(g, x, Y(0, hgt), x, Y(0, hgt) + 4, C.subtle);
+        label(g, `${m}`, X(doyOf(15, m), w), hgt - 10, C.subtle, 12);
       }
       g.beginPath();
       for (let doy = 1; doy <= 365; doy += 2) {
         const p = dayInfo(st.lat, sunDecOfDay(doy)).hours;
-        doy === 1 ? g.moveTo(X(doy), Y(p)) : g.lineTo(X(doy), Y(p));
+        if (doy === 1) g.moveTo(X(doy, w), Y(p, hgt));
+        else g.lineTo(X(doy, w), Y(p, hgt));
       }
       g.strokeStyle = C.sun;
       g.lineWidth = 2;
       g.stroke();
-      const cur = dayInfo(st.lat, sunDecOfDay(st.doy)).hours;
-      line(g, X(st.doy), Y(24), X(st.doy), Y(0), alpha(C.accentHi, 0.6), 1);
-      disc(g, X(st.doy), Y(cur), 5, C.accentHi);
-      label(g, duration(cur), X(st.doy) + (st.doy > 280 ? -8 : 8), Y(cur) - 14, C.text, 13, st.doy > 280 ? 'right' : 'left', true);
-    }, 'chart');
+    };
+    const chart = kit.view(
+      T.chartAria,
+      16 / 7,
+      (g, w, hgt, layer) => {
+        layer('grid');
+        const doy = dayNow();
+        const cur = dayInfo(st.lat, sunDecOfDay(doy)).hours;
+        const x = X(doy, w);
+        line(g, x, Y(24, hgt), x, Y(0, hgt), alpha(C.accentHi, 0.6), 1);
+        disc(g, x, Y(cur, hgt), 5, C.accentHi);
+        label(g, duration(cur), x + (doy > 280 ? -8 : 8), Y(cur, hgt) - 14, C.text, 13, doy > 280 ? 'right' : 'left', true);
+      },
+      'chart',
+      { grid: { key: () => st.lat, draw: grid } },
+    );
     chart.onDrag((x) => {
       const w = chart.canvas.clientWidth;
-      date.set(Math.max(1, Math.min(365, Math.round(1 + ((x - 46) / Math.max(1, w - 58)) * 364))));
+      date.set(Math.max(1, Math.min(365, Math.round(1 + ((x - CL) / Math.max(1, w - CL - CR)) * 364))));
     });
 
     const player = kit.player({

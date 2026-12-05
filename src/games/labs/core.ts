@@ -1,8 +1,14 @@
 // Khung chung của một mô hình trực quan: sân khấu (các canvas 2D), bảng điều khiển (thanh trượt, nút chọn, hộp kiểm),
 // ô số liệu, nút chạy / dừng và «Khám phá từng bước» (Quan sát → Nhận xét).
 //
-// Vẽ theo yêu cầu: chỉ vẽ lại khi trạng thái đổi (invalidate) hoặc khi đang chạy. Vòng lặp rAF dừng khi thẻ trình
-// duyệt bị ẩn hoặc sân khấu cuộn ra khỏi màn hình; không tự chạy khi người dùng giảm chuyển động.
+// Hiệu năng (mỗi khung hình phải nhẹ, kể cả máy yếu ở lớp học):
+//  - Vẽ theo yêu cầu: chỉ vẽ lại khi trạng thái đổi (invalidate) hoặc khi đang chạy. Vòng lặp rAF dừng khi thẻ trình
+//    duyệt bị ẩn hoặc sân khấu cuộn ra khỏi màn hình; không tự chạy khi người dùng giảm chuyển động.
+//  - Lớp tĩnh (`layers`): phần hình không đổi theo thời gian (lưới, nhãn, vòng sao…) vẽ một lần vào canvas phụ, mỗi
+//    khung hình chỉ chép lại; vẽ lại khi khóa của lớp đổi hoặc khung đổi cỡ.
+//  - DOM (ô số liệu, thanh trượt, nhãn trợ năng) ghi tối đa ~12 lần/giây khi đang chạy, như vòng lặp chính.
+//  - Tối đa ~80 khung hình/giây trên màn hình tần số cao; vẽ chậm kéo dài thì tự hạ độ phân giải canvas
+//    (`?quality=fixed` tắt việc này, như ở phần mô phỏng chính).
 
 import { h, setText } from '../../ui/dom';
 import { fmt, G } from '../text';
@@ -56,26 +62,52 @@ export function palette(): Palette {
   return out;
 }
 
-/** Trộn hai màu hex (#rrggbb) theo tỉ lệ t. */
+export const TAU = Math.PI * 2;
+/** Nét liền (đối số của setLineDash, dùng chung để không tạo mảng mới mỗi khung hình). */
+export const NO_DASH: number[] = [];
+export const clamp01 = (t: number) => (t < 0 ? 0 : t > 1 ? 1 : t);
+
+// Chuỗi màu được nhớ lại: cùng màu, cùng tỉ lệ → cùng một chuỗi, không tạo chuỗi mới ở mỗi khung hình.
+const mixCache = new Map<string, Map<string, string[]>>();
+const alphaCache = new Map<string, string[]>();
+
+/** Trộn hai màu hex (#rrggbb) theo tỉ lệ t (làm tròn tới 1/255). */
 export function mix(a: string, b: string, t: number): string {
-  const pa = parseInt(a.slice(1, 7), 16);
-  const pb = parseInt(b.slice(1, 7), 16);
-  const ch = (p: number, s: number) => (p >> s) & 255;
-  const c = (s: number) => Math.round(ch(pa, s) + (ch(pb, s) - ch(pa, s)) * Math.max(0, Math.min(1, t)));
-  return `rgb(${c(16)},${c(8)},${c(0)})`;
+  const q = Math.round(clamp01(t) * 255);
+  let byB = mixCache.get(a);
+  if (!byB) mixCache.set(a, (byB = new Map()));
+  let arr = byB.get(b);
+  if (!arr) byB.set(b, (arr = []));
+  let s = arr[q];
+  if (s === undefined) {
+    const pa = parseInt(a.slice(1, 7), 16);
+    const pb = parseInt(b.slice(1, 7), 16);
+    const c = (sh: number) => Math.round(((pa >> sh) & 255) + (((pb >> sh) & 255) - ((pa >> sh) & 255)) * (q / 255));
+    s = arr[q] = `rgb(${c(16)},${c(8)},${c(0)})`;
+  }
+  return s;
 }
 
-/** Thêm độ trong suốt cho màu hex. */
+/** Thêm độ trong suốt cho màu hex (làm tròn tới 1/1000). */
 export function alpha(c: string, a: number): string {
-  const p = parseInt(c.slice(1, 7), 16);
-  return `rgba(${(p >> 16) & 255},${(p >> 8) & 255},${p & 255},${Math.max(0, Math.min(1, a)).toFixed(3)})`;
+  const q = Math.round(clamp01(a) * 1000);
+  let arr = alphaCache.get(c);
+  if (!arr) alphaCache.set(c, (arr = []));
+  let s = arr[q];
+  if (s === undefined) {
+    const p = parseInt(c.slice(1, 7), 16);
+    s = arr[q] = `rgba(${(p >> 16) & 255},${(p >> 8) & 255},${p & 255},${(q / 1000).toFixed(3)})`;
+  }
+  return s;
 }
 
 export const FONT = 'Arial, Helvetica, sans-serif';
+const fonts: Record<number, string> = {};
+const fontOf = (size: number, bold: boolean) => (fonts[size * 2 + (bold ? 1 : 0)] ??= `${bold ? 'bold ' : ''}${size}px ${FONT}`);
 
 /** Chữ có viền tối cho dễ đọc trên nền hình. */
 export function label(g: CanvasRenderingContext2D, text: string, x: number, y: number, color: string, size = 13, align: CanvasTextAlign = 'center', bold = false): void {
-  g.font = `${bold ? 'bold ' : ''}${size}px ${FONT}`;
+  g.font = fontOf(size, bold);
   g.textAlign = align;
   g.textBaseline = 'middle';
   g.lineJoin = 'round';
@@ -88,9 +120,15 @@ export function label(g: CanvasRenderingContext2D, text: string, x: number, y: n
 
 export function disc(g: CanvasRenderingContext2D, x: number, y: number, r: number, fill: string | CanvasGradient): void {
   g.beginPath();
-  g.arc(x, y, Math.max(0.1, r), 0, Math.PI * 2);
+  g.arc(x, y, Math.max(0.1, r), 0, TAU);
   g.fillStyle = fill;
   g.fill();
+}
+
+/** Thêm một hình tròn vào đường đang dựng (để tô nhiều chấm bằng một lệnh fill). */
+export function dot(g: CanvasRenderingContext2D, x: number, y: number, r: number): void {
+  g.moveTo(x + r, y);
+  g.arc(x, y, r, 0, TAU);
 }
 
 export function line(g: CanvasRenderingContext2D, x1: number, y1: number, x2: number, y2: number, color: string, width = 1, dash: number[] | null = null): void {
@@ -99,23 +137,45 @@ export function line(g: CanvasRenderingContext2D, x1: number, y1: number, x2: nu
   g.lineTo(x2, y2);
   g.strokeStyle = color;
   g.lineWidth = width;
-  g.setLineDash(dash ?? []);
+  if (dash) g.setLineDash(dash);
   g.stroke();
-  g.setLineDash([]);
+  if (dash) g.setLineDash(NO_DASH);
 }
 
 /** Mũi tên từ (x1, y1) tới (x2, y2). */
 export function arrow(g: CanvasRenderingContext2D, x1: number, y1: number, x2: number, y2: number, color: string, width = 1.5, head = 8): void {
-  line(g, x1, y1, x2, y2, color, width);
   const a = Math.atan2(y2 - y1, x2 - x1);
   g.beginPath();
-  g.moveTo(x2, y2);
-  g.lineTo(x2 - head * Math.cos(a - 0.45), y2 - head * Math.sin(a - 0.45));
-  g.moveTo(x2, y2);
+  g.moveTo(x1, y1);
+  g.lineTo(x2, y2);
+  g.moveTo(x2 - head * Math.cos(a - 0.45), y2 - head * Math.sin(a - 0.45));
+  g.lineTo(x2, y2);
   g.lineTo(x2 - head * Math.cos(a + 0.45), y2 - head * Math.sin(a + 0.45));
   g.strokeStyle = color;
   g.lineWidth = width;
   g.stroke();
+}
+
+/**
+ * Tô phần sáng của Mặt Trăng có ly giác `e` (độ; 0 = Trăng mới, 180 = Trăng tròn) như nhìn từ bán cầu Bắc: Trăng
+ * đầu tháng sáng bên phải. Cùng hình với litPath (gMoon.ts) nhưng vẽ thẳng lên canvas, không tạo Path2D.
+ */
+export function litMoon(g: CanvasRenderingContext2D, cx: number, cy: number, r: number, e: number, fill: string): void {
+  const t = ((e % 360) + 360) % 360;
+  if (t < 2 || t > 358) return;
+  g.beginPath();
+  if (Math.abs(t - 180) < 2) g.arc(cx, cy, r, 0, TAU);
+  else {
+    const waxing = t < 180;
+    const rx = Math.abs(Math.cos((t * Math.PI) / 180)) * r;
+    // Mép sáng: nửa phải khi Trăng tăng, nửa trái khi Trăng giảm (từ đỉnh xuống đáy).
+    g.arc(cx, cy, r, -Math.PI / 2, Math.PI / 2, !waxing);
+    // Đường ranh sáng – tối (nửa elip, từ đáy lên đỉnh): phình sang phải hay sang trái.
+    if (waxing ? t < 90 : t <= 270) g.ellipse(cx, cy, rx, r, 0, Math.PI / 2, -Math.PI / 2, true);
+    else g.ellipse(cx, cy, rx, r, 0, Math.PI / 2, (3 * Math.PI) / 2, false);
+  }
+  g.fillStyle = fill;
+  g.fill();
 }
 
 /** Ngày/tháng dạng «15/4». */
@@ -140,6 +200,14 @@ export const vn = (x: number, digits = 0) => x.toFixed(digits).replace('.', ',')
 // ------------------------------------------------------------------ Kit
 
 export type Draw = (g: CanvasRenderingContext2D, w: number, h: number) => void;
+/** Vẽ một khung; gọi `layer(tên)` để chép lớp tĩnh đã lưu vào đúng chỗ trong thứ tự vẽ. */
+export type ViewDraw = (g: CanvasRenderingContext2D, w: number, h: number, layer: (name: string) => void) => void;
+
+/** Lớp tĩnh: vẽ lại chỉ khi `key()` đổi (hoặc khung đổi cỡ). `key` gồm mọi thứ lớp phụ thuộc (vĩ độ, công tắc…). */
+export interface Layer {
+  key: () => string | number;
+  draw: Draw;
+}
 
 export interface View {
   wrap: HTMLElement;
@@ -190,15 +258,18 @@ export interface Step {
 export interface Kit {
   colors: Palette;
   reduced: boolean;
-  /** Thêm một canvas vào sân khấu. `ratio` = rộng / cao. `area` đặt tên ô lưới (bố cục trong CSS). */
-  view(label: string, ratio: number, draw: Draw, area?: string): View;
+  /**
+   * Thêm một canvas vào sân khấu. `ratio` = rộng / cao. `area` đặt tên ô lưới (bố cục trong CSS). `layers`: các lớp
+   * tĩnh mà `draw` chép vào bằng `layer(tên)`.
+   */
+  view(label: string, ratio: number, draw: ViewDraw, area?: string, layers?: Record<string, Layer>): View;
   /** Nhóm điều khiển có tiêu đề. */
   group(title: string, ...els: (HTMLElement | null)[]): HTMLElement;
   slider(o: SliderOpts): Slider;
   chips<T extends string>(label: string, opts: ChipOpt<T>[], value: T, onChange: (id: T) => void): Chips<T>;
   toggle(label: string, value: boolean, onChange: (v: boolean) => void): Toggle;
   button(label: string, onClick: () => void, cls?: string): HTMLButtonElement;
-  /** Bảng số liệu: trả về hàm ghi giá trị theo khóa (chỉ ghi khi đổi). */
+  /** Bảng số liệu: trả về hàm ghi giá trị theo khóa (chỉ ghi khi đổi, tối đa ~12 lần/giây khi đang chạy). */
   readouts(items: { key: string; label: string }[]): (key: string, value: string) => void;
   /** Ghi chú ngắn (thay đổi được) dưới sân khấu. */
   note(): HTMLElement;
@@ -218,13 +289,42 @@ export interface LabDef {
   build(kit: Kit): void;
 }
 
+/** Khoảng cách tối thiểu giữa hai lần ghi DOM khi đang chạy (≈ 12 Hz, như UI_TICK_MS của vòng lặp chính). */
+const UI_MS = 80;
+/** Nhịp vẽ mong muốn khi đang chạy: màn hình 120–240 Hz vẽ một trong 2–3 khung, nhịp đều quanh 60–80 khung/giây. */
+const TARGET_FPS = 72;
+
+interface LayerCache {
+  canvas: HTMLCanvasElement;
+  g: CanvasRenderingContext2D | null;
+  key: string | number;
+  w: number;
+  h: number;
+}
+
+interface ViewRec {
+  canvas: HTMLCanvasElement;
+  g: CanvasRenderingContext2D | null;
+  draw: ViewDraw;
+  layers: Record<string, Layer> | undefined;
+  cache: Map<string, LayerCache>;
+  /** Cỡ px CSS và tỉ lệ px thiết bị / px CSS. */
+  w: number;
+  h: number;
+  sx: number;
+  sy: number;
+}
+
 let uid = 0;
 
 /** Dựng kit cho một mô hình. `stage` nhận canvas, `side` nhận bảng điều khiển, `stepsHost` nhận thẻ khám phá. */
 export function createKit(stage: HTMLElement, side: HTMLElement, stepsHost: HTMLElement): { kit: Kit; dispose: () => void } {
   const colors = palette();
   const reduced = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  const views: { canvas: HTMLCanvasElement; draw: Draw; w: number; h: number }[] = [];
+  const adaptive = new URLSearchParams(window.location.search).get('quality') !== 'fixed';
+  let dprCap = 2;
+  const dpr = () => Math.min(dprCap, window.devicePixelRatio || 1);
+  const views: ViewRec[] = [];
   const cleanups: (() => void)[] = [];
   let raf = 0;
   let dirty = true;
@@ -232,35 +332,156 @@ export function createKit(stage: HTMLElement, side: HTMLElement, stepsHost: HTML
   let playing = false;
   let visible = true;
   let last = 0;
+  let lastUi = 0;
+  // Nhịp màn hình (ms giữa hai lần rAF): trung vị 15 khoảng gần nhất, nên một khung rớt hay một lần gọi sớm bất thường
+  // không làm sai. Rồi: số khung còn bỏ qua, tỉ lệ khung trễ.
+  const gaps = new Float64Array(15);
+  const sorted = new Float64Array(15);
+  let gapN = 0;
+  let gap = 1000 / 60;
+  let prevT = 0;
+  let skip = 0;
+  let jank = 0;
+  let seen = 0;
   let disposed = false;
+  const running = () => playing && visible && !document.hidden;
+
+  // ---- Ghi DOM theo nhịp: khi đang chạy, chỉ giữ giá trị mới nhất và ghi ở lần xả kế tiếp.
+  const pendingText = new Map<HTMLElement, string>();
+  const pendingLabel = new Map<Element, string>();
+  const pendingTask = new Set<() => void>();
+  const writeLabel = (el: Element, text: string) => {
+    if (el.getAttribute('aria-label') !== text) el.setAttribute('aria-label', text);
+  };
+  const uiText = (el: HTMLElement, text: string) => {
+    if (running()) pendingText.set(el, text);
+    else setText(el, text);
+  };
+  const uiLabel = (el: Element, text: string) => {
+    if (running()) pendingLabel.set(el, text);
+    else writeLabel(el, text);
+  };
+  const uiTask = (fn: () => void) => {
+    if (running()) pendingTask.add(fn);
+    else fn();
+  };
+  const flushUi = () => {
+    for (const [el, t] of pendingText) setText(el, t);
+    for (const [el, t] of pendingLabel) writeLabel(el, t);
+    for (const fn of pendingTask) fn();
+    pendingText.clear();
+    pendingLabel.clear();
+    pendingTask.clear();
+  };
+
+  // ---- Lớp tĩnh.
+  let curView: ViewRec | null = null;
+  const layer = (name: string) => {
+    const v = curView;
+    const def = v?.layers?.[name];
+    if (!v || !v.g || !def) return;
+    const W = v.canvas.width;
+    const H = v.canvas.height;
+    const key = def.key();
+    let c = v.cache.get(name);
+    if (!c) {
+      const canvas = document.createElement('canvas');
+      c = { canvas, g: canvas.getContext('2d'), key: NaN, w: 0, h: 0 };
+      v.cache.set(name, c);
+    }
+    if (!c.g) return;
+    if (c.w !== W || c.h !== H || c.key !== key) {
+      if (c.canvas.width !== W) c.canvas.width = W;
+      if (c.canvas.height !== H) c.canvas.height = H;
+      c.g.setTransform(1, 0, 0, 1, 0, 0);
+      c.g.clearRect(0, 0, W, H);
+      c.g.setTransform(v.sx, 0, 0, v.sy, 0, 0);
+      def.draw(c.g, v.w, v.h);
+      c.w = W;
+      c.h = H;
+      c.key = key;
+    }
+    // Chép 1:1 theo px thiết bị (không co giãn lại, không nhòe); giữ nguyên trạng thái vẽ của khung.
+    v.g.save();
+    v.g.setTransform(1, 0, 0, 1, 0, 0);
+    v.g.drawImage(c.canvas, 0, 0);
+    v.g.restore();
+  };
 
   const paint = () => {
     for (const v of views) {
-      if (!v.w || !v.h) continue;
-      const g = v.canvas.getContext('2d');
-      if (!g) continue;
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
-      g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      g.clearRect(0, 0, v.w, v.h);
-      v.draw(g, v.w, v.h);
+      if (!v.w || !v.h || !v.g) continue;
+      const g = v.g;
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.clearRect(0, 0, v.canvas.width, v.canvas.height);
+      g.setTransform(v.sx, 0, 0, v.sy, 0, 0);
+      curView = v;
+      v.draw(g, v.w, v.h, layer);
     }
+    curView = null;
+  };
+
+  const size = (v: ViewRec) => {
+    const d = dpr();
+    const W = Math.max(1, Math.round(v.w * d));
+    const H = Math.max(1, Math.round(v.h * d));
+    if (v.canvas.width !== W) v.canvas.width = W;
+    if (v.canvas.height !== H) v.canvas.height = H;
+    v.sx = W / Math.max(1, v.w);
+    v.sy = H / Math.max(1, v.h);
   };
 
   const frame = (t: number) => {
     raf = 0;
     if (disposed) return;
-    const running = playing && visible && !document.hidden;
-    if (running && tick) {
-      const dt = last ? Math.min(0.1, (t - last) / 1000) : 0;
+    const run = running();
+    if (run) {
+      if (prevT && t - prevT > 2 && t - prevT < 100) {
+        gaps[gapN++ % gaps.length] = t - prevT;
+        const n = Math.min(gapN, gaps.length);
+        if (n >= 5) {
+          sorted.set(gaps);
+          gap = sorted.subarray(0, n).sort()[n >> 1];
+        }
+      }
+      prevT = t;
+      // Màn hình tần số cao: vẽ một trong `every` khung → nhịp đều, mỗi khung có gấp đôi/gấp ba thời gian.
+      if (skip > 0) {
+        skip--;
+        raf = requestAnimationFrame(frame);
+        return;
+      }
+      const every = Math.max(1, Math.round(1000 / gap / TARGET_FPS));
+      skip = every - 1;
+      if (last) {
+        // Rớt khung liên tục → hạ độ phân giải canvas (2 → 1,5 → 1 px thiết bị mỗi px CSS).
+        jank += ((t - last > 1.6 * every * gap ? 1 : 0) - jank) * 0.05;
+        if (adaptive && ++seen > 90 && jank > 0.2 && dpr() > 1) {
+          dprCap = dpr() > 1.5 ? 1.5 : 1;
+          for (const v of views) size(v);
+          jank = 0;
+          seen = 0;
+        }
+      }
+      if (tick) {
+        tick(last ? Math.min(0.1, (t - last) / 1000) : 0);
+        dirty = true;
+      }
       last = t;
-      tick(dt);
-      dirty = true;
-    } else last = 0;
+    } else {
+      last = 0;
+      prevT = 0;
+      skip = 0;
+    }
     if (dirty) {
       dirty = false;
       paint();
     }
-    if (running) raf = requestAnimationFrame(frame);
+    if ((pendingText.size || pendingLabel.size || pendingTask.size) && (!run || t - lastUi >= UI_MS)) {
+      lastUi = t;
+      flushUi();
+    }
+    if (run) raf = requestAnimationFrame(frame);
   };
   const schedule = () => {
     if (!raf && !disposed) raf = requestAnimationFrame(frame);
@@ -274,12 +495,9 @@ export function createKit(stage: HTMLElement, side: HTMLElement, stepsHost: HTML
     for (const e of entries) {
       const v = views.find((x) => x.canvas === e.target);
       if (!v) continue;
-      const r = e.contentRect;
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
-      v.w = r.width;
-      v.h = r.height;
-      v.canvas.width = Math.max(1, Math.round(r.width * dpr));
-      v.canvas.height = Math.max(1, Math.round(r.height * dpr));
+      v.w = e.contentRect.width;
+      v.h = e.contentRect.height;
+      size(v);
     }
     invalidate();
   });
@@ -294,13 +512,13 @@ export function createKit(stage: HTMLElement, side: HTMLElement, stepsHost: HTML
   const kit: Kit = {
     colors,
     reduced,
-    view(labelText, ratio, draw, area) {
+    view(labelText, ratio, draw, area, layers) {
       const canvas = h('canvas', { class: 'sgk-lab__canvas', role: 'img', 'aria-label': labelText });
       const wrap = h('figure', { class: 'sgk-lab__view' }, canvas);
       wrap.style.setProperty('--ratio', String(ratio));
       if (area) wrap.style.gridArea = area;
       stage.append(wrap);
-      views.push({ canvas, draw, w: 0, h: 0 });
+      views.push({ canvas, g: canvas.getContext('2d'), draw, layers, cache: new Map(), w: 0, h: 0, sx: 1, sy: 1 });
       ro.observe(canvas);
       let dragFn: ((x: number, y: number, first: boolean) => boolean | void) | null = null;
       let id = -1;
@@ -332,7 +550,7 @@ export function createKit(stage: HTMLElement, side: HTMLElement, stepsHost: HTML
       return {
         wrap,
         canvas,
-        setLabel: (t) => canvas.getAttribute('aria-label') !== t && canvas.setAttribute('aria-label', t),
+        setLabel: (t) => uiLabel(canvas, t),
         onDrag(fn) {
           dragFn = fn;
           canvas.classList.add('is-draggable');
@@ -348,26 +566,33 @@ export function createKit(stage: HTMLElement, side: HTMLElement, stepsHost: HTML
       const id = `sgk-lab-r${++uid}`;
       const out = h('output', { class: 'sgk-lab__val', for: id });
       const input = h('input', { id, type: 'range', min: String(o.min), max: String(o.max), step: String(o.step), value: String(o.value) });
-      const sync = () => {
-        const v = Number(input.value);
-        const text = o.format(v);
-        setText(out, text);
-        input.setAttribute('aria-valuetext', text);
-        return v;
+      let value = o.value;
+      const text = () => {
+        const s = o.format(value);
+        setText(out, s);
+        if (input.getAttribute('aria-valuetext') !== s) input.setAttribute('aria-valuetext', s);
+      };
+      // Đưa giá trị lên thanh trượt (khi đang chạy: theo nhịp ghi DOM).
+      const show = () => {
+        const s = String(value);
+        if (input.value !== s) input.value = s;
+        text();
       };
       input.addEventListener('input', () => {
-        o.onInput(sync());
+        value = Number(input.value);
+        text();
+        o.onInput(value);
         invalidate();
       });
-      sync();
+      text();
       const el = h('div', { class: 'sgk-lab__slider' }, h('label', { class: 'sgk-lab__slabel', htmlFor: id }, h('span', { text: o.label }), out), input);
       return {
         el,
-        get: () => Number(input.value),
+        get: () => value,
         set(v, fire = true) {
-          input.value = String(v);
-          const nv = sync();
-          if (fire) o.onInput(nv);
+          value = v;
+          uiTask(show);
+          if (fire) o.onInput(v);
           invalidate();
         },
       };
@@ -445,7 +670,7 @@ export function createKit(stage: HTMLElement, side: HTMLElement, stepsHost: HTML
       side.append(dl);
       return (key, value) => {
         const c = cells.get(key);
-        if (c) setText(c, value);
+        if (c) uiText(c, value);
       };
     },
     note() {
@@ -464,6 +689,8 @@ export function createKit(stage: HTMLElement, side: HTMLElement, stepsHost: HTML
         playing = on;
         sync();
         last = 0;
+        jank = 0;
+        seen = 0;
         schedule();
       };
       btn.addEventListener('click', () => set(!playing));
@@ -521,6 +748,12 @@ export function createKit(stage: HTMLElement, side: HTMLElement, stepsHost: HTML
       ro.disconnect();
       io.disconnect();
       document.removeEventListener('visibilitychange', onVis);
+      // Giải phóng bộ nhớ canvas phụ ngay (không chờ dọn rác).
+      for (const v of views)
+        for (const c of v.cache.values()) {
+          c.canvas.width = 0;
+          c.canvas.height = 0;
+        }
       for (const f of cleanups) f();
     },
   };
