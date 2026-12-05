@@ -5,8 +5,8 @@ import { isPlainObject, readJson, writeJson } from '../ui/storage';
 
 export const SGK_KEY = 'astrosphere.sgk.v1';
 
-/** Thứ tự hiển thị: Bài 4 rồi Bài 5, theo thứ tự các mục trong SGK. */
-export const GAME_IDS = ['dipper', 'polaris', 'quiz4', 'solar', 'sunpath', 'moon', 'venus', 'models', 'seasons', 'quiz5'] as const;
+/** Thứ tự hiển thị: Bài 4, Bài 5 rồi Bài 6, theo thứ tự các mục trong SGK. */
+export const GAME_IDS = ['dipper', 'polaris', 'quiz4', 'solar', 'sunpath', 'moon', 'venus', 'models', 'seasons', 'quiz5', 'quiz6'] as const;
 export type GameId = (typeof GAME_IDS)[number];
 
 export interface SgkState {

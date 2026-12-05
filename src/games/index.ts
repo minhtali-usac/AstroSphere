@@ -13,7 +13,7 @@ import { dipperGame } from './gDipper';
 import { modelsGame } from './gModels';
 import { moonGame } from './gMoon';
 import { polarisGame } from './gPolaris';
-import { quiz4Game, quiz5Game } from './gQuiz';
+import { quiz4Game, quiz5Game, quiz6Game } from './gQuiz';
 import { seasonsGame } from './gSeasons';
 import { solarGame } from './gSolar';
 import { sunPathGame } from './gSunPath';
@@ -21,6 +21,8 @@ import { venusGame } from './gVenus';
 import { GAME_IDS, loadSgk, saveSgk, type GameId, type SgkState } from './progress';
 import { POINTS_PER_ROUND, type GameDef, type GameEnv, type Play, type SayKind } from './shell';
 import { fmt, G } from './text';
+import { createKit } from './labs/core';
+import { LAB_ICON, LAB_IDS, LABS, type LabId } from './labs';
 
 export const GAMES: Record<GameId, GameDef> = {
   dipper: dipperGame,
@@ -33,6 +35,7 @@ export const GAMES: Record<GameId, GameDef> = {
   models: modelsGame,
   seasons: seasonsGame,
   quiz5: quiz5Game,
+  quiz6: quiz6Game,
 };
 
 const INFO = G.games;
@@ -49,6 +52,7 @@ const ICON: Record<GameId, string> = {
   models: '<circle cx="10" cy="10" r="1.8"/><circle cx="10" cy="10" r="4.6"/><circle cx="10" cy="10" r="8"/>',
   seasons: '<ellipse cx="10" cy="10" rx="8" ry="4.5"/><circle cx="10" cy="10" r="1.8"/><circle cx="2" cy="10" r="1.5"/><path d="M1.4 7.8l1.2 4.4"/>',
   quiz5: '<path d="M7 7.5a3 3 0 1 1 4.2 2.8c-.8.4-1.2 1-1.2 1.9V13"/><circle cx="10" cy="16" r=".8"/>',
+  quiz6: '<path d="M7 7.5a3 3 0 1 1 4.2 2.8c-.8.4-1.2 1-1.2 1.9V13"/><circle cx="10" cy="16" r=".8"/>',
 };
 
 const icon = (id: GameId) => {
@@ -107,13 +111,14 @@ function createHub(opts: Opts): Hub {
     if (typeof cleanup === 'function') cleanup();
     cleanup = undefined;
     root.replaceChildren(view);
-    root.scrollTop = 0;
+    // Về đầu trang ở mọi khung cuộn chứa phần này (trong USACodex là .cdx-games), nếu không màn mới mở ở giữa chừng.
+    for (let e: HTMLElement | null = root; e && e.tagName !== 'DIALOG'; e = e.parentElement) e.scrollTop = 0;
     focusEl = focus;
     focus.focus({ preventScroll: true });
   };
 
   // ------------------------------------------------------------ Bảng chọn
-  function menu(): void {
+  function menu(returnTo?: LabId): void {
     const title = h('h3', { class: 'sgk-hub__title', tabindex: '-1', text: G.hub.title });
     const summary = h('p', { class: 'sgk-hub__summary', 'aria-live': 'polite' });
     const startBtn = h('button', { type: 'button', class: 'btn btn--primary sgk-start', text: `${G.hub.start} ▶`, onclick: () => start(state.picked as GameId[]) });
@@ -131,8 +136,11 @@ function createHub(opts: Opts): Hub {
       }
     };
     const lessonBtns = new Map<number, HTMLButtonElement>();
-    const lessons = ([4, 5] as const).map((lesson) => {
+    const labCards = new Map<LabId, HTMLButtonElement>();
+    const lessonEls = new Map<number, HTMLElement>();
+    const lessons = ([4, 5, 6] as const).map((lesson) => {
       const ids = GAME_IDS.filter((id) => GAMES[id].lesson === lesson);
+      const labs = LAB_IDS.filter((id) => LABS[id].lesson === lesson);
       const toggle = h('button', {
         type: 'button',
         class: 'btn btn--ghost btn--small',
@@ -143,10 +151,41 @@ function createHub(opts: Opts): Hub {
         },
       });
       lessonBtns.set(lesson, toggle);
-      return h(
+      const el = h(
         'section',
         { class: 'sgk-lesson', 'aria-labelledby': `sgk-lesson-${lesson}` },
-        h('header', { class: 'sgk-lesson__head' }, h('h4', { id: `sgk-lesson-${lesson}`, text: G.hub.lessons[lesson] }), toggle),
+        h(
+          'header',
+          { class: 'sgk-lesson__intro' },
+          h('h4', { id: `sgk-lesson-${lesson}`, class: 'sgk-lesson__title', tabindex: '-1', text: G.hub.lessons[lesson] }),
+          h('p', { class: 'sgk-lesson__goal' }, h('strong', { text: `${G.hub.goalTitle}: ` }), G.hub.goals[lesson]),
+        ),
+        h('h5', { class: 'sgk-sub', text: G.hub.labsTitle }),
+        h(
+          'ul',
+          { class: 'sgk-labs', role: 'list' },
+          ...labs.map((id) => {
+            const t = G.labs.items[id];
+            const ic = h('span', { class: 'sgk-labcard__icon', 'aria-hidden': 'true' });
+            ic.innerHTML = `<svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${LAB_ICON[id]}</svg>`;
+            const card = h(
+              'button',
+              { type: 'button', class: 'sgk-labcard', 'aria-label': fmt(G.hub.openAria, { name: t.title }), onclick: () => openLab(id) },
+              ic,
+              h(
+                'span',
+                { class: 'sgk-labcard__text' },
+                h('span', { class: 'sgk-labcard__meta' }, h('span', { text: t.ref }), h('span', { class: `sgk-badge sgk-badge--${t.badge}`, text: G.hub.badges[t.badge as 'real' | 'simple'] })),
+                h('strong', { class: 'sgk-labcard__title', text: t.title }),
+                h('span', { class: 'sgk-labcard__desc', text: t.desc }),
+                h('span', { class: 'sgk-labcard__go', text: `${G.hub.open} →` }),
+              ),
+            );
+            labCards.set(id, card);
+            return h('li', null, card);
+          }),
+        ),
+        h('header', { class: 'sgk-lesson__head' }, h('h5', { class: 'sgk-sub', text: G.hub.gamesTitle }), toggle),
         h(
           'ul',
           { class: 'sgk-rows', role: 'list' },
@@ -182,7 +221,26 @@ function createHub(opts: Opts): Hub {
           }),
         ),
       );
+      lessonEls.set(lesson, el);
+      return el;
     });
+    const jump = h(
+      'nav',
+      { class: 'sgk-jump', 'aria-label': G.hub.jump },
+      ...([4, 5, 6] as const).map((lesson) =>
+        h('button', {
+          type: 'button',
+          class: 'sgk-jump__btn',
+          text: G.hub.lessons[lesson].split(' · ')[0],
+          title: G.hub.lessons[lesson],
+          onclick: () => {
+            const target = lessonEls.get(lesson)!;
+            target.scrollIntoView({ block: 'start', behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+            target.querySelector<HTMLElement>('.sgk-lesson__title')?.focus({ preventScroll: true });
+          },
+        }),
+      ),
+    );
 
     const optCheck = (label: string, checked: boolean, set: (v: boolean) => void) =>
       h('label', { class: 'check' }, h('input', { type: 'checkbox', checked, onchange: (e: Event) => (set((e.target as HTMLInputElement).checked), save()) }), h('span', { text: label }));
@@ -209,6 +267,7 @@ function createHub(opts: Opts): Hub {
         h('p', { class: 'sgk-hub__sub', text: G.hub.sub }),
       ),
       h('section', { class: 'sgk-teacher' }, h('h4', { text: G.hub.teacherTitle }), h('p', { text: G.hub.teacherBody })),
+      jump,
       ...lessons,
       h(
         'section',
@@ -222,7 +281,76 @@ function createHub(opts: Opts): Hub {
     );
     title.id = 'sgk-hub-title';
     sync();
+    const back = returnTo ? labCards.get(returnTo) : undefined;
+    show(view, back ?? title);
+    back?.scrollIntoView({ block: 'center' });
+  }
+
+  // ------------------------------------------------------------ Mô hình trực quan
+  function openLab(id: LabId): void {
+    const def = LABS[id];
+    const t = G.labs.items[id];
+    const title = h('h3', { class: 'sgk-run__title', tabindex: '-1', text: t.title });
+    const stage = h('div', { class: 'sgk-lab__stage' });
+    const side = h('aside', { class: 'sgk-lab__side', 'aria-label': G.labs.ui.display });
+    const stepsHost = h('div', { class: 'sgk-lab__stepshost' });
+    const presentBtn = h('button', { type: 'button', class: 'btn btn--ghost sgk-lab__present', text: G.labs.ui.present, 'aria-label': G.labs.ui.presentAria });
+    const game = def.game as GameId | undefined;
+    const view = h(
+      'section',
+      { class: 'sgk-lab', 'data-lab': id, 'aria-labelledby': 'sgk-lab-title' },
+      h(
+        'header',
+        { class: 'sgk-run__head' },
+        h('button', { type: 'button', class: 'btn btn--ghost sgk-exit', text: G.labs.ui.back, 'aria-label': G.labs.ui.backAria, onclick: () => menu(id) }),
+        h('div', { class: 'sgk-run__titles' }, h('p', { class: 'sgk-run__ref' }, h('span', { text: t.ref }), h('span', { class: `sgk-badge sgk-badge--${t.badge}`, text: G.hub.badges[t.badge as 'real' | 'simple'] })), title),
+        presentBtn,
+      ),
+      h('div', { class: 'sgk-lab__body' }, h('div', { class: 'sgk-lab__left' }, stage, stepsHost), side),
+      game
+        ? h(
+            'footer',
+            { class: 'sgk-lab__foot' },
+            h('span', { text: G.labs.ui.challenge }),
+            h('button', { type: 'button', class: 'btn btn--small', text: fmt(G.labs.ui.challengeBtn, { name: INFO[game].title }), onclick: () => start([game]) }),
+          )
+        : null,
+    );
+    title.id = 'sgk-lab-title';
+    const cdx = root.closest<HTMLElement>('.cdx');
+    // Trình chiếu: toàn màn hình thật nếu trình duyệt cho phép, nếu không thì phủ kín cửa sổ (lớp is-present).
+    const setPresent = (on: boolean) => {
+      presentBtn.textContent = on ? G.labs.ui.presentExit : G.labs.ui.present;
+      view.classList.toggle('is-present', on);
+    };
+    const syncPresent = () => setPresent(document.fullscreenElement === view);
+    presentBtn.addEventListener('click', () => {
+      if (document.fullscreenElement === view) void document.exitFullscreen?.();
+      else if (view.classList.contains('is-present')) setPresent(false);
+      else if (view.requestFullscreen) view.requestFullscreen().catch(() => setPresent(true));
+      else setPresent(true);
+    });
+    // Esc khi đang phủ cửa sổ: chỉ thoát trình chiếu, không đóng USACodex.
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || document.fullscreenElement || !view.classList.contains('is-present')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      setPresent(false);
+      presentBtn.focus();
+    };
+    window.addEventListener('keydown', onKey, true);
+    document.addEventListener('fullscreenchange', syncPresent);
     show(view, title);
+    cdx?.classList.add('is-lab');
+    const { kit, dispose } = createKit(stage, side, stepsHost);
+    def.build(kit);
+    cleanup = () => {
+      dispose();
+      document.removeEventListener('fullscreenchange', syncPresent);
+      window.removeEventListener('keydown', onKey, true);
+      if (document.fullscreenElement === view) void document.exitFullscreen?.();
+      cdx?.classList.remove('is-lab');
+    };
   }
 
   // ------------------------------------------------------------ Chơi

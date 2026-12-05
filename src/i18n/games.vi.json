@@ -1,11 +1,11 @@
 {
   "hub": {
-    "title": "Thử thách SGK: Trái Đất và Bầu Trời",
-    "sub": "Trò chơi tương tác theo Chuyên đề học tập Vật lí (Kết nối tri thức), Bài 4 và Bài 5",
+    "title": "Học theo SGK: Trái Đất và Bầu Trời",
+    "sub": "Mô hình trực quan và trò chơi theo Chuyên đề học tập Vật lí 10 (Kết nối tri thức), Bài 4, 5 và 6, bám yêu cầu cần đạt của Chương trình GDPT 2018.",
     "back": "← USACodex",
     "backAria": "Quay lại danh mục USACodex",
     "teacherTitle": "Dành cho giáo viên",
-    "teacherBody": "Đánh dấu các hoạt động muốn dùng trong tiết học rồi bấm «Bắt đầu». Học sinh chơi lần lượt, cuối cùng có bảng điểm. Lựa chọn được ghi nhớ trên máy này.",
+    "teacherBody": "Mỗi bài có hai phần. «Mô hình trực quan» dùng để giảng: chạy, kéo, đổi ngày giờ, nơi quan sát, và đi theo «Khám phá từng bước» (Quan sát → Nhận xét); nút «Trình chiếu» phóng mô hình ra toàn màn hình. «Thử thách» để học sinh tự kiểm tra: đánh dấu các hoạt động rồi bấm «Bắt đầu», cuối cùng có bảng điểm. Lựa chọn được ghi nhớ trên máy này.",
     "pickAll": "Chọn cả bài",
     "pickNone": "Bỏ chọn cả bài",
     "playOne": "Chơi ngay",
@@ -23,8 +23,24 @@
     "start": "Bắt đầu",
     "lessons": {
       "4": "Bài 4 · Xác định phương hướng",
-      "5": "Bài 5 · Chuyển động nhìn thấy của một số thiên thể trên nền trời sao"
-    }
+      "5": "Bài 5 · Chuyển động nhìn thấy của một số thiên thể trên nền trời sao",
+      "6": "Bài 6 · Nhật thực, nguyệt thực, thủy triều"
+    },
+    "goals": {
+      "4": "Nhận ra một số chòm sao; dùng bản đồ sao xác định vị trí chòm Gấu Lớn, Gấu Bé, Thiên Hậu; xác định phương hướng nhờ sao Bắc Cực.",
+      "5": "Dùng mô hình Hệ Mặt Trời giải thích chuyển động nhìn thấy của Mặt Trời, Mặt Trăng, Kim tinh, Thủy tinh trên nền trời sao; so sánh mô hình địa tâm và nhật tâm.",
+      "6": "Dùng hình ảnh, mô hình để giải thích sơ lược, định tính các hiện tượng nhật thực, nguyệt thực, thủy triều."
+    },
+    "goalTitle": "Yêu cầu cần đạt",
+    "labsTitle": "Mô hình trực quan",
+    "gamesTitle": "Thử thách",
+    "open": "Mở mô hình",
+    "openAria": "Mở mô hình {name}",
+    "badges": {
+      "real": "Dữ liệu thật",
+      "simple": "Mô hình đơn giản"
+    },
+    "jump": "Đi tới"
   },
   "play": {
     "exit": "← Bảng chọn",
@@ -195,7 +211,12 @@
         "equinox": "Xuân phân / Thu phân"
       },
       "dirs": ["Bắc", "Đông Bắc", "Đông", "Đông Nam", "Nam", "Tây Nam", "Tây", "Tây Bắc"],
-      "dirShort": { "n": "Bắc", "s": "Nam", "e": "Đông", "w": "Tây" },
+      "dirShort": {
+        "n": "Bắc",
+        "s": "Nam",
+        "e": "Đông",
+        "w": "Tây"
+      },
       "polaris": "Sao Bắc Cực",
       "zenith": "Thiên đỉnh"
     },
@@ -354,6 +375,12 @@
       "desc": "Câu hỏi trắc nghiệm về Mặt Trời, Mặt Trăng, Kim tinh, Thủy tinh và hai mô hình vũ trụ.",
       "ref": "Bài 5 · Cả bài",
       "minutes": 4
+    },
+    "quiz6": {
+      "title": "Đố nhanh Bài 6",
+      "desc": "Câu hỏi trắc nghiệm về nhật thực, nguyệt thực và thủy triều.",
+      "ref": "Bài 6 · Cả bài",
+      "minutes": 3
     }
   },
   "quiz": {
@@ -473,6 +500,682 @@
         "a": ["Ngày xuân phân và thu phân", "Mọi ngày trong năm", "Chỉ ngày hạ chí", "Chỉ ngày đông chí"],
         "why": "Chỉ vào ngày xuân phân và thu phân, Mặt Trời mọc đúng hướng Đông và lặn đúng hướng Tây; các ngày khác lệch về phía Bắc hoặc Nam."
       }
+    ],
+    "b6": [
+      {
+        "q": "Nhật thực xảy ra khi",
+        "a": ["Mặt Trăng nằm giữa Mặt Trời và Trái Đất, che khuất Mặt Trời", "Trái Đất nằm giữa Mặt Trời và Mặt Trăng", "Mặt Trời nằm giữa Trái Đất và Mặt Trăng", "Mây dày che khuất Mặt Trời"],
+        "why": "Khi Mặt Trời, Mặt Trăng, Trái Đất thẳng hàng theo thứ tự đó, bóng của Mặt Trăng rơi xuống Trái Đất; người đứng trong vùng bóng thấy Mặt Trời bị che."
+      },
+      {
+        "q": "Nguyệt thực chỉ có thể xảy ra vào ngày nào âm lịch?",
+        "a": ["Ngày rằm (Trăng tròn)", "Ngày mùng 1 (Trăng mới)", "Ngày mùng 8 (bán nguyệt)", "Bất kì ngày nào trong tháng"],
+        "why": "Nguyệt thực xảy ra khi Trái Đất nằm giữa Mặt Trời và Mặt Trăng, tức là lúc Trăng tròn, ngày rằm."
+      },
+      {
+        "q": "Nhật thực chỉ có thể xảy ra vào",
+        "a": ["Ngày mùng 1 âm lịch (Trăng mới)", "Ngày rằm âm lịch", "Ngày 23 âm lịch", "Ban đêm"],
+        "why": "Mặt Trăng chỉ ở giữa Mặt Trời và Trái Đất vào lúc Trăng mới, ngày mùng 1 âm lịch."
+      },
+      {
+        "q": "Vì sao không phải tháng nào cũng có nhật thực và nguyệt thực?",
+        "a": ["Quỹ đạo Mặt Trăng nghiêng khoảng 5° so với mặt phẳng quỹ đạo Trái Đất", "Có tháng Mặt Trăng không quay quanh Trái Đất", "Mặt Trời thay đổi kích thước theo tháng", "Trái Đất tự quay quá nhanh"],
+        "why": "Phần lớn các tháng, lúc Trăng mới hay Trăng tròn, Mặt Trăng đi phía trên hoặc phía dưới đường thẳng Mặt Trời – Trái Đất nên không có thực."
+      },
+      {
+        "q": "Trong nguyệt thực toàn phần, Mặt Trăng thường có màu",
+        "a": ["Đỏ đồng", "Xanh lam", "Trắng, sáng hơn bình thường", "Biến mất hoàn toàn"],
+        "why": "Khí quyển Trái Đất bẻ cong và lọc ánh nắng như lúc hoàng hôn; phần ánh sáng đỏ còn lại chiếu vào Mặt Trăng."
+      },
+      {
+        "q": "Nhật thực hình khuyên xảy ra khi",
+        "a": ["Mặt Trăng ở xa Trái Đất nên trông nhỏ hơn Mặt Trời, che không hết", "Mặt Trăng ở gần Trái Đất nhất", "Trái Đất che một phần Mặt Trời", "Mặt Trăng đi vào bóng nửa tối của Trái Đất"],
+        "why": "Quỹ đạo Mặt Trăng hơi dẹt. Khi ở xa, đĩa Mặt Trăng nhỏ hơn đĩa Mặt Trời một chút nên để lại một vành sáng."
+      },
+      {
+        "q": "Nguyên nhân chính gây ra thủy triều là",
+        "a": ["Lực hấp dẫn của Mặt Trăng và Mặt Trời", "Gió thổi từ biển vào bờ", "Nước sông đổ ra biển", "Trái Đất nóng lên vào ban ngày"],
+        "why": "Lực hấp dẫn của Mặt Trăng (và yếu hơn, của Mặt Trời) kéo nước đại dương phình ra ở hai phía của Trái Đất."
+      },
+      {
+        "q": "Ở phần lớn các bờ biển, mỗi ngày nước lên xuống thế nào?",
+        "a": ["Hai lần nước lớn, hai lần nước ròng", "Một lần nước lớn duy nhất", "Bốn lần nước lớn", "Chỉ thay đổi theo mùa"],
+        "why": "Trái Đất quay một vòng nên mỗi nơi đi qua hai chỗ nước phình. Vài nơi như vịnh Bắc Bộ, do hình dạng bờ biển, chủ yếu chỉ có một lần nước lớn mỗi ngày."
+      },
+      {
+        "q": "Triều cường (nước lên cao nhất) thường xảy ra vào",
+        "a": ["Khoảng ngày mùng 1 và ngày rằm âm lịch", "Khoảng ngày 8 và ngày 23 âm lịch", "Chỉ vào mùa hè", "Lúc giữa trưa mỗi ngày"],
+        "why": "Lúc Trăng mới và Trăng tròn, Mặt Trời và Mặt Trăng thẳng hàng với Trái Đất nên lực gây triều cộng lại."
+      },
+      {
+        "q": "Lực gây thủy triều của Mặt Trời so với của Mặt Trăng",
+        "a": ["Nhỏ hơn, chỉ khoảng một nửa", "Lớn gấp nhiều lần", "Bằng nhau", "Bằng không"],
+        "why": "Mặt Trời nặng hơn rất nhiều nhưng ở xa hơn khoảng 390 lần, mà lực gây triều giảm rất nhanh theo khoảng cách."
+      },
+      {
+        "q": "Cách an toàn để quan sát nhật thực là",
+        "a": ["Dùng kính lọc chuyên dụng cho Mặt Trời", "Nhìn thẳng bằng mắt thường khi Mặt Trời bị che gần hết", "Dùng kính râm thông thường", "Nhìn qua ống nhòm không có kính lọc"],
+        "why": "Ánh sáng Mặt Trời, kể cả khi bị che một phần, có thể làm tổn thương mắt vĩnh viễn. Chỉ dùng kính lọc đạt chuẩn hoặc chiếu ảnh qua lỗ nhỏ."
+      }
     ]
+  },
+  "labs": {
+    "ui": {
+      "playBtn": "Chạy",
+      "pauseBtn": "Tạm dừng",
+      "speed": "Tốc độ",
+      "reveal": "Xem nhận xét",
+      "prev": "Bước trước",
+      "next": "Bước sau",
+      "step": "Bước {i}/{n}",
+      "explore": "Khám phá từng bước",
+      "duration": "{h} giờ {m} phút",
+      "place": "Nơi quan sát",
+      "time": "Thời gian",
+      "display": "Hiển thị",
+      "northShort": "B",
+      "southShort": "N",
+      "eastShort": "Đ",
+      "westShort": "T",
+      "northPole": "Cực Bắc",
+      "back": "← Bảng chọn",
+      "backAria": "Rời mô hình, quay lại bảng chọn",
+      "present": "⛶ Trình chiếu",
+      "presentExit": "✕ Thoát trình chiếu",
+      "presentAria": "Phóng mô hình ra toàn màn hình để chiếu lên lớp",
+      "challenge": "Tự kiểm tra",
+      "challengeBtn": "▶ Thử thách: {name}",
+      "dragTip": "Có thể kéo trực tiếp trên hình."
+    },
+    "places": {
+      "hn": "Hà Nội",
+      "hcm": "TP.HCM",
+      "tropic": "Chí tuyến Bắc",
+      "p35": "35° Bắc",
+      "p60": "60° Bắc",
+      "arctic": "Vòng cực Bắc",
+      "pole": "Cực Bắc",
+      "eq": "Xích đạo"
+    },
+    "dirs": {
+      "n": "Bắc",
+      "ne": "Đông Bắc",
+      "e": "Đông",
+      "se": "Đông Nam",
+      "s": "Nam",
+      "sw": "Tây Nam",
+      "w": "Tây",
+      "nw": "Tây Bắc"
+    },
+    "zodiac": {
+      "Ari": "Bạch Dương",
+      "Tau": "Kim Ngưu",
+      "Gem": "Song Tử",
+      "Cnc": "Cự Giải",
+      "Leo": "Sư Tử",
+      "Vir": "Xử Nữ",
+      "Lib": "Thiên Bình",
+      "Sco": "Bọ Cạp",
+      "Oph": "Xà Phu",
+      "Sgr": "Nhân Mã",
+      "Cap": "Ma Kết",
+      "Aqr": "Bảo Bình",
+      "Psc": "Song Ngư"
+    },
+    "items": {
+      "sky": {
+        "title": "Bầu trời quay quanh sao Bắc Cực",
+        "badge": "real",
+        "ref": "Bài 4 · Mục II – V",
+        "desc": "Sao thật trên bầu trời phía Bắc: các chòm quay quanh sao Bắc Cực, vệt sao, đường dóng tìm sao Bắc Cực, đổi nơi quan sát và mùa.",
+        "viewAria": "Bầu trời phía Bắc với các chòm Gấu Lớn, Gấu Bé, Thiên Hậu. Kéo ngang để bầu trời quay.",
+        "aria": "Bầu trời phía Bắc lúc {time} ngày {date}; sao Bắc Cực cao {alt}° so với chân trời.",
+        "names": {
+          "dipper": "Gấu Lớn",
+          "umi": "Gấu Bé",
+          "cas": "Thiên Hậu"
+        },
+        "polaris": "Sao Bắc Cực",
+        "guideDipper": "×5 đoạn αβ",
+        "guideCas": "≈ ×7 đoạn γδ",
+        "hour": "Giờ (giờ Mặt Trời)",
+        "date": "Ngày",
+        "trail": "Vệt sao (như ảnh chụp phơi sáng)",
+        "trails": {
+          "off": "Tắt",
+          "h1": "1 giờ",
+          "h4": "4 giờ",
+          "h12": "12 giờ"
+        },
+        "guides": "Đường dóng tìm sao Bắc Cực",
+        "namesToggle": "Tên chòm sao",
+        "speeds": {
+          "slow": "½ giờ/giây",
+          "normal": "1,5 giờ/giây",
+          "fast": "4 giờ/giây"
+        },
+        "ro": {
+          "pol": "Độ cao sao Bắc Cực",
+          "time": "Giờ",
+          "uma": "Gấu Lớn",
+          "cas": "Thiên Hậu",
+          "sun": "Bầu trời"
+        },
+        "status": {
+          "up": "trên chân trời",
+          "part": "một phần đã lặn",
+          "down": "dưới chân trời",
+          "day": "ban ngày",
+          "twilight": "chạng vạng",
+          "night": "ban đêm"
+        },
+        "steps": [
+          {
+            "q": "Bấm ▶ cho thời gian trôi. Các ngôi sao quay quanh điểm nào, theo chiều nào?",
+            "a": "Cả bầu trời quay quanh sao Bắc Cực, ngược chiều kim đồng hồ khi ta quay mặt về hướng Bắc. Sao Bắc Cực gần như đứng yên vì nó nằm rất gần trục quay của bầu trời (thiên cực Bắc). Chuyển động này do Trái Đất tự quay từ Tây sang Đông."
+          },
+          {
+            "q": "Vệt sao 12 giờ đang bật. Mỗi ngôi sao vạch ra hình gì? Ngôi sao nào gần như không để lại vệt?",
+            "a": "Mỗi sao vạch một cung tròn, mọi cung đồng tâm tại sao Bắc Cực; sao càng xa sao Bắc Cực thì cung càng lớn. Mỗi giờ bầu trời quay khoảng 15°. Sao Bắc Cực chỉ để lại một vệt rất ngắn."
+          },
+          {
+            "q": "Đây là bầu trời ở TP.HCM. So với Hà Nội, sao Bắc Cực cao hơn hay thấp hơn? Đổi qua vài nơi khác rồi so độ cao của sao Bắc Cực với vĩ độ.",
+            "a": "Độ cao của sao Bắc Cực gần bằng vĩ độ nơi quan sát: khoảng 21° ở Hà Nội, 11° ở TP.HCM, 0° ở xích đạo và 90° (ngay trên đỉnh đầu) ở cực Bắc. Ở phía Nam nước ta sao Bắc Cực rất thấp, dễ bị cây cối, nhà cửa che khuất."
+          },
+          {
+            "q": "Đường dóng đang bật. Kiểm tra hai cách tìm sao Bắc Cực của SGK: kéo dài αβ của Gấu Lớn 5 lần, và dóng vuông góc từ γδ của Thiên Hậu.",
+            "a": "Kéo dài từ β qua α khoảng 5 lần thì tới rất gần sao Bắc Cực (thực tế khoảng 5,3 lần). Lúc này Thiên Hậu ở thấp, có khi dưới chân trời, nên dùng Gấu Lớn; vài tháng sau thì ngược lại. Tìm được sao Bắc Cực rồi, quay mặt về phía nó là hướng Bắc: sau lưng là Nam, tay phải là Đông, tay trái là Tây."
+          },
+          {
+            "q": "Vẫn 21 giờ, nhưng đã sang tháng 10. Gấu Lớn và Thiên Hậu đổi chỗ thế nào so với tháng 4?",
+            "a": "Cùng một giờ, mỗi ngày bầu trời đã quay sớm hơn khoảng 4 phút, nên sau 6 tháng nó quay thêm nửa vòng. Tối tháng 10, Thiên Hậu lên cao còn Gấu Lớn xuống thấp, ở Hà Nội có thể lặn hẳn dưới chân trời. Vì vậy mỗi mùa ta thấy những chòm sao khác nhau."
+          }
+        ]
+      },
+      "sunday": {
+        "title": "Một ngày của Mặt Trời",
+        "badge": "real",
+        "ref": "Bài 5 · Mục II",
+        "desc": "Mặt Trời mọc, lên cao, lặn theo từng ngày trong năm và từng nơi trên Trái Đất, với cây cọc đo bóng và biểu đồ độ dài ban ngày.",
+        "domeAria": "Vòm trời nhìn nghiêng: đường đi của Mặt Trời trong ngày, cây cọc và bóng của nó.",
+        "aria": "Ngày {date}, {time}: Mặt Trời ở độ cao {alt}°.",
+        "chartAria": "Biểu đồ độ dài ban ngày trong năm. Bấm hoặc kéo để chọn ngày.",
+        "chartTitle": "Độ dài ban ngày trong năm (theo tháng)",
+        "zenith": "Thiên đỉnh",
+        "polaris": "Sao Bắc Cực",
+        "date": "Ngày",
+        "hour": "Giờ (giờ Mặt Trời)",
+        "gnomon": "Cây cọc và bóng",
+        "refs": "Đường đi ngày hạ chí, xuân phân, đông chí",
+        "autumn": "Thu phân 23/9",
+        "special": {
+          "summer": "Hạ chí 21/6",
+          "equinox": "Xuân phân 20/3",
+          "winter": "Đông chí 22/12"
+        },
+        "speeds": {
+          "slow": "1 giờ/giây",
+          "normal": "3 giờ/giây",
+          "year": "Cả năm"
+        },
+        "dueEast": "chính Đông",
+        "eastNorth": "Đông, lệch về Bắc {d}°",
+        "eastSouth": "Đông, lệch về Nam {d}°",
+        "noSet": "Không lặn (ngày địa cực)",
+        "noRise": "Không mọc (đêm địa cực)",
+        "belowHorizon": "dưới chân trời cả ngày",
+        "noonNorth": "{a}°, phía Bắc thiên đỉnh",
+        "noonSouth": "{a}°, phía Nam thiên đỉnh",
+        "nowUp": "cao {a}°",
+        "nowDown": "dưới chân trời",
+        "shadowNone": "gần như không có bóng",
+        "shadowNorth": "ngả về hướng Bắc",
+        "shadowSouth": "ngả về hướng Nam",
+        "ro": {
+          "now": "Mặt Trời lúc này",
+          "rise": "Mọc lúc",
+          "set": "Lặn lúc",
+          "len": "Ban ngày dài",
+          "dir": "Hướng mọc",
+          "noon": "Độ cao giữa trưa",
+          "shadow": "Bóng cọc giữa trưa"
+        },
+        "steps": [
+          {
+            "q": "Hà Nội, ngày xuân phân. Bấm ▶ xem Mặt Trời đi hết một ngày. Nó mọc ở hướng nào, lặn ở hướng nào, giữa trưa ở đâu?",
+            "a": "Ngày xuân phân, Mặt Trời mọc đúng hướng Đông khoảng 6 giờ, lên cao nhất lúc giữa trưa trên hướng Nam (cao khoảng 69° ở Hà Nội), rồi lặn đúng hướng Tây khoảng 18 giờ: ngày dài bằng đêm. Mỗi giờ Mặt Trời đi được 15° trên đường đi của nó."
+          },
+          {
+            "q": "Chuyển sang ngày hạ chí, lúc giữa trưa. Hướng mọc, độ cao giữa trưa, độ dài ngày thay đổi thế nào? Bóng cọc ngả về đâu?",
+            "a": "Ngày hạ chí, Mặt Trời mọc lệch về phía Bắc và ở trên trời hơn 13 giờ. Ở Hà Nội (vĩ độ 21°, nhỏ hơn 23,4°) giữa trưa Mặt Trời còn vượt qua thiên đỉnh sang phía Bắc một chút, nên bóng cọc ngả về hướng Nam. Ở vĩ độ 35° như hình trong SGK thì giữa trưa Mặt Trời vẫn ở phía Nam."
+          },
+          {
+            "q": "Bây giờ là ngày đông chí, lúc giữa trưa. So sánh với ngày hạ chí.",
+            "a": "Ngày đông chí, Mặt Trời mọc lệch về phía Nam, giữa trưa chỉ cao khoảng 45° ở Hà Nội, và ban ngày chưa tới 11 giờ: ngày ngắn, đêm dài («Ngày tháng mười chưa cười đã tối»). Bóng cọc giữa trưa dài và ngả về hướng Bắc."
+          },
+          {
+            "q": "Đây là Vòng cực Bắc ngày hạ chí. Bấm ▶: chuyện gì xảy ra lúc nửa đêm?",
+            "a": "Ở Vòng cực Bắc ngày hạ chí, Mặt Trời chỉ xuống sát chân trời phía Bắc lúc nửa đêm rồi lại lên: ban ngày dài 24 giờ («Mặt Trời nửa đêm»). Thử chọn Cực Bắc: ở đó Mặt Trời đi vòng tròn gần song song với chân trời và không lặn suốt khoảng nửa năm."
+          },
+          {
+            "q": "Quay lại Hà Nội, nhìn biểu đồ độ dài ban ngày. Ngày nào dài nhất, ngắn nhất? Vì sao «Đêm tháng năm chưa nằm đã sáng»?",
+            "a": "Ban ngày dài nhất vào khoảng hạ chí (cuối tháng 6 dương lịch, khoảng tháng 5 âm lịch) và ngắn nhất vào khoảng đông chí. Hai ngày xuân phân và thu phân thì ngày dài bằng đêm. Thử chọn Xích đạo: ở đó ngày luôn dài khoảng 12 giờ, còn càng gần cực thì chênh lệch giữa mùa hạ và mùa đông càng lớn."
+          }
+        ]
+      },
+      "seasons": {
+        "title": "Năm của Trái Đất: bốn mùa và hoàng đạo",
+        "badge": "real",
+        "ref": "Bài 5 · Mục II và VI",
+        "desc": "Trái Đất đi quanh Mặt Trời với trục nghiêng không đổi: vì sao có mùa, và vì sao Mặt Trời đi qua các chòm sao hoàng đạo.",
+        "orbitAria": "Quỹ đạo Trái Đất quanh Mặt Trời nhìn từ phía Bắc, vòng các chòm sao hoàng đạo phía ngoài. Bấm vào hình để chọn ngày.",
+        "aria": "Ngày {date}: nhìn từ Trái Đất, Mặt Trời nằm trước chòm {behind}.",
+        "globeAria": "Trái Đất nhìn ngang, ánh sáng Mặt Trời từ bên trái.",
+        "globeAriaNow": "Nắng chiếu thẳng góc xuống vĩ độ {a}°.",
+        "earth": "Trái Đất",
+        "sunlight": "Ánh sáng Mặt Trời",
+        "day": "Ban ngày",
+        "night": "Ban đêm",
+        "overhead": "Chiếu thẳng góc: {a}° {h}",
+        "lines": {
+          "equator": "Xích đạo",
+          "tropicN": "Chí tuyến Bắc",
+          "tropicS": "Chí tuyến Nam",
+          "arctic": "Vòng cực Bắc",
+          "hanoi": "Hà Nội"
+        },
+        "dates": {
+          "march": "Xuân phân 20/3",
+          "june": "Hạ chí 21/6",
+          "september": "Thu phân 23/9",
+          "december": "Đông chí 22/12"
+        },
+        "perihelion": "Gần Mặt Trời nhất 3/1",
+        "date": "Ngày",
+        "zodiacToggle": "Vòng chòm sao hoàng đạo",
+        "sightToggle": "Hướng nhìn qua Mặt Trời và lúc nửa đêm",
+        "million": "{n} triệu km",
+        "latN": "{a}° Bắc",
+        "latS": "{a}° Nam",
+        "seasonNames": {
+          "spring": "Xuân",
+          "summer": "Hạ",
+          "autumn": "Thu",
+          "winter": "Đông"
+        },
+        "speeds": {
+          "slow": "15 ngày/giây",
+          "normal": "40 ngày/giây",
+          "fast": "100 ngày/giây"
+        },
+        "ro": {
+          "date": "Ngày",
+          "season": "Mùa ở bán cầu Bắc",
+          "sub": "Nắng chiếu thẳng góc tại",
+          "hn": "Ban ngày ở Hà Nội",
+          "dist": "Cách Mặt Trời",
+          "behind": "Mặt Trời ở trước chòm",
+          "night": "Nửa đêm thấy chòm"
+        },
+        "steps": [
+          {
+            "q": "Bấm ▶ cho Trái Đất đi một vòng quanh Mặt Trời. Mũi tên trục (B) có đổi hướng không?",
+            "a": "Không. Trục Trái Đất nghiêng 23,4° và luôn chỉ về một hướng trong không gian (về phía sao Bắc Cực). Vì thế có nửa năm bán cầu Bắc ngả về phía Mặt Trời, nửa năm kia ngả ra xa."
+          },
+          {
+            "q": "Dừng ở ngày hạ chí. Nhìn hình Trái Đất bên phải: nắng chiếu thẳng góc ở đâu? Ban ngày ở Hà Nội dài bao lâu?",
+            "a": "Ngày hạ chí bán cầu Bắc ngả về phía Mặt Trời: nắng chiếu thẳng góc xuống Chí tuyến Bắc (23,4° B) và Hà Nội có ngày dài nhất năm, hơn 13 giờ. Nắng càng gần thẳng góc thì mặt đất nhận càng nhiều năng lượng: đó là mùa hạ."
+          },
+          {
+            "q": "Sang ngày đông chí. Bán cầu nào đang ngả về phía Mặt Trời?",
+            "a": "Bán cầu Nam ngả về phía Mặt Trời, nắng chiếu thẳng góc xuống Chí tuyến Nam: bán cầu Nam đang mùa hạ, còn ta đang mùa đông với ngày ngắn và nắng xiên."
+          },
+          {
+            "q": "Đầu tháng 1. Xem ô «Cách Mặt Trời»: lúc này Trái Đất ở gần hay xa Mặt Trời? Có phải mùa đông vì Trái Đất ở xa Mặt Trời không?",
+            "a": "Đầu tháng 1 Trái Đất ở gần Mặt Trời nhất (khoảng 147 triệu km), đầu tháng 7 xa nhất (khoảng 152 triệu km), vậy mà tháng 1 lại là mùa đông ở bán cầu Bắc. Mùa không do khoảng cách mà do trục Trái Đất nghiêng."
+          },
+          {
+            "q": "Ngày hạ chí, Mặt Trời nằm trước chòm sao nào? Vì sao ta không thấy chòm đó, còn nửa đêm lại thấy chòm ở phía đối diện?",
+            "a": "Ánh sáng ban ngày che mất chòm sao nằm phía sau Mặt Trời: quanh hạ chí là Kim Ngưu – Song Tử. Nửa đêm ta quay mặt về phía ngược với Mặt Trời nên thấy chòm đối diện (Nhân Mã, Bọ Cạp). Trong một năm Mặt Trời đi hết một vòng hoàng đạo qua 12 chòm sao như SGK nêu; theo ranh giới chòm sao hiện đại còn có thêm Xà Phu."
+          }
+        ]
+      },
+      "moon": {
+        "title": "Một tháng của Mặt Trăng",
+        "badge": "simple",
+        "ref": "Bài 5 · Mục III và VI",
+        "desc": "Ba hình liên kết: Mặt Trăng trên quỹ đạo, hình Trăng ta thấy, và vị trí của Trăng trên bầu trời theo giờ.",
+        "orbitAria": "Quỹ đạo Mặt Trăng nhìn từ phía Bắc, ánh sáng Mặt Trời từ bên trái. Kéo Mặt Trăng để đổi ngày.",
+        "aria": "Tuổi Trăng {age} ngày: {name}.",
+        "shapeAria": "Hình Trăng nhìn từ Trái Đất.",
+        "skyAria": "Bầu trời phía Nam ở Hà Nội.",
+        "skyAriaNow": "Bầu trời phía Nam lúc {t}; Mặt Trăng cao {alt}°.",
+        "sunlight": "Ánh sáng Mặt Trời",
+        "you": "Em",
+        "seen": "Em thấy",
+        "ageShort": "{n} ngày",
+        "skyTitle": "Bầu trời phía Nam lúc {t}",
+        "moonDown": "Mặt Trăng đang ở dưới chân trời",
+        "days": "{n} ngày",
+        "lunarDay": "ngày {n} âm lịch",
+        "age": "Tuổi Trăng",
+        "hour": "Giờ",
+        "noSpin": "Giả sử Mặt Trăng không tự quay",
+        "whatIf": "Thử tưởng tượng",
+        "nowUp": "cao {a}°",
+        "nowDown": "dưới chân trời",
+        "speeds": {
+          "day1": "1 ngày/giây",
+          "day4": "4 ngày/giây",
+          "hours": "Theo giờ"
+        },
+        "ro": {
+          "age": "Tuổi Trăng",
+          "lunar": "Âm lịch (gần đúng)",
+          "name": "Hình Trăng",
+          "lit": "Phần đĩa sáng",
+          "rise": "Mọc lúc (gần đúng)",
+          "set": "Lặn lúc (gần đúng)",
+          "now": "Mặt Trăng lúc này"
+        },
+        "steps": [
+          {
+            "q": "Mỗi ngày lúc 18 giờ 30. Bấm ▶: hình Trăng thay đổi thế nào? Lúc chiều tối, Trăng dời dần về phía nào của bầu trời?",
+            "a": "Phần sáng lớn dần từ lưỡi liềm tới bán nguyệt rồi Trăng tròn. Mỗi ngày Mặt Trăng đi thêm khoảng 12° trên quỹ đạo, nên cùng giờ đó nó lùi dần về phía Đông, và mọc muộn hơn khoảng 50 phút mỗi ngày."
+          },
+          {
+            "q": "Tuổi Trăng 0, giữa trưa. Vì sao ta không thấy Trăng?",
+            "a": "Mặt Trăng nằm giữa Trái Đất và Mặt Trời: nửa được chiếu sáng quay hết ra phía sau, nửa quay về ta là nửa tối. Nó lại mọc và lặn gần cùng lúc với Mặt Trời nên chìm trong ánh sáng ban ngày. Đó là ngày mùng 1 âm lịch (Trăng mới)."
+          },
+          {
+            "q": "Khoảng ngày 8 âm lịch, lúc 18 giờ 30. Trăng ở đâu trên bầu trời và sáng ở phía nào?",
+            "a": "Trăng bán nguyệt đầu tháng (thượng huyền): lúc chập tối nó ở cao trên bầu trời phía Nam, nửa sáng ở bên phải, quay về phía Mặt Trời vừa lặn ở phía Tây. Nó mọc khoảng giữa trưa và lặn khoảng nửa đêm."
+          },
+          {
+            "q": "Ngày rằm, lúc 18 giờ 30. Trăng tròn mọc ở đâu? Thử kéo giờ tới nửa đêm rồi tới 6 giờ sáng.",
+            "a": "Trăng tròn ở phía đối diện Mặt Trời: Mặt Trời lặn ở phía Tây thì Trăng tròn mọc ở phía Đông, lên cao nhất ở phía Nam lúc nửa đêm và lặn ở phía Tây lúc rạng sáng. Trăng tròn thấy được suốt đêm."
+          },
+          {
+            "q": "Khoảng ngày 23 âm lịch, lúc 6 giờ sáng. Trăng ở đâu?",
+            "a": "Trăng bán nguyệt cuối tháng (hạ huyền) mọc khoảng nửa đêm; lúc rạng sáng nó ở cao phía Nam, sáng ở bên trái, phía Đông nơi Mặt Trời sắp mọc. Phải dậy sớm mới thấy nên nhiều người ít để ý tới nó."
+          },
+          {
+            "q": "Bật «Giả sử Mặt Trăng không tự quay» và cho chạy. Chấm cam trên Mặt Trăng có còn luôn quay về Trái Đất không?",
+            "a": "Nếu không tự quay, Mặt Trăng sẽ lần lượt cho ta thấy mọi phía của nó. Thực tế Mặt Trăng tự quay đúng một vòng trong lúc đi hết một vòng quanh Trái Đất, nên luôn hướng một mặt về phía ta; mặt kia chỉ được chụp từ tàu vũ trụ."
+          }
+        ]
+      },
+      "inner": {
+        "title": "Sao Hôm – Sao Mai: Kim tinh và Thủy tinh",
+        "badge": "real",
+        "ref": "Bài 5 · Mục IV",
+        "desc": "Vị trí thật của Kim tinh, Thủy tinh năm 2026 – 2027: góc ε với Mặt Trời và chỗ chúng hiện ra lúc chập tối, rạng sáng ở Hà Nội.",
+        "orbitAria": "Hệ Mặt Trời nhìn từ phía Bắc; Trái Đất đứng yên ở dưới, nhìn lên Mặt Trời.",
+        "aria": "Ngày {date}: Kim tinh cách Mặt Trời {v}°, Thủy tinh {m}°.",
+        "skyAria": "Bầu trời Hà Nội lúc chập tối (hướng Tây) và lúc rạng sáng (hướng Đông).",
+        "chartAria": "Góc ε của Kim tinh và Thủy tinh trong hai năm. Bấm hoặc kéo để chọn ngày.",
+        "venus": "Kim tinh",
+        "mercury": "Thủy tinh",
+        "earth": "Trái Đất",
+        "evSide": "← phía Đông Mặt Trời: Sao Hôm",
+        "mornSide": "phía Tây Mặt Trời: Sao Mai →",
+        "eps": "ε = {a}°",
+        "dusk": "Chiều tối · nhìn về hướng Tây",
+        "dawn": "Rạng sáng · nhìn về hướng Đông",
+        "notVisible": "{name}: không thấy",
+        "chartEast": "Phía Đông Mặt Trời (Sao Hôm)",
+        "chartWest": "Phía Tây Mặt Trời (Sao Mai)",
+        "evening": "Sao Hôm, thấy lúc chiều tối",
+        "morning": "Sao Mai, thấy lúc rạng sáng",
+        "glare": "quá gần Mặt Trời, không thấy",
+        "date": "Ngày",
+        "planet": "Hành tinh",
+        "toEast": "Xa nhất phía Đông",
+        "toWest": "Xa nhất phía Tây",
+        "toBehind": "Ở sau Mặt Trời",
+        "speeds": {
+          "slow": "5 ngày/giây",
+          "normal": "15 ngày/giây",
+          "fast": "40 ngày/giây"
+        },
+        "ro": {
+          "date": "Ngày",
+          "venusE": "Kim tinh: góc ε",
+          "venusW": "Kim tinh lúc này",
+          "mercuryE": "Thủy tinh: góc ε",
+          "mercuryW": "Thủy tinh lúc này"
+        },
+        "steps": [
+          {
+            "q": "Bấm ▶ và nhìn biểu đồ phía dưới. Góc ε của Kim tinh lớn nhất khoảng bao nhiêu? Của Thủy tinh?",
+            "a": "Kim tinh không bao giờ ra xa Mặt Trời quá khoảng 47°, Thủy tinh không quá khoảng 28°. Quỹ đạo của chúng nằm bên trong quỹ đạo Trái Đất, nên đường nhìn từ Trái Đất tới chúng không thể vượt ra ngoài hai đường tiếp tuyến (nét đứt)."
+          },
+          {
+            "q": "Đây là lúc Kim tinh xa Mặt Trời nhất về phía Đông. Nhìn bầu trời Hà Nội: Kim tinh hiện ra lúc nào, ở hướng nào?",
+            "a": "Ở phía Đông Mặt Trời, Kim tinh lặn sau Mặt Trời, nên chiều tối khi trời vừa tắt nắng nó sáng rực trên bầu trời phía Tây: đó là Sao Hôm."
+          },
+          {
+            "q": "Bây giờ Kim tinh xa nhất về phía Tây. Nó hiện ra lúc nào?",
+            "a": "Ở phía Tây Mặt Trời, Kim tinh mọc trước Mặt Trời: rạng sáng nó sáng ở phía Đông, đó là Sao Mai. Sao Hôm và Sao Mai là cùng một hành tinh."
+          },
+          {
+            "q": "Kim tinh đang ở phía sau Mặt Trời. Ta có thấy nó không?",
+            "a": "Không. Kim tinh gần như cùng hướng với Mặt Trời nên mọc, lặn gần cùng lúc với Mặt Trời và chìm trong ánh nắng ban ngày."
+          },
+          {
+            "q": "Đổi sang Thủy tinh, lúc xa nhất về phía Đông. So độ cao của Thủy tinh lúc chập tối với Kim tinh.",
+            "a": "Góc ε của Thủy tinh nhỏ nên lúc chập tối nó chỉ ở thấp gần chân trời và thấy được trong thời gian ngắn ngay sau hoàng hôn (hoặc trước bình minh). Không bao giờ thấy Kim tinh hay Thủy tinh lúc nửa đêm."
+          }
+        ]
+      },
+      "retro": {
+        "title": "Địa tâm hay Nhật tâm? Hỏa tinh đi lùi",
+        "badge": "real",
+        "ref": "Bài 5 · Mục V",
+        "desc": "Chuyển động thật của Hỏa tinh quanh lần xung đối tháng 2/2027: cùng một đường đi trên bầu trời, giải thích theo Copernicus và theo Ptolemy.",
+        "topAria": "Mô hình Hệ Mặt Trời nhìn từ phía Bắc, có vòng các chòm sao hoàng đạo phía ngoài.",
+        "aria": "Ngày {date}: Hỏa tinh đang đi {dir}.",
+        "stripAria": "Dải hoàng đạo với sao thật và đường đi của Hỏa tinh; phía Đông ở bên trái. Bấm để chọn ngày.",
+        "helioTitle": "Nhật tâm (Copernicus): Mặt Trời ở giữa",
+        "geoTitle": "Địa tâm (Ptolemy): Trái Đất đứng yên",
+        "epicycle": "Ngoại luân",
+        "earth": "Trái Đất",
+        "mars": "Hỏa tinh",
+        "ecliptic": "Hoàng đạo",
+        "forward": "thuận (Tây → Đông)",
+        "backward": "lùi (Đông → Tây)",
+        "million": "{n} triệu km",
+        "legendBack": "Màu đỏ: đoạn đi lùi",
+        "model": "Mô hình",
+        "helio": "Nhật tâm",
+        "geo": "Địa tâm",
+        "trail": "Vệt đường đi",
+        "date": "Ngày",
+        "speeds": {
+          "slow": "6 ngày/giây",
+          "normal": "15 ngày/giây",
+          "fast": "35 ngày/giây"
+        },
+        "ro": {
+          "date": "Ngày",
+          "dir": "Hỏa tinh đang đi",
+          "con": "Ở trước chòm",
+          "dist": "Cách Trái Đất"
+        },
+        "steps": [
+          {
+            "q": "Mô hình nhật tâm. Bấm ▶: Trái Đất và Hỏa tinh, hành tinh nào đi nhanh hơn?",
+            "a": "Trái Đất ở vòng trong nên đi nhanh hơn: một vòng mất 1 năm, Hỏa tinh mất gần 1 năm 11 tháng. Thường ngày, nhìn từ Trái Đất, Hỏa tinh dịch dần từ Tây sang Đông trên nền sao."
+          },
+          {
+            "q": "Theo dõi dải hoàng đạo phía dưới trong khoảng tháng 1 – 4/2027. Hỏa tinh đi thế nào?",
+            "a": "Hỏa tinh chậm lại, đứng yên, rồi đi lùi về phía Tây (đoạn đỏ) chừng hai tháng rưỡi, sau đó lại đi tiếp về phía Đông, vẽ thành một nút trên nền sao. Người xưa gọi đó là chuyển động nghịch hành."
+          },
+          {
+            "q": "Ngày Hỏa tinh gần Trái Đất nhất (xung đối). Đường nhìn từ Trái Đất qua Hỏa tinh đang quét theo chiều nào?",
+            "a": "Trái Đất đang vượt Hỏa tinh ở vòng trong, giống như xe chạy nhanh vượt xe chạy chậm: nhìn sang, xe chậm như đang lùi lại so với cảnh xa phía sau. Mô hình nhật tâm giải thích chuyển động lùi rất tự nhiên, không cần thêm vòng nào."
+          },
+          {
+            "q": "Đổi sang mô hình địa tâm. Trái Đất đứng yên: Hỏa tinh phải đi theo đường nào để ta thấy y như trên?",
+            "a": "Trong mô hình của Ptolemy, Hỏa tinh chạy trên một vòng nhỏ (ngoại luân, nét đứt màu cam), còn tâm của vòng nhỏ chạy trên vòng lớn quanh Trái Đất. Hai chuyển động cộng lại vẽ ra các vòng xoắn, đúng tới lúc Hỏa tinh đi lùi trên bầu trời."
+          },
+          {
+            "q": "Đường đi một năm của Hỏa tinh quanh Trái Đất đã vẽ xong. Hai mô hình có cho vị trí khác nhau trên bầu trời không? Vậy vì sao mô hình nhật tâm được chấp nhận?",
+            "a": "Về hướng nhìn, hai mô hình có thể cho cùng kết quả: ngoại luân của Hỏa tinh chính là quỹ đạo Trái Đất «chép» sang (đoạn nối tâm ngoại luân với Hỏa tinh luôn song song với hướng từ Trái Đất tới Mặt Trời). Nhưng mô hình nhật tâm đơn giản hơn nhiều, và các quan sát bằng kính thiên văn của Galilei, như các pha của Kim tinh, chỉ giải thích được bằng mô hình nhật tâm."
+          }
+        ]
+      },
+      "eclipse": {
+        "title": "Nhật thực và nguyệt thực",
+        "badge": "real",
+        "ref": "Bài 6 · Nhật thực, nguyệt thực",
+        "desc": "Mặt Trăng, Mặt Trời thật năm 2026 – 2027: bóng Trái Đất, quỹ đạo nghiêng của Mặt Trăng, và vì sao không tháng nào cũng có thực.",
+        "topAria": "Mặt Trời ở bên trái; Trái Đất và bóng của nó; quỹ đạo Mặt Trăng với đường nút.",
+        "aria": "{t}: Mặt Trăng cách mặt phẳng quỹ đạo Trái Đất {b}°.",
+        "closeAria": "Nhìn từ Trái Đất quanh vị trí Mặt Trời hoặc bóng Trái Đất, đúng tỉ lệ.",
+        "closeAriaNow": "Mặt Trăng cách tâm {d}°.",
+        "timelineAria": "Các lần Trăng mới, Trăng tròn và các lần thực năm 2026 – 2027. Bấm để chọn ngày.",
+        "sunlight": "Ánh sáng Mặt Trời",
+        "umbra": "Bóng tối",
+        "nodeUp": "Nút lên",
+        "nodeDown": "Nút xuống",
+        "beta": "β = {b}°",
+        "above": "phía trên mặt phẳng",
+        "below": "phía dưới mặt phẳng",
+        "season": "Mùa thực: đường nút hướng về Mặt Trời",
+        "closeFull": "Quanh Trăng tròn: bóng Trái Đất",
+        "closeNew": "Quanh Trăng mới: đĩa Mặt Trời",
+        "away": "Mặt Trăng còn cách {d}°",
+        "lunarKinds": {
+          "total": "Nguyệt thực toàn phần",
+          "partial": "Nguyệt thực một phần",
+          "penumbral": "Nguyệt thực nửa tối"
+        },
+        "solarKinds": {
+          "total": "Nhật thực toàn phần",
+          "partial": "Nhật thực một phần",
+          "annular": "Nhật thực hình khuyên"
+        },
+        "full": "Trăng tròn",
+        "newMoon": "Trăng mới",
+        "none": "không có thực",
+        "rowNew": "Trăng mới (mùng 1)",
+        "rowFull": "Trăng tròn (rằm)",
+        "lunarDay": "ngày {n} âm lịch",
+        "date": "Thời điểm (giờ Việt Nam)",
+        "toLunar": "Nguyệt thực kế tiếp",
+        "toSolar": "Nhật thực kế tiếp",
+        "toFull": "Trăng tròn kế tiếp",
+        "toNew": "Trăng mới kế tiếp",
+        "speeds": {
+          "slow": "1 ngày/giây",
+          "normal": "4 ngày/giây",
+          "fast": "15 ngày/giây"
+        },
+        "ro": {
+          "time": "Thời điểm",
+          "age": "Âm lịch (gần đúng)",
+          "beta": "Mặt Trăng cách mặt phẳng",
+          "node": "Góc đường nút – Mặt Trời",
+          "near": "Trăng mới / tròn gần nhất"
+        },
+        "steps": [
+          {
+            "q": "Bấm ▶. Tháng nào cũng có Trăng mới và Trăng tròn. Vậy vì sao không tháng nào cũng có nhật thực và nguyệt thực?",
+            "a": "Quỹ đạo Mặt Trăng nghiêng khoảng 5° so với mặt phẳng quỹ đạo Trái Đất. Phần lớn các tháng, lúc Trăng mới hay Trăng tròn, Mặt Trăng đi phía trên hoặc phía dưới (xem β), nên không che Mặt Trời và không đi vào bóng Trái Đất."
+          },
+          {
+            "q": "Đây là lần Trăng tròn đầu tiên của năm 2026. Nhìn hình bên phải: Mặt Trăng đi qua đâu so với bóng Trái Đất?",
+            "a": "Mặt Trăng đi lệch phía trên hoặc phía dưới bóng tối của Trái Đất, nên đêm rằm này không có nguyệt thực."
+          },
+          {
+            "q": "Bấm tới lần nguyệt thực kế tiếp. Mặt Trăng trông thế nào khi ở trong bóng tối của Trái Đất?",
+            "a": "Ngày 3/3/2026 có nguyệt thực toàn phần: Trăng tròn đi vào giữa bóng tối của Trái Đất. Mặt Trăng không biến mất mà chuyển màu đỏ đồng, vì khí quyển Trái Đất bẻ cong và lọc ánh nắng như lúc hoàng hôn rồi chiếu tới nó. Nguyệt thực luôn xảy ra vào đêm rằm."
+          },
+          {
+            "q": "Bấm tới lần nhật thực kế tiếp. Mặt Trăng che Mặt Trời thế nào?",
+            "a": "Ngày 17/2/2026 có nhật thực hình khuyên: lúc đó Mặt Trăng ở xa Trái Đất nên trông nhỏ hơn Mặt Trời một chút, che không hết, để lại một vành sáng. Nhật thực luôn xảy ra vào ngày mùng 1 âm lịch."
+          },
+          {
+            "q": "Nhìn dòng thời gian phía dưới: các lần thực (chấm to) rơi vào những tháng nào? Dải màu cam nhạt là lúc đường nút hướng về phía Mặt Trời.",
+            "a": "Các lần thực dồn vào hai «mùa thực» mỗi năm, cách nhau gần 6 tháng: năm 2026 là tháng 2 – 3 và tháng 8. Chỉ khi đường nút hướng gần về phía Mặt Trời thì Trăng mới hoặc Trăng tròn mới rơi đúng vào mặt phẳng quỹ đạo Trái Đất. Mỗi mùa thực thường có một nhật thực và một nguyệt thực cách nhau khoảng nửa tháng."
+          },
+          {
+            "q": "Vì sao nguyệt thực có nhiều người được xem hơn nhật thực, dù số lần gần bằng nhau?",
+            "a": "Bóng Trái Đất lớn hơn Mặt Trăng nhiều, và khi Mặt Trăng ở trong bóng thì cả nửa Trái Đất đang là ban đêm đều thấy. Bóng của Mặt Trăng thì nhỏ, chỉ quét qua một dải hẹp trên mặt đất, nên mỗi lần nhật thực toàn phần chỉ một vùng nhỏ được xem. Lưu ý: không bao giờ nhìn thẳng vào Mặt Trời khi xem nhật thực, phải dùng kính lọc chuyên dụng."
+          }
+        ]
+      },
+      "tide": {
+        "title": "Thủy triều",
+        "badge": "simple",
+        "ref": "Bài 6 · Thủy triều",
+        "desc": "Mặt Trăng và Mặt Trời kéo nước phình ra hai phía: mỗi ngày nước lên xuống hai lần, mạnh nhất vào khoảng mùng 1 và rằm.",
+        "topAria": "Trái Đất nhìn từ phía Bắc với lớp nước phình ra (phóng đại); Mặt Trời ở bên trái.",
+        "aria": "Ngày thứ {day} sau Trăng mới, {t}.",
+        "dayAria": "Mực nước tại chỗ người quan sát trong hai ngày.",
+        "monthAria": "Độ lớn của thủy triều trong một tháng âm lịch.",
+        "dayTitle": "Mực nước ở chỗ em trong hai ngày",
+        "monthTitle": "Độ lớn thủy triều trong một tháng",
+        "sunlight": "Ánh sáng Mặt Trời",
+        "moon": "Mặt Trăng",
+        "you": "Em",
+        "marks": {
+          "newMoon": "Trăng mới",
+          "first": "Bán nguyệt",
+          "full": "Trăng tròn",
+          "last": "Bán nguyệt"
+        },
+        "age": "Thời điểm",
+        "lunarDay": "ngày {n} âm lịch",
+        "moonOn": "Sức hút của Mặt Trăng",
+        "sunOn": "Sức hút của Mặt Trời",
+        "forces": "Lực gây thủy triều",
+        "rising": "đang lên",
+        "falling": "đang xuống",
+        "gap": "{h} giờ {m} phút",
+        "kinds": {
+          "spring": "Triều cường",
+          "neap": "Triều kém",
+          "mid": "Trung bình",
+          "single": "Chỉ còn một lực"
+        },
+        "speeds": {
+          "slow": "2 giờ/giây",
+          "normal": "6 giờ/giây",
+          "fast": "1 ngày/giây"
+        },
+        "ro": {
+          "age": "Âm lịch (gần đúng)",
+          "kind": "Kiểu triều",
+          "level": "Mực nước",
+          "next": "Nước lớn kế tiếp",
+          "gap": "Hai lần nước lớn cách nhau",
+          "range": "Độ lớn so với lớn nhất"
+        },
+        "steps": [
+          {
+            "q": "Bấm ▶ xem một ngày trôi qua. Mỗi ngày chỗ em có mấy lần nước lớn?",
+            "a": "Nước phình ra ở hai phía: phía hướng về Mặt Trăng và phía đối diện. Trái Đất quay một vòng nên mỗi nơi đi qua hai chỗ phình: hai lần nước lớn và hai lần nước ròng mỗi ngày. Vì Mặt Trăng cũng đi tiếp trên quỹ đạo, hai lần nước lớn cách nhau khoảng 12 giờ 25 phút, và mỗi ngày nước lớn đến muộn hơn chừng 50 phút."
+          },
+          {
+            "q": "Tắt sức hút của Mặt Trăng, chỉ còn Mặt Trời. Thủy triều thay đổi thế nào?",
+            "a": "Vẫn có hai chỗ phình nhưng nhỏ hơn hẳn: lực gây triều của Mặt Trời chỉ bằng khoảng một nửa của Mặt Trăng. Mặt Trời nặng hơn rất nhiều nhưng ở xa hơn khoảng 390 lần, mà lực gây triều giảm rất nhanh theo khoảng cách."
+          },
+          {
+            "q": "Ngày Trăng mới (mùng 1): Mặt Trăng, Mặt Trời ở cùng một phía. Nhìn biểu đồ tháng: triều lúc này lớn hay nhỏ?",
+            "a": "Mặt Trời và Mặt Trăng thẳng hàng với Trái Đất nên hai chỗ phình chồng lên nhau: nước lên rất cao, rút rất thấp. Đó là triều cường, vào khoảng mùng 1 và rằm."
+          },
+          {
+            "q": "Ngày bán nguyệt (khoảng mùng 8). Mặt Trăng và Mặt Trời tạo với Trái Đất một góc bao nhiêu? Triều thế nào?",
+            "a": "Nhìn từ Trái Đất, Mặt Trăng và Mặt Trời vuông góc nhau: chỗ phình của Mặt Trời bù vào chỗ lõm của Mặt Trăng, nên nước lên xuống ít. Đó là triều kém, vào khoảng ngày 8 và ngày 23 âm lịch."
+          },
+          {
+            "q": "Ngày rằm, bấm ▶. Người dân ven biển hay nói «nước rằm, nước mùng một». Mô hình có khớp không? Thủy triều thật có giống hệt mô hình không?",
+            "a": "Khớp: triều cường vào khoảng rằm và mùng 1. Nhưng mô hình chỉ là định tính: thủy triều thật còn phụ thuộc hình dạng bờ biển, độ sâu và có độ trễ. Ví dụ ở vịnh Bắc Bộ (Hòn Dáu, Hải Phòng), phần lớn các ngày chỉ có một lần nước lớn và một lần nước ròng (chế độ nhật triều)."
+          }
+        ]
+      }
+    }
   }
 }

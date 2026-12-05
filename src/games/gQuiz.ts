@@ -1,4 +1,4 @@
-// "Đố nhanh Bài 4 / Bài 5": trắc nghiệm bốn lựa chọn. Chọn đúng ngay được 2 điểm; chọn sai thì hiện đáp án đúng và
+// "Đố nhanh Bài 4 / Bài 5 / Bài 6": trắc nghiệm bốn lựa chọn. Chọn đúng ngay được 2 điểm; chọn sai thì hiện đáp án đúng và
 // lời giải thích (0 điểm). Trong games.vi.json đáp án đúng luôn đứng đầu mảng `a`; thứ tự hiển thị được xáo trộn
 // khi giáo viên bật "Xáo trộn", nếu không thì xoay vòng theo số câu để đáp án đúng không luôn ở ô đầu.
 
@@ -6,15 +6,17 @@ import { h } from '../ui/dom';
 import { bringIntoView, btn, sequence, shuffled, type GameDef, type GameEnv, type Play } from './shell';
 import { fmt, G } from './text';
 
+type QuizId = 'quiz4' | 'quiz5' | 'quiz6';
+
 interface Question {
   q: string;
   a: string[];
   why: string;
 }
 
-const BANK: Record<'quiz4' | 'quiz5', Question[]> = { quiz4: G.quiz.b4, quiz5: G.quiz.b5 };
+const BANK: Record<QuizId, Question[]> = { quiz4: G.quiz.b4, quiz5: G.quiz.b5, quiz6: G.quiz.b6 };
 
-const count = (id: 'quiz4' | 'quiz5', env: GameEnv) => (env.quizCount > 0 ? Math.min(env.quizCount, BANK[id].length) : BANK[id].length);
+const count = (id: QuizId, env: GameEnv) => (env.quizCount > 0 ? Math.min(env.quizCount, BANK[id].length) : BANK[id].length);
 
 function ask(play: Play, q: Question, n: number, next: () => void): void {
   play.task(q.q, G.quiz.task);
@@ -51,7 +53,7 @@ function ask(play: Play, q: Question, n: number, next: () => void): void {
   play.controls();
 }
 
-function quiz(id: 'quiz4' | 'quiz5', lesson: 4 | 5): GameDef {
+function quiz(id: QuizId, lesson: 4 | 5 | 6): GameDef {
   return {
     id,
     lesson,
@@ -66,3 +68,4 @@ function quiz(id: 'quiz4' | 'quiz5', lesson: 4 | 5): GameDef {
 
 export const quiz4Game = quiz('quiz4', 4);
 export const quiz5Game = quiz('quiz5', 5);
+export const quiz6Game = quiz('quiz6', 6);

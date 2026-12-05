@@ -84,6 +84,15 @@
   --sgk-saturn: #eadca6;
   --sgk-uranus: #90e0ef;
   --sgk-neptune: #5b8def;
+  /* Mô hình trực quan (src/games/labs): nước, đất liền, bóng tối / nửa tối của Trái Đất, Mặt Trăng lúc nguyệt thực,
+     trục Trái Đất. Canvas đọc các token này qua getComputedStyle. */
+  --sgk-ocean: #2f7fd1;
+  --sgk-land: #3f6b3a;
+  --sgk-umbra: #05070c;
+  --sgk-penumbra: #3a4257;
+  --sgk-blood: #b5482f;
+  --sgk-grid: #2a3346;
+  --sgk-axis: #dfe7f2;
 
   /* Bầu trời xưa (src/history): nền trời theo độ cao Mặt Trời — thiên đỉnh và chân trời ở đêm, hoàng hôn, ban ngày. */
   --hsky-zenith-night: #04060c;

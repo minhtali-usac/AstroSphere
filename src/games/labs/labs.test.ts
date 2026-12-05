@@ -1,0 +1,166 @@
+import * as A from 'astronomy-engine';
+import { describe, expect, it } from 'vitest';
+import {
+  dayInfo,
+  doyOf,
+  geo,
+  jdOf,
+  lstAt,
+  moon,
+  nextEclipse,
+  nextGreatestElongation,
+  nextPhase,
+  sun,
+  sunDecOfDay,
+  tide,
+  tideRange,
+  twilightView,
+  zodiacAt,
+} from './model';
+
+const jdToDate = (jd: number) => new Date((jd - 2440587.5) * 86400000);
+const HANOI = { lat: 21.03, lon: 105.85 };
+
+describe('Phòng mô phỏng: Mặt Trời và một ngày', () => {
+  it('xích vĩ Mặt Trời hai ngày chí và hai ngày phân', () => {
+    expect(sunDecOfDay(doyOf(21, 6))).toBeGreaterThan(23.4);
+    expect(sunDecOfDay(doyOf(21, 12))).toBeLessThan(-23.4);
+    expect(Math.abs(sunDecOfDay(doyOf(20, 3)))).toBeLessThan(0.5);
+    expect(Math.abs(sunDecOfDay(doyOf(23, 9)))).toBeLessThan(0.5);
+  });
+
+  it('kinh độ Mặt Trời khớp astronomy-engine', () => {
+    for (const [m, d] of [[1, 5], [4, 20], [8, 1], [11, 30]]) {
+      const jd = jdOf(2026, m, d);
+      const ref = A.SunPosition(jdToDate(jd)).elon; // hoàng đạo của ngày
+      const prec = 1.39697 * ((jd - 2451545) / 36525);
+      expect(Math.abs(((sun(jd).lon + prec - ref + 540) % 360) - 180)).toBeLessThan(0.02);
+    }
+  });
+
+  it('Hà Nội: ngày hạ chí dài hơn 13 giờ, giữa trưa Mặt Trời ở phía Bắc thiên đỉnh; đông chí dưới 11 giờ', () => {
+    const s = dayInfo(HANOI.lat, 23.44);
+    expect(s.hours).toBeGreaterThan(13);
+    expect(s.noonNorth).toBe(true);
+    expect(s.noonAlt).toBeCloseTo(87.6, 0);
+    const w = dayInfo(HANOI.lat, -23.44);
+    expect(w.hours).toBeLessThan(11);
+    expect(w.noonAlt).toBeCloseTo(45.5, 0);
+    expect(dayInfo(HANOI.lat, 0).hours).toBeCloseTo(12, 5);
+  });
+
+  it('ngày địa cực và đêm địa cực', () => {
+    expect(dayInfo(80, 20).polar).toBe('day');
+    expect(dayInfo(80, -20).polar).toBe('night');
+  });
+
+  it('giờ thiên văn địa phương khớp GMST + kinh độ', () => {
+    const jd0 = jdOf(2026, 4, 15);
+    const t = 21;
+    const jdUt = jd0 + (t - HANOI.lon / 15) / 24;
+    const ref = (A.SiderealTime(jdToDate(jdUt)) * 15 + HANOI.lon) % 360;
+    expect(Math.abs(((lstAt(jd0, t) - ref + 540) % 360) - 180)).toBeLessThan(0.5);
+  });
+});
+
+describe('Phòng mô phỏng: Kim tinh, Thủy tinh, Hỏa tinh', () => {
+  it('ly giác khớp astronomy-engine', () => {
+    for (const id of ['venus', 'mercury', 'mars'] as const) {
+      for (const jd of [jdOf(2026, 2, 1), jdOf(2026, 9, 9), jdOf(2027, 3, 3)]) {
+        const body = id === 'venus' ? A.Body.Venus : id === 'mercury' ? A.Body.Mercury : A.Body.Mars;
+        const ref = A.AngleFromSun(body, jdToDate(jd));
+        expect(Math.abs(Math.abs(geo(id, jd).elong) - ref), `${id} ${jd}`).toBeLessThan(0.3);
+      }
+    }
+  });
+
+  it('ly giác cực đại của Kim tinh 2026 (phía Đông, Sao Hôm) đúng ngày và khoảng 46°', () => {
+    const ref = A.SearchMaxElongation(A.Body.Venus, new Date(Date.UTC(2026, 0, 1)));
+    const e = nextGreatestElongation('venus', jdOf(2026, 1, 1), ref.visibility === 'evening' ? 1 : -1);
+    expect(Math.abs(e.jd - (ref.time.ut + 2451545))).toBeLessThan(2);
+    expect(Math.abs(e.elong - ref.elongation)).toBeLessThan(0.3);
+    expect(e.elong).toBeGreaterThan(44);
+    expect(e.elong).toBeLessThan(48);
+  });
+
+  it('Thủy tinh: ly giác cực đại từ 17° tới 28°', () => {
+    let jd = jdOf(2026, 1, 1);
+    for (let i = 0; i < 6; i++) {
+      const e = nextGreatestElongation('mercury', jd, i % 2 ? 1 : -1);
+      expect(e.elong).toBeGreaterThan(17);
+      expect(e.elong).toBeLessThan(28.5);
+      jd = e.jd + 5;
+    }
+  });
+
+  it('Hỏa tinh đi lùi quanh lần xung đối 2027', () => {
+    const before = geo('mars', jdOf(2027, 2, 5)).lon;
+    const after = geo('mars', jdOf(2027, 2, 25)).lon;
+    expect(((after - before + 540) % 360) - 180).toBeLessThan(0);
+    const later = geo('mars', jdOf(2027, 7, 1)).lon;
+    expect(((later - after + 540) % 360) - 180).toBeGreaterThan(0);
+  });
+
+  it('Kim tinh lúc chập tối ở trên chân trời phía Tây khi là Sao Hôm', () => {
+    const ref = A.SearchMaxElongation(A.Body.Venus, new Date(Date.UTC(2026, 0, 1)));
+    const jd0 = Math.floor(ref.time.ut + 2451545 - 0.5) + 0.5;
+    const v = twilightView('venus', jd0, HANOI.lat, HANOI.lon, ref.visibility === 'evening');
+    expect(v.sun.alt).toBeCloseTo(-6, 0);
+    expect(v.planet.alt).toBeGreaterThan(25);
+  });
+});
+
+describe('Phòng mô phỏng: Mặt Trăng, nhật thực, nguyệt thực', () => {
+  it('Trăng tròn và Trăng mới khớp astronomy-engine trong 2 giờ', () => {
+    for (const target of [0, 180]) {
+      const jd = nextPhase(jdOf(2026, 5, 1), target);
+      const ref = A.SearchMoonPhase(target, new Date(Date.UTC(2026, 4, 1)), 40)!;
+      expect(Math.abs(jd - (ref.ut + 2451545)) * 24).toBeLessThan(2);
+    }
+  });
+
+  it('các lần nguyệt thực 2026–2027 đúng ngày và đúng loại', () => {
+    let jd = jdOf(2026, 1, 1);
+    let ref = A.SearchLunarEclipse(new Date(Date.UTC(2026, 0, 1)));
+    for (let i = 0; i < 4; i++) {
+      const e = nextEclipse(jd, true)!;
+      expect(Math.abs(e.jd - (ref.peak.ut + 2451545)), `lần ${i}`).toBeLessThan(0.3);
+      expect(e.kind).toBe(ref.kind);
+      jd = e.jd + 1;
+      ref = A.NextLunarEclipse(ref.peak);
+    }
+  });
+
+  it('các lần nhật thực 2026–2027 đúng ngày; nhật thực trung tâm đúng loại', () => {
+    let jd = jdOf(2026, 1, 1);
+    let ref = A.SearchGlobalSolarEclipse(new Date(Date.UTC(2026, 0, 1)));
+    for (let i = 0; i < 4; i++) {
+      const e = nextEclipse(jd, false)!;
+      expect(Math.abs(e.jd - (ref.peak.ut + 2451545)), `lần ${i}`).toBeLessThan(0.3);
+      if (ref.kind === 'total' || ref.kind === 'annular') expect(e.kind, `lần ${i}`).toBe(ref.kind);
+      jd = e.jd + 1;
+      ref = A.NextGlobalSolarEclipse(ref.peak);
+    }
+  });
+
+  it('Mặt Trăng: vĩ độ hoàng đạo không quá 5,3°', () => {
+    for (let jd = jdOf(2026, 1, 1); jd < jdOf(2026, 3, 1); jd += 1.7) expect(Math.abs(moon(jd).lat)).toBeLessThan(5.35);
+  });
+});
+
+describe('Phòng mô phỏng: thủy triều và hoàng đạo', () => {
+  it('hai lần nước lớn mỗi ngày Mặt Trăng; triều cường lúc Trăng mới, triều kém lúc bán nguyệt', () => {
+    expect(tide(0, 0, 0)).toBeCloseTo(1.46);
+    expect(tide(180, 0, 0)).toBeCloseTo(1.46);
+    expect(tide(90, 0, 0)).toBeCloseTo(-1.46);
+    expect(tideRange(0)).toBeCloseTo(1.46);
+    expect(tideRange(180)).toBeCloseTo(1.46);
+    expect(tideRange(90)).toBeCloseTo(0.54);
+  });
+
+  it('Mặt Trời ở Song Tử ngày hạ chí, Nhân Mã ngày đông chí', () => {
+    expect(zodiacAt(sun(jdOf(2026, 6, 22)).lon)).toBe('Gem');
+    expect(zodiacAt(sun(jdOf(2026, 12, 22)).lon)).toBe('Sgr');
+    expect(zodiacAt(sun(jdOf(2026, 12, 1)).lon)).toBe('Oph');
+  });
+});

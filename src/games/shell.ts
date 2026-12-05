@@ -30,7 +30,7 @@ export interface Play {
 
 export interface GameDef {
   id: string;
-  lesson: 4 | 5;
+  lesson: 4 | 5 | 6;
   /** Số lượt (mỗi lượt tối đa 2 điểm). */
   rounds(env: GameEnv): number;
   /** Chạy hoạt động; trả về hàm dọn dẹp nếu cần. */
