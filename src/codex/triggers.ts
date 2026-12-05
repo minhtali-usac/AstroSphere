@@ -250,6 +250,8 @@ export function onCodexChange(fn: () => void): () => void {
 export interface CodexContext {
   store: Store;
   actions: Actions;
+  /** Tạm dừng vẽ hai khung nhìn 3D khi hộp Codex (toàn màn hình, có nền mờ) đang mở — không ai nhìn thấy chúng. */
+  suspend?: (on: boolean) => void;
 }
 
 let ctx: CodexContext | null = null;
@@ -308,8 +310,8 @@ export function appendTerm(label: HTMLElement, link: HTMLButtonElement): void {
 /**
  * Nút "Codex" trên thanh trên cùng (có huy hiệu số mục mới) và móc quy tắc khám phá vào store. Gọi một lần.
  */
-export function codexButton(store: Store, actions: Actions): HTMLButtonElement {
-  ctx = { store, actions };
+export function codexButton(store: Store, actions: Actions, suspend?: (on: boolean) => void): HTMLButtonElement {
+  ctx = { store, actions, suspend };
   const init = loadProgress();
   for (const id of init.discovered) discovered.add(id);
   for (const id of init.read) read.add(id);

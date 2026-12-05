@@ -144,7 +144,7 @@ const topbar = h(
     learnBtn,
     presentBtn,
     button(t('top.reset'), () => confirmReset.open(), { cls: 'btn--top btn--top-reset', icon: '↺', title: t('top.resetTip'), guide: 'reset' }),
-    codexButton(store, actions), // Codex (redesign-2 C)
+    codexButton(store, actions, (on) => loop.suspend('codex', on)), // Codex (redesign-2 C); khung 3D ngừng vẽ khi hộp mở
     flightButton(), // «Bay vào vũ trụ»
     historyButton(), // «Bầu trời xưa»
     button(t('top.help'), () => dialogs.help(), { cls: 'btn--top btn--top-aux', icon: '?', title: t('top.helpTip'), guide: 'help' }),

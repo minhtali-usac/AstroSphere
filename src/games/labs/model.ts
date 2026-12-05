@@ -79,8 +79,61 @@ export function sun(jd: number): { lon: number; r: number; ra: number; dec: numb
   return { lon: e.lon, r, ra: norm360(atan2D(scratchP[1], scratchP[0])), dec: asinD(scratchP[2] / r) };
 }
 
+// Bảng Mặt Trời theo ngày. Các mô hình đọc vị trí Mặt Trời hàng trăm lần mỗi khung hình (đường đi trong ngày, biểu đồ
+// độ dài ngày, kéo chọn ngày): bảng nửa ngày một mốc của LAB_YEAR, tính một lần khi dùng lần đầu; giữa hai mốc nội suy
+// tuyến tính (sai lệch dưới 0,001°, xem labs.test.ts). Ngoài bảng thì tính thẳng.
+const TAB_STEP = 0.5;
+const TAB_DAYS = 369;
+let tab: { lon: Float64Array; dec: Float64Array; r: Float64Array } | null = null;
+
+function sunTab() {
+  if (tab) return tab;
+  const n = TAB_DAYS / TAB_STEP + 1;
+  const t = { lon: new Float64Array(n), dec: new Float64Array(n), r: new Float64Array(n) };
+  const jd0 = jdOfDay(0);
+  for (let i = 0; i < n; i++) {
+    const s = sun(jd0 + i * TAB_STEP);
+    // Kinh độ liền mạch (không nhảy từ 360° về 0°) để nội suy được.
+    t.lon[i] = i ? t.lon[i - 1] + norm180(s.lon - t.lon[i - 1]) : s.lon;
+    t.dec[i] = s.dec;
+    t.r[i] = s.r;
+  }
+  return (tab = t);
+}
+
+export interface SunDay {
+  lon: number;
+  dec: number;
+  r: number;
+}
+
+/** Mặt Trời (kinh độ hoàng đạo, xích vĩ, khoảng cách AU) lúc 0h UT ngày thứ `doy` của LAB_YEAR; `doy` có thể lẻ. */
+export function sunOfDay(doy: number, out: SunDay = { lon: 0, dec: 0, r: 0 }): SunDay {
+  const f = doy / TAB_STEP;
+  if (!(f >= 0 && f < TAB_DAYS / TAB_STEP)) {
+    const s = sun(jdOfDay(doy));
+    out.lon = s.lon;
+    out.dec = s.dec;
+    out.r = s.r;
+    return out;
+  }
+  const t = sunTab();
+  const i = Math.floor(f);
+  const k = f - i;
+  out.lon = norm360(t.lon[i] + (t.lon[i + 1] - t.lon[i]) * k);
+  out.dec = t.dec[i] + (t.dec[i + 1] - t.dec[i]) * k;
+  out.r = t.r[i] + (t.r[i + 1] - t.r[i]) * k;
+  return out;
+}
+
 /** Xích vĩ Mặt Trời ngày thứ `doy` của LAB_YEAR (lúc giữa trưa UT). */
-export const sunDecOfDay = (doy: number) => sun(jdOfDay(doy) + 0.5).dec;
+export function sunDecOfDay(doy: number): number {
+  const f = (doy + 0.5) / TAB_STEP;
+  if (!(f >= 0 && f < TAB_DAYS / TAB_STEP)) return sun(jdOfDay(doy) + 0.5).dec;
+  const t = sunTab();
+  const i = Math.floor(f);
+  return t.dec[i] + (t.dec[i + 1] - t.dec[i]) * (f - i);
+}
 
 /** Góc giờ lúc mọc/lặn (độ) của vật có xích vĩ `dec` tại vĩ độ `lat`, khi tâm ở độ cao `h0`. 0 = không mọc, 180 = không lặn. */
 export function riseHourAngle(dec: number, lat: number, h0 = 0): number {

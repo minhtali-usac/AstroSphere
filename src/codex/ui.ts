@@ -287,7 +287,10 @@ function build(ctx: CodexContext): Ui {
     if (e.target === dlg) dlg.close();
   });
   // Đóng khi đang đọc: lần mở sau bắt đầu lại ở lưới thẻ của danh mục đó (dễ đoán hơn là quay về giữa bài).
-  dlg.addEventListener('close', () => dlg.classList.remove('is-reading'));
+  dlg.addEventListener('close', () => {
+    dlg.classList.remove('is-reading');
+    ctx.suspend?.(false);
+  });
   document.body.append(dlg);
 
   const u: Ui = {
@@ -537,6 +540,8 @@ export function openCodexUi(ctx: CodexContext, id?: string): void {
   const u = (ui ??= build(ctx));
   if (!u.dlg.open) {
     u.dlg.showModal();
+    // Hộp phủ gần kín trang: hai khung nhìn 3D phía sau ngừng vẽ cho tới khi đóng (mô hình SGK cần trọn khung hình).
+    ctx.suspend?.(true);
     // Tính kiểu một lần với giá trị cũ của thanh tiến độ (hộp vừa hiện), để giá trị mới ghi sau đó chạy chuyển tiếp.
     void u.bar.offsetWidth;
   }
