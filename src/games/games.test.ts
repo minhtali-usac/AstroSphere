@@ -7,6 +7,7 @@ import { SPOTS } from './gSeasons';
 import { PLANETS } from './gSolar';
 import { LAT, riseHa, sunAltAz } from './gSunPath';
 import { elongation, maxElongation, ORBIT } from './gVenus';
+import { LAB_IDS, LABS } from './labs';
 import { DEFAULT_SGK, GAME_IDS, isSgkState } from './progress';
 import { CAS, DIPPER, POLARIS, UMI, project } from './sky';
 import { num } from './text';
@@ -33,13 +34,28 @@ describe('Thử thách SGK: nội dung (games.vi.json)', () => {
   });
 
   it('câu đố: bốn lựa chọn khác nhau và có lời giải thích', () => {
-    for (const q of [...strings.quiz.b4, ...strings.quiz.b5]) {
+    for (const q of [...strings.quiz.b4, ...strings.quiz.b5, ...strings.quiz.b6]) {
       expect(q.a.length, q.q).toBe(4);
       expect(new Set(q.a).size, q.q).toBe(4);
       expect(q.why.trim(), q.q).not.toBe('');
     }
     expect(strings.quiz.b4.length).toBeGreaterThanOrEqual(8);
     expect(strings.quiz.b5.length).toBeGreaterThanOrEqual(8);
+    expect(strings.quiz.b6.length).toBeGreaterThanOrEqual(8);
+  });
+
+  it('mỗi mô hình trực quan có tên, mô tả, mục SGK, nhãn nguồn số liệu và ít nhất bốn bước khám phá', () => {
+    expect(Object.keys(strings.labs.items).sort()).toEqual([...LAB_IDS].sort());
+    for (const id of LAB_IDS) {
+      const t = strings.labs.items[id];
+      expect(t.title && t.desc && t.ref, id).toBeTruthy();
+      expect(Object.keys(strings.hub.badges), id).toContain(t.badge);
+      expect(t.steps.length, id).toBeGreaterThanOrEqual(4);
+      for (const st of t.steps) expect(st.q.trim() && st.a.trim(), id).toBeTruthy();
+      const game = LABS[id].game;
+      if (game) expect(GAME_IDS, id).toContain(game);
+    }
+    for (const lesson of [4, 5, 6] as const) expect(LAB_IDS.some((id) => LABS[id].lesson === lesson), String(lesson)).toBe(true);
   });
 
   it('phân loại địa tâm / nhật tâm và mô hình Ptolemy khớp chữ', () => {

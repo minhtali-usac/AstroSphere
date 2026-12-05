@@ -557,8 +557,8 @@
     "tileNew": "có mục mới",
     "showInSim": "Xem trong mô phỏng",
     "related": "Liên quan",
-    "sgkSep": "Trò chơi",
-    "sgkTile": "Thử thách SGK",
+    "sgkSep": "Lớp học",
+    "sgkTile": "Học theo SGK",
     "sgkCountSr": "{n} trên {total} hoạt động đã hoàn thành"
   },
   "guide": {
@@ -587,7 +587,7 @@
       "reset": "Đưa mọi thứ về như lúc mới mở trang: vị trí, thời gian, các lớp hiển thị và góc nhìn. Bạn sẽ được hỏi lại trước, nên bấm nhầm cũng không sao.",
       "install": "Cài AstroSphere như một ứng dụng trên máy tính hoặc điện thoại. Sau khi cài, mô phỏng, USACodex và Thử thách SGK đều dùng được khi không có mạng.",
       "pwaReload": "Tải lại trang để dùng phiên bản mới nhất của AstroSphere. Bản mới đã tải sẵn nên vẫn dùng được khi không có mạng.",
-      "sgkGames": "Trò chơi tương tác theo SGK Chuyên đề Vật lí, Bài 4 và Bài 5. Giáo viên đánh dấu các hoạt động muốn dùng rồi cho cả lớp chơi lần lượt và xem bảng điểm.",
+      "sgkGames": "Mô hình trực quan và trò chơi theo SGK Chuyên đề Vật lí 10, Bài 4 đến Bài 6: kéo thời gian để thấy bầu trời, Mặt Trăng, nhật thực hay thủy triều thay đổi. Giáo viên có thể chiếu từng mô hình lên lớp hoặc chọn trò chơi cho cả lớp làm lần lượt.",
       "codex": "Sổ tay khái niệm: mỗi điều mới bạn gặp trong mô phỏng sẽ mở khóa một mục. Con số trên nút là số mục mới bạn chưa đọc.",
       "help": "Cách dùng trang, các phím tắt và những công thức chính. Phím H cũng mở được.",
       "about": "Trang mô phỏng này là gì, ai làm ra nó và nguồn dữ liệu sao lấy từ đâu.",
