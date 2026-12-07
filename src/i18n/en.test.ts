@@ -11,7 +11,7 @@ import flightVi from './flight.vi.json';
 import historyEn from './history.en.json';
 import historyVi from './history.vi.json';
 import vi from './vi.json';
-import { resolveLang } from './locale';
+import { canonicalUrl, resolveLang } from './locale';
 import { loadAllFigures, constellationName } from '../data/constellations';
 
 /** Đường dẫn khóa → chuỗi lá. Mảng văn bản (help.body…) được coi là một khóa, vì số dòng có thể khác nhau. */
@@ -75,6 +75,13 @@ describe('chọn ngôn ngữ', () => {
     expect(resolveLang('', null, ['en-US', 'vi'])).toBe('vi');
     expect(resolveLang('', null, ['ja-JP', 'en'])).toBe('en');
     expect(resolveLang('', null, [])).toBe('vi');
+  });
+
+  it('địa chỉ chuẩn chỉ giữ ?lang=vi|en', () => {
+    expect(canonicalUrl('')).toBe('https://astrosphere.clbtvusac.com/');
+    expect(canonicalUrl('?lang=en&mode=full')).toBe('https://astrosphere.clbtvusac.com/?lang=en');
+    expect(canonicalUrl('?mode=simple&lang=vi')).toBe('https://astrosphere.clbtvusac.com/?lang=vi');
+    expect(canonicalUrl('?lang=fr&quality=fixed')).toBe('https://astrosphere.clbtvusac.com/');
   });
 });
 

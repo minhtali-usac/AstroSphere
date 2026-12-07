@@ -6,7 +6,7 @@ import { Animator } from './animator';
 import { codexButton, isCodexOpen } from './codex/triggers';
 import { createGuide } from './guide/boot';
 import { t } from './i18n';
-import { LANG, switchLang } from './i18n/locale';
+import { LANG, canonicalUrl, switchLang } from './i18n/locale';
 import { startFrameLoop, type FrameView } from './runtime/frameLoop';
 import { initPwa } from './pwa';
 import { createQuality } from './runtime/quality';
@@ -52,9 +52,14 @@ if (reducedMotion()) actions.pause();
 const app = document.getElementById('app')!;
 applyDocumentLanguage();
 
-/** index.html viết sẵn bằng tiếng Việt; bản tiếng Anh đổi ngôn ngữ, tiêu đề, mô tả và manifest PWA lúc chạy. */
+/** index.html viết sẵn bằng tiếng Việt; bản tiếng Anh đổi ngôn ngữ, tiêu đề, mô tả và manifest PWA lúc chạy.
+ *  Thẻ canonical thêm ở đây vì cùng một tệp HTML phục vụ cả `/`, `/?lang=vi` và `/?lang=en`. */
 function applyDocumentLanguage(): void {
   document.documentElement.lang = LANG;
+  const canonical = document.createElement('link');
+  canonical.rel = 'canonical';
+  canonical.href = canonicalUrl(location.search);
+  document.head.append(canonical);
   if (LANG === 'vi') return;
   document.title = t('meta.title');
   document.querySelector('meta[name="description"]')?.setAttribute('content', t('meta.description'));

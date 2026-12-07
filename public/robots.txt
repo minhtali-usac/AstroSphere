@@ -1,0 +1,5 @@
+# AstroSphere: allow every search engine to index the whole site.
+User-agent: *
+Allow: /
+
+Sitemap: https://astrosphere.clbtvusac.com/sitemap.xml
