@@ -7,7 +7,7 @@
 // Hiệu năng: mỗi khung hình tính vị trí mỗi hành tinh một lần; bầu trời lúc chập tối / rạng sáng chỉ tính lại khi
 // sang ngày mới; khung trời, lưới và hai đường cong ly giác nằm trong lớp tĩnh.
 
-import { asinD, cosD, sinD } from '../../astro/math';
+import { asinD, cosD, norm180, sinD } from '../../astro/math';
 import { h } from '../../ui/dom';
 import { fmt, G } from '../text';
 import { alpha, ddmm, disc, label, line, mix, vn, type LabDef } from './core';
@@ -121,19 +121,28 @@ export const innerLab: LabDef = {
       'main',
     );
 
-    // Bầu trời Hà Nội: chiều tối (hướng Tây) và rạng sáng (hướng Đông). Chỉ đổi theo ngày: tính một lần mỗi ngày.
+    // Bầu trời Hà Nội: chiều tối (hướng Tây) và rạng sáng (hướng Đông). Tính một lần mỗi ngày cho hôm nay (twA) và
+    // ngày mai (twB), rồi nội suy theo phần lẻ của ngày: hành tinh trôi đều thay vì nhảy từng ngày khi đang chạy.
+    type TwSet = Record<'eve' | 'morn', Record<Inner, Twilight | null>>;
     let twDay = NaN;
-    const tw: Record<'eve' | 'morn', Record<Inner, Twilight | null>> = { eve: { venus: null, mercury: null }, morn: { venus: null, mercury: null } };
+    let twA: TwSet = { eve: { venus: null, mercury: null }, morn: { venus: null, mercury: null } };
+    let twB: TwSet = { eve: { venus: null, mercury: null }, morn: { venus: null, mercury: null } };
+    const fillTw = (t: TwSet, jd0: number) => {
+      for (const id of IDS) {
+        t.eve[id] = twilightView(id, jd0, PLACES.hn.lat, PLACES.hn.lon, true);
+        t.morn[id] = twilightView(id, jd0, PLACES.hn.lat, PLACES.hn.lon, false);
+      }
+    };
     const twilight = (jd0: number) => {
       if (jd0 !== twDay) {
+        if (jd0 === twDay + 1) [twA, twB] = [twB, twA];
+        else fillTw(twA, jd0);
+        fillTw(twB, jd0 + 1);
         twDay = jd0;
-        for (const id of IDS) {
-          tw.eve[id] = twilightView(id, jd0, PLACES.hn.lat, PLACES.hn.lon, true);
-          tw.morn[id] = twilightView(id, jd0, PLACES.hn.lat, PLACES.hn.lon, false);
-        }
       }
-      return tw;
     };
+    const lerp = (a: number, b: number, f: number) => a + (b - a) * f;
+    const lerpAz = (a: number, b: number, f: number) => a + norm180(b - a) * f;
     const panel = (w: number, hgt: number, evening: boolean) => {
       const half = w / 2 - 4;
       const gy = hgt - 26;
@@ -177,20 +186,26 @@ export const innerLab: LabDef = {
       2.2,
       (g, w, hgt, layer) => {
         layer('frame');
-        const views = twilight(Math.floor(jd() - 0.5) + 0.5);
+        const jd0 = Math.floor(jd() - 0.5) + 0.5;
+        const f = jd() - jd0;
+        twilight(jd0);
         for (let k = 0; k < 2; k++) {
           const evening = k === 0;
           const { half, gy, x0, azL, X, Y } = panel(w, hgt, evening);
-          const vs = evening ? views.eve : views.morn;
+          const va = evening ? twA.eve : twA.morn;
+          const vb = evening ? twB.eve : twB.morn;
           let sunAz = 0;
           for (const id of IDS) {
-            const v = vs[id]!;
-            sunAz = v.sun.az;
-            if (v.planet.alt > 0 && v.planet.az > azL - 5 && v.planet.az < azL + 95) {
-              const px = X(v.planet.az);
-              const py = Y(Math.min(48, v.planet.alt));
+            const a = va[id]!;
+            const b = vb[id]!;
+            sunAz = lerpAz(a.sun.az, b.sun.az, f);
+            const alt = lerp(a.planet.alt, b.planet.alt, f);
+            const az = lerpAz(a.planet.az, b.planet.az, f);
+            if (alt > 0 && az > azL - 5 && az < azL + 95) {
+              const px = X(az);
+              const py = Y(Math.min(48, alt));
               disc(g, px, py, id === 'venus' ? 6 : 4, col[id]);
-              label(g, `${name[id]} ${vn(v.planet.alt)}°`, px, py - 14, col[id], 12, 'center', true);
+              label(g, `${name[id]} ${vn(alt)}°`, px, py - 14, col[id], 12, 'center', true);
             } else if (id === st.focus) label(g, fmt(T.notVisible, { name: name[id] }), x0 + half / 2, 31, C.muted, 12);
           }
           // Ánh sáng còn lại của Mặt Trời dưới chân trời.
@@ -248,7 +263,8 @@ export const innerLab: LabDef = {
         layer('base');
         const x = X(st.day, w);
         line(g, x, 0, x, hgt, alpha(C.accentHi, 0.7), 1.5);
-        disc(g, x, Y(el[st.focus][Math.round(st.day)], hgt), 4.5, C.accentHi);
+        const i = Math.min(DAYS - 2, Math.floor(st.day));
+        disc(g, x, Y(lerp(el[st.focus][i], el[st.focus][i + 1], st.day - i), hgt), 4.5, C.accentHi);
       },
       'chart',
       { base: { key: () => st.focus, draw: chartBase } },

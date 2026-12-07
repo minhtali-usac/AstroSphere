@@ -3,7 +3,7 @@
 // Lỗi đã gặp (12/2026): mỗi khung hình xin requestAnimationFrame hai lần, số vòng lặp nhân đôi sau mỗi khung; sau vài
 // giây trang bận 100%, giật và không nhận cú bấm trên mọi máy. Kiểm tra này mở từng mô hình, bấm chạy, đo 3 giây:
 //  - số lần gọi rAF mỗi giây ≤ 300 (một vòng lặp trên màn hình ≤ 240 Hz, cộng vòng lặp khác của trang);
-//  - thời gian chạy mã ≤ 40 % thời gian đo; không có tác vụ dài quá 200 ms.
+//  - thời gian chạy mã ≤ 40 % thời gian đo; không có tác vụ dài quá 200 ms; không có lỗi JavaScript.
 //
 // Dùng giao thức DevTools trực tiếp (Node ≥ 22, không cần Playwright): chỉ cần một Chromium.
 //   npx vite --port 5173 --strictPort (nền), rồi CHROME=<đường dẫn chrome> node docs/redesign/uat/sgk-labs.mjs
@@ -48,8 +48,10 @@ try {
   await new Promise((r) => (ws.onopen = r));
   let seq = 0;
   const waiting = new Map();
+  const errors = [];
   ws.onmessage = (m) => {
     const d = JSON.parse(m.data);
+    if (d.method === 'Runtime.exceptionThrown') errors.push(d.params.exceptionDetails.exception?.description?.split('\n')[0] ?? 'exception');
     if (d.id && waiting.has(d.id)) {
       waiting.get(d.id)(d);
       waiting.delete(d.id);
@@ -69,6 +71,7 @@ try {
   const metrics = async () => Object.fromEntries((await send('Performance.getMetrics')).result.metrics.map((m) => [m.name, m.value]));
 
   await send('Page.enable');
+  await send('Runtime.enable');
   await send('Performance.enable');
   await send('Page.addScriptToEvaluateOnNewDocument', {
     source: `
@@ -112,6 +115,7 @@ try {
     await ev(`[...document.querySelectorAll('button')].find((b) => (b.getAttribute('aria-label') || '').startsWith('Rời mô hình'))?.click()`);
     await sleep(800);
   }
+  check('không có lỗi JavaScript', errors.length === 0, errors.slice(0, 3).join(' | '));
   ws.close();
 } finally {
   chrome.kill();
