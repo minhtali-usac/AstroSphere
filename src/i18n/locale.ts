@@ -23,6 +23,20 @@ export function resolveLang(search: string, stored: unknown, browserLangs: reado
   return browserLangs.some((l) => /^vi\b/i.test(l)) ? 'vi' : 'en';
 }
 
+/** Địa chỉ chuẩn (thẻ canonical) cho công cụ tìm kiếm: giữ `?lang=vi|en` nếu có, bỏ mọi tham số khác
+ *  (`?mode=`, `?quality=`…). Khớp các thẻ hreflang trong index.html và public/sitemap.xml. */
+export const SITE_URL = 'https://astrosphere.clbtvusac.com/';
+
+export function canonicalUrl(search: string): string {
+  let url: unknown = null;
+  try {
+    url = new URLSearchParams(search).get('lang');
+  } catch {
+    /* địa chỉ không đọc được: bỏ qua */
+  }
+  return isLang(url) ? `${SITE_URL}?lang=${url}` : SITE_URL;
+}
+
 function detect(): Lang {
   if (typeof window === 'undefined') return 'vi';
   let stored: unknown = null;
