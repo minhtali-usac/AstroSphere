@@ -85,8 +85,9 @@ export const retroLab: LabDef = {
       1,
       (g, w, hgt, layer) => {
         layer('ring');
-        const d = Math.round(st.day);
-        const q = track[d];
+        // Ngày (cho nhãn, vệt) theo phần nguyên như thanh trượt; vị trí tính đúng thời điểm (không nhảy từng ngày).
+        const d = Math.floor(st.day);
+        const q = geo('mars', START + st.day);
         const cx = w / 2;
         const cy = hgt / 2;
         const helio = st.mode === 'helio';
@@ -227,7 +228,10 @@ export const retroLab: LabDef = {
       3.4,
       (g, w, hgt, layer) => {
         layer('sky');
-        const d = Math.round(st.day);
+        const d = Math.min(DAYS - 2, Math.floor(st.day));
+        const f = st.day - d;
+        const nowLon = tLon[d] + (tLon[d + 1] - tLon[d]) * f;
+        const nowLat = tLat[d] + (tLat[d + 1] - tLat[d]) * f;
         // Phần đã đi: hai nét, đi thuận và đi lùi.
         g.lineWidth = 2.2;
         for (let r = 0; r < 2; r++) {
@@ -242,11 +246,16 @@ export const retroLab: LabDef = {
             g.lineTo(SX(tLon[k], w), SY(tLat[k], hgt));
             pen = true;
           }
+          // Đoạn lẻ từ đầu ngày tới lúc này, để nét đi liền với chấm Hỏa tinh.
+          if (back[d + 1] === r) {
+            if (!pen) g.moveTo(SX(tLon[d], w), SY(tLat[d], hgt));
+            g.lineTo(SX(nowLon, w), SY(nowLat, hgt));
+          }
           g.strokeStyle = r ? C.err : C.mars;
           g.stroke();
         }
         layer('marks');
-        disc(g, SX(tLon[d], w), SY(tLat[d], hgt), 6, C.mars);
+        disc(g, SX(nowLon, w), SY(nowLat, hgt), 6, C.mars);
       },
       'chart',
       { sky: { key: () => 0, draw: stripSky }, marks: { key: () => 0, draw: stripMarks } },

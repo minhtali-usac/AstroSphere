@@ -448,7 +448,7 @@ export function createKit(stage: HTMLElement, side: HTMLElement, stepsHost: HTML
       // Màn hình tần số cao: vẽ một trong `every` khung → nhịp đều, mỗi khung có gấp đôi/gấp ba thời gian.
       if (skip > 0) {
         skip--;
-        raf = requestAnimationFrame(frame);
+        schedule();
         return;
       }
       const every = Math.max(1, Math.round(1000 / gap / TARGET_FPS));
@@ -481,11 +481,15 @@ export function createKit(stage: HTMLElement, side: HTMLElement, stepsHost: HTML
       lastUi = t;
       flushUi();
     }
-    if (run) raf = requestAnimationFrame(frame);
+    // Qua schedule(), không gọi requestAnimationFrame trực tiếp: tick/paint có thể đã xin khung kế (invalidate() từ
+    // slider.set…) trong lúc raf = 0. Hai lời xin mỗi khung sẽ nhân đôi số vòng lặp sau mỗi khung hình: sau vài giây
+    // có hàng chục nghìn lần gọi mỗi giây, luồng chính bận 100% và trang không nhận cú bấm.
+    if (run) schedule();
   };
-  const schedule = () => {
+  /** Xin MỘT khung hình kế tiếp: không bao giờ có hơn một lời xin rAF đang chờ. */
+  function schedule(): void {
     if (!raf && !disposed) raf = requestAnimationFrame(frame);
-  };
+  }
   const invalidate = () => {
     dirty = true;
     schedule();
