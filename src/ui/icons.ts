@@ -91,6 +91,25 @@ export function orbitIcon(): SVGSVGElement {
   return svg;
 }
 
+/** Trang giấy có dòng chữ, góc gấp (nút «Sổ tay»: các bài USACodex dạng trang web). Nét 1,6 px trên khung 16 × 16. */
+export function pageIcon(): SVGSVGElement {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 16 16');
+  svg.setAttribute('width', '14');
+  svg.setAttribute('height', '14');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '1.6');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  const page = document.createElementNS(SVG_NS, 'path');
+  page.setAttribute('d', 'M3 1.8h6.5L13 5.3v8.9H3zM9.5 1.8v3.5H13M5.5 8h5M5.5 11h5');
+  svg.append(page);
+  return svg;
+}
+
 /** Đồng hồ cát (nút «Bầu trời xưa»): hai nửa tam giác chạm nhau, nét 1,6 px trên khung 16 × 16. */
 export function historyIcon(): SVGSVGElement {
   const svg = document.createElementNS(SVG_NS, 'svg');

@@ -14,6 +14,7 @@ import { content } from '../i18n/codexContent';
 import { LANG } from '../i18n/locale';
 import { t } from '../i18n';
 import { h } from '../ui/dom';
+import { pageIcon } from '../ui/icons';
 import { renderLines, renderMath } from '../ui/dialogs';
 import { sunEquatorial } from '../selection';
 import type { DiagramEnv, DiagramLabels } from './diagrams';
@@ -272,6 +273,21 @@ function build(ctx: CodexContext): Ui {
     text: '×',
     onclick: () => dlg.close(),
   });
+  // «Sổ tay»: cùng nội dung, dạng trang web tĩnh (src/seo/pages.ts), mở thẻ mới. Nút trên thanh trên cùng chỉ có từ
+  // 901 px, nên trên điện thoại đây là lối vào.
+  const handbook = h(
+    'a',
+    {
+      class: 'btn btn--ghost btn--small cdx__handbook',
+      href: LANG === 'vi' ? '/codex/' : '/en/codex/',
+      target: '_blank',
+      rel: 'noopener',
+      title: t('top.handbookTip'),
+      'data-guide': 'handbook',
+    },
+    pageIcon(),
+    h('span', { text: t('top.handbook') }),
+  );
   const dlg = h(
     'dialog',
     {
@@ -280,7 +296,7 @@ function build(ctx: CodexContext): Ui {
       'aria-labelledby': 'codex-title',
       'aria-describedby': 'codex-progress',
     },
-    h('header', { class: 'dialog__head cdx__head' }, h('div', null, titleEl, h('p', { class: 'cdx__sub', text: t('codexUi.subtitle') })), closeBtn),
+    h('header', { class: 'dialog__head cdx__head' }, h('div', null, titleEl, h('p', { class: 'cdx__sub', text: t('codexUi.subtitle') })), h('div', { class: 'cdx__headacts' }, handbook, closeBtn)),
     h('div', { class: 'cdx__body' }, nav, h('div', { class: 'cdx-main' }, catview, page, games)),
   );
   dlg.addEventListener('click', (e) => {

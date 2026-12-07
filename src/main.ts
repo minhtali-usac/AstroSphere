@@ -20,7 +20,7 @@ import { displayPanel } from './ui/displayPanel';
 import { button, clear, h, setText } from './ui/dom';
 import { bindHintCaption } from './ui/firstHint';
 import { focusLayout, FOCUS_MIN_WIDTH } from './ui/focusLayout';
-import { pencilIcon } from './ui/icons';
+import { pageIcon, pencilIcon } from './ui/icons';
 import { flightButton, initFlight, isFlightOpen } from './ui/flight';
 import { historyButton, initHistory, isHistoryOpen } from './ui/history';
 import { dataBar, infoCard } from './ui/infoCard';
@@ -152,12 +152,35 @@ const topbar = h(
     presentBtn,
     button(t('top.reset'), () => confirmReset.open(), { cls: 'btn--top btn--top-reset', icon: '↺', title: t('top.resetTip'), guide: 'reset' }),
     codexButton(store, actions, (on) => loop.suspend('codex', on)), // Codex (redesign-2 C); khung 3D ngừng vẽ khi hộp mở
+    handbookLink(), // «Sổ tay»: các bài USACodex dạng trang web tĩnh (src/seo/pages.ts)
     flightButton(), // «Bay vào vũ trụ»
     historyButton(), // «Bầu trời xưa»
     button(t('top.help'), () => dialogs.help(), { cls: 'btn--top btn--top-aux', icon: '?', title: t('top.helpTip'), guide: 'help' }),
     button(t('top.about'), () => dialogs.about(), { cls: 'btn--top btn--top-aux', icon: 'i', title: t('top.aboutTip'), guide: 'about' }),
   ),
 );
+
+/**
+ * «Sổ tay», cạnh USACodex: liên kết tới các bài USACodex dạng trang web tĩnh (sinh lúc build, src/seo/pages.ts), theo
+ * ngôn ngữ giao diện. Mở thẻ mới để mô phỏng đang dùng không mất trạng thái. Là thẻ <a> (một địa chỉ thật, chép và gửi
+ * được), cùng kiểu nút với các nút bên cạnh. Chỉ hiện từ 901 px: trên điện thoại dải nút đã đầy, nên liên kết nằm ở
+ * đầu hộp USACodex (src/codex/ui.ts), có ở mọi bề ngang.
+ */
+function handbookLink(): HTMLAnchorElement {
+  return h(
+    'a',
+    {
+      class: 'btn btn--top btn--handbook',
+      href: LANG === 'vi' ? '/codex/' : '/en/codex/',
+      target: '_blank',
+      rel: 'noopener',
+      title: t('top.handbookTip'),
+      'data-guide': 'handbook',
+    },
+    h('span', { class: 'btn__icon', 'aria-hidden': 'true' }, pageIcon()),
+    h('span', { class: 'btn__text', text: t('top.handbook') }),
+  );
+}
 
 /**
  * Nút đổi ngôn ngữ, cạnh công tắc chế độ: ghi mã ngôn ngữ KIA, tên truy cập là tên ngôn ngữ đó bằng chính nó. Bấm là
