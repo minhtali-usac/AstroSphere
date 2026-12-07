@@ -39,9 +39,69 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <!-- Dữ liệu có cấu trúc cho công cụ tìm kiếm (schema.org WebApplication). -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "AstroSphere",
+        "alternateName": "AstroSphere - Hệ thống mô phỏng Hệ tọa độ",
+        "url": "https://astrosphere.clbtvusac.com/",
+        "description": "Ứng dụng web miễn phí mô phỏng hệ tọa độ thiên cầu: thiên cầu 3D và giản đồ chân trời đồng bộ, hệ tọa độ chân trời và xích đạo, sao cận cực, mọc–lặn, vết sao, mô hình trực quan cho chủ đề Trái Đất và Bầu Trời (Vật lí 10).",
+        "image": "https://astrosphere.clbtvusac.com/og-logo.png",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript and WebGL",
+        "inLanguage": ["vi", "en"],
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "VND" },
+        "author": {
+          "@type": "Organization",
+          "name": "CLB Thiên văn USAC",
+          "alternateName": "USAC Astronomy Club",
+          "parentOrganization": {
+            "@type": "CollegeOrUniversity",
+            "name": "Trường Đại học Khoa học Tự nhiên – ĐHQG TP.HCM"
+          },
+          "sameAs": ["https://www.facebook.com/clbusac"]
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="app"></div>
+    <!-- Giới thiệu bằng chữ cho công cụ tìm kiếm và trình đọc màn hình (ứng dụng vẽ giao diện bằng JS).
+         main.ts bỏ khối không đúng ngôn ngữ giao diện. Chỉ viết điều ứng dụng thật sự có. -->
+    <section id="site-intro" class="sr-only">
+      <div lang="vi">
+        <h2>AstroSphere – mô phỏng hệ tọa độ thiên cầu</h2>
+        <p>
+          AstroSphere là ứng dụng web miễn phí của CLB Thiên văn USAC (Trường Đại học Khoa học Tự nhiên – ĐHQG
+          TP.HCM), giúp học sinh, sinh viên và giáo viên tìm hiểu các hệ tọa độ thiên văn. Thiên cầu 3D và giản đồ
+          chân trời chạy đồng bộ: hệ tọa độ chân trời (độ cao, phương vị), hệ tọa độ xích đạo (xích kinh, xích vĩ),
+          sao cận cực, sao mọc và lặn, vết sao theo vĩ độ của người quan sát.
+        </p>
+        <p>
+          Ứng dụng có phần Ôn tập, sổ tay USACodex, mô hình trực quan cho chủ đề «Trái Đất và Bầu Trời» (Vật lí 10),
+          «Bầu trời xưa» để xem bầu trời từ năm 6001 TCN đến năm 3000, và «Bay vào vũ trụ» tới các hành tinh và
+          ngoại hành tinh. Chạy trên máy tính và điện thoại, cài được như ứng dụng và dùng được khi không có mạng.
+        </p>
+      </div>
+      <div lang="en">
+        <h2>AstroSphere – celestial coordinate system simulator</h2>
+        <p>
+          AstroSphere is a free web app by the USAC Astronomy Club (University of Science, VNU-HCM) that helps
+          students and teachers learn astronomical coordinate systems. A 3D celestial sphere and a horizon diagram
+          stay in sync: horizontal coordinates (altitude, azimuth), equatorial coordinates (right ascension,
+          declination), circumpolar stars, rising and setting, and star trails for any observer latitude.
+        </p>
+        <p>
+          It includes review tasks, the USACodex handbook, «Ancient Skies» to see the sky from 6001 BC to AD 3000,
+          and a flight to the planets and exoplanets. It runs on computers and phones, installs as an app and works
+          offline.
+        </p>
+      </div>
+    </section>
     <noscript>Trang này cần bật JavaScript để chạy mô phỏng. <span lang="en">Please enable JavaScript to run the simulator.</span></noscript>
     <script type="module" src="/src/boot.ts"></script>
   </body>

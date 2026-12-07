@@ -60,6 +60,8 @@ function applyDocumentLanguage(): void {
   canonical.rel = 'canonical';
   canonical.href = canonicalUrl(location.search);
   document.head.append(canonical);
+  // Phần giới thiệu tĩnh trong index.html có hai khối vi/en: chỉ giữ khối đúng ngôn ngữ giao diện.
+  document.querySelector(`#site-intro > [lang]:not([lang="${LANG}"])`)?.remove();
   if (LANG === 'vi') return;
   document.title = t('meta.title');
   document.querySelector('meta[name="description"]')?.setAttribute('content', t('meta.description'));
