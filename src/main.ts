@@ -3,7 +3,7 @@
 import logoUrl from './assets/usac-logo.png';
 import groupLogoUrl from './assets/stellar-logo.png';
 import { Animator } from './animator';
-import { codexButton, isCodexOpen } from './codex/triggers';
+import { codexButton, isCodexOpen, openCodex } from './codex/triggers';
 import { createGuide } from './guide/boot';
 import { t } from './i18n';
 import { LANG, canonicalUrl, switchLang } from './i18n/locale';
@@ -385,6 +385,18 @@ window.addEventListener('resize', () => loop.markUiDirty());
 // Dải điều khiển gọn của chế độ Cơ bản: CSS chỉ hiện nó khi body.mode-simple (redesign-2 R2).
 const simple = simpleControls(store, actions);
 app.append(topbar, h('main', { class: 'layout' }, viewTabs, views, simple.el, legend, focus.bar, panels), footer);
+openCodexFromUrl();
+
+/** Liên kết sâu từ trang tĩnh (src/seo/pages.ts): `?codex=<mã bài>` mở USACodex ở bài đó, `?codex=sgk` mở Học theo SGK.
+ *  Bỏ tham số khỏi địa chỉ để tải lại trang không mở lại hộp. Mã lạ: Codex mở như khi bấm nút. */
+function openCodexFromUrl(): void {
+  const url = new URL(location.href);
+  const id = url.searchParams.get('codex');
+  if (!id) return;
+  url.searchParams.delete('codex');
+  history.replaceState(history.state, '', url.href);
+  if (/^[a-zA-Z]{1,40}$/.test(id)) openCodex(id);
+}
 // Bố cục tập trung cao đúng phần màn hình dưới thanh trên cùng (thanh này dính ở đỉnh, cao khác nhau theo bề ngang).
 if (typeof ResizeObserver !== 'undefined')
   new ResizeObserver(() => document.documentElement.style.setProperty('--focus-top', `${topbar.offsetHeight}px`)).observe(topbar);
