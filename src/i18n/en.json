@@ -37,7 +37,9 @@
     "flight": "Fly Through Space",
     "flightTip": "Fly to planets, stars and exoplanets at their true positions and distances",
     "history": "Ancient Skies",
-    "historyTip": "Pick a place and a date in the past to see the sky people saw back then"
+    "historyTip": "Pick a place and a date in the past to see the sky people saw back then",
+    "handbook": "Handbook",
+    "handbookTip": "Read every USACodex entry as a web page, with pictures (opens a new tab)"
   },
   "pwa": {
     "install": "⬇ Install AstroSphere (works without an internet connection)",
@@ -653,6 +655,7 @@
       "flightForward": "Hold to fly forwards. The farther you are from objects, the faster you go.",
       "flightBack": "Hold to move backwards.",
       "history": "Go back in time and look up as people once did: choose a place, date and time to see the pole star, constellations and Moon of that age.",
+      "handbook": "The handbook opens every USACodex entry as its own web page in a new tab, with pictures taken from the simulator. Good for reading before class or sharing a link with students.",
       "historyClose": "Closes “Ancient Skies” and returns to the simulation. The Esc key does the same.",
       "historyView": "Drag to rotate the sky, scroll to move closer or farther. Hover over a star for its name, click for details.",
       "historyPresets": "Jump to a historical moment with the place, date and time already set.",

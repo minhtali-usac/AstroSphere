@@ -2833,6 +2833,33 @@ body.mode-simple .lbl--allsky {
   position: relative;
 }
 
+/* «Sổ tay» là thẻ <a> (địa chỉ thật của các trang tĩnh) nhưng trông như các nút bên cạnh. Trên thanh trên cùng chỉ có
+   từ 901 px (điện thoại: dải nút đã đầy, «USACodex» sẽ đè lên nó); ở mọi bề ngang nó nằm ở đầu hộp USACodex. */
+.btn--handbook,
+.cdx__handbook {
+  font: inherit;
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  .topbar__actions .btn--handbook {
+    display: none;
+  }
+}
+
+.cdx__headacts {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+@media (max-width: 900px) {
+  .cdx__handbook {
+    min-height: var(--tap);
+  }
+}
+
 .codex-badge {
   position: absolute;
   top: -6px;
