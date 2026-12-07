@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import codexEn from '../i18n/codex.en.json';
 import codexVi from '../i18n/codex.vi.json';
 import games from '../i18n/games.vi.json';
-import { buildPages, inline, renderLines, sitemap, slugify, SITE, PAGE_DIRS, type CodexContent, type GamesContent } from './pages';
+import { buildPages, inline, renderLines, sitemap, slugify, SITE, PAGE_DIRS, type CodexContent, type GamesContent, type Shots } from './pages';
 
 const pages = buildPages(codexVi as CodexContent, codexEn as CodexContent, games as unknown as GamesContent);
 const byFile = new Map(pages.map((p) => [p.file, p]));
@@ -64,6 +64,44 @@ describe('trang tĩnh cho công cụ tìm kiếm', () => {
     const body = renderLines(['$$ Chú thích :: a = b', '$$ c', 'đoạn', '- một', '- hai']);
     expect(body).toMatch(/^<div class="formula-grid"><figure class="formula"><figcaption>Chú thích<\/figcaption>.*<\/figure><figure/);
     expect(body).toContain('</div><p>đoạn</p><ul><li>một</li><li>hai</li></ul>');
+  });
+
+  it('dùng ảnh chụp từ ứng dụng khi có: hình đánh số, ảnh mạng xã hội, số liệu, ảnh từng bước SGK', () => {
+    const shots: Shots = {
+      codex: {
+        vi: {
+          polaris: {
+            fig: { src: '/shots/codex/vi/polaris-fig.png', w: 300, h: 211, caption: 'Polaris giữa các sao' },
+            sim: { src: '/shots/codex/vi/polaris-sim.jpg', w: 1248, h: 589 },
+            facts: [['Cấp sao m', '1,98']],
+            factsSrc: 'Nguồn: HYG',
+          },
+        },
+        en: {},
+      },
+      sgk: { sky: [{ src: '/shots/sgk/sky-1.jpg', w: 729, h: 455 }] },
+    };
+    const all = buildPages(codexVi as CodexContent, codexEn as CodexContent, games as unknown as GamesContent, shots);
+    const pol = all.find((p) => p.file === `codex/${slugify(codexVi.entries.polaris.title)}/index.html`)!.html;
+    expect(pol).toContain('<img src="/shots/codex/vi/polaris-fig.png" width="300" height="211"');
+    expect(pol).toContain('<strong>Hình 1.</strong> Polaris giữa các sao');
+    expect(pol).toContain('<strong>Hình 2.</strong>');
+    expect(pol).toContain(`<meta property="og:image" content="${SITE}/shots/codex/vi/polaris-sim.jpg" />`);
+    expect(pol).toContain('<th scope="row">Cấp sao m</th><td>1,98</td>');
+    const sky = all.find((p) => p.file === `sgk/${slugify(games.labs.items.sky.title)}/index.html`)!.html;
+    expect(sky).toContain('src="/shots/sgk/sky-1.jpg"');
+    expect(sky.match(/<details>/g)).toHaveLength(games.labs.items.sky.steps.length);
+    // Không có ảnh thì không có thẻ <img> nào ngoài biểu trưng.
+    const plainPage = pages.find((p) => p.file === 'codex/index.html')!.html;
+    expect(plainPage.match(/<img /g)).toHaveLength(1);
+  });
+
+  it('bài trước / bài tiếp theo thứ tự chương', () => {
+    const first = codexVi.categories[0].entries;
+    const second = pages.find((p) => p.file === `codex/${slugify(codexVi.entries[first[1] as keyof typeof codexVi.entries].title)}/index.html`)!.html;
+    expect(second).toContain(`href="/codex/${slugify(codexVi.entries[first[0] as keyof typeof codexVi.entries].title)}/"`);
+    expect(second).toContain('Chương 1 · ');
+    expect(second).toContain('Bài 1.2');
   });
 
   it('sitemap gồm ứng dụng và mọi trang', () => {

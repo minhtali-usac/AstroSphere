@@ -12,7 +12,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "data": "node scripts/build-data.mjs",
-    "fetch-sky": "node scripts/fetch-sky-data.mjs"
+    "fetch-sky": "node scripts/fetch-sky-data.mjs",
+    "shots": "node scripts/capture-shots.mjs"
   },
   "license": "MIT",
   "dependencies": {

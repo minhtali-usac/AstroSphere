@@ -1,7 +1,9 @@
 // Trang tĩnh cho công cụ tìm kiếm, dựng lúc `vite build` (plugin `seoPages` trong vite.config.ts).
 //
 // Ứng dụng vẽ giao diện bằng JS và chỉ có một địa chỉ; các trang này đưa nội dung USACodex (vi + en) và các mô hình
-// trực quan SGK (chỉ vi) ra thành HTML thuần, mỗi bài một địa chỉ, có nút mở đúng bài trong ứng dụng (`?codex=`).
+// trực quan SGK (chỉ vi) ra thành một cuốn sổ tay HTML thuần: chương và bài đánh số, hình minh họa và ảnh chụp từ
+// chính mô phỏng (scripts/capture-shots.mjs → public/shots/, src/seo/shots.json), công thức, số liệu, bài trước/tiếp,
+// và nút mở đúng bài trong ứng dụng (`?codex=`).
 // Tệp này thuần: nhận dữ liệu, trả chuỗi. Không DOM, không đọc tệp. Công thức dựng sẵn bằng KaTeX ở dạng MathML
 // (trình duyệt tự vẽ, không cần CSS hay phông KaTeX).
 
@@ -14,6 +16,7 @@ type Lang = 'vi' | 'en';
 export interface CodexContent {
   categories: { id: string; title: string; blurb: string; entries: string[] }[];
   entries: Record<string, { title: string; aka?: string; lede: string; body: string[]; related?: string[]; sim?: string }>;
+  ui: { factsTitle: string; formulaTitle: string };
 }
 
 export interface LabText {
@@ -31,11 +34,32 @@ export interface GamesContent {
     lessons: Record<string, string>;
     goals: Record<string, string>;
     badges: Record<string, string>;
-    labsTitle: string;
     goalTitle: string;
   };
-  labs: { ui: { explore: string }; items: Record<string, LabText> };
+  labs: { ui: { explore: string; reveal: string }; items: Record<string, LabText> };
 }
+
+/** Một ảnh chụp từ ứng dụng (đường dẫn gốc, kích thước CSS). */
+export interface Shot {
+  src: string;
+  w: number;
+  h: number;
+  caption?: string;
+}
+
+export interface CodexShots {
+  fig?: Shot;
+  sim?: Shot;
+  facts?: [string, string][];
+  factsSrc?: string;
+}
+
+export interface Shots {
+  codex: Record<Lang, Record<string, CodexShots>>;
+  sgk: Record<string, Shot[]>;
+}
+
+export const NO_SHOTS: Shots = { codex: { vi: {}, en: {} }, sgk: {} };
 
 export interface Page {
   /** Đường dẫn tệp trong dist, vd. `codex/xich-dao-troi/index.html`. */
@@ -47,8 +71,8 @@ export interface Page {
   alt?: Partial<Record<Lang, string>>;
 }
 
-/** Thư mục chứa trang tĩnh trong dist (service worker không lưu sẵn chúng). */
-export const PAGE_DIRS = ['codex/', 'en/', 'sgk/'] as const;
+/** Thư mục chứa trang tĩnh và ảnh của chúng trong dist (service worker không lưu sẵn). */
+export const PAGE_DIRS = ['codex/', 'en/', 'sgk/', 'shots/'] as const;
 
 // ------------------------------------------------------------------------------------------- Chữ khung trang
 // Giọng văn giáo dục: nói rõ mỗi trang giúp người học điều gì và nên học tiếp thế nào; không quảng cáo.
@@ -56,38 +80,69 @@ const CHROME = {
   vi: {
     codexTitle: 'USACodex – Sổ tay kiến thức thiên văn cơ bản',
     codexLede:
-      'USACodex là sổ tay kiến thức đi kèm AstroSphere, giúp học sinh, sinh viên và giáo viên tìm hiểu thiên văn học cơ bản theo từng bước: từ thiên cầu và các hệ tọa độ thiên văn, chuyển động nhìn thấy của bầu trời, đến sao sáng, chòm sao và thiên thể sâu. Mỗi bài giải thích một khái niệm, kèm công thức khi cần, và mở được ngay trong mô phỏng để bạn tự quan sát.',
-    order: 'Gợi ý cách học: đọc lần lượt từng mục, bắt đầu từ «{first}». Mỗi khái niệm mới đều dựa trên những khái niệm đã học trước đó.',
+      'USACodex là sổ tay kiến thức đi kèm AstroSphere, giúp học sinh, sinh viên và giáo viên tìm hiểu thiên văn học cơ bản theo từng bước: từ thiên cầu và các hệ tọa độ thiên văn, chuyển động nhìn thấy của bầu trời, đến sao sáng, chòm sao và thiên thể sâu. Mỗi bài giải thích một khái niệm, kèm hình minh họa, ảnh chụp từ mô phỏng và công thức khi cần, và mở được ngay trong mô phỏng để bạn tự quan sát.',
+    order: 'Gợi ý cách học: đọc lần lượt từng chương, bắt đầu từ «{first}». Mỗi khái niệm mới đều dựa trên những khái niệm đã học trước đó.',
+    chapter: 'Chương {n}',
+    lesson: 'Bài {n}',
+    figure: 'Hình {n}.',
     home: 'AstroSphere',
     related: 'Tìm hiểu thêm',
-    open: 'Quan sát trong mô phỏng',
+    practice: 'Quan sát trong mô phỏng',
+    practiceLead:
+      'Mở bài này trong AstroSphere, rồi tự xoay bầu trời, đổi vĩ độ hoặc cho thời gian trôi để kiểm chứng điều vừa đọc.',
+    open: 'Mở bài này trong AstroSphere',
+    simAlt: 'Ảnh chụp mô phỏng AstroSphere',
+    heroCaption: 'Giản đồ chân trời (trái) và thiên cầu (phải) trong AstroSphere: hai khung nhìn luôn đồng bộ với nhau.',
+    formulaSummary: 'Tóm tắt công thức',
+    prev: 'Bài trước',
+    next: 'Bài tiếp',
+    toc: 'Mục lục',
     openApp: 'Mở mô phỏng AstroSphere',
-    inSim: 'Thực hành với mô phỏng',
     other: 'English',
     crumbs: 'Đường dẫn',
+    pager: 'Chuyển bài',
     sgkOpen: 'Mở mô hình để thực hành',
     sgkFoot:
       'Mô hình này nằm trong mục «Học theo SGK» của USACodex. Khi dạy trên lớp, giáo viên có thể trình chiếu mô hình, nêu từng câu hỏi trong phần «Khám phá từng bước» để học sinh dự đoán và quan sát, rồi mới cùng xem nhận xét.',
+    sgkLead: 'Đọc câu hỏi, quan sát hình chụp từ mô hình và tự đưa ra dự đoán trước khi mở nhận xét.',
     sgkLink: 'Học theo SGK: mô hình trực quan cho chuyên đề «Trái Đất và Bầu Trời» (Vật lí 10)',
-    answer: 'Nhận xét:',
+    sgkPrev: 'Mô hình trước',
+    sgkNext: 'Mô hình tiếp',
+    step: 'Bước {n}',
+    stepAlt: '{title} – bước {n}',
     foot: 'AstroSphere là ứng dụng giáo dục miễn phí do CLB Thiên văn USAC (Trường Đại học Khoa học Tự nhiên – ĐHQG TP.HCM) phát triển, phục vụ việc dạy, học và tự học thiên văn học cơ bản.',
   },
   en: {
     codexTitle: 'USACodex – A handbook of basic astronomy',
     codexLede:
-      'USACodex is the handbook that accompanies AstroSphere. It helps students and teachers learn basic astronomy step by step: from the celestial sphere and astronomical coordinate systems, through the apparent motion of the sky, to bright stars, constellations and deep-sky objects. Each article explains one idea, with formulas where needed, and opens in the simulator so you can observe it for yourself.',
-    order: 'How to study: read the sections in order, starting with “{first}”. Each new idea builds on the ones that come before it.',
+      'USACodex is the handbook that accompanies AstroSphere. It helps students and teachers learn basic astronomy step by step: from the celestial sphere and astronomical coordinate systems, through the apparent motion of the sky, to bright stars, constellations and deep-sky objects. Each article explains one idea with diagrams, screenshots from the simulator and formulas where needed, and opens in the simulator so you can observe it for yourself.',
+    order: 'How to study: read the chapters in order, starting with “{first}”. Each new idea builds on the ones that come before it.',
+    chapter: 'Chapter {n}',
+    lesson: 'Article {n}',
+    figure: 'Figure {n}.',
     home: 'AstroSphere',
     related: 'Further reading',
-    open: 'Observe it in the simulator',
+    practice: 'Observe it in the simulator',
+    practiceLead: 'Open this article in AstroSphere, then rotate the sky, change the latitude or let time run to check what you have just read.',
+    open: 'Open this article in AstroSphere',
+    simAlt: 'Screenshot of the AstroSphere simulator',
+    heroCaption: 'The horizon diagram (left) and the celestial sphere (right) in AstroSphere: the two views always stay in sync.',
+    formulaSummary: 'Formula summary',
+    prev: 'Previous',
+    next: 'Next',
+    toc: 'Contents',
     openApp: 'Open the AstroSphere simulator',
-    inSim: 'Try it in the simulator',
     other: 'Tiếng Việt',
     crumbs: 'Breadcrumb',
+    pager: 'Article navigation',
     sgkOpen: '',
     sgkFoot: '',
+    sgkLead: '',
     sgkLink: '',
-    answer: '',
+    sgkPrev: '',
+    sgkNext: '',
+    step: '',
+    stepAlt: '',
     foot: 'AstroSphere is a free educational app developed by the USAC Astronomy Club (University of Science, VNU-HCM) for teaching, learning and independent study of basic astronomy.',
   },
 } as const;
@@ -98,6 +153,8 @@ const OG_LOCALE: Record<Lang, string> = { vi: 'vi_VN', en: 'en_US' };
 export function esc(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
+
+const fill = (s: string, vars: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m));
 
 /** "Xích đạo trời" → "xich-dao-troi". */
 export function slugify(s: string): string {
@@ -192,6 +249,17 @@ const PUBLISHER = {
   url: `${SITE}/`,
 };
 
+/** Một hình có số thứ tự và chú thích. Hình đầu trang tải ngay (ảnh lớn nhất khi mở trang), các hình sau tải lười. */
+function figure(shot: Shot, alt: string, caption: string, eager: boolean, cls = ''): string {
+  return `<figure class="shot${cls ? ` ${cls}` : ''}"><img src="${esc(shot.src)}" width="${shot.w}" height="${shot.h}" alt="${esc(alt)}" ${
+    eager ? 'fetchpriority="high"' : 'loading="lazy"'
+  } decoding="async" /><figcaption>${caption}</figcaption></figure>`;
+}
+
+function thumb(shot: Shot | undefined): string {
+  return shot ? `<img class="card__img" src="${esc(shot.src)}" width="${shot.w}" height="${shot.h}" alt="" loading="lazy" decoding="async" />` : '';
+}
+
 // ------------------------------------------------------------------------------------------- Khung trang
 interface Shell {
   lang: Lang;
@@ -201,6 +269,7 @@ interface Shell {
   alt?: Partial<Record<Lang, string>>;
   crumbs: { name: string; url: string }[];
   ld: Record<string, unknown>;
+  image?: Shot;
   main: string;
 }
 
@@ -218,7 +287,8 @@ function shell(p: Shell): string {
     '@type': 'BreadcrumbList',
     itemListElement: p.crumbs.map((cr, i) => ({ '@type': 'ListItem', position: i + 1, name: cr.name, item: cr.url })),
   };
-  const ld = { '@context': 'https://schema.org', '@graph': [p.ld, breadcrumb] };
+  const image = p.image ? `${SITE}${p.image.src}` : `${SITE}/og-logo.png`;
+  const ld = { '@context': 'https://schema.org', '@graph': [{ ...p.ld, image }, breadcrumb] };
   const crumbsHtml = p.crumbs
     .map((cr, i) =>
       i === p.crumbs.length - 1 ? `<li aria-current="page">${esc(cr.name)}</li>` : `<li><a href="${esc(pathOf(cr.url))}">${esc(cr.name)}</a></li>`,
@@ -227,6 +297,13 @@ function shell(p: Shell): string {
   const switchLang = p.alt?.[other]
     ? `<a class="top__lang" href="${esc(pathOf(p.alt[other]!))}" hreflang="${other}" lang="${other}">${esc(c.other)}</a>`
     : '';
+  const ogImage = p.image
+    ? `<meta property="og:image" content="${image}" />
+    <meta property="og:image:width" content="${p.image.w}" />
+    <meta property="og:image:height" content="${p.image.h}" />
+    <meta name="twitter:card" content="summary_large_image" />`
+    : `<meta property="og:image" content="${image}" />
+    <meta name="twitter:card" content="summary" />`;
   return `<!doctype html>
 <html lang="${p.lang}">
   <head>
@@ -243,9 +320,8 @@ function shell(p: Shell): string {
     <meta property="og:title" content="${esc(p.title)}" />
     <meta property="og:description" content="${esc(p.description)}" />
     <meta property="og:url" content="${p.url}" />
-    <meta property="og:image" content="${SITE}/og-logo.png" />
+    ${ogImage}
     <meta property="og:locale" content="${OG_LOCALE[p.lang]}" />
-    <meta name="twitter:card" content="summary" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="stylesheet" href="/pages.css" />
     <script type="application/ld+json">${ldJson(ld)}</script>
@@ -253,7 +329,7 @@ function shell(p: Shell): string {
   <body>
     <header class="top">
       <a class="top__brand" href="${appUrl(p.lang)}"><img src="/favicon.png" alt="" width="32" height="32" /> AstroSphere</a>
-      ${switchLang}
+      <span class="top__links"><a href="${codexBase(p.lang)}">${esc(c.toc)}</a>${switchLang}</span>
     </header>
     <nav class="crumbs" aria-label="${esc(c.crumbs)}"><ol>${crumbsHtml}</ol></nav>
     <main class="page">
@@ -268,6 +344,15 @@ ${p.main}
 `;
 }
 
+function pager(lang: Lang, label: string, prev?: { href: string; title: string; tag: string }, next?: { href: string; title: string; tag: string }): string {
+  if (!prev && !next) return '';
+  const link = (x: { href: string; title: string; tag: string }, cls: string) =>
+    `<a class="pager__link ${cls}" href="${esc(x.href)}"><span>${esc(x.tag)}</span><strong>${esc(x.title)}</strong></a>`;
+  return `      <nav class="pager" aria-label="${esc(label)}" lang="${lang}">${prev ? link(prev, 'pager__prev') : '<span></span>'}${
+    next ? link(next, 'pager__next') : ''
+  }</nav>`;
+}
+
 // ------------------------------------------------------------------------------------------- USACodex
 function codexBase(lang: Lang): string {
   return lang === 'vi' ? '/codex/' : '/en/codex/';
@@ -279,89 +364,129 @@ function codexSlugs(content: CodexContent): Record<string, string> {
   return out;
 }
 
-function codexPages(lang: Lang, content: CodexContent, slugs: Record<Lang, Record<string, string>>, withSgk: boolean): Page[] {
+function codexPages(lang: Lang, content: CodexContent, slugs: Record<Lang, Record<string, string>>, shots: Shots, withSgk: boolean): Page[] {
   const c = CHROME[lang];
   const base = codexBase(lang);
+  const ui = content.ui;
   const urlOf = (l: Lang, id: string) => `${SITE}${codexBase(l)}${slugs[l][id]}/`;
   const indexUrl = (l: Lang) => `${SITE}${codexBase(l)}`;
   const home = { name: c.home, url: `${SITE}${appUrl(lang)}` };
+  const shotOf = (id: string): CodexShots => shots.codex[lang][id] ?? {};
+  // Thứ tự đọc: theo chương rồi theo bài, đánh số "chương.bài".
+  const order = content.categories.flatMap((cat, ci) => cat.entries.map((id, ei) => ({ id, cat, ci, num: `${ci + 1}.${ei + 1}` })));
   const pages: Page[] = [];
 
-  for (const cat of content.categories) {
-    for (const id of cat.entries) {
-      const e = content.entries[id];
-      const url = urlOf(lang, id);
-      const alt = { vi: urlOf('vi', id), en: urlOf('en', id) };
-      const related = (e.related ?? []).filter((r) => content.entries[r]);
-      const main = `      <article>
-        <p class="kicker">${esc(cat.title)}</p>
-        <h1>${esc(e.title)}</h1>
-        ${e.aka ? `<p class="aka">${esc(e.aka)}</p>` : ''}
-        <p class="lede">${inline(e.lede)}</p>
+  order.forEach(({ id, cat, ci, num }, k) => {
+    const e = content.entries[id];
+    const s = shotOf(id);
+    const url = urlOf(lang, id);
+    const alt = { vi: urlOf('vi', id), en: urlOf('en', id) };
+    const related = (e.related ?? []).filter((r) => content.entries[r]);
+    const formulas = e.body.filter((l) => l.startsWith('$$'));
+    let fig = 0;
+    const figFig = s.fig ? figure(s.fig, s.fig.caption || e.title, `<strong>${fill(c.figure, { n: ++fig })}</strong> ${esc(s.fig.caption || e.title)}`, true) : '';
+    const simCaption = e.sim ? inline(e.sim) : esc(e.title);
+    const simFig = s.sim
+      ? figure(s.sim, `${c.simAlt}: ${plain(e.sim ?? e.title)}`, `<strong>${fill(c.figure, { n: ++fig })}</strong> ${simCaption}`, !s.fig, 'shot--wide')
+      : '';
+    const facts = s.facts?.length
+      ? `<section class="box"><h2>${esc(ui.factsTitle)}</h2><table class="facts"><tbody>${s.facts
+          .map(([k2, v]) => `<tr><th scope="row">${esc(k2)}</th><td>${esc(v)}</td></tr>`)
+          .join('')}</tbody></table>${s.factsSrc ? `<p class="src">${esc(s.factsSrc)}</p>` : ''}</section>`
+      : '';
+    const formulaBox = formulas.length ? `<aside class="box box--formula"><h2>${esc(c.formulaSummary)}</h2>${renderLines(formulas)}</aside>` : '';
+    const prev = order[k - 1];
+    const next = order[k + 1];
+    const navOf = (o: (typeof order)[number] | undefined, tag: string) =>
+      o && { href: `${base}${slugs[lang][o.id]}/`, title: `${o.num} ${content.entries[o.id].title}`, tag };
+    const main = `      <article class="entry">
+        <header class="entry__head">
+          <p class="kicker">${esc(fill(c.chapter, { n: ci + 1 }))} · ${esc(cat.title)} · ${esc(fill(c.lesson, { n: num }))}</p>
+          <h1>${esc(e.title)}</h1>
+          ${e.aka ? `<p class="aka">${esc(e.aka)}</p>` : ''}
+          <p class="lede">${inline(e.lede)}</p>
+        </header>
+        ${figFig}
         <div class="body">${renderLines(e.body)}</div>
+        ${formulaBox}
+        ${facts}
+        <section class="practice">
+          <h2>${esc(c.practice)}</h2>
+          ${simFig}
+          <p>${esc(c.practiceLead)}</p>
+          <a class="btn" href="${appUrl(lang, id)}">${esc(c.open)}</a>
+        </section>
       </article>
-      <section class="cta">
-        ${e.sim ? `<p><strong>${esc(c.inSim)}:</strong> ${inline(e.sim)}</p>` : ''}
-        <a class="btn" href="${appUrl(lang, id)}">${esc(c.open)}</a>
-      </section>
+${pager(lang, c.pager, navOf(prev, c.prev), navOf(next, c.next))}
       ${
         related.length
-          ? `<section class="related"><h2>${esc(c.related)}</h2><ul>${related
-              .map((r) => `<li><a href="${base}${slugs[lang][r]}/">${esc(content.entries[r].title)}</a></li>`)
+          ? `<section class="related"><h2>${esc(c.related)}</h2><ul class="cards cards--grid">${related
+              .map(
+                (r) =>
+                  `<li><a class="card" href="${base}${slugs[lang][r]}/">${thumb(shotOf(r).fig)}<strong>${esc(content.entries[r].title)}</strong><span>${esc(
+                    plain(content.entries[r].lede),
+                  )}</span></a></li>`,
+              )
               .join('')}</ul></section>`
           : ''
       }`;
-      const description = plain(e.lede);
-      pages.push({
-        file: `${base.slice(1)}${slugs[lang][id]}/index.html`,
+    const description = plain(e.lede);
+    pages.push({
+      file: `${base.slice(1)}${slugs[lang][id]}/index.html`,
+      url,
+      alt,
+      html: shell({
+        lang,
+        title: `${e.title} – USACodex | AstroSphere`,
+        description,
         url,
         alt,
-        html: shell({
-          lang,
-          title: `${e.title} – USACodex | AstroSphere`,
+        image: s.sim ?? s.fig,
+        crumbs: [home, { name: 'USACodex', url: indexUrl(lang) }, { name: e.title, url }],
+        ld: {
+          '@type': 'LearningResource',
+          name: e.title,
+          alternateName: e.aka,
           description,
           url,
-          alt,
-          crumbs: [home, { name: 'USACodex', url: indexUrl(lang) }, { name: e.title, url }],
-          ld: {
-            '@type': 'LearningResource',
-            name: e.title,
-            alternateName: e.aka,
-            description,
-            url,
-            inLanguage: lang,
-            learningResourceType: 'Article',
-            isAccessibleForFree: true,
-            isPartOf: { '@type': 'WebSite', name: 'AstroSphere', url: `${SITE}/` },
-            publisher: PUBLISHER,
-          },
-          main,
-        }),
-      });
-    }
-  }
+          inLanguage: lang,
+          learningResourceType: 'Article',
+          isAccessibleForFree: true,
+          isPartOf: { '@type': 'WebSite', name: 'AstroSphere', url: `${SITE}/` },
+          publisher: PUBLISHER,
+        },
+        main,
+      }),
+    });
+  });
 
   // Trang mục lục.
   const url = indexUrl(lang);
   const alt = { vi: indexUrl('vi'), en: indexUrl('en') };
-  const main = `      <h1>${esc(c.codexTitle)}</h1>
-      <p class="lede">${esc(c.codexLede)}</p>
-      <p class="note">${esc(c.order.replace('{first}', content.categories[0].title))}</p>
+  const hero = shotOf(order[0].id).sim;
+  const main = `      <header class="entry__head">
+        <h1>${esc(c.codexTitle)}</h1>
+        <p class="lede">${esc(c.codexLede)}</p>
+        <p class="note">${esc(fill(c.order, { first: content.categories[0].title }))}</p>
+      </header>
+      ${hero ? figure(hero, c.simAlt, esc(c.heroCaption), true, 'shot--wide') : ''}
 ${content.categories
   .map(
-    (cat) => `      <section class="cat">
-        <h2>${esc(cat.title)}</h2>
+    (cat, ci) => `      <section class="chapter">
+        <h2><span class="chapter__n">${esc(fill(c.chapter, { n: ci + 1 }))}</span> ${esc(cat.title)}</h2>
         <p>${esc(cat.blurb)}</p>
-        <ul class="cards">${cat.entries
-          .map((id) => {
+        <ul class="cards cards--grid">${cat.entries
+          .map((id, ei) => {
             const e = content.entries[id];
-            return `<li><a href="${base}${slugs[lang][id]}/"><strong>${esc(e.title)}</strong><span>${esc(plain(e.lede))}</span></a></li>`;
+            return `<li><a class="card" href="${base}${slugs[lang][id]}/">${thumb(shotOf(id).fig)}<strong>${ci + 1}.${ei + 1} ${esc(e.title)}</strong><span>${esc(
+              plain(e.lede),
+            )}</span></a></li>`;
           })
           .join('')}</ul>
       </section>`,
   )
   .join('\n')}
-${withSgk ? `      <p class="cta"><a class="btn" href="/sgk/">${esc(c.sgkLink)}</a></p>` : ''}`;
+${withSgk ? `      <p class="practice"><a class="btn" href="/sgk/">${esc(c.sgkLink)}</a></p>` : ''}`;
   pages.push({
     file: `${base.slice(1)}index.html`,
     url,
@@ -372,6 +497,7 @@ ${withSgk ? `      <p class="cta"><a class="btn" href="/sgk/">${esc(c.sgkLink)}<
       description: c.codexLede,
       url,
       alt,
+      image: hero,
       crumbs: [home, { name: 'USACodex', url }],
       ld: {
         '@type': 'CollectionPage',
@@ -389,13 +515,15 @@ ${withSgk ? `      <p class="cta"><a class="btn" href="/sgk/">${esc(c.sgkLink)}<
 }
 
 // ------------------------------------------------------------------------------------------- Học theo SGK (chỉ vi)
-function sgkPages(games: GamesContent): Page[] {
+function sgkPages(games: GamesContent, shots: Shots): Page[] {
   const c = CHROME.vi;
   const { hub, labs } = games;
   const hubUrl = `${SITE}/sgk/`;
   const home = { name: c.home, url: `${SITE}${appUrl('vi')}` };
   const slug = (id: string) => slugify(labs.items[id].title);
-  const ids = Object.keys(labs.items);
+  // Thứ tự theo bài SGK (4 → 6), giữ thứ tự khai báo trong cùng một bài.
+  const lessonOf = (id: string) => Number(/^Bài (\d+)/.exec(labs.items[id].ref)?.[1] ?? 99);
+  const ids = Object.keys(labs.items).sort((a, b) => lessonOf(a) - lessonOf(b));
   const pages: Page[] = [];
   const course = {
     '@type': 'LearningResource',
@@ -406,25 +534,42 @@ function sgkPages(games: GamesContent): Page[] {
     publisher: PUBLISHER,
   };
 
-  for (const id of ids) {
+  ids.forEach((id, k) => {
     const lab = labs.items[id];
     const url = `${SITE}/sgk/${slug(id)}/`;
     const steps = lab.steps ?? [];
-    const main = `      <article>
-        <p class="kicker">${esc(lab.ref)} · ${esc(hub.badges[lab.badge] ?? '')}</p>
-        <h1>${esc(lab.title)}</h1>
-        <p class="lede">${inline(lab.desc)}</p>
+    const imgs = shots.sgk[id] ?? [];
+    const main = `      <article class="entry">
+        <header class="entry__head">
+          <p class="kicker">${esc(lab.ref)} · ${esc(hub.badges[lab.badge] ?? '')}</p>
+          <h1>${esc(lab.title)}</h1>
+          <p class="lede">${inline(lab.desc)}</p>
+        </header>
         ${
           steps.length
             ? `<h2>${esc(labs.ui.explore)}</h2>
-        <ol class="steps">${steps.map((s) => `<li><p class="q">${inline(s.q)}</p><p><strong>${esc(c.answer)}</strong> ${inline(s.a)}</p></li>`).join('')}</ol>`
+        <p class="note">${esc(c.sgkLead)}</p>
+        <ol class="steps">${steps
+          .map((s, i) => {
+            const shot = imgs[i];
+            return `<li><h3>${esc(fill(c.step, { n: i + 1 }))}</h3><p class="q">${inline(s.q)}</p>${
+              shot ? figure(shot, fill(c.stepAlt, { title: lab.title, n: i + 1 }), `<strong>${fill(c.figure, { n: i + 1 })}</strong> ${esc(fill(c.stepAlt, { title: lab.title, n: i + 1 }))}`, i === 0, 'shot--wide') : ''
+            }<details><summary>${esc(labs.ui.reveal)}</summary><p>${inline(s.a)}</p></details></li>`;
+          })
+          .join('')}</ol>`
             : ''
         }
+        <section class="practice">
+          <p>${esc(c.sgkFoot)}</p>
+          <a class="btn" href="${appUrl('vi', 'sgk')}">${esc(c.sgkOpen)}</a>
+        </section>
       </article>
-      <section class="cta">
-        <p>${esc(c.sgkFoot)}</p>
-        <a class="btn" href="${appUrl('vi', 'sgk')}">${esc(c.sgkOpen)}</a>
-      </section>`;
+${pager(
+  'vi',
+  c.pager,
+  k > 0 ? { href: `/sgk/${slug(ids[k - 1])}/`, title: labs.items[ids[k - 1]].title, tag: c.sgkPrev } : undefined,
+  k < ids.length - 1 ? { href: `/sgk/${slug(ids[k + 1])}/`, title: labs.items[ids[k + 1]].title, tag: c.sgkNext } : undefined,
+)}`;
     const description = plain(lab.desc);
     pages.push({
       file: `sgk/${slug(id)}/index.html`,
@@ -434,29 +579,37 @@ function sgkPages(games: GamesContent): Page[] {
         title: `${lab.title} – Học theo SGK | AstroSphere`,
         description,
         url,
+        image: imgs[0],
         crumbs: [home, { name: hub.title, url: hubUrl }, { name: lab.title, url }],
         ld: { ...course, name: lab.title, description, url, learningResourceType: 'Simulation' },
         main,
       }),
     });
-  }
+  });
 
-  const main = `      <h1>${esc(hub.title)}</h1>
-      <p class="lede">${esc(hub.sub)}</p>
+  const main = `      <header class="entry__head">
+        <h1>${esc(hub.title)}</h1>
+        <p class="lede">${esc(hub.sub)}</p>
+      </header>
 ${Object.keys(hub.lessons)
   .sort()
   .map((n) => {
-    const inLesson = ids.filter((id) => labs.items[id].ref.startsWith(`Bài ${n} `));
-    return `      <section class="cat">
+    const inLesson = ids.filter((id) => lessonOf(id) === Number(n));
+    return `      <section class="chapter">
         <h2>${esc(hub.lessons[n])}</h2>
         <p><strong>${esc(hub.goalTitle)}:</strong> ${esc(hub.goals[n] ?? '')}</p>
-        <ul class="cards">${inLesson
-          .map((id) => `<li><a href="/sgk/${slug(id)}/"><strong>${esc(labs.items[id].title)}</strong><span>${esc(plain(labs.items[id].desc))}</span></a></li>`)
+        <ul class="cards cards--grid">${inLesson
+          .map(
+            (id) =>
+              `<li><a class="card" href="/sgk/${slug(id)}/">${thumb(shots.sgk[id]?.[0])}<strong>${esc(labs.items[id].title)}</strong><span>${esc(
+                plain(labs.items[id].desc),
+              )}</span></a></li>`,
+          )
           .join('')}</ul>
       </section>`;
   })
   .join('\n')}
-      <section class="cta"><a class="btn" href="${appUrl('vi', 'sgk')}">${esc(c.sgkOpen)}</a></section>`;
+      <section class="practice"><p>${esc(c.sgkFoot)}</p><a class="btn" href="${appUrl('vi', 'sgk')}">${esc(c.sgkOpen)}</a></section>`;
   pages.push({
     file: 'sgk/index.html',
     url: hubUrl,
@@ -465,6 +618,7 @@ ${Object.keys(hub.lessons)
       title: `${hub.title} | AstroSphere`,
       description: plain(hub.sub),
       url: hubUrl,
+      image: shots.sgk[ids[0]]?.[0],
       crumbs: [home, { name: hub.title, url: hubUrl }],
       ld: { ...course, '@type': 'CollectionPage', name: hub.title, description: plain(hub.sub), url: hubUrl },
       main,
@@ -474,9 +628,9 @@ ${Object.keys(hub.lessons)
 }
 
 // ------------------------------------------------------------------------------------------- Toàn bộ + sitemap
-export function buildPages(codexVi: CodexContent, codexEn: CodexContent, games: GamesContent): Page[] {
+export function buildPages(codexVi: CodexContent, codexEn: CodexContent, games: GamesContent, shots: Shots = NO_SHOTS): Page[] {
   const slugs = { vi: codexSlugs(codexVi), en: codexSlugs(codexEn) };
-  return [...codexPages('vi', codexVi, slugs, true), ...codexPages('en', codexEn, slugs, false), ...sgkPages(games)];
+  return [...codexPages('vi', codexVi, slugs, shots, true), ...codexPages('en', codexEn, slugs, shots, false), ...sgkPages(games, shots)];
 }
 
 export function sitemap(pages: readonly Page[]): string {

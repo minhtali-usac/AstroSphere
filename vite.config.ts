@@ -1,9 +1,21 @@
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
-import { buildPages, PAGE_DIRS, sitemap, type CodexContent, type GamesContent } from './src/seo/pages.ts';
+import { buildPages, NO_SHOTS, PAGE_DIRS, sitemap, type CodexContent, type GamesContent, type Shot, type Shots } from './src/seo/pages.ts';
+
+/** Ảnh chụp từ ứng dụng (scripts/capture-shots.mjs): chỉ giữ ảnh có thật trong public/, thiếu tệp thì trang bỏ hình. */
+function loadShots(root: string): Shots {
+  const path = resolve(root, 'src/seo/shots.json');
+  if (!existsSync(path)) return NO_SHOTS;
+  const raw = JSON.parse(readFileSync(path, 'utf8')) as Shots;
+  const ok = (s: Shot | undefined) => (s && existsSync(resolve(root, 'public', s.src.slice(1))) ? s : undefined);
+  const codex = (lang: 'vi' | 'en') =>
+    Object.fromEntries(Object.entries(raw.codex?.[lang] ?? {}).map(([id, r]) => [id, { ...r, fig: ok(r.fig), sim: ok(r.sim) }]));
+  const sgk = Object.fromEntries(Object.entries(raw.sgk ?? {}).map(([id, list]) => [id, list.filter((s) => ok(s))]));
+  return { codex: { vi: codex('vi'), en: codex('en') }, sgk };
+}
 
 /**
  * Trang tĩnh cho công cụ tìm kiếm (src/seo/pages.ts): mỗi bài USACodex (vi + en) và mỗi mô hình SGK một trang HTML,
@@ -23,6 +35,7 @@ function seoPages(): Plugin {
         json('src/i18n/codex.vi.json') as CodexContent,
         json('src/i18n/codex.en.json') as CodexContent,
         json('src/i18n/games.vi.json') as GamesContent,
+        loadShots(root),
       );
       for (const p of pages) this.emitFile({ type: 'asset', fileName: p.file, source: p.html });
       this.emitFile({ type: 'asset', fileName: 'pages.css', source: readFileSync(resolve(root, 'src/seo/pages.css'), 'utf8') });

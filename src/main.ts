@@ -395,7 +395,7 @@ function openCodexFromUrl(): void {
   if (!id) return;
   url.searchParams.delete('codex');
   history.replaceState(history.state, '', url.href);
-  if (/^[a-zA-Z]{1,40}$/.test(id)) openCodex(id);
+  if (/^[a-zA-Z0-9]{1,40}$/.test(id)) openCodex(id);
 }
 // Bố cục tập trung cao đúng phần màn hình dưới thanh trên cùng (thanh này dính ở đỉnh, cao khác nhau theo bề ngang).
 if (typeof ResizeObserver !== 'undefined')
