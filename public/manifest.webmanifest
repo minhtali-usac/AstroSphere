@@ -1,6 +1,6 @@
 {
   "id": "./",
-  "name": "AstroSphere - Hệ thống mô phỏng Hệ tọa độ",
+  "name": "AstroSphere - Mô phỏng Thiên cầu và hệ tọa độ thiên văn",
   "short_name": "AstroSphere",
   "description": "Mô phỏng hệ tọa độ thiên cầu bằng tiếng Việt của CLB Thiên văn USAC. Cài về máy để dùng cả khi không có mạng.",
   "lang": "vi",

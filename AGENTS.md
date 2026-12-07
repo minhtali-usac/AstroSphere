@@ -110,7 +110,7 @@ The brand comes from the club site https://web-usac.vercel.app/.
   - Text on orange must be `--on-accent #0a0a0a`. White on orange has a 3.15:1 contrast ratio, which fails.
   - The focus ring is orange, not yellow, because yellow means the celestial equator in the scene.
 - **3D scene colours** (`scene/colors.ts`) carry meaning and are never rebranded. Examples: equator yellow, axis blue `#4f9dff`, zones purple/teal/red.
-- **App name:** AstroSphere. The page title and link-preview tags (`og:*` in `index.html`) read "AstroSphere - Hệ thống mô phỏng Hệ tọa độ"; the preview image is `public/og-logo.png`.
+- **App name:** AstroSphere. The page title and link-preview tags (`og:*` in `index.html`) read "AstroSphere - Mô phỏng Thiên cầu và hệ tọa độ thiên văn"; the preview image is `public/og-logo.png`.
 - **Search engines:** `public/robots.txt` and `public/sitemap.xml` (three URLs: `/`, `/?lang=vi`, `/?lang=en`) match the `hreflang` links in `index.html`. `main.ts` adds the canonical link at runtime (`canonicalUrl` in `src/i18n/locale.ts`), because one HTML file serves every URL; it keeps only `?lang=`. `index.html` also carries schema.org JSON-LD (`WebApplication`) and `#site-intro`, a screen-reader-only text summary in both languages (`main.ts` removes the block in the other language). Keep both truthful: describe only features the app has, and update them when a major feature is added or removed.
 - **Club link:** exactly one link to the club Fanpage (https://www.facebook.com/clbusac), in the footer. The logo is `src/assets/usac-logo.png`; the project group's STELLAR logo (`src/assets/stellar-logo.png`) sits beside it in the top bar.
 

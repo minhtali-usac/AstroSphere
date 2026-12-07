@@ -84,7 +84,7 @@
   "about": {
     "title": "About",
     "body": [
-      "**AstroSphere – Celestial Coordinate System Simulator**",
+      "**AstroSphere – Celestial Sphere and Astronomical Coordinates Simulator**",
       "AstroSphere is a celestial coordinate system simulator developed by the **STEM & Experiential Learning in Astronomy Research Group – USAC Astronomy Club**, with the aim of providing an intuitive educational tool for teaching, learning, and independent study of fundamental astronomy.",
       "The system is designed to help students progressively develop an intuitive understanding of **celestial sphere geometry, the apparent motion of the sky, and astronomical coordinate systems**. By visually demonstrating the relationship between the altitude of the celestial pole and geographic latitude, as well as the transformations between the equatorial coordinate system \\((\\alpha, \\delta, H)\\) and the horizontal coordinate system \\((A, h)\\), AstroSphere enables learners to observe and understand fundamental astronomical phenomena, including the rising and setting of celestial objects, circumpolar stars that never fall below the horizon, and the distinctive position of Polaris in the night sky.",
       "## Methodology & Accuracy",
