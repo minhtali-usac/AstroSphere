@@ -16,7 +16,7 @@
     "catalogLink": "Reference catalogue of celestial objects (galaxies, nebulae, star clusters, comets)"
   },
   "meta": {
-    "title": "AstroSphere – Celestial Coordinate System Simulator",
+    "title": "AstroSphere – Celestial Sphere and Astronomical Coordinates Simulator",
     "description": "An interactive celestial coordinate system simulator: linked celestial sphere and horizon diagram, circumpolar stars, rising and setting, star trails and a review mode."
   },
   "top": {

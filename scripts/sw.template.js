@@ -5,7 +5,9 @@
  *
  * - Cài đặt: lưu sẵn MỌI tệp của bản build (cả các phần tải lười: three.js, KaTeX, Thử thách SGK, Usui-chan) vào
  *   một bộ nhớ đệm mang số phiên bản, nên sau lần mở đầu tiên ứng dụng chạy được hoàn toàn không cần mạng.
- * - Trang (điều hướng): luôn trả index.html của chính phiên bản này, để HTML và các tệp mã luôn cùng một bản.
+ * - Trang (điều hướng) tới ứng dụng (gốc phạm vi hoặc index.html, kèm mọi tham số): luôn trả index.html của chính
+ *   phiên bản này, để HTML và các tệp mã luôn cùng một bản. Điều hướng khác (trang tĩnh cho công cụ tìm kiếm,
+ *   không lưu sẵn): tải mạng; mất mạng thì trả ứng dụng.
  * - Tệp khác: lấy từ bộ nhớ đệm trước, thiếu thì tải mạng rồi lưu thêm. `ignoreVary`: script module gửi kèm header
  *   Origin, còn bản lưu lúc cài thì không — máy chủ trả `Vary: Origin` sẽ làm so khớp trượt nếu không bỏ qua Vary.
  * - Cập nhật: bản mới cài xong thì CHỜ; trang hiện thông báo "Tải lại" (src/pwa.ts) và gửi SKIP_WAITING. Kích hoạt
@@ -16,6 +18,7 @@ const VERSION = '__VERSION__';
 const CACHE = `astrosphere-${VERSION}`;
 const FILES = __FILES__;
 const INDEX = new URL('./index.html', self.registration.scope).href;
+const SCOPE_PATH = new URL(self.registration.scope).pathname;
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)));
@@ -41,7 +44,13 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   if (req.mode === 'navigate') {
-    event.respondWith(caches.match(INDEX, { cacheName: CACHE, ignoreVary: true }).then((hit) => hit || fetch(req)));
+    const appIndex = () => caches.match(INDEX, { cacheName: CACHE, ignoreVary: true });
+    if (url.pathname === SCOPE_PATH || url.href.split(/[?#]/)[0] === INDEX) {
+      event.respondWith(appIndex().then((hit) => hit || fetch(req)));
+    } else {
+      // Trang tĩnh (codex/, en/, sgk/ — src/seo/pages.ts) không được lưu sẵn: tải mạng, mất mạng thì mở ứng dụng.
+      event.respondWith(fetch(req).catch(() => appIndex().then((hit) => hit || Response.error())));
+    }
     return;
   }
 

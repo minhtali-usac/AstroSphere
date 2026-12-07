@@ -1,0 +1,2266 @@
+{
+  "codex": {
+    "vi": {
+      "sphere": {
+        "fig": {
+          "src": "/shots/codex/vi/sphere-fig.webp",
+          "w": 300,
+          "h": 215,
+          "caption": "Thiên cầu quanh bạn: chân trời (xanh lá), xích đạo trời (vàng) và trục thiên cực (xanh dương). Nửa sau quả cầu vẽ nét đứt."
+        },
+        "sim": {
+          "src": "/shots/codex/vi/sphere-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "horizon": {
+        "fig": {
+          "src": "/shots/codex/vi/horizon-fig.webp",
+          "w": 300,
+          "h": 215,
+          "caption": "Mặt phẳng chân trời (xanh lá) chia thiên cầu thành nửa trên nhìn thấy được và nửa dưới bị mặt đất che; thiên đỉnh ở ngay trên đầu. B, Đ, N, T là bốn hướng chính."
+        },
+        "sim": {
+          "src": "/shots/codex/vi/horizon-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "zenith": {
+        "fig": {
+          "src": "/shots/codex/vi/zenith-fig.webp",
+          "w": 300,
+          "h": 222,
+          "caption": "Thiên đỉnh (h = +90°) ở ngay trên đầu, thiên để (h = −90°) ở ngay dưới chân; đường nối hai điểm vuông góc với chân trời."
+        },
+        "sim": {
+          "src": "/shots/codex/vi/zenith-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "pole": {
+        "fig": {
+          "src": "/shots/codex/vi/pole-fig.webp",
+          "w": 300,
+          "h": 215,
+          "caption": "Trục thiên cực (xanh dương) đi qua chỗ bạn đứng, cắt thiên cầu ở thiên cực Bắc và thiên cực Nam; bầu trời quay quanh trục này."
+        },
+        "sim": {
+          "src": "/shots/codex/vi/pole-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "equator": {
+        "fig": {
+          "src": "/shots/codex/vi/equator-fig.webp",
+          "w": 300,
+          "h": 215,
+          "caption": "Xích đạo trời (vàng, δ = 0°) là vòng lớn vuông góc với trục thiên cực (xanh dương), cách đều hai thiên cực."
+        },
+        "sim": {
+          "src": "/shots/codex/vi/equator-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "meridian": {
+        "fig": {
+          "src": "/shots/codex/vi/meridian-fig.webp",
+          "w": 300,
+          "h": 215,
+          "caption": "Kinh tuyến thiên cầu (trắng) đi qua điểm Bắc, thiên cực, thiên đỉnh và điểm Nam trên chân trời."
+        },
+        "sim": {
+          "src": "/shots/codex/vi/meridian-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "diurnal": {
+        "fig": {
+          "src": "/shots/codex/vi/diurnal-fig.webp",
+          "w": 300,
+          "h": 230,
+          "caption": "Mỗi sao vạch một vòng song song với xích đạo trời quanh trục thiên cực; mũi tên chỉ chiều quay: mọc ở Đông, lặn ở Tây."
+        },
+        "sim": {
+          "src": "/shots/codex/vi/diurnal-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "altaz": {
+        "fig": {
+          "src": "/shots/codex/vi/altaz-fig.webp",
+          "w": 300,
+          "h": 180,
+          "caption": "Cung xanh lơ là phương vị A, đo dọc chân trời từ Bắc. Cung hồng là độ cao h, đo từ chân trời lên sao."
+        },
+        "sim": {
+          "src": "/shots/codex/vi/altaz-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "radec": {
+        "fig": {
+          "src": "/shots/codex/vi/radec-fig.webp",
+          "w": 300,
+          "h": 185,
+          "caption": "Xích kinh α đo dọc xích đạo trời (vàng) từ điểm γ. Xích vĩ δ đo từ xích đạo trời lên sao."
+        },
+        "sim": {
+          "src": "/shots/codex/vi/radec-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "vernal": {
+        "fig": {
+          "src": "/shots/codex/vi/vernal-fig.webp",
+          "w": 300,
+          "h": 215,
+          "caption": "Điểm xuân phân γ là giao điểm của xích đạo trời (vàng) và hoàng đạo (cam, nét đứt); vòng giờ qua γ (xám) là mốc α = 0h."
+        },
+        "sim": {
+          "src": "/shots/codex/vi/vernal-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "hourAngle": {
+        "fig": {
+          "src": "/shots/codex/vi/hourAngle-fig.webp",
+          "w": 300,
+          "h": 215,
+          "caption": "Góc giờ H (dải vàng) đo dọc xích đạo trời, từ kinh tuyến (trắng) về phía Tây tới vòng giờ (xám) đi qua sao."
+        },
+        "sim": {
+          "src": "/shots/codex/vi/hourAngle-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "lst": {
+        "fig": {
+          "src": "/shots/codex/vi/lst-fig.webp",
+          "w": 300,
+          "h": 215,
+          "caption": "Giờ thiên văn địa phương LST (dải vàng) là góc giờ của điểm γ: đo dọc xích đạo trời từ kinh tuyến (trắng) tới vòng giờ 0h (xám)."
+        },
+        "sim": {
+          "src": "/shots/codex/vi/lst-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "latPole": {
+        "fig": {
+          "src": "/shots/codex/vi/latPole-fig.webp",
+          "w": 300,
+          "h": 160,
+          "caption": "Cung xanh nhạt là độ cao của thiên cực trên chân trời, vẽ ở vĩ độ bạn đang chọn: nó luôn bằng |φ|."
+        },
+        "sim": {
+          "src": "/shots/codex/vi/latPole-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "eqAngle": {
+        "fig": {
+          "src": "/shots/codex/vi/eqAngle-fig.webp",
+          "w": 300,
+          "h": 160,
+          "caption": "Nhìn ngang mặt phẳng kinh tuyến, tại vĩ độ đang chọn: xích đạo trời (vàng) nghiêng θ = 90° − |φ| so với chân trời (xanh lá)."
+        },
+        "sim": {
+          "src": "/shots/codex/vi/eqAngle-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "circumpolar": {
+        "fig": {
+          "src": "/shots/codex/vi/circumpolar-fig.webp",
+          "w": 300,
+          "h": 215,
+          "caption": "Ba vùng theo xích vĩ, tại vĩ độ đang chọn: tím không bao giờ lặn, xanh ngọc mọc và lặn, đỏ không bao giờ mọc."
+        },
+        "sim": {
+          "src": "/shots/codex/vi/circumpolar-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "riseSetZone": {
+        "fig": {
+          "src": "/shots/codex/vi/riseSetZone-fig.webp",
+          "w": 300,
+          "h": 215,
+          "caption": "Ba vùng theo xích vĩ, tại vĩ độ đang chọn: tím không bao giờ lặn, xanh ngọc mọc và lặn, đỏ không bao giờ mọc."
+        },
+        "sim": {
+          "src": "/shots/codex/vi/riseSetZone-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "neverRise": {
+        "fig": {
+          "src": "/shots/codex/vi/neverRise-fig.webp",
+          "w": 300,
+          "h": 215,
+          "caption": "Ba vùng theo xích vĩ, tại vĩ độ đang chọn: tím không bao giờ lặn, xanh ngọc mọc và lặn, đỏ không bao giờ mọc."
+        },
+        "sim": {
+          "src": "/shots/codex/vi/neverRise-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "transit": {
+        "fig": {
+          "src": "/shots/codex/vi/transit-fig.webp",
+          "w": 300,
+          "h": 240,
+          "caption": "Mặt phẳng kinh tuyến tại vĩ độ đang chọn: vòng nhật động của một sao (nét đứt) lên cao nhất khi qua kinh tuyến; cung hồng là độ cao lớn nhất h."
+        },
+        "sim": {
+          "src": "/shots/codex/vi/transit-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "timeAbove": {
+        "fig": {
+          "src": "/shots/codex/vi/timeAbove-fig.webp",
+          "w": 300,
+          "h": 215,
+          "caption": "Vòng nhật động của một sao (δ = +22°, φ = 40°): phần trên chân trời (xanh ngọc) kéo dài 2H₀, từ lúc mọc ở phía Đông tới lúc lặn ở phía Tây."
+        },
+        "sim": {
+          "src": "/shots/codex/vi/timeAbove-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "ecliptic": {
+        "fig": {
+          "src": "/shots/codex/vi/ecliptic-fig.webp",
+          "w": 300,
+          "h": 195,
+          "caption": "Hoàng đạo (cam) nghiêng 23,44° so với xích đạo trời (vàng); hai đường cắt nhau tại điểm xuân phân γ."
+        },
+        "sim": {
+          "src": "/shots/codex/vi/ecliptic-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "seasons": {
+        "fig": {
+          "src": "/shots/codex/vi/seasons-fig.webp",
+          "w": 300,
+          "h": 240,
+          "caption": "Đường đi trong ngày của Mặt Trời (vàng) vào hạ chí, xuân phân – thu phân và đông chí, tại vĩ độ đang chọn; chấm là vị trí lúc giữa trưa."
+        },
+        "sim": {
+          "src": "/shots/codex/vi/seasons-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "siderealDay": {
+        "fig": {
+          "src": "/shots/codex/vi/siderealDay-fig.webp",
+          "w": 300,
+          "h": 198,
+          "caption": "Trái Đất (xanh dương) ở hai ngày liên tiếp trên quỹ đạo, góc được phóng đại: quay đủ một vòng so với sao xa mất 23h 56m 04s, nhưng phải quay thêm khoảng 1° (gần 4 phút) mới lại hướng về Mặt Trời."
+        },
+        "sim": {
+          "src": "/shots/codex/vi/siderealDay-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "milkyWay": {
+        "fig": {
+          "src": "/shots/codex/vi/milkyWay-fig.webp",
+          "w": 300,
+          "h": 210,
+          "caption": "Dải Ngân Hà (hồng tím) trên bản đồ xích kinh – xích vĩ, vẽ theo xích đạo thiên hà; chấm là tâm Ngân Hà trong chòm Sagittarius."
+        },
+        "sim": {
+          "src": "/shots/codex/vi/milkyWay-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "magnitude": {
+        "fig": {
+          "src": "/shots/codex/vi/magnitude-fig.webp",
+          "w": 300,
+          "h": 162,
+          "caption": "Thang cấp sao: chấm càng to sao càng sáng, cấp sao càng nhỏ càng sáng. Vạch dưới thang là cấp sao đo được của Sirius, Vega và Polaris."
+        },
+        "sim": {
+          "src": "/shots/codex/vi/magnitude-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "starColor": {
+        "fig": {
+          "src": "/shots/codex/vi/starColor-fig.webp",
+          "w": 300,
+          "h": 174,
+          "caption": "Thang chỉ số màu B − V với màu hiển thị trong mô phỏng; mỗi chấm đặt theo B − V đo được của Rigel, Sirius, Mặt Trời và Betelgeuse."
+        },
+        "sim": {
+          "src": "/shots/codex/vi/starColor-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "polaris": {
+        "fig": {
+          "src": "/shots/codex/vi/polaris-fig.webp",
+          "w": 300,
+          "h": 210,
+          "caption": "Polaris (vòng tròn) giữa các sao sáng lân cận, nhìn như khi ngẩng lên trời: Bắc ở trên, Đông bên trái. Chấm càng to sao càng sáng; màu chấm theo chỉ số màu B − V. Nét nối là hình chòm Ursa Minor."
+        },
+        "facts": [
+          [
+            "Xích kinh α",
+            "02h 32m"
+          ],
+          [
+            "Xích vĩ δ",
+            "+89,3°"
+          ],
+          [
+            "Cấp sao m",
+            "1,97"
+          ],
+          [
+            "Chỉ số màu B − V",
+            "0,64"
+          ],
+          [
+            "Chòm sao",
+            "Ursa Minor · Tiểu Hùng (Gấu Nhỏ)"
+          ],
+          [
+            "Tên tiếng Việt",
+            "Sao Bắc Cực"
+          ]
+        ],
+        "factsSrc": "Nguồn: danh mục sao của mô phỏng (HYG, Hipparcos); số liệu có thể lệch chút ít so với số làm tròn trong bài.",
+        "sim": {
+          "src": "/shots/codex/vi/polaris-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "sirius": {
+        "fig": {
+          "src": "/shots/codex/vi/sirius-fig.webp",
+          "w": 300,
+          "h": 210,
+          "caption": "Sirius (vòng tròn) giữa các sao sáng lân cận, nhìn như khi ngẩng lên trời: Bắc ở trên, Đông bên trái. Chấm càng to sao càng sáng; màu chấm theo chỉ số màu B − V. Nét nối là hình chòm Canis Major."
+        },
+        "facts": [
+          [
+            "Xích kinh α",
+            "06h 45m"
+          ],
+          [
+            "Xích vĩ δ",
+            "−16,7°"
+          ],
+          [
+            "Cấp sao m",
+            "−1,44"
+          ],
+          [
+            "Chỉ số màu B − V",
+            "0,01"
+          ],
+          [
+            "Chòm sao",
+            "Canis Major · Đại Khuyển (Chó Lớn)"
+          ],
+          [
+            "Tên tiếng Việt",
+            "Thiên Lang"
+          ]
+        ],
+        "factsSrc": "Nguồn: danh mục sao của mô phỏng (HYG, Hipparcos); số liệu có thể lệch chút ít so với số làm tròn trong bài.",
+        "sim": {
+          "src": "/shots/codex/vi/sirius-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "canopus": {
+        "fig": {
+          "src": "/shots/codex/vi/canopus-fig.webp",
+          "w": 300,
+          "h": 210,
+          "caption": "Canopus (vòng tròn) giữa các sao sáng lân cận, nhìn như khi ngẩng lên trời: Bắc ở trên, Đông bên trái. Chấm càng to sao càng sáng; màu chấm theo chỉ số màu B − V."
+        },
+        "facts": [
+          [
+            "Xích kinh α",
+            "06h 24m"
+          ],
+          [
+            "Xích vĩ δ",
+            "−52,7°"
+          ],
+          [
+            "Cấp sao m",
+            "−0,62"
+          ],
+          [
+            "Chỉ số màu B − V",
+            "0,16"
+          ],
+          [
+            "Chòm sao",
+            "Carina · Thuyền Để (Sống Thuyền)"
+          ],
+          [
+            "Tên tiếng Việt",
+            "Lão Nhân"
+          ]
+        ],
+        "factsSrc": "Nguồn: danh mục sao của mô phỏng (HYG, Hipparcos); số liệu có thể lệch chút ít so với số làm tròn trong bài.",
+        "sim": {
+          "src": "/shots/codex/vi/canopus-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "vega": {
+        "fig": {
+          "src": "/shots/codex/vi/vega-fig.webp",
+          "w": 300,
+          "h": 210,
+          "caption": "Vega (vòng tròn) giữa các sao sáng lân cận, nhìn như khi ngẩng lên trời: Bắc ở trên, Đông bên trái. Chấm càng to sao càng sáng; màu chấm theo chỉ số màu B − V. Nét nối là hình chòm Lyra."
+        },
+        "facts": [
+          [
+            "Xích kinh α",
+            "18h 37m"
+          ],
+          [
+            "Xích vĩ δ",
+            "+38,8°"
+          ],
+          [
+            "Cấp sao m",
+            "0,03"
+          ],
+          [
+            "Chỉ số màu B − V",
+            "0,00"
+          ],
+          [
+            "Chòm sao",
+            "Lyra · Thiên Cầm (Đàn Lia)"
+          ],
+          [
+            "Tên tiếng Việt",
+            "Chức Nữ"
+          ]
+        ],
+        "factsSrc": "Nguồn: danh mục sao của mô phỏng (HYG, Hipparcos); số liệu có thể lệch chút ít so với số làm tròn trong bài.",
+        "sim": {
+          "src": "/shots/codex/vi/vega-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "betelgeuse": {
+        "fig": {
+          "src": "/shots/codex/vi/betelgeuse-fig.webp",
+          "w": 300,
+          "h": 210,
+          "caption": "Betelgeuse (vòng tròn) giữa các sao sáng lân cận, nhìn như khi ngẩng lên trời: Bắc ở trên, Đông bên trái. Chấm càng to sao càng sáng; màu chấm theo chỉ số màu B − V. Nét nối là hình chòm Orion."
+        },
+        "facts": [
+          [
+            "Xích kinh α",
+            "05h 55m"
+          ],
+          [
+            "Xích vĩ δ",
+            "+7,4°"
+          ],
+          [
+            "Cấp sao m",
+            "0,45"
+          ],
+          [
+            "Chỉ số màu B − V",
+            "1,50"
+          ],
+          [
+            "Chòm sao",
+            "Orion · Lạp Hộ (Thợ Săn)"
+          ],
+          [
+            "Tên tiếng Việt",
+            "Sâm Tú Tứ"
+          ]
+        ],
+        "factsSrc": "Nguồn: danh mục sao của mô phỏng (HYG, Hipparcos); số liệu có thể lệch chút ít so với số làm tròn trong bài.",
+        "sim": {
+          "src": "/shots/codex/vi/betelgeuse-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "rigel": {
+        "fig": {
+          "src": "/shots/codex/vi/rigel-fig.webp",
+          "w": 300,
+          "h": 210,
+          "caption": "Rigel (vòng tròn) giữa các sao sáng lân cận, nhìn như khi ngẩng lên trời: Bắc ở trên, Đông bên trái. Chấm càng to sao càng sáng; màu chấm theo chỉ số màu B − V. Nét nối là hình chòm Orion."
+        },
+        "facts": [
+          [
+            "Xích kinh α",
+            "05h 15m"
+          ],
+          [
+            "Xích vĩ δ",
+            "−8,2°"
+          ],
+          [
+            "Cấp sao m",
+            "0,18"
+          ],
+          [
+            "Chỉ số màu B − V",
+            "−0,03"
+          ],
+          [
+            "Chòm sao",
+            "Orion · Lạp Hộ (Thợ Săn)"
+          ],
+          [
+            "Tên tiếng Việt",
+            "Sâm Tú Thất"
+          ]
+        ],
+        "factsSrc": "Nguồn: danh mục sao của mô phỏng (HYG, Hipparcos); số liệu có thể lệch chút ít so với số làm tròn trong bài.",
+        "sim": {
+          "src": "/shots/codex/vi/rigel-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "antares": {
+        "fig": {
+          "src": "/shots/codex/vi/antares-fig.webp",
+          "w": 300,
+          "h": 210,
+          "caption": "Antares (vòng tròn) giữa các sao sáng lân cận, nhìn như khi ngẩng lên trời: Bắc ở trên, Đông bên trái. Chấm càng to sao càng sáng; màu chấm theo chỉ số màu B − V. Nét nối là hình chòm Scorpius."
+        },
+        "facts": [
+          [
+            "Xích kinh α",
+            "16h 29m"
+          ],
+          [
+            "Xích vĩ δ",
+            "−26,4°"
+          ],
+          [
+            "Cấp sao m",
+            "1,06"
+          ],
+          [
+            "Chỉ số màu B − V",
+            "1,87"
+          ],
+          [
+            "Chòm sao",
+            "Scorpius · Thiên Yết (Bọ Cạp)"
+          ],
+          [
+            "Tên tiếng Việt",
+            "Tâm Tú Nhị"
+          ]
+        ],
+        "factsSrc": "Nguồn: danh mục sao của mô phỏng (HYG, Hipparcos); số liệu có thể lệch chút ít so với số làm tròn trong bài.",
+        "sim": {
+          "src": "/shots/codex/vi/antares-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "sun": {
+        "fig": {
+          "src": "/shots/codex/vi/sun-fig.webp",
+          "w": 300,
+          "h": 195,
+          "caption": "Mặt Trời trên hoàng đạo (cam, nét đứt) vào ngày đang chọn trong mô phỏng; mỗi ngày nó dịch khoảng 1° về phía Đông."
+        },
+        "facts": [
+          [
+            "Ngày đang chọn",
+            "07/12/2026"
+          ],
+          [
+            "Xích kinh α",
+            "16h 57m"
+          ],
+          [
+            "Xích vĩ δ",
+            "−22,6°"
+          ],
+          [
+            "Cấp sao m",
+            "−26,74"
+          ],
+          [
+            "Chỉ số màu B − V",
+            "0,65"
+          ]
+        ],
+        "factsSrc": "Vị trí tính cho ngày đang chọn trong mô phỏng.",
+        "sim": {
+          "src": "/shots/codex/vi/sun-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "constellations": {
+        "fig": {
+          "src": "/shots/codex/vi/constellations-fig.webp",
+          "w": 300,
+          "h": 150,
+          "caption": "Ba chòm sao vẽ từ vị trí thật của các sao: Ursa Major, Orion và Cassiopeia. Bắc ở trên, Đông bên trái; chấm càng to sao càng sáng."
+        },
+        "sim": {
+          "src": "/shots/codex/vi/constellations-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "uma": {
+        "fig": {
+          "src": "/shots/codex/vi/uma-fig.webp",
+          "w": 300,
+          "h": 210,
+          "caption": "Hình chòm Ursa Major vẽ từ vị trí thật của các sao, nhìn như khi ngẩng lên trời: Bắc ở trên, Đông bên trái. Chấm càng to sao càng sáng."
+        },
+        "facts": [
+          [
+            "Mã IAU",
+            "UMa"
+          ],
+          [
+            "Tên tiếng Việt",
+            "Đại Hùng (Gấu Lớn)"
+          ],
+          [
+            "Số sao trong hình",
+            "20"
+          ],
+          [
+            "Sao sáng nhất",
+            "Alioth · m = 1,76"
+          ],
+          [
+            "Dải xích vĩ",
+            "+32° … +63°"
+          ]
+        ],
+        "factsSrc": "Nguồn: danh mục sao của mô phỏng (HYG, Hipparcos); số liệu có thể lệch chút ít so với số làm tròn trong bài.",
+        "sim": {
+          "src": "/shots/codex/vi/uma-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "umi": {
+        "fig": {
+          "src": "/shots/codex/vi/umi-fig.webp",
+          "w": 300,
+          "h": 210,
+          "caption": "Hình chòm Ursa Minor vẽ từ vị trí thật của các sao, nhìn như khi ngẩng lên trời: Bắc ở trên, Đông bên trái. Chấm càng to sao càng sáng."
+        },
+        "facts": [
+          [
+            "Mã IAU",
+            "UMi"
+          ],
+          [
+            "Tên tiếng Việt",
+            "Tiểu Hùng (Gấu Nhỏ)"
+          ],
+          [
+            "Số sao trong hình",
+            "7"
+          ],
+          [
+            "Sao sáng nhất",
+            "Polaris · m = 1,97"
+          ],
+          [
+            "Dải xích vĩ",
+            "+72° … +89°"
+          ]
+        ],
+        "factsSrc": "Nguồn: danh mục sao của mô phỏng (HYG, Hipparcos); số liệu có thể lệch chút ít so với số làm tròn trong bài.",
+        "sim": {
+          "src": "/shots/codex/vi/umi-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "cas": {
+        "fig": {
+          "src": "/shots/codex/vi/cas-fig.webp",
+          "w": 300,
+          "h": 210,
+          "caption": "Hình chòm Cassiopeia vẽ từ vị trí thật của các sao, nhìn như khi ngẩng lên trời: Bắc ở trên, Đông bên trái. Chấm càng to sao càng sáng."
+        },
+        "facts": [
+          [
+            "Mã IAU",
+            "Cas"
+          ],
+          [
+            "Tên tiếng Việt",
+            "Tiên Hậu (Thiên Hậu)"
+          ],
+          [
+            "Số sao trong hình",
+            "5"
+          ],
+          [
+            "Sao sáng nhất",
+            "Navi · m = 2,15"
+          ],
+          [
+            "Dải xích vĩ",
+            "+57° … +64°"
+          ]
+        ],
+        "factsSrc": "Nguồn: danh mục sao của mô phỏng (HYG, Hipparcos); số liệu có thể lệch chút ít so với số làm tròn trong bài.",
+        "sim": {
+          "src": "/shots/codex/vi/cas-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "ori": {
+        "fig": {
+          "src": "/shots/codex/vi/ori-fig.webp",
+          "w": 300,
+          "h": 210,
+          "caption": "Hình chòm Orion vẽ từ vị trí thật của các sao, nhìn như khi ngẩng lên trời: Bắc ở trên, Đông bên trái. Chấm càng to sao càng sáng."
+        },
+        "facts": [
+          [
+            "Mã IAU",
+            "Ori"
+          ],
+          [
+            "Tên tiếng Việt",
+            "Lạp Hộ (Thợ Săn)"
+          ],
+          [
+            "Số sao trong hình",
+            "23"
+          ],
+          [
+            "Sao sáng nhất",
+            "Rigel · m = 0,18"
+          ],
+          [
+            "Dải xích vĩ",
+            "−10° … +20°"
+          ]
+        ],
+        "factsSrc": "Nguồn: danh mục sao của mô phỏng (HYG, Hipparcos); số liệu có thể lệch chút ít so với số làm tròn trong bài.",
+        "sim": {
+          "src": "/shots/codex/vi/ori-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "sco": {
+        "fig": {
+          "src": "/shots/codex/vi/sco-fig.webp",
+          "w": 300,
+          "h": 210,
+          "caption": "Hình chòm Scorpius vẽ từ vị trí thật của các sao, nhìn như khi ngẩng lên trời: Bắc ở trên, Đông bên trái. Chấm càng to sao càng sáng."
+        },
+        "facts": [
+          [
+            "Mã IAU",
+            "Sco"
+          ],
+          [
+            "Tên tiếng Việt",
+            "Thiên Yết (Bọ Cạp)"
+          ],
+          [
+            "Số sao trong hình",
+            "14"
+          ],
+          [
+            "Sao sáng nhất",
+            "Antares · m = 1,06"
+          ],
+          [
+            "Dải xích vĩ",
+            "−43° … −20°"
+          ]
+        ],
+        "factsSrc": "Nguồn: danh mục sao của mô phỏng (HYG, Hipparcos); số liệu có thể lệch chút ít so với số làm tròn trong bài.",
+        "sim": {
+          "src": "/shots/codex/vi/sco-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "cru": {
+        "fig": {
+          "src": "/shots/codex/vi/cru-fig.webp",
+          "w": 300,
+          "h": 210,
+          "caption": "Hình chòm Crux vẽ từ vị trí thật của các sao, nhìn như khi ngẩng lên trời: Bắc ở trên, Đông bên trái. Chấm càng to sao càng sáng."
+        },
+        "facts": [
+          [
+            "Mã IAU",
+            "Cru"
+          ],
+          [
+            "Tên tiếng Việt",
+            "Nam Thập Tự, Nam Thập (Nam Tào)"
+          ],
+          [
+            "Số sao trong hình",
+            "4"
+          ],
+          [
+            "Sao sáng nhất",
+            "Acrux · m = 0,77"
+          ],
+          [
+            "Dải xích vĩ",
+            "−63° … −57°"
+          ]
+        ],
+        "factsSrc": "Nguồn: danh mục sao của mô phỏng (HYG, Hipparcos); số liệu có thể lệch chút ít so với số làm tròn trong bài.",
+        "sim": {
+          "src": "/shots/codex/vi/cru-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "deepSky": {
+        "fig": {
+          "src": "/shots/codex/vi/deepSky-fig.webp",
+          "w": 300,
+          "h": 145,
+          "caption": "Ký hiệu thiên thể sâu trong mô phỏng: vòng tròn rỗng, màu theo loại — thiên hà (hồng), tinh vân (xanh ngọc), cụm sao (vàng nhạt)."
+        },
+        "sim": {
+          "src": "/shots/codex/vi/deepSky-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "m31": {
+        "fig": {
+          "src": "/shots/codex/vi/m31-fig.webp",
+          "w": 300,
+          "h": 210,
+          "caption": "M31 (Andromeda Galaxy) (vòng tròn, đúng kích thước biểu kiến) giữa các sao sáng lân cận: Bắc ở trên, Đông bên trái. Chấm càng to sao càng sáng."
+        },
+        "facts": [
+          [
+            "Xích kinh α",
+            "00h 43m"
+          ],
+          [
+            "Xích vĩ δ",
+            "+41,3°"
+          ],
+          [
+            "Cấp sao m",
+            "3,4"
+          ],
+          [
+            "Loại",
+            "Thiên hà xoắn ốc"
+          ],
+          [
+            "Tên tiếng Việt",
+            "Thiên hà Tiên Nữ"
+          ],
+          [
+            "Kích thước biểu kiến",
+            "3,2°"
+          ],
+          [
+            "Khoảng cách",
+            "≈ 2,5 triệu năm ánh sáng"
+          ]
+        ],
+        "factsSrc": "Nguồn: danh mục sao của mô phỏng (HYG, Hipparcos); số liệu có thể lệch chút ít so với số làm tròn trong bài.",
+        "sim": {
+          "src": "/shots/codex/vi/m31-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "m42": {
+        "fig": {
+          "src": "/shots/codex/vi/m42-fig.webp",
+          "w": 300,
+          "h": 210,
+          "caption": "M42 (Orion Nebula) (vòng tròn, đúng kích thước biểu kiến) giữa các sao sáng lân cận: Bắc ở trên, Đông bên trái. Chấm càng to sao càng sáng. Nét nối là hình chòm Orion."
+        },
+        "facts": [
+          [
+            "Xích kinh α",
+            "05h 35m"
+          ],
+          [
+            "Xích vĩ δ",
+            "−5,5°"
+          ],
+          [
+            "Cấp sao m",
+            "4,0"
+          ],
+          [
+            "Loại",
+            "Vùng hình thành sao (tinh vân phát xạ)"
+          ],
+          [
+            "Tên tiếng Việt",
+            "Tinh vân Lạp Hộ"
+          ],
+          [
+            "Kích thước biểu kiến",
+            "1,1°"
+          ],
+          [
+            "Khoảng cách",
+            "≈ 1.344 năm ánh sáng"
+          ]
+        ],
+        "factsSrc": "Nguồn: danh mục sao của mô phỏng (HYG, Hipparcos); số liệu có thể lệch chút ít so với số làm tròn trong bài.",
+        "sim": {
+          "src": "/shots/codex/vi/m42-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "m45": {
+        "fig": {
+          "src": "/shots/codex/vi/m45-fig.webp",
+          "w": 300,
+          "h": 210,
+          "caption": "M45 (Pleiades) (vòng tròn, đúng kích thước biểu kiến) giữa các sao sáng lân cận: Bắc ở trên, Đông bên trái. Chấm càng to sao càng sáng. Nét nối là hình chòm Taurus."
+        },
+        "facts": [
+          [
+            "Xích kinh α",
+            "03h 47m"
+          ],
+          [
+            "Xích vĩ δ",
+            "+24,1°"
+          ],
+          [
+            "Cấp sao m",
+            "1,2"
+          ],
+          [
+            "Loại",
+            "Cụm sao mở"
+          ],
+          [
+            "Tên tiếng Việt",
+            "Cụm sao Tua Rua (Thất Nữ)"
+          ],
+          [
+            "Kích thước biểu kiến",
+            "1,8°"
+          ],
+          [
+            "Khoảng cách",
+            "≈ 444 năm ánh sáng"
+          ]
+        ],
+        "factsSrc": "Nguồn: danh mục sao của mô phỏng (HYG, Hipparcos); số liệu có thể lệch chút ít so với số làm tròn trong bài.",
+        "sim": {
+          "src": "/shots/codex/vi/m45-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      }
+    },
+    "en": {
+      "sphere": {
+        "fig": {
+          "src": "/shots/codex/en/sphere-fig.webp",
+          "w": 300,
+          "h": 215,
+          "caption": "The celestial sphere around you: horizon (green), celestial equator (yellow) and polar axis (blue). The far half of the sphere is dashed."
+        },
+        "sim": {
+          "src": "/shots/codex/en/sphere-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "horizon": {
+        "fig": {
+          "src": "/shots/codex/en/horizon-fig.webp",
+          "w": 300,
+          "h": 215,
+          "caption": "The horizon plane (green) divides the celestial sphere into a visible upper half and a hidden lower half; the zenith is directly overhead. N, E, S, W are the cardinal directions."
+        },
+        "sim": {
+          "src": "/shots/codex/en/horizon-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "zenith": {
+        "fig": {
+          "src": "/shots/codex/en/zenith-fig.webp",
+          "w": 300,
+          "h": 222,
+          "caption": "The zenith (h = +90°) is directly overhead and the nadir (h = −90°) directly underfoot; the line joining them is perpendicular to the horizon."
+        },
+        "sim": {
+          "src": "/shots/codex/en/zenith-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "pole": {
+        "fig": {
+          "src": "/shots/codex/en/pole-fig.webp",
+          "w": 300,
+          "h": 215,
+          "caption": "The celestial polar axis (blue) passes through where you stand and meets the sphere at the north and south celestial poles; the sky turns about it."
+        },
+        "sim": {
+          "src": "/shots/codex/en/pole-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "equator": {
+        "fig": {
+          "src": "/shots/codex/en/equator-fig.webp",
+          "w": 300,
+          "h": 215,
+          "caption": "The celestial equator (yellow, δ = 0°) is the great circle perpendicular to the polar axis (blue), equidistant from both poles."
+        },
+        "sim": {
+          "src": "/shots/codex/en/equator-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "meridian": {
+        "fig": {
+          "src": "/shots/codex/en/meridian-fig.webp",
+          "w": 300,
+          "h": 215,
+          "caption": "The celestial meridian (white) runs through the north point, the celestial pole, the zenith and the south point on the horizon."
+        },
+        "sim": {
+          "src": "/shots/codex/en/meridian-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "diurnal": {
+        "fig": {
+          "src": "/shots/codex/en/diurnal-fig.webp",
+          "w": 300,
+          "h": 230,
+          "caption": "Each star traces a circle parallel to the celestial equator around the polar axis; the arrow shows the sense of rotation: rise in the east, set in the west."
+        },
+        "sim": {
+          "src": "/shots/codex/en/diurnal-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "altaz": {
+        "fig": {
+          "src": "/shots/codex/en/altaz-fig.webp",
+          "w": 300,
+          "h": 180,
+          "caption": "The cyan arc is azimuth A, measured along the horizon from north. The pink arc is altitude h, measured from the horizon up to the star."
+        },
+        "sim": {
+          "src": "/shots/codex/en/altaz-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "radec": {
+        "fig": {
+          "src": "/shots/codex/en/radec-fig.webp",
+          "w": 300,
+          "h": 185,
+          "caption": "Right ascension α is measured along the celestial equator (yellow) from γ. Declination δ is measured from the celestial equator to the star."
+        },
+        "sim": {
+          "src": "/shots/codex/en/radec-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "vernal": {
+        "fig": {
+          "src": "/shots/codex/en/vernal-fig.webp",
+          "w": 300,
+          "h": 215,
+          "caption": "The point γ is where the celestial equator (yellow) meets the ecliptic (orange, dashed); the hour circle through γ (grey) marks α = 0h."
+        },
+        "sim": {
+          "src": "/shots/codex/en/vernal-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "hourAngle": {
+        "fig": {
+          "src": "/shots/codex/en/hourAngle-fig.webp",
+          "w": 300,
+          "h": 215,
+          "caption": "Hour angle H (yellow band) is measured along the celestial equator, westwards from the meridian (white) to the hour circle (grey) through the star."
+        },
+        "sim": {
+          "src": "/shots/codex/en/hourAngle-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "lst": {
+        "fig": {
+          "src": "/shots/codex/en/lst-fig.webp",
+          "w": 300,
+          "h": 215,
+          "caption": "Local sidereal time LST (yellow band) is the hour angle of γ: measured along the celestial equator from the meridian (white) to the 0h hour circle (grey)."
+        },
+        "sim": {
+          "src": "/shots/codex/en/lst-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "latPole": {
+        "fig": {
+          "src": "/shots/codex/en/latPole-fig.webp",
+          "w": 300,
+          "h": 160,
+          "caption": "The light blue arc is the altitude of the celestial pole above the horizon at your chosen latitude: it always equals |φ|."
+        },
+        "sim": {
+          "src": "/shots/codex/en/latPole-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "eqAngle": {
+        "fig": {
+          "src": "/shots/codex/en/eqAngle-fig.webp",
+          "w": 300,
+          "h": 160,
+          "caption": "Side view of the meridian plane at the chosen latitude: the celestial equator (yellow) is tilted θ = 90° − |φ| to the horizon (green)."
+        },
+        "sim": {
+          "src": "/shots/codex/en/eqAngle-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "circumpolar": {
+        "fig": {
+          "src": "/shots/codex/en/circumpolar-fig.webp",
+          "w": 300,
+          "h": 215,
+          "caption": "Three zones by declination at the chosen latitude: purple never sets, teal rises and sets, red never rises."
+        },
+        "sim": {
+          "src": "/shots/codex/en/circumpolar-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "riseSetZone": {
+        "fig": {
+          "src": "/shots/codex/en/riseSetZone-fig.webp",
+          "w": 300,
+          "h": 215,
+          "caption": "Three zones by declination at the chosen latitude: purple never sets, teal rises and sets, red never rises."
+        },
+        "sim": {
+          "src": "/shots/codex/en/riseSetZone-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "neverRise": {
+        "fig": {
+          "src": "/shots/codex/en/neverRise-fig.webp",
+          "w": 300,
+          "h": 215,
+          "caption": "Three zones by declination at the chosen latitude: purple never sets, teal rises and sets, red never rises."
+        },
+        "sim": {
+          "src": "/shots/codex/en/neverRise-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "transit": {
+        "fig": {
+          "src": "/shots/codex/en/transit-fig.webp",
+          "w": 300,
+          "h": 240,
+          "caption": "The meridian plane at the chosen latitude: a star's diurnal circle (dashed) is highest where it crosses the meridian; the pink arc is the greatest altitude h."
+        },
+        "sim": {
+          "src": "/shots/codex/en/transit-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "timeAbove": {
+        "fig": {
+          "src": "/shots/codex/en/timeAbove-fig.webp",
+          "w": 300,
+          "h": 215,
+          "caption": "A star's diurnal circle (δ = +22°, φ = 40°): the part above the horizon (teal) spans 2H₀, from rising in the east to setting in the west."
+        },
+        "sim": {
+          "src": "/shots/codex/en/timeAbove-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "ecliptic": {
+        "fig": {
+          "src": "/shots/codex/en/ecliptic-fig.webp",
+          "w": 300,
+          "h": 195,
+          "caption": "The ecliptic (orange) is inclined 23.44° to the celestial equator (yellow); they cross at the March equinox point γ."
+        },
+        "sim": {
+          "src": "/shots/codex/en/ecliptic-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "seasons": {
+        "fig": {
+          "src": "/shots/codex/en/seasons-fig.webp",
+          "w": 300,
+          "h": 240,
+          "caption": "The Sun's daily path (yellow) at the June solstice, the equinoxes and the December solstice, at the chosen latitude; the dot is its position at noon."
+        },
+        "sim": {
+          "src": "/shots/codex/en/seasons-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "siderealDay": {
+        "fig": {
+          "src": "/shots/codex/en/siderealDay-fig.webp",
+          "w": 300,
+          "h": 198,
+          "caption": "Earth (blue) on two consecutive days of its orbit, angle exaggerated: one full turn relative to a distant star takes 23h 56m 04s, but it must turn about 1° more (nearly 4 minutes) to face the Sun again."
+        },
+        "sim": {
+          "src": "/shots/codex/en/siderealDay-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "milkyWay": {
+        "fig": {
+          "src": "/shots/codex/en/milkyWay-fig.webp",
+          "w": 300,
+          "h": 210,
+          "caption": "The Milky Way band (purple-pink) on a right ascension–declination map, drawn along the galactic equator; the dot is the galactic centre in Sagittarius."
+        },
+        "sim": {
+          "src": "/shots/codex/en/milkyWay-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "magnitude": {
+        "fig": {
+          "src": "/shots/codex/en/magnitude-fig.webp",
+          "w": 300,
+          "h": 162,
+          "caption": "The magnitude scale: larger dots are brighter stars, smaller magnitudes are brighter. The marks below show the measured magnitudes of Sirius, Vega and Polaris."
+        },
+        "sim": {
+          "src": "/shots/codex/en/magnitude-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "starColor": {
+        "fig": {
+          "src": "/shots/codex/en/starColor-fig.webp",
+          "w": 300,
+          "h": 174,
+          "caption": "The B − V colour index scale with the colours used in the simulator; each dot is placed at the measured B − V of Rigel, Sirius, the Sun and Betelgeuse."
+        },
+        "sim": {
+          "src": "/shots/codex/en/starColor-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "polaris": {
+        "fig": {
+          "src": "/shots/codex/en/polaris-fig.webp",
+          "w": 300,
+          "h": 210,
+          "caption": "Polaris (circled) among nearby bright stars, as seen looking up: north at the top, east on the left. Larger dots are brighter; dot colour follows the B − V colour index. The lines show the figure of Ursa Minor."
+        },
+        "facts": [
+          [
+            "Right ascension α",
+            "02h 32m"
+          ],
+          [
+            "Declination δ",
+            "+89.3°"
+          ],
+          [
+            "Magnitude m",
+            "1.97"
+          ],
+          [
+            "Colour index B − V",
+            "0.64"
+          ],
+          [
+            "Constellation",
+            "Ursa Minor · Tiểu Hùng (Gấu Nhỏ)"
+          ],
+          [
+            "Vietnamese name",
+            "Sao Bắc Cực"
+          ]
+        ],
+        "factsSrc": "Source: the simulator's star catalogue (HYG, Hipparcos); values may differ slightly from the rounded figures in the text.",
+        "sim": {
+          "src": "/shots/codex/en/polaris-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "sirius": {
+        "fig": {
+          "src": "/shots/codex/en/sirius-fig.webp",
+          "w": 300,
+          "h": 210,
+          "caption": "Sirius (circled) among nearby bright stars, as seen looking up: north at the top, east on the left. Larger dots are brighter; dot colour follows the B − V colour index. The lines show the figure of Canis Major."
+        },
+        "facts": [
+          [
+            "Right ascension α",
+            "06h 45m"
+          ],
+          [
+            "Declination δ",
+            "−16.7°"
+          ],
+          [
+            "Magnitude m",
+            "−1.44"
+          ],
+          [
+            "Colour index B − V",
+            "0.01"
+          ],
+          [
+            "Constellation",
+            "Canis Major · Đại Khuyển (Chó Lớn)"
+          ],
+          [
+            "Vietnamese name",
+            "Thiên Lang"
+          ]
+        ],
+        "factsSrc": "Source: the simulator's star catalogue (HYG, Hipparcos); values may differ slightly from the rounded figures in the text.",
+        "sim": {
+          "src": "/shots/codex/en/sirius-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "canopus": {
+        "fig": {
+          "src": "/shots/codex/en/canopus-fig.webp",
+          "w": 300,
+          "h": 210,
+          "caption": "Canopus (circled) among nearby bright stars, as seen looking up: north at the top, east on the left. Larger dots are brighter; dot colour follows the B − V colour index."
+        },
+        "facts": [
+          [
+            "Right ascension α",
+            "06h 24m"
+          ],
+          [
+            "Declination δ",
+            "−52.7°"
+          ],
+          [
+            "Magnitude m",
+            "−0.62"
+          ],
+          [
+            "Colour index B − V",
+            "0.16"
+          ],
+          [
+            "Constellation",
+            "Carina · Thuyền Để (Sống Thuyền)"
+          ],
+          [
+            "Vietnamese name",
+            "Lão Nhân"
+          ]
+        ],
+        "factsSrc": "Source: the simulator's star catalogue (HYG, Hipparcos); values may differ slightly from the rounded figures in the text.",
+        "sim": {
+          "src": "/shots/codex/en/canopus-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "vega": {
+        "fig": {
+          "src": "/shots/codex/en/vega-fig.webp",
+          "w": 300,
+          "h": 210,
+          "caption": "Vega (circled) among nearby bright stars, as seen looking up: north at the top, east on the left. Larger dots are brighter; dot colour follows the B − V colour index. The lines show the figure of Lyra."
+        },
+        "facts": [
+          [
+            "Right ascension α",
+            "18h 37m"
+          ],
+          [
+            "Declination δ",
+            "+38.8°"
+          ],
+          [
+            "Magnitude m",
+            "0.03"
+          ],
+          [
+            "Colour index B − V",
+            "0.00"
+          ],
+          [
+            "Constellation",
+            "Lyra · Thiên Cầm (Đàn Lia)"
+          ],
+          [
+            "Vietnamese name",
+            "Chức Nữ"
+          ]
+        ],
+        "factsSrc": "Source: the simulator's star catalogue (HYG, Hipparcos); values may differ slightly from the rounded figures in the text.",
+        "sim": {
+          "src": "/shots/codex/en/vega-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "betelgeuse": {
+        "fig": {
+          "src": "/shots/codex/en/betelgeuse-fig.webp",
+          "w": 300,
+          "h": 210,
+          "caption": "Betelgeuse (circled) among nearby bright stars, as seen looking up: north at the top, east on the left. Larger dots are brighter; dot colour follows the B − V colour index. The lines show the figure of Orion."
+        },
+        "facts": [
+          [
+            "Right ascension α",
+            "05h 55m"
+          ],
+          [
+            "Declination δ",
+            "+7.4°"
+          ],
+          [
+            "Magnitude m",
+            "0.45"
+          ],
+          [
+            "Colour index B − V",
+            "1.50"
+          ],
+          [
+            "Constellation",
+            "Orion · Lạp Hộ (Thợ Săn)"
+          ],
+          [
+            "Vietnamese name",
+            "Sâm Tú Tứ"
+          ]
+        ],
+        "factsSrc": "Source: the simulator's star catalogue (HYG, Hipparcos); values may differ slightly from the rounded figures in the text.",
+        "sim": {
+          "src": "/shots/codex/en/betelgeuse-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "rigel": {
+        "fig": {
+          "src": "/shots/codex/en/rigel-fig.webp",
+          "w": 300,
+          "h": 210,
+          "caption": "Rigel (circled) among nearby bright stars, as seen looking up: north at the top, east on the left. Larger dots are brighter; dot colour follows the B − V colour index. The lines show the figure of Orion."
+        },
+        "facts": [
+          [
+            "Right ascension α",
+            "05h 15m"
+          ],
+          [
+            "Declination δ",
+            "−8.2°"
+          ],
+          [
+            "Magnitude m",
+            "0.18"
+          ],
+          [
+            "Colour index B − V",
+            "−0.03"
+          ],
+          [
+            "Constellation",
+            "Orion · Lạp Hộ (Thợ Săn)"
+          ],
+          [
+            "Vietnamese name",
+            "Sâm Tú Thất"
+          ]
+        ],
+        "factsSrc": "Source: the simulator's star catalogue (HYG, Hipparcos); values may differ slightly from the rounded figures in the text.",
+        "sim": {
+          "src": "/shots/codex/en/rigel-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "antares": {
+        "fig": {
+          "src": "/shots/codex/en/antares-fig.webp",
+          "w": 300,
+          "h": 210,
+          "caption": "Antares (circled) among nearby bright stars, as seen looking up: north at the top, east on the left. Larger dots are brighter; dot colour follows the B − V colour index. The lines show the figure of Scorpius."
+        },
+        "facts": [
+          [
+            "Right ascension α",
+            "16h 29m"
+          ],
+          [
+            "Declination δ",
+            "−26.4°"
+          ],
+          [
+            "Magnitude m",
+            "1.06"
+          ],
+          [
+            "Colour index B − V",
+            "1.87"
+          ],
+          [
+            "Constellation",
+            "Scorpius · Thiên Yết (Bọ Cạp)"
+          ],
+          [
+            "Vietnamese name",
+            "Tâm Tú Nhị"
+          ]
+        ],
+        "factsSrc": "Source: the simulator's star catalogue (HYG, Hipparcos); values may differ slightly from the rounded figures in the text.",
+        "sim": {
+          "src": "/shots/codex/en/antares-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "sun": {
+        "fig": {
+          "src": "/shots/codex/en/sun-fig.webp",
+          "w": 300,
+          "h": 195,
+          "caption": "The Sun on the ecliptic (orange, dashed) on the date selected in the simulation; it moves about 1° eastwards each day."
+        },
+        "facts": [
+          [
+            "Selected date",
+            "07/12/2026"
+          ],
+          [
+            "Right ascension α",
+            "16h 57m"
+          ],
+          [
+            "Declination δ",
+            "−22.6°"
+          ],
+          [
+            "Magnitude m",
+            "−26.74"
+          ],
+          [
+            "Colour index B − V",
+            "0.65"
+          ]
+        ],
+        "factsSrc": "Position computed for the date selected in the simulation.",
+        "sim": {
+          "src": "/shots/codex/en/sun-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "constellations": {
+        "fig": {
+          "src": "/shots/codex/en/constellations-fig.webp",
+          "w": 300,
+          "h": 150,
+          "caption": "Three constellations drawn from true star positions: Ursa Major, Orion and Cassiopeia. North at the top, east on the left; larger dots are brighter."
+        },
+        "sim": {
+          "src": "/shots/codex/en/constellations-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "uma": {
+        "fig": {
+          "src": "/shots/codex/en/uma-fig.webp",
+          "w": 300,
+          "h": 210,
+          "caption": "The figure of Ursa Major, drawn from the true star positions as seen looking up: north at the top, east on the left. Larger dots are brighter."
+        },
+        "facts": [
+          [
+            "IAU abbreviation",
+            "UMa"
+          ],
+          [
+            "Vietnamese name",
+            "Đại Hùng (Gấu Lớn)"
+          ],
+          [
+            "Stars in the figure",
+            "20"
+          ],
+          [
+            "Brightest star",
+            "Alioth · m = 1.76"
+          ],
+          [
+            "Declination range",
+            "+32° … +63°"
+          ]
+        ],
+        "factsSrc": "Source: the simulator's star catalogue (HYG, Hipparcos); values may differ slightly from the rounded figures in the text.",
+        "sim": {
+          "src": "/shots/codex/en/uma-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "umi": {
+        "fig": {
+          "src": "/shots/codex/en/umi-fig.webp",
+          "w": 300,
+          "h": 210,
+          "caption": "The figure of Ursa Minor, drawn from the true star positions as seen looking up: north at the top, east on the left. Larger dots are brighter."
+        },
+        "facts": [
+          [
+            "IAU abbreviation",
+            "UMi"
+          ],
+          [
+            "Vietnamese name",
+            "Tiểu Hùng (Gấu Nhỏ)"
+          ],
+          [
+            "Stars in the figure",
+            "7"
+          ],
+          [
+            "Brightest star",
+            "Polaris · m = 1.97"
+          ],
+          [
+            "Declination range",
+            "+72° … +89°"
+          ]
+        ],
+        "factsSrc": "Source: the simulator's star catalogue (HYG, Hipparcos); values may differ slightly from the rounded figures in the text.",
+        "sim": {
+          "src": "/shots/codex/en/umi-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "cas": {
+        "fig": {
+          "src": "/shots/codex/en/cas-fig.webp",
+          "w": 300,
+          "h": 210,
+          "caption": "The figure of Cassiopeia, drawn from the true star positions as seen looking up: north at the top, east on the left. Larger dots are brighter."
+        },
+        "facts": [
+          [
+            "IAU abbreviation",
+            "Cas"
+          ],
+          [
+            "Vietnamese name",
+            "Tiên Hậu (Thiên Hậu)"
+          ],
+          [
+            "Stars in the figure",
+            "5"
+          ],
+          [
+            "Brightest star",
+            "Navi · m = 2.15"
+          ],
+          [
+            "Declination range",
+            "+57° … +64°"
+          ]
+        ],
+        "factsSrc": "Source: the simulator's star catalogue (HYG, Hipparcos); values may differ slightly from the rounded figures in the text.",
+        "sim": {
+          "src": "/shots/codex/en/cas-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "ori": {
+        "fig": {
+          "src": "/shots/codex/en/ori-fig.webp",
+          "w": 300,
+          "h": 210,
+          "caption": "The figure of Orion, drawn from the true star positions as seen looking up: north at the top, east on the left. Larger dots are brighter."
+        },
+        "facts": [
+          [
+            "IAU abbreviation",
+            "Ori"
+          ],
+          [
+            "Vietnamese name",
+            "Lạp Hộ (Thợ Săn)"
+          ],
+          [
+            "Stars in the figure",
+            "23"
+          ],
+          [
+            "Brightest star",
+            "Rigel · m = 0.18"
+          ],
+          [
+            "Declination range",
+            "−10° … +20°"
+          ]
+        ],
+        "factsSrc": "Source: the simulator's star catalogue (HYG, Hipparcos); values may differ slightly from the rounded figures in the text.",
+        "sim": {
+          "src": "/shots/codex/en/ori-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "sco": {
+        "fig": {
+          "src": "/shots/codex/en/sco-fig.webp",
+          "w": 300,
+          "h": 210,
+          "caption": "The figure of Scorpius, drawn from the true star positions as seen looking up: north at the top, east on the left. Larger dots are brighter."
+        },
+        "facts": [
+          [
+            "IAU abbreviation",
+            "Sco"
+          ],
+          [
+            "Vietnamese name",
+            "Thiên Yết (Bọ Cạp)"
+          ],
+          [
+            "Stars in the figure",
+            "14"
+          ],
+          [
+            "Brightest star",
+            "Antares · m = 1.06"
+          ],
+          [
+            "Declination range",
+            "−43° … −20°"
+          ]
+        ],
+        "factsSrc": "Source: the simulator's star catalogue (HYG, Hipparcos); values may differ slightly from the rounded figures in the text.",
+        "sim": {
+          "src": "/shots/codex/en/sco-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "cru": {
+        "fig": {
+          "src": "/shots/codex/en/cru-fig.webp",
+          "w": 300,
+          "h": 210,
+          "caption": "The figure of Crux, drawn from the true star positions as seen looking up: north at the top, east on the left. Larger dots are brighter."
+        },
+        "facts": [
+          [
+            "IAU abbreviation",
+            "Cru"
+          ],
+          [
+            "Vietnamese name",
+            "Nam Thập Tự, Nam Thập (Nam Tào)"
+          ],
+          [
+            "Stars in the figure",
+            "4"
+          ],
+          [
+            "Brightest star",
+            "Acrux · m = 0.77"
+          ],
+          [
+            "Declination range",
+            "−63° … −57°"
+          ]
+        ],
+        "factsSrc": "Source: the simulator's star catalogue (HYG, Hipparcos); values may differ slightly from the rounded figures in the text.",
+        "sim": {
+          "src": "/shots/codex/en/cru-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "deepSky": {
+        "fig": {
+          "src": "/shots/codex/en/deepSky-fig.webp",
+          "w": 300,
+          "h": 145,
+          "caption": "Deep-sky symbols in the simulator: open rings coloured by type — galaxy (pink), nebula (teal), star cluster (pale yellow)."
+        },
+        "sim": {
+          "src": "/shots/codex/en/deepSky-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "m31": {
+        "fig": {
+          "src": "/shots/codex/en/m31-fig.webp",
+          "w": 300,
+          "h": 210,
+          "caption": "M31 (Andromeda Galaxy) (circle, at its true apparent size) among nearby bright stars: north at the top, east on the left. Larger dots are brighter."
+        },
+        "facts": [
+          [
+            "Right ascension α",
+            "00h 43m"
+          ],
+          [
+            "Declination δ",
+            "+41.3°"
+          ],
+          [
+            "Magnitude m",
+            "3.4"
+          ],
+          [
+            "Type",
+            "Spiral galaxy"
+          ],
+          [
+            "Vietnamese name",
+            "Thiên hà Tiên Nữ"
+          ],
+          [
+            "Apparent size",
+            "3.2°"
+          ],
+          [
+            "Distance",
+            "≈ 2.5 million light-years"
+          ]
+        ],
+        "factsSrc": "Source: the simulator's star catalogue (HYG, Hipparcos); values may differ slightly from the rounded figures in the text.",
+        "sim": {
+          "src": "/shots/codex/en/m31-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "m42": {
+        "fig": {
+          "src": "/shots/codex/en/m42-fig.webp",
+          "w": 300,
+          "h": 210,
+          "caption": "M42 (Orion Nebula) (circle, at its true apparent size) among nearby bright stars: north at the top, east on the left. Larger dots are brighter. The lines show the figure of Orion."
+        },
+        "facts": [
+          [
+            "Right ascension α",
+            "05h 35m"
+          ],
+          [
+            "Declination δ",
+            "−5.5°"
+          ],
+          [
+            "Magnitude m",
+            "4.0"
+          ],
+          [
+            "Type",
+            "Star-forming region (emission nebula)"
+          ],
+          [
+            "Vietnamese name",
+            "Tinh vân Lạp Hộ"
+          ],
+          [
+            "Apparent size",
+            "1.1°"
+          ],
+          [
+            "Distance",
+            "≈ 1,344 light-years"
+          ]
+        ],
+        "factsSrc": "Source: the simulator's star catalogue (HYG, Hipparcos); values may differ slightly from the rounded figures in the text.",
+        "sim": {
+          "src": "/shots/codex/en/m42-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      },
+      "m45": {
+        "fig": {
+          "src": "/shots/codex/en/m45-fig.webp",
+          "w": 300,
+          "h": 210,
+          "caption": "M45 (Pleiades) (circle, at its true apparent size) among nearby bright stars: north at the top, east on the left. Larger dots are brighter. The lines show the figure of Taurus."
+        },
+        "facts": [
+          [
+            "Right ascension α",
+            "03h 47m"
+          ],
+          [
+            "Declination δ",
+            "+24.1°"
+          ],
+          [
+            "Magnitude m",
+            "1.2"
+          ],
+          [
+            "Type",
+            "Open cluster"
+          ],
+          [
+            "Vietnamese name",
+            "Cụm sao Tua Rua (Thất Nữ)"
+          ],
+          [
+            "Apparent size",
+            "1.8°"
+          ],
+          [
+            "Distance",
+            "≈ 444 light-years"
+          ]
+        ],
+        "factsSrc": "Source: the simulator's star catalogue (HYG, Hipparcos); values may differ slightly from the rounded figures in the text.",
+        "sim": {
+          "src": "/shots/codex/en/m45-sim.webp",
+          "w": 1248,
+          "h": 588
+        }
+      }
+    }
+  },
+  "sgk": {
+    "sky": [
+      {
+        "src": "/shots/sgk/sky-1.webp",
+        "w": 818,
+        "h": 511
+      },
+      {
+        "src": "/shots/sgk/sky-2.webp",
+        "w": 818,
+        "h": 511
+      },
+      {
+        "src": "/shots/sgk/sky-3.webp",
+        "w": 818,
+        "h": 511
+      },
+      {
+        "src": "/shots/sgk/sky-4.webp",
+        "w": 818,
+        "h": 511
+      },
+      {
+        "src": "/shots/sgk/sky-5.webp",
+        "w": 818,
+        "h": 511
+      }
+    ],
+    "sunday": [
+      {
+        "src": "/shots/sgk/sunday-1.webp",
+        "w": 818,
+        "h": 881
+      },
+      {
+        "src": "/shots/sgk/sunday-2.webp",
+        "w": 818,
+        "h": 881
+      },
+      {
+        "src": "/shots/sgk/sunday-3.webp",
+        "w": 818,
+        "h": 881
+      },
+      {
+        "src": "/shots/sgk/sunday-4.webp",
+        "w": 818,
+        "h": 881
+      },
+      {
+        "src": "/shots/sgk/sunday-5.webp",
+        "w": 818,
+        "h": 881
+      }
+    ],
+    "seasons": [
+      {
+        "src": "/shots/sgk/seasons-1.webp",
+        "w": 818,
+        "h": 484
+      },
+      {
+        "src": "/shots/sgk/seasons-2.webp",
+        "w": 818,
+        "h": 484
+      },
+      {
+        "src": "/shots/sgk/seasons-3.webp",
+        "w": 818,
+        "h": 484
+      },
+      {
+        "src": "/shots/sgk/seasons-4.webp",
+        "w": 818,
+        "h": 484
+      },
+      {
+        "src": "/shots/sgk/seasons-5.webp",
+        "w": 818,
+        "h": 484
+      }
+    ],
+    "moon": [
+      {
+        "src": "/shots/sgk/moon-1.webp",
+        "w": 818,
+        "h": 758
+      },
+      {
+        "src": "/shots/sgk/moon-2.webp",
+        "w": 818,
+        "h": 758
+      },
+      {
+        "src": "/shots/sgk/moon-3.webp",
+        "w": 818,
+        "h": 758
+      },
+      {
+        "src": "/shots/sgk/moon-4.webp",
+        "w": 818,
+        "h": 758
+      },
+      {
+        "src": "/shots/sgk/moon-5.webp",
+        "w": 818,
+        "h": 758
+      },
+      {
+        "src": "/shots/sgk/moon-6.webp",
+        "w": 818,
+        "h": 758
+      }
+    ],
+    "inner": [
+      {
+        "src": "/shots/sgk/inner-1.webp",
+        "w": 818,
+        "h": 382
+      },
+      {
+        "src": "/shots/sgk/inner-2.webp",
+        "w": 818,
+        "h": 382
+      },
+      {
+        "src": "/shots/sgk/inner-3.webp",
+        "w": 818,
+        "h": 382
+      },
+      {
+        "src": "/shots/sgk/inner-4.webp",
+        "w": 818,
+        "h": 382
+      },
+      {
+        "src": "/shots/sgk/inner-5.webp",
+        "w": 818,
+        "h": 382
+      }
+    ],
+    "retro": [
+      {
+        "src": "/shots/sgk/retro-1.webp",
+        "w": 818,
+        "h": 1071
+      },
+      {
+        "src": "/shots/sgk/retro-2.webp",
+        "w": 818,
+        "h": 1071
+      },
+      {
+        "src": "/shots/sgk/retro-3.webp",
+        "w": 818,
+        "h": 1071
+      },
+      {
+        "src": "/shots/sgk/retro-4.webp",
+        "w": 818,
+        "h": 1071
+      },
+      {
+        "src": "/shots/sgk/retro-5.webp",
+        "w": 818,
+        "h": 1071
+      }
+    ],
+    "eclipse": [
+      {
+        "src": "/shots/sgk/eclipse-1.webp",
+        "w": 818,
+        "h": 603
+      },
+      {
+        "src": "/shots/sgk/eclipse-2.webp",
+        "w": 818,
+        "h": 603
+      },
+      {
+        "src": "/shots/sgk/eclipse-3.webp",
+        "w": 818,
+        "h": 603
+      },
+      {
+        "src": "/shots/sgk/eclipse-4.webp",
+        "w": 818,
+        "h": 603
+      },
+      {
+        "src": "/shots/sgk/eclipse-5.webp",
+        "w": 818,
+        "h": 603
+      },
+      {
+        "src": "/shots/sgk/eclipse-6.webp",
+        "w": 818,
+        "h": 603
+      }
+    ],
+    "tide": [
+      {
+        "src": "/shots/sgk/tide-1.webp",
+        "w": 818,
+        "h": 322
+      },
+      {
+        "src": "/shots/sgk/tide-2.webp",
+        "w": 818,
+        "h": 322
+      },
+      {
+        "src": "/shots/sgk/tide-3.webp",
+        "w": 818,
+        "h": 322
+      },
+      {
+        "src": "/shots/sgk/tide-4.webp",
+        "w": 818,
+        "h": 322
+      },
+      {
+        "src": "/shots/sgk/tide-5.webp",
+        "w": 818,
+        "h": 322
+      }
+    ]
+  }
+}

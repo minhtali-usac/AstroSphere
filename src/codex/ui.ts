@@ -546,6 +546,11 @@ export function openCodexUi(ctx: CodexContext, id?: string): void {
     void u.bar.offsetWidth;
   }
   syncMarkers(u);
+  // `sgk`: mở thẳng Học theo SGK (liên kết sâu `?codex=sgk` từ trang tĩnh; chỉ có ở bản tiếng Việt).
+  if (id === 'sgk' && u.sgk) {
+    u.showGames();
+    return;
+  }
   if (id && ENTRIES[id]) {
     u.showEntry(id);
     return;
