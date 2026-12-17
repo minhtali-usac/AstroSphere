@@ -46,6 +46,9 @@ export function starPanel(store: Store, actions: Actions): HTMLElement {
   const linesCb = checkbox(t('toggle.constellationLines'), store.state.toggles.constellationLines, (v) => actions.setToggle('constellationLines', v), {
     tip: t('toggleTip.constellationLines'),
   });
+  const artCb = checkbox(t('toggle.constellationArt'), store.state.toggles.constellationArt, (v) => actions.setToggle('constellationArt', v), {
+    tip: t('toggleTip.constellationArt'),
+  });
 
   // Nhập (α, δ)
   const raId = newId('ra');
@@ -112,7 +115,7 @@ export function starPanel(store: Store, actions: Actions): HTMLElement {
         count,
       ),
     ),
-    guide('realSky', fieldset(t('panel.stars.realSky'), h('div', { class: 'checks' }, catalogCb.el, linesCb.el))),
+    guide('realSky', fieldset(t('panel.stars.realSky'), h('div', { class: 'checks' }, catalogCb.el, linesCb.el, artCb.el))),
     guide(
       'trails',
       fieldset(
@@ -128,6 +131,7 @@ export function starPanel(store: Store, actions: Actions): HTMLElement {
     for (const r of trailRadios) r.input.checked = s.trails === r.m;
     catalogCb.input.checked = s.toggles.catalog;
     linesCb.input.checked = s.toggles.constellationLines;
+    artCb.input.checked = s.toggles.constellationArt;
     count.textContent = t('panel.stars.count', { n: s.stars.length, max: MAX_USER_STARS });
     clear(figureChips);
     for (const f of s.figures) {

@@ -50,6 +50,7 @@ export const TOGGLE_ENTRY: Readonly<Partial<Record<keyof Toggles, string>>> = {
   eqGrid: 'radec',
   catalog: 'magnitude',
   constellationLines: 'constellations',
+  constellationArt: 'constellations',
   ecliptic: 'ecliptic',
   galactic: 'milkyWay',
   sun: 'seasons',

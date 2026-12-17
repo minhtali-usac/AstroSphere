@@ -43,4 +43,7 @@ export const COLORS = {
   // Đường nối 88 chòm sao (nền, mặc định bật): cùng họ cát nhưng tối và nhạt hơn (L 0,60 · C 0,03), vẽ mờ 0,3 —
   // lùi hẳn về sau các đường ngữ nghĩa và hình chòm sao người dùng thêm.
   figureSky: '#8a7f6c',
+  // Hình vẽ chòm sao (lớp «Hình vẽ chòm sao», ảnh xám vẽ cộng sáng): cùng họ cát, sáng hơn figureSky để nhuộm ảnh
+  // xám (độ sáng trung bình ≈ 0,4) mà vẫn chìm dưới đường nối. Độ đục do SkyLayer đặt (0,75 chân trời, 0,5 thiên cầu).
+  figureArt: '#d8c6a4',
 } as const;

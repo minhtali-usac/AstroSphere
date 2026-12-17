@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import type { Line2 } from 'three/addons/lines/Line2.js';
 import { cosD, eclipticToEquatorial, galacticToEquatorial, sinD, zoneLimits } from '../astro';
 import { bvToRgb, catalogArrays, catalogIndexByHip, getCatalogStar } from '../data/catalog';
+import { loadConstellationArt } from '../data/constellationArt';
 import { constellationName, loadAllFigures, type FigureMap } from '../data/constellations';
 import { DSOS, dsoGroup } from '../data/deepSky';
 import { t } from '../i18n';
@@ -25,6 +26,7 @@ import {
   translucent,
   writeFatLine,
 } from './geom';
+import { buildConstellationArt } from './constellationArt';
 import type { EmphasisFx } from './emphasis';
 import { ALLSKY_NAME_RANK, makeLabel, setLabelText, type Label } from './labels';
 import { SEL_PULSE_MS, SEL_PULSE_OPACITY, SEL_PULSE_SCALE, selPulseAmount } from './selPulse';
@@ -67,6 +69,9 @@ export class SkyLayer {
   /** Nhãn tên 88 chòm sao (mỗi nhãn trong một nhóm riêng để ẩn khi chòm đó đã được thêm làm mẫu màu). */
   private allNames = new Map<string, THREE.Group>();
   private allLinesRequested = false;
+  /** Hình vẽ 88 chòm sao (một lưới, một ảnh ghép) — tải và dựng khi bật lần đầu. */
+  private art = new THREE.Group();
+  private artRequested = false;
   /** Gọi khi một phần cảnh thay đổi bất đồng bộ (dữ liệu tải động tới) để khung nhìn vẽ lại. */
   onAsyncChange: (() => void) | null = null;
   private deepSky = new THREE.Group();
@@ -213,6 +218,8 @@ export class SkyLayer {
     this.rot.add(this.catalogLabels);
     this.buildDeepSky();
 
+    this.art.visible = false;
+    this.rot.add(this.art);
     this.allSky.visible = false;
     this.rot.add(this.allSky);
 
@@ -609,6 +616,23 @@ export class SkyLayer {
       );
     }
     this.allSky.visible = tg.constellationLines;
+    if (tg.constellationArt && !this.artRequested) {
+      this.artRequested = true;
+      // Khung thiên cầu là khung phụ: hình mờ hơn (như nền sao catalogK và đường nối).
+      loadConstellationArt()
+        .then((art) => buildConstellationArt(art, this.R * 0.998, this.view === 'sphere' ? 0.5 : 0.75))
+        .then(
+          (mesh) => {
+            this.art.add(mesh);
+            this.onAsyncChange?.();
+          },
+          (err) => {
+            console.error(err);
+            this.artRequested = false;
+          },
+        );
+    }
+    this.art.visible = tg.constellationArt;
     this.deepSky.visible = tg.deepSky;
     this.sun.visible = tg.sun;
     if (tg.sun) this.updateSun(s);

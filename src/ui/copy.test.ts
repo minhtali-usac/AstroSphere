@@ -24,7 +24,7 @@ const str = (key: string) => {
 const missing = (keys: string[]) => keys.filter((k) => str(k) === null);
 
 /** Hộp kiểm nằm ở bảng Sao, không thuộc bảng Hiển thị. */
-const STAR_PANEL_TOGGLES: (keyof Toggles)[] = ['catalog', 'constellationLines'];
+const STAR_PANEL_TOGGLES: (keyof Toggles)[] = ['catalog', 'constellationLines', 'constellationArt'];
 
 describe('Chữ theo ngữ cảnh (họ khóa động)', () => {
   // review-1 E2: dòng giải thích là MỘT câu ngắn nói nghĩa, không giảng giải ("Để ý: …", câu thứ hai).
