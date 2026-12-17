@@ -1,0 +1,1030 @@
+{
+  "tong-quan-day-du": {
+    "file": "tong-quan-day-du.jpg",
+    "w": 1720,
+    "h": 1000,
+    "marks": [
+      {
+        "n": 1,
+        "label": "Logo CLB Thiên văn USAC, logo nhóm STELLAR và tên ứng dụng"
+      },
+      {
+        "n": 2,
+        "label": "Công tắc chế độ «Cơ bản | Đầy đủ»"
+      },
+      {
+        "n": 3,
+        "label": "Nút đổi ngôn ngữ «EN»"
+      },
+      {
+        "n": 4,
+        "label": "Thanh công cụ chính"
+      },
+      {
+        "n": 5,
+        "label": "Khung nhìn «Giản đồ chân trời»"
+      },
+      {
+        "n": 6,
+        "label": "Khung nhìn «Thiên cầu»"
+      },
+      {
+        "n": 7,
+        "label": "Thẻ thông tin của thiên thể đang chọn"
+      },
+      {
+        "n": 8,
+        "label": "Dòng cốt lõi: vĩ độ φ và độ cao thiên cực"
+      },
+      {
+        "n": 9,
+        "label": "Chú giải màu"
+      },
+      {
+        "n": 10,
+        "label": "Nút «Số liệu» và dải số liệu thu gọn"
+      },
+      {
+        "n": 11,
+        "label": "Nút «Bảng điều khiển»"
+      },
+      {
+        "n": 12,
+        "label": "Usui-chan: bấm để bật chế độ giải thích"
+      }
+    ]
+  },
+  "thanh-cong-cu": {
+    "file": "thanh-cong-cu.jpg",
+    "w": 1720,
+    "h": 101,
+    "marks": [
+      {
+        "n": 1,
+        "label": "Cơ bản | Đầy đủ"
+      },
+      {
+        "n": 2,
+        "label": "EN (đổi sang tiếng Anh)"
+      },
+      {
+        "n": 3,
+        "label": "Ôn tập"
+      },
+      {
+        "n": 4,
+        "label": "Trình chiếu"
+      },
+      {
+        "n": 5,
+        "label": "Đặt lại"
+      },
+      {
+        "n": 6,
+        "label": "USACodex (con số: mục mới chưa đọc)"
+      },
+      {
+        "n": 7,
+        "label": "Sổ tay (mở thẻ mới)"
+      },
+      {
+        "n": 8,
+        "label": "Bay vào vũ trụ"
+      },
+      {
+        "n": 9,
+        "label": "Bầu trời xưa"
+      },
+      {
+        "n": 10,
+        "label": "Trợ giúp"
+      },
+      {
+        "n": 11,
+        "label": "Giới thiệu"
+      }
+    ]
+  },
+  "che-do-co-ban": {
+    "file": "che-do-co-ban.jpg",
+    "w": 1720,
+    "h": 1000,
+    "marks": [
+      {
+        "n": 1,
+        "label": "Lời nhắc đầu tiên: bấm vào một ngôi sao"
+      },
+      {
+        "n": 2,
+        "label": "«1. Bạn đứng ở đâu?»: các nơi chọn nhanh"
+      },
+      {
+        "n": 3,
+        "label": "Thanh trượt «Vĩ độ»"
+      },
+      {
+        "n": 4,
+        "label": "Nút «▶ Bắt đầu» / «⏸ Tạm dừng»"
+      },
+      {
+        "n": 5,
+        "label": "Tốc độ «Chậm» / «Nhanh»"
+      },
+      {
+        "n": 6,
+        "label": "«3. Hiện trên bầu trời»: trục quay, xích đạo trời, tô màu vùng mọc – lặn, hình vẽ chòm sao"
+      },
+      {
+        "n": 7,
+        "label": "Thẻ thông tin (ở chế độ Cơ bản nằm trong dải điều khiển)"
+      },
+      {
+        "n": 8,
+        "label": "Gợi ý chuyển sang «Đầy đủ»"
+      },
+      {
+        "n": 9,
+        "label": "Nhìn từ người quan sát"
+      },
+      {
+        "n": 10,
+        "label": "Góc nhìn mặc định"
+      }
+    ]
+  },
+  "dien-thoai-co-ban": {
+    "file": "dien-thoai-co-ban.jpg",
+    "w": 390,
+    "h": 844,
+    "marks": []
+  },
+  "dien-thoai-day-du": {
+    "file": "dien-thoai-day-du.jpg",
+    "w": 390,
+    "h": 844,
+    "marks": []
+  },
+  "khung-chan-troi": {
+    "file": "khung-chan-troi.jpg",
+    "w": 1228,
+    "h": 840,
+    "marks": [
+      {
+        "n": 1,
+        "label": "Thiên đỉnh: điểm ngay trên đầu"
+      },
+      {
+        "n": 2,
+        "label": "Thiên cực Bắc (trục thiên cực màu xanh lam chĩa vào đây)"
+      },
+      {
+        "n": 3,
+        "label": "Polaris, đang được chọn (vòng trắng)"
+      },
+      {
+        "n": 4,
+        "label": "Xích đạo trời (vàng)"
+      },
+      {
+        "n": 5,
+        "label": "Các hướng B, Đ, N, T trên đường chân trời (xanh lá)"
+      },
+      {
+        "n": 6,
+        "label": "Nhìn từ người quan sát"
+      },
+      {
+        "n": 7,
+        "label": "Góc nhìn mặc định (phím C)"
+      },
+      {
+        "n": 8,
+        "label": "Dòng cốt lõi φ = độ cao thiên cực"
+      },
+      {
+        "n": 9,
+        "label": "Dòng gợi ý thao tác"
+      }
+    ]
+  },
+  "khung-thien-cau": {
+    "file": "khung-thien-cau.jpg",
+    "w": 472,
+    "h": 840,
+    "marks": [
+      {
+        "n": 1,
+        "label": "Thiên cực Bắc"
+      },
+      {
+        "n": 2,
+        "label": "Người quan sát (chấm trắng trên Trái Đất)"
+      },
+      {
+        "n": 3,
+        "label": "Xích đạo trời"
+      },
+      {
+        "n": 4,
+        "label": "Thiên đỉnh của người quan sát"
+      },
+      {
+        "n": 5,
+        "label": "Góc nhìn mặc định"
+      }
+    ]
+  },
+  "nhin-tu-nguoi-quan-sat": {
+    "file": "nhin-tu-nguoi-quan-sat.jpg",
+    "w": 1228,
+    "h": 840,
+    "marks": [
+      {
+        "n": 1,
+        "label": "Nút đang bật (viền cam): bấm lần nữa để ra ngoài"
+      }
+    ]
+  },
+  "the-thong-tin": {
+    "file": "the-thong-tin.jpg",
+    "w": 420,
+    "h": 766,
+    "marks": [
+      {
+        "n": 1,
+        "label": "Thanh tiêu đề: tên thiên thể (kéo để dời thẻ)"
+      },
+      {
+        "n": 2,
+        "label": "Thu gọn / Chi tiết"
+      },
+      {
+        "n": 3,
+        "label": "Đóng thẻ (bỏ chọn)"
+      },
+      {
+        "n": 4,
+        "label": "Bay tới"
+      },
+      {
+        "n": 5,
+        "label": "Hệ tọa độ xích đạo: α, δ, H"
+      },
+      {
+        "n": 6,
+        "label": "Hệ tọa độ chân trời: A, h"
+      },
+      {
+        "n": 7,
+        "label": "Mọc – lặn: trạng thái, giờ mọc, qua kinh tuyến, lặn"
+      },
+      {
+        "n": 8,
+        "label": "Dấu ? mở mục giải thích trong USACodex"
+      }
+    ]
+  },
+  "dai-so-lieu": {
+    "file": "dai-so-lieu.jpg",
+    "w": 1632,
+    "h": 157,
+    "marks": [
+      {
+        "n": 1,
+        "label": "Nút «Số liệu» (đang mở)"
+      },
+      {
+        "n": 2,
+        "label": "Vĩ độ"
+      },
+      {
+        "n": 3,
+        "label": "Độ cao thiên cực"
+      },
+      {
+        "n": 4,
+        "label": "Góc xích đạo trời – chân trời"
+      },
+      {
+        "n": 5,
+        "label": "Kinh độ"
+      },
+      {
+        "n": 6,
+        "label": "Giờ thiên văn (LST)"
+      },
+      {
+        "n": 7,
+        "label": "Giờ Greenwich (GST)"
+      },
+      {
+        "n": 8,
+        "label": "Đối tượng đang chọn"
+      }
+    ]
+  },
+  "bang-vi-tri": {
+    "file": "bang-vi-tri.jpg",
+    "w": 448,
+    "h": 1431,
+    "marks": [
+      {
+        "n": 1,
+        "label": "Bốn thẻ: Vị trí, Hoạt ảnh, Hiển thị, Sao"
+      },
+      {
+        "n": 2,
+        "label": "Ô «Vĩ độ», «Kinh độ» và hộp chọn Bắc/Nam, Đông/Tây"
+      },
+      {
+        "n": 3,
+        "label": "Thanh «Kéo vĩ độ»"
+      },
+      {
+        "n": 4,
+        "label": "Dòng «Thiên cực … cao … — đúng bằng vĩ độ của bạn»"
+      },
+      {
+        "n": 5,
+        "label": "Bản đồ thế giới: bấm hoặc kéo để chọn nơi"
+      },
+      {
+        "n": 6,
+        "label": "Nhóm «Việt Nam»"
+      },
+      {
+        "n": 7,
+        "label": "Nhóm «Trường hợp đặc biệt»"
+      }
+    ]
+  },
+  "bang-hoat-anh": {
+    "file": "bang-hoat-anh.jpg",
+    "w": 448,
+    "h": 1431,
+    "marks": [
+      {
+        "n": 1,
+        "label": "Nút «▶ Bắt đầu» / «⏸ Tạm dừng» (phím cách)"
+      },
+      {
+        "n": 2,
+        "label": "Chế độ chạy"
+      },
+      {
+        "n": 3,
+        "label": "Thanh «Giờ thiên văn (LST)»"
+      },
+      {
+        "n": 4,
+        "label": "«◀ 1 giờ», «1 giờ ▶», «Bây giờ»"
+      },
+      {
+        "n": 5,
+        "label": "Thanh «Tốc độ»"
+      },
+      {
+        "n": 6,
+        "label": "Ghi chú về ngày thiên văn"
+      }
+    ]
+  },
+  "bang-hien-thi": {
+    "file": "bang-hien-thi.jpg",
+    "w": 448,
+    "h": 1431,
+    "marks": [
+      {
+        "n": 1,
+        "label": "Tiêu đề nhóm (bấm để mở / đóng)"
+      },
+      {
+        "n": 2,
+        "label": "Hộp kiểm có ô màu (màu của đường trong cảnh)"
+      },
+      {
+        "n": 3,
+        "label": "Dấu ?: mở mục giải thích trong USACodex"
+      },
+      {
+        "n": 4,
+        "label": "«Chân trời của bạn»"
+      },
+      {
+        "n": 5,
+        "label": "«Hai hệ tọa độ»"
+      },
+      {
+        "n": 6,
+        "label": "«Mọc – lặn»"
+      },
+      {
+        "n": 7,
+        "label": "«Mở rộng»"
+      },
+      {
+        "n": 8,
+        "label": "«Nhãn»"
+      }
+    ]
+  },
+  "bang-hien-thi-mo-rong": {
+    "file": "bang-hien-thi-mo-rong.jpg",
+    "w": 448,
+    "h": 1431,
+    "marks": [
+      {
+        "n": 1,
+        "label": "Hoàng đạo"
+      },
+      {
+        "n": 2,
+        "label": "Mặt Trời theo ngày"
+      },
+      {
+        "n": 3,
+        "label": "Thiên thể sâu (Messier, NGC)"
+      },
+      {
+        "n": 4,
+        "label": "Ô «Ngày (vị trí Mặt Trời)»"
+      },
+      {
+        "n": 5,
+        "label": "Xuân phân, Hạ chí, Thu phân, Đông chí"
+      },
+      {
+        "n": 6,
+        "label": "Xích vĩ Mặt Trời và độ dài ban ngày"
+      },
+      {
+        "n": 7,
+        "label": "«📋 Bảng tra cứu thiên thể»"
+      },
+      {
+        "n": 8,
+        "label": "«Hiện nhãn» và năm loại nhãn"
+      }
+    ]
+  },
+  "bang-sao": {
+    "file": "bang-sao.jpg",
+    "w": 448,
+    "h": 1431,
+    "marks": [
+      {
+        "n": 1,
+        "label": "Hộp chọn mẫu chòm sao"
+      },
+      {
+        "n": 2,
+        "label": "Nút «Thêm»"
+      },
+      {
+        "n": 3,
+        "label": "Chòm đã thêm (× để xóa)"
+      },
+      {
+        "n": 4,
+        "label": "«+1 sao ngẫu nhiên», «+10 sao ngẫu nhiên»"
+      },
+      {
+        "n": 5,
+        "label": "Ô «Xích kinh α (giờ)», «Xích vĩ δ (độ)», «Tên (tùy chọn)»"
+      },
+      {
+        "n": 6,
+        "label": "«Thêm sao (α, δ)»"
+      },
+      {
+        "n": 7,
+        "label": "«Xóa tất cả sao»"
+      },
+      {
+        "n": 8,
+        "label": "«Bầu trời thật»: sao sáng thật, đường nối chòm sao, hình vẽ chòm sao"
+      },
+      {
+        "n": 9,
+        "label": "«Vết sao»: Không / Ngắn / Dài"
+      },
+      {
+        "n": 10,
+        "label": "«Đặt lại vết sao» (phím V)"
+      }
+    ]
+  },
+  "vung-bac-cuc": {
+    "file": "vung-bac-cuc.jpg",
+    "w": 916,
+    "h": 665,
+    "marks": []
+  },
+  "vung-ha-noi": {
+    "file": "vung-ha-noi.jpg",
+    "w": 916,
+    "h": 665,
+    "marks": []
+  },
+  "vung-xich-dao": {
+    "file": "vung-xich-dao.jpg",
+    "w": 916,
+    "h": 665,
+    "marks": []
+  },
+  "vet-sao-polaris": {
+    "file": "vet-sao-polaris.jpg",
+    "w": 1216,
+    "h": 731,
+    "marks": [
+      {
+        "n": 1,
+        "label": "Polaris gần như đứng yên ở tâm các vòng vết sao"
+      }
+    ]
+  },
+  "sirius-toa-do": {
+    "file": "sirius-toa-do.jpg",
+    "w": 448,
+    "h": 1431,
+    "marks": [
+      {
+        "n": 1,
+        "label": "Nhập α = 6h45m, δ = −16,7, tên «Sao A»"
+      },
+      {
+        "n": 2,
+        "label": "Bấm «Thêm sao (α, δ)»"
+      },
+      {
+        "n": 3,
+        "label": "Thông báo «Đã thêm Sao A.»"
+      }
+    ]
+  },
+  "on-tap": {
+    "file": "on-tap.jpg",
+    "w": 450,
+    "h": 1500,
+    "marks": [
+      {
+        "n": 1,
+        "label": "Điểm và số nhiệm vụ đã xong"
+      },
+      {
+        "n": 2,
+        "label": "Tên nhiệm vụ và câu hỏi"
+      },
+      {
+        "n": 3,
+        "label": "«⚙ Thiết lập mô phỏng»"
+      },
+      {
+        "n": 4,
+        "label": "Ô trả lời"
+      },
+      {
+        "n": 5,
+        "label": "«Kiểm tra»"
+      },
+      {
+        "n": 6,
+        "label": "«Gợi ý»"
+      },
+      {
+        "n": 7,
+        "label": "Đóng Ôn tập (Esc)"
+      }
+    ]
+  },
+  "trinh-chieu": {
+    "file": "trinh-chieu.jpg",
+    "w": 1720,
+    "h": 1000,
+    "marks": [
+      {
+        "n": 1,
+        "label": "Thoát trình chiếu (hoặc phím F / Esc)"
+      }
+    ]
+  },
+  "dat-lai": {
+    "file": "dat-lai.jpg",
+    "w": 456,
+    "h": 320,
+    "marks": [
+      {
+        "n": 1,
+        "label": "«Hủy»: giữ nguyên mọi thứ"
+      },
+      {
+        "n": 2,
+        "label": "«Đặt lại»"
+      }
+    ]
+  },
+  "tro-giup": {
+    "file": "tro-giup.jpg",
+    "w": 736,
+    "h": 976,
+    "marks": []
+  },
+  "usui-chao": {
+    "file": "usui-chao.jpg",
+    "w": 1720,
+    "h": 1000,
+    "marks": [
+      {
+        "n": 1,
+        "label": "«Giải thích các nút»: bật chế độ giải thích"
+      },
+      {
+        "n": 2,
+        "label": "«Để sau»: đóng lời chào"
+      }
+    ]
+  },
+  "usui-giai-thich": {
+    "file": "usui-giai-thich.jpg",
+    "w": 1720,
+    "h": 1000,
+    "marks": [
+      {
+        "n": 1,
+        "label": "Dải «Chế độ giải thích» với nút «Thoát»"
+      },
+      {
+        "n": 2,
+        "label": "Điều khiển đang được giải thích (rê chuột tới)"
+      },
+      {
+        "n": 3,
+        "label": "Lời giải thích của Usui-chan, có «Dùng nút này»"
+      },
+      {
+        "n": 4,
+        "label": "Bấm lại chân dung để tắt"
+      }
+    ]
+  },
+  "usacodex": {
+    "file": "usacodex.jpg",
+    "w": 1248,
+    "h": 816,
+    "marks": [
+      {
+        "n": 1,
+        "label": "Tiêu đề và số mục đã khám phá"
+      },
+      {
+        "n": 2,
+        "label": "Thanh tiến độ"
+      },
+      {
+        "n": 3,
+        "label": "Bảy danh mục bài viết"
+      },
+      {
+        "n": 4,
+        "label": "«Học theo SGK» (Thử thách SGK)"
+      },
+      {
+        "n": 5,
+        "label": "Thẻ bài viết trong danh mục"
+      },
+      {
+        "n": 6,
+        "label": "«Sổ tay»: bản trang web của mọi bài"
+      },
+      {
+        "n": 7,
+        "label": "Đóng USACodex (Esc)"
+      }
+    ]
+  },
+  "usacodex-bai": {
+    "file": "usacodex-bai.jpg",
+    "w": 1248,
+    "h": 816,
+    "marks": [
+      {
+        "n": 1,
+        "label": "Tên bài"
+      },
+      {
+        "n": 2,
+        "label": "Trạng thái: đã khám phá / chưa khám phá"
+      },
+      {
+        "n": 3,
+        "label": "Hình minh họa"
+      },
+      {
+        "n": 4,
+        "label": "«Xem trong mô phỏng»"
+      },
+      {
+        "n": 5,
+        "label": "Ô công thức / số liệu"
+      },
+      {
+        "n": 6,
+        "label": "«Liên quan»: các bài gần"
+      }
+    ]
+  },
+  "sgk-bang-chon": {
+    "file": "sgk-bang-chon.jpg",
+    "w": 1248,
+    "h": 1900,
+    "marks": [
+      {
+        "n": 1,
+        "label": "Học theo SGK: Trái Đất và Bầu Trời"
+      },
+      {
+        "n": 2,
+        "label": "«Dành cho giáo viên»"
+      },
+      {
+        "n": 3,
+        "label": "«Đi tới» Bài 4, 5, 6"
+      },
+      {
+        "n": 4,
+        "label": "«Yêu cầu cần đạt» của bài"
+      },
+      {
+        "n": 5,
+        "label": "Thẻ «Mô hình trực quan» (nhãn Dữ liệu thật / Mô hình đơn giản)"
+      },
+      {
+        "n": 6,
+        "label": "Một hoạt động «Thử thách»: ô chọn, thời lượng, «▶ Chơi ngay»"
+      },
+      {
+        "n": 7,
+        "label": "«Tùy chọn»: gợi ý, xáo trộn, số câu đố"
+      },
+      {
+        "n": 8,
+        "label": "Tóm tắt lựa chọn và nút «Bắt đầu»"
+      }
+    ]
+  },
+  "sgk-mo-hinh": {
+    "file": "sgk-mo-hinh.jpg",
+    "w": 1182,
+    "h": 928,
+    "marks": [
+      {
+        "n": 1,
+        "label": "«← Bảng chọn»"
+      },
+      {
+        "n": 2,
+        "label": "«⛶ Trình chiếu»: mô hình toàn màn hình"
+      },
+      {
+        "n": 3,
+        "label": "Khung mô hình (kéo trực tiếp được ở nhiều mô hình)"
+      },
+      {
+        "n": 4,
+        "label": "Chạy / Tạm dừng và các mức tốc độ"
+      },
+      {
+        "n": 5,
+        "label": "Nơi quan sát"
+      },
+      {
+        "n": 6,
+        "label": "Thời gian: thanh giờ và ngày"
+      },
+      {
+        "n": 7,
+        "label": "Hiển thị: đường dóng, tên chòm sao"
+      },
+      {
+        "n": 8,
+        "label": "«Khám phá từng bước»: câu hỏi, «Xem nhận xét», bước trước / sau"
+      }
+    ]
+  },
+  "sgk-thu-thach": {
+    "file": "sgk-thu-thach.jpg",
+    "w": 1248,
+    "h": 1300,
+    "marks": [
+      {
+        "n": 1,
+        "label": "«← Bảng chọn»: dừng chơi"
+      },
+      {
+        "n": 2,
+        "label": "Tên hoạt động, lượt, điểm"
+      },
+      {
+        "n": 3,
+        "label": "Nhiệm vụ của lượt này"
+      },
+      {
+        "n": 4,
+        "label": "Bản đồ sao: bấm để đặt dấu"
+      },
+      {
+        "n": 5,
+        "label": "«Thêm một đoạn αβ» (thước đo)"
+      },
+      {
+        "n": 6,
+        "label": "«Kiểm tra»"
+      },
+      {
+        "n": 7,
+        "label": "«Gợi ý»"
+      }
+    ]
+  },
+  "bau-troi-xua-gioi-thieu": {
+    "file": "bau-troi-xua-gioi-thieu.jpg",
+    "w": 1720,
+    "h": 1000,
+    "marks": [
+      {
+        "n": 1,
+        "label": "«Bắt đầu khám phá»"
+      }
+    ]
+  },
+  "bau-troi-xua": {
+    "file": "bau-troi-xua.jpg",
+    "w": 1720,
+    "h": 1000,
+    "marks": [
+      {
+        "n": 1,
+        "label": "«← Về hiện tại» (Esc)"
+      },
+      {
+        "n": 2,
+        "label": "«Giới thiệu»"
+      },
+      {
+        "n": 3,
+        "label": "Bầu trời của thời điểm đã chọn"
+      },
+      {
+        "n": 4,
+        "label": "«Khối 3D», «Bản đồ phẳng», «Nhìn từ người quan sát», «Góc nhìn mặc định»"
+      },
+      {
+        "n": 5,
+        "label": "Năm thẻ: Thời gian, Vị trí, Hoạt ảnh, Hiển thị, Số liệu"
+      },
+      {
+        "n": 6,
+        "label": "«Thời điểm tiêu biểu»"
+      },
+      {
+        "n": 7,
+        "label": "Năm, TCN / SCN, loại lịch"
+      },
+      {
+        "n": 8,
+        "label": "Thanh kéo năm"
+      },
+      {
+        "n": 9,
+        "label": "Ngày / Tháng"
+      },
+      {
+        "n": 10,
+        "label": "Giờ (giờ Mặt Trời tại chỗ)"
+      },
+      {
+        "n": 11,
+        "label": "−1000 / −100 / +100 / +1000 năm"
+      }
+    ]
+  },
+  "bau-troi-xua-hien-thi": {
+    "file": "bau-troi-xua-hien-thi.jpg",
+    "w": 440,
+    "h": 1447,
+    "marks": [
+      {
+        "n": 1,
+        "label": "Trục Trái Đất đổi hướng (tuế sai)"
+      },
+      {
+        "n": 2,
+        "label": "Các sao tự di chuyển"
+      },
+      {
+        "n": 3,
+        "label": "Trái Đất quay chậm dần (ΔT)"
+      },
+      {
+        "n": 4,
+        "label": "Các lớp hiển thị"
+      },
+      {
+        "n": 5,
+        "label": "Hiện sao cả lúc trời sáng"
+      }
+    ]
+  },
+  "bau-troi-xua-ban-do": {
+    "file": "bau-troi-xua-ban-do.jpg",
+    "w": 1296,
+    "h": 915,
+    "marks": []
+  },
+  "bia": {
+    "file": "bia.jpg",
+    "w": 1600,
+    "h": 900,
+    "marks": []
+  },
+  "danh-muc": {
+    "file": "danh-muc.jpg",
+    "w": 1116,
+    "h": 976,
+    "marks": []
+  },
+  "bau-troi-xua-so-lieu": {
+    "file": "bau-troi-xua-so-lieu.jpg",
+    "w": 440,
+    "h": 1447,
+    "marks": [
+      {
+        "n": 1,
+        "label": "«Bầu trời lúc này»: lịch, giờ, ΔT, sao Bắc Cực thời đó, Mặt Trời, Mặt Trăng"
+      },
+      {
+        "n": 2,
+        "label": "«Ngôi sao đang chọn»"
+      },
+      {
+        "n": 3,
+        "label": "«Cực Bắc thiên cầu qua các thời đại»"
+      },
+      {
+        "n": 4,
+        "label": "«Bầu trời xưa đáng tin đến đâu?»"
+      }
+    ]
+  },
+  "bay-vao-vu-tru": {
+    "file": "bay-vao-vu-tru.jpg",
+    "w": 1720,
+    "h": 1000,
+    "marks": [
+      {
+        "n": 1,
+        "label": "«← Về Trái Đất» (Esc)"
+      },
+      {
+        "n": 2,
+        "label": "«Điểm đến»: mở / thu gọn danh sách"
+      },
+      {
+        "n": 3,
+        "label": "Nhóm «Hệ Mặt Trời», «Tìm sao», «Sao có hành tinh»"
+      },
+      {
+        "n": 4,
+        "label": "Ô tìm sao theo tên"
+      },
+      {
+        "n": 5,
+        "label": "Bảng thông tin thiên thể"
+      },
+      {
+        "n": 6,
+        "label": "Trạng thái, khoảng cách, tốc độ"
+      },
+      {
+        "n": 7,
+        "label": "«Quỹ đạo», «Đường nối chòm sao»"
+      },
+      {
+        "n": 8,
+        "label": "Giữ «Lùi» / «Tiến» để bay"
+      }
+    ]
+  },
+  "hinh-ve-chom-sao": {
+    "file": "hinh-ve-chom-sao.jpg",
+    "w": 1216,
+    "h": 731,
+    "marks": []
+  },
+  "hinh-ve-chom-sao-nguoi-quan-sat": {
+    "file": "hinh-ve-chom-sao-nguoi-quan-sat.jpg",
+    "w": 1216,
+    "h": 731,
+    "marks": []
+  }
+}

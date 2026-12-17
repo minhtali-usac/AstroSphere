@@ -1,0 +1,305 @@
+/* Sổ tay AstroSphere — kiểu in A4. Thương hiệu CLB: cam #F26522, chữ Arial; trang in nền trắng cho dễ in. */
+
+:root {
+  --accent: #f26522;
+  --accent-ink: #b5440f; /* cam đậm cho chữ trên nền trắng (đủ tương phản) */
+  --accent-soft: #fdeee5;
+  --ink: #1a1a1a;
+  --muted: #5c5c5c;
+  --line: #d9d9d9;
+  --zebra: #f6f6f6;
+  --dark: #0a0a0a;
+}
+
+@page {
+  size: A4;
+  margin: 20mm 17mm 20mm 17mm;
+  @top-left {
+    content: 'AstroSphere · Hướng dẫn sử dụng';
+    font: 8.5pt Arial, Helvetica, sans-serif;
+    color: #777;
+    vertical-align: bottom;
+    padding-bottom: 3mm;
+  }
+  @top-right {
+    content: 'CLB Thiên văn USAC';
+    font: 8.5pt Arial, Helvetica, sans-serif;
+    color: #777;
+    vertical-align: bottom;
+    padding-bottom: 3mm;
+  }
+  @bottom-center {
+    content: counter(page);
+    font: 700 9.5pt Arial, Helvetica, sans-serif;
+    color: var(--accent-ink);
+    vertical-align: top;
+    padding-top: 3mm;
+  }
+}
+@page cover {
+  margin: 0;
+  @top-left { content: none; }
+  @top-right { content: none; }
+  @bottom-center { content: none; }
+}
+@page front {
+  @top-left { content: none; }
+  @top-right { content: none; }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  margin: 0;
+  font: 10.3pt/1.5 Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  background: #fff;
+  hyphens: manual;
+  orphans: 3;
+  widows: 3;
+}
+
+/* ------------------------------------------------------------------ Bìa */
+.cover {
+  page: cover;
+  height: 297mm;
+  width: 210mm;
+  position: relative;
+  overflow: hidden;
+  break-after: page;
+  display: flex;
+  flex-direction: column;
+}
+.cover__band {
+  background: var(--dark);
+  color: #fff;
+  padding: 18mm 18mm 14mm;
+  position: relative;
+}
+.cover__band::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4mm;
+  height: 4mm;
+  background: var(--accent);
+}
+.cover__logos { display: flex; gap: 6mm; align-items: center; margin-bottom: 14mm; }
+.cover__logos img { height: 22mm; width: auto; }
+.cover__org { font-size: 11pt; letter-spacing: 0.12em; text-transform: uppercase; color: #ddd; margin: 0 0 3mm; }
+.cover__title { font-size: 46pt; line-height: 1; margin: 0; font-weight: 700; letter-spacing: -0.01em; }
+.cover__title span { color: var(--accent); }
+.cover__sub { font-size: 20pt; margin: 5mm 0 0; font-weight: 400; }
+.cover__desc { font-size: 11pt; color: #ccc; margin: 4mm 0 0; max-width: 150mm; }
+.cover__hero { margin: 14mm 18mm 0; }
+.cover__hero img { width: 100%; height: auto; display: block; border-radius: 3mm; box-shadow: 0 2mm 6mm rgba(0, 0, 0, 0.25); }
+.cover__for { margin: 9mm 18mm 0; display: flex; gap: 4mm; }
+.cover__for span {
+  border: 0.4mm solid var(--accent);
+  color: var(--accent-ink);
+  border-radius: 10mm;
+  padding: 1.5mm 4.5mm;
+  font-weight: 700;
+  font-size: 10pt;
+}
+.cover__foot {
+  margin-top: auto;
+  padding: 0 18mm 14mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-size: 9.5pt;
+  color: var(--muted);
+}
+.cover__foot strong { color: var(--ink); display: block; font-size: 11pt; }
+
+/* ------------------------------------------------------------------ Trang đầu (thông tin, mục lục) */
+.front { page: front; }
+.colophon { break-after: page; padding-top: 120mm; font-size: 9.5pt; color: var(--muted); }
+.colophon h2 { font-size: 12pt; color: var(--ink); margin: 0 0 3mm; border: 0; padding: 0; }
+.colophon p { margin: 0 0 2.5mm; }
+.toc-page { break-after: page; }
+.toc-page > h2 {
+  font-size: 24pt;
+  margin: 0 0 6mm;
+  padding: 0;
+  border: 0;
+}
+.toc { list-style: none; margin: 0; padding: 0; }
+.toc li { break-inside: avoid; }
+.toc a { display: flex; align-items: baseline; color: inherit; text-decoration: none; gap: 2mm; }
+.toc__ch { margin-top: 2.6mm; font-weight: 700; font-size: 10.5pt; }
+.toc__ch .toc__num { color: var(--accent-ink); min-width: 18mm; }
+.toc__sec { font-size: 9.4pt; line-height: 1.55; }
+.toc__sec .toc__num { color: var(--muted); min-width: 10mm; margin-left: 18mm; }
+.toc__dots { flex: 1; border-bottom: 0.3mm dotted #aaa; transform: translateY(-1mm); min-width: 6mm; }
+.toc__pg { font-variant-numeric: tabular-nums; min-width: 7mm; text-align: right; }
+
+/* ------------------------------------------------------------------ Tiêu đề */
+section.chapter { break-before: page; }
+h1 {
+  font-size: 25pt;
+  line-height: 1.15;
+  margin: 0 0 7mm;
+  padding: 0 0 4mm;
+  border-bottom: 1.2mm solid var(--accent);
+}
+h1 .h-num {
+  display: block;
+  font-size: 11pt;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  margin-bottom: 2mm;
+}
+h2 {
+  font-size: 15pt;
+  margin: 8mm 0 3mm;
+  padding-left: 3mm;
+  border-left: 1.4mm solid var(--accent);
+  break-after: avoid;
+}
+h2 .h-num { color: var(--accent-ink); margin-right: 2.5mm; }
+h3 { font-size: 11.5pt; margin: 5.5mm 0 1.8mm; break-after: avoid; }
+h4 { font-size: 10.3pt; margin: 4mm 0 1.2mm; break-after: avoid; color: var(--accent-ink); }
+p { margin: 0 0 2.6mm; }
+.lede { font-size: 11.5pt; color: #333; }
+ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+li { margin: 0.6mm 0; }
+a { color: var(--accent-ink); }
+code { font-family: Consolas, 'Courier New', monospace; font-size: 9.2pt; background: var(--zebra); padding: 0.2mm 1mm; border-radius: 1mm; }
+.ui { font-weight: 700; } /* nhãn giao diện, in đậm */
+kbd {
+  font: 700 8.8pt Arial, Helvetica, sans-serif;
+  display: inline-block;
+  min-width: 5.5mm;
+  text-align: center;
+  padding: 0.2mm 1.4mm;
+  border: 0.3mm solid #999;
+  border-bottom-width: 0.7mm;
+  border-radius: 1.2mm;
+  background: #fafafa;
+}
+.formula { text-align: center; margin: 3mm 0; font-size: 11pt; }
+.formula i { font-family: 'Times New Roman', serif; font-size: 12pt; }
+
+/* ------------------------------------------------------------------ Hình */
+figure.shot { margin: 4mm 0 5mm; break-inside: avoid; }
+figure.shot img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border: 0.3mm solid #bbb;
+  border-radius: 1.5mm;
+}
+figure.shot.narrow img { max-width: 62%; }
+figure.shot.half img { max-width: 78%; }
+figure.shot.tall img { max-height: 200mm; width: auto; }
+figure.shot.mid img { max-height: 150mm; width: auto; }
+figure.shot figcaption { font-size: 9pt; color: var(--muted); margin-top: 2mm; text-align: center; }
+figure.shot figcaption b { color: var(--accent-ink); }
+.shot__missing { border: 0.5mm dashed #c00; padding: 10mm; text-align: center; color: #c00; }
+.callouts {
+  list-style: none;
+  padding: 0;
+  margin: 2.5mm 0 0;
+  columns: 2;
+  column-gap: 7mm;
+  font-size: 8.8pt;
+  line-height: 1.35;
+}
+.callouts li { break-inside: avoid; display: flex; gap: 2mm; margin: 0 0 1.4mm; }
+.callouts__n {
+  flex: none;
+  width: 5mm;
+  height: 5mm;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--dark);
+  font-weight: 700;
+  font-size: 8pt;
+  line-height: 5mm;
+  text-align: center;
+}
+.shots-row { display: flex; gap: 4mm; break-inside: avoid; }
+.shots-row figure.shot { flex: 1; margin: 3mm 0; }
+/* Hình cạnh văn bản (ví dụ hình điện thoại hay một bảng hẹp). */
+.side { display: flex; gap: 6mm; align-items: flex-start; break-inside: avoid; }
+.side > figure.shot { flex: 0 0 44%; margin-top: 0; }
+.side > figure.shot.slim { flex-basis: 33%; }
+.side > div { flex: 1; }
+
+/* ------------------------------------------------------------------ Bảng */
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.2pt; line-height: 1.4; }
+thead th {
+  text-align: left;
+  background: #fff;
+  border-bottom: 0.7mm solid var(--accent);
+  padding: 1.6mm 2mm;
+  font-weight: 700;
+}
+tbody td { padding: 1.4mm 2mm; border-bottom: 0.25mm solid var(--line); vertical-align: top; }
+tbody tr:nth-child(even) td { background: var(--zebra); }
+tr { break-inside: avoid; }
+td.k { white-space: nowrap; }
+table.compact { font-size: 8.7pt; }
+
+/* ------------------------------------------------------------------ Hộp ghi chú */
+.note, .tip, .warn, .todo, .steps-box {
+  border-radius: 1.5mm;
+  padding: 2.6mm 3.5mm;
+  margin: 3mm 0 4mm;
+  break-inside: avoid;
+  font-size: 9.6pt;
+}
+.note > :last-child, .tip > :last-child, .warn > :last-child, .todo > :last-child { margin-bottom: 0; }
+.tip { background: var(--accent-soft); border-left: 1.2mm solid var(--accent); }
+.note { background: #f1f4f8; border-left: 1.2mm solid #4f7fbf; }
+.warn { background: #fff6e0; border-left: 1.2mm solid #d19a00; }
+.todo { border: 0.5mm dashed var(--accent); background: #fffaf6; }
+.credit { font-size: 8pt; color: var(--muted, #666); font-style: italic; }
+.tip::before, .note::before, .warn::before, .todo::before {
+  display: block;
+  font-weight: 700;
+  font-size: 8.4pt;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1mm;
+}
+.tip::before { content: 'Mẹo'; color: var(--accent-ink); }
+.note::before { content: 'Ghi chú'; color: #2f5f9f; }
+.warn::before { content: 'Lưu ý'; color: #8a6400; }
+.todo::before { content: 'Đang phát triển · cập nhật khi tính năng hợp nhất'; color: var(--accent-ink); }
+
+/* Danh sách bước của bài thực hành */
+ol.steps { counter-reset: step; list-style: none; padding-left: 0; }
+ol.steps > li { counter-increment: step; position: relative; padding-left: 9mm; margin: 0 0 2.2mm; break-inside: avoid; }
+ol.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.2mm;
+  width: 6mm;
+  height: 6mm;
+  border-radius: 1.2mm;
+  background: var(--dark);
+  color: #fff;
+  font-weight: 700;
+  font-size: 9pt;
+  line-height: 6mm;
+  text-align: center;
+}
+.goal { font-size: 9.6pt; color: var(--muted); margin-bottom: 3mm; }
+.goal b { color: var(--ink); }
+
+/* Mục được giữ cạnh nhau */
+.keep { break-inside: avoid; }
+.two-col { columns: 2; column-gap: 7mm; }
+.two-col > * { break-inside: avoid; }
+dl.glossary { margin: 0; columns: 2; column-gap: 8mm; font-size: 9.2pt; }
+dl.glossary dt { font-weight: 700; color: var(--accent-ink); break-after: avoid; margin-top: 2mm; }
+dl.glossary dd { margin: 0.4mm 0 0; break-inside: avoid; }
+.faq h3 { color: var(--ink); }
+.faq h3::before { content: 'H: '; color: var(--accent-ink); }
