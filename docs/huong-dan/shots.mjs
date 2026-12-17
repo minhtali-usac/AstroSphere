@@ -110,7 +110,7 @@ export const SHOTS = [
       { sel: '[data-guide=simpleLat]', label: 'Thanh trượt «Vĩ độ»', pos: 'l' },
       { sel: '[data-guide=simplePlay]', label: 'Nút «▶ Bắt đầu» / «⏸ Tạm dừng»', pos: 'l' },
       { sel: '[data-guide=simpleSpeed]', label: 'Tốc độ «Chậm» / «Nhanh»', pos: 'r' },
-      { sel: '.simple .checks', label: '«3. Hiện trên bầu trời»: trục quay, xích đạo trời, tô màu vùng mọc – lặn', pos: 'l' },
+      { sel: '.simple .checks', label: '«3. Hiện trên bầu trời»: trục quay, xích đạo trời, tô màu vùng mọc – lặn, hình vẽ chòm sao', pos: 'l' },
       { sel: '.infocard', label: 'Thẻ thông tin (ở chế độ Cơ bản nằm trong dải điều khiển)', pos: 'l' },
       { sel: '.simple__more', label: 'Gợi ý chuyển sang «Đầy đủ»', pos: 'l' },
       { sel: '[data-guide=firstPerson]', label: 'Nhìn từ người quan sát', pos: 'b' },
@@ -312,10 +312,40 @@ export const SHOTS = [
       { sel: '#panel-stars .manual', label: 'Ô «Xích kinh α (giờ)», «Xích vĩ δ (độ)», «Tên (tùy chọn)»', pos: 'l' },
       { text: 'Thêm sao (α, δ)', within: '#panel-stars', label: '«Thêm sao (α, δ)»', pos: 'l' },
       { text: 'Xóa tất cả sao', within: '#panel-stars', label: '«Xóa tất cả sao»', pos: 'r' },
-      { sel: '[data-guide=realSky] .checks', label: '«Bầu trời thật»: sao sáng thật, đường nối chòm sao', pos: 'l' },
+      { sel: '[data-guide=realSky] .checks', label: '«Bầu trời thật»: sao sáng thật, đường nối chòm sao, hình vẽ chòm sao', pos: 'l' },
       { sel: '[data-guide=trails] .radios', label: '«Vết sao»: Không / Ngắn / Dài', pos: 'l' },
       { text: 'Đặt lại vết sao', within: '#panel-stars', label: '«Đặt lại vết sao» (phím V)', pos: 'l' },
     ],
+  },
+  // Lớp «Hình vẽ chòm sao» (tắt mặc định): bật ở bảng Sao, nhóm «Bầu trời thật».
+  {
+    id: 'hinh-ve-chom-sao',
+    mode: 'full',
+    clip: '#view-horizon .view__stage',
+    margin: 0,
+    setup: async (page) => {
+      await openPanel(page, 'stars');
+      await clickText(page, '#panel-stars', 'Hình vẽ chòm sao (như Stellarium)');
+      await click(page, '.focus-toggle--panels');
+      await page.addStyleTag({ content: '.view__tools{visibility:hidden!important}' });
+      await wait(page, 2500);
+    },
+    marks: [],
+  },
+  {
+    id: 'hinh-ve-chom-sao-nguoi-quan-sat',
+    mode: 'full',
+    clip: '#view-horizon .view__stage',
+    margin: 0,
+    setup: async (page) => {
+      await openPanel(page, 'stars');
+      await clickText(page, '#panel-stars', 'Hình vẽ chòm sao (như Stellarium)');
+      await click(page, '.focus-toggle--panels');
+      await click(page, '#view-horizon [data-guide=firstPerson]');
+      await page.addStyleTag({ content: '.view__tools{visibility:hidden!important}' });
+      await wait(page, 2500);
+    },
+    marks: [],
   },
   // ------------------------------------------------------------------------------------ Bài thực hành
   ...['Bắc Cực', 'Hà Nội', 'Xích đạo'].map((place, i) => ({

@@ -259,6 +259,7 @@ table.compact { font-size: 8.7pt; }
 .note { background: #f1f4f8; border-left: 1.2mm solid #4f7fbf; }
 .warn { background: #fff6e0; border-left: 1.2mm solid #d19a00; }
 .todo { border: 0.5mm dashed var(--accent); background: #fffaf6; }
+.credit { font-size: 8pt; color: var(--muted, #666); font-style: italic; }
 .tip::before, .note::before, .warn::before, .todo::before {
   display: block;
   font-weight: 700;

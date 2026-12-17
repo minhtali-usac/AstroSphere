@@ -132,7 +132,7 @@
       },
       {
         "n": 6,
-        "label": "«3. Hiện trên bầu trời»: trục quay, xích đạo trời, tô màu vùng mọc – lặn"
+        "label": "«3. Hiện trên bầu trời»: trục quay, xích đạo trời, tô màu vùng mọc – lặn, hình vẽ chòm sao"
       },
       {
         "n": 7,
@@ -502,7 +502,7 @@
       },
       {
         "n": 8,
-        "label": "«Bầu trời thật»: sao sáng thật, đường nối chòm sao"
+        "label": "«Bầu trời thật»: sao sáng thật, đường nối chòm sao, hình vẽ chòm sao"
       },
       {
         "n": 9,
@@ -1014,5 +1014,17 @@
         "label": "Giữ «Lùi» / «Tiến» để bay"
       }
     ]
+  },
+  "hinh-ve-chom-sao": {
+    "file": "hinh-ve-chom-sao.jpg",
+    "w": 1216,
+    "h": 731,
+    "marks": []
+  },
+  "hinh-ve-chom-sao-nguoi-quan-sat": {
+    "file": "hinh-ve-chom-sao-nguoi-quan-sat.jpg",
+    "w": 1216,
+    "h": 731,
+    "marks": []
   }
 }

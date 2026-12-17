@@ -25,6 +25,6 @@ PLAYWRIGHT=/đường/dẫn/playwright/index.mjs node docs/huong-dan/build.mjs
 
 Chụp lại ảnh sau khi giao diện thay đổi. Nếu một nút không còn, `build.mjs` cảnh báo và ảnh có ít ô số hơn: khi đó sửa số ①… trong `manual.html` cho khớp chú thích dưới hình.
 
-## Việc còn mở
+## Hình vẽ chòm sao
 
-Mục 4.5 «Hình vẽ chòm sao» (đánh dấu `TODO(hinh-ve-chom-sao)` trong `manual.html`) mô tả lớp hình minh họa chòm sao đang phát triển ở nhánh khác. Khi tính năng hợp nhất: thêm ảnh chụp, ghi đúng tên tùy chọn và vị trí của nó, rồi bỏ hộp «Đang phát triển».
+Mục 4.5 và hai ảnh `hinh-ve-chom-sao*.jpg` (cùng `che-do-co-ban`, `bang-sao`, có thêm hộp kiểm «Hình vẽ chòm sao») được chụp từ nhánh `claude/constellation-art` (commit 36d44b8). Nếu nhánh đó chưa vào main, sổ tay đi trước main ở điểm này.

@@ -179,7 +179,7 @@
 </ul>
 <h3>3. Hiện trên bầu trời</h3>
 <ul>
-  <li><span class="ui">«Trục quay của bầu trời»</span> (xanh lam), <span class="ui">«Xích đạo trời»</span> (vàng) và <span class="ui">«Tô màu vùng mọc – lặn»</span> (⑥). Ô cuối tô ba vùng: tím là sao <b>không bao giờ lặn</b> (cận cực), xanh ngọc là sao <b>mọc và lặn</b>, đỏ là sao <b>không bao giờ mọc</b>; chú giải ba màu hiện ngay bên dưới khi bật.</li>
+  <li><span class="ui">«Trục quay của bầu trời»</span> (xanh lam), <span class="ui">«Xích đạo trời»</span> (vàng) và <span class="ui">«Tô màu vùng mọc – lặn»</span>, <span class="ui">«Hình vẽ chòm sao»</span> (⑥). Ô «Tô màu vùng mọc – lặn» tô ba vùng: tím là sao <b>không bao giờ lặn</b> (cận cực), xanh ngọc là sao <b>mọc và lặn</b>, đỏ là sao <b>không bao giờ mọc</b>; chú giải ba màu hiện ngay bên dưới khi bật. Ô cuối vẽ tranh minh họa các chòm sao (mục 4.5).</li>
 </ul>
 <p>Thẻ thông tin (⑦) của ngôi sao đang chọn nằm ngay dưới nhóm 3. Dòng cuối (⑧) nhắc bạn chọn <span class="ui">«Đầy đủ»</span> nếu muốn xem thiên cầu, dải số liệu và bài ôn tập. Hai nút nổi trên giản đồ (⑨, ⑩) được mô tả ở mục 3.3.</p>
 
@@ -398,7 +398,7 @@
     <h4>Thêm sao (④–⑦)</h4>
     <p><span class="ui">«+1 sao ngẫu nhiên»</span>, <span class="ui">«+10 sao ngẫu nhiên»</span>, hoặc tự nhập: <span class="ui">«Xích kinh α (giờ)»</span> 0–24, dạng <code>6,75</code> hay <code>6h45m</code>; <span class="ui">«Xích vĩ δ (độ)»</span> −90 tới +90, dạng <code>-16,7</code> hay <code>-16°42′</code>; <span class="ui">«Tên (tùy chọn)»</span>. Bấm <span class="ui">«Thêm sao (α, δ)»</span> hoặc <kbd>Enter</kbd>. <span class="ui">«Xóa tất cả sao»</span> xóa mọi sao và chòm bạn đã thêm. Dòng đếm cho biết «Đang có n/400 sao do bạn thêm».</p>
     <h4>Bầu trời thật (⑧)</h4>
-    <p><span class="ui">«Hiện … sao sáng (cấp ≤ 4,8)»</span>: khoảng 1300 sao sáng nhất theo vị trí thật (dữ liệu HYG). <span class="ui">«Chòm sao (đường nối + tên quốc tế)»</span>: đường nối và tên IAU của 88 chòm.</p>
+    <p><span class="ui">«Hiện … sao sáng (cấp ≤ 4,8)»</span>: khoảng 1300 sao sáng nhất theo vị trí thật (dữ liệu HYG). <span class="ui">«Chòm sao (đường nối + tên quốc tế)»</span>: đường nối và tên IAU của 88 chòm. <span class="ui">«Hình vẽ chòm sao (như Stellarium)»</span>: tranh minh họa các chòm (mục 4.5), tắt sẵn.</p>
     <h4>Vết sao (⑨, ⑩)</h4>
     <p><span class="ui">«Không»</span>, <span class="ui">«Ngắn (3 giờ)»</span> (mặc định), <span class="ui">«Dài (cả vòng)»</span>. <span class="ui">«Đặt lại vết sao»</span> (phím <kbd>V</kbd>) xóa vết đã vẽ và bắt đầu vẽ lại từ lúc này.</p>
   </div>
@@ -417,15 +417,22 @@
   </tbody>
 </table>
 
-<!-- TODO(hinh-ve-chom-sao): Một phiên phát triển khác đang thêm lớp hình vẽ chòm sao kiểu Stellarium vào cảnh 3D
-     (song song với sổ tay này). Khi tính năng hợp nhất vào main: thay hộp .todo bên dưới bằng mô tả thật (tên hộp
-     kiểm đúng như vi.json, nằm ở bảng nào, bật sẵn hay không, độ mờ/màu), thêm một hình vào shots.mjs (ví dụ mã
-     'hinh-ve-chom-sao': bật lớp, chụp #view-horizon) và nhắc lại trong bảng thuật ngữ. -->
 <h2>Hình vẽ chòm sao</h2>
-<div class="todo">
-  <p>Một lớp hiển thị mới đang được phát triển: vẽ <b>hình minh họa của các chòm sao</b> (người, con vật, đồ vật mà mỗi chòm tượng trưng) lên bầu trời, theo kiểu các phần mềm thiên văn như Stellarium, chứ không chỉ các đường nối sao. Lớp này sẽ nằm cạnh tùy chọn «Chòm sao (đường nối + tên quốc tế)» ở trên.</p>
-  <p>Mục này sẽ được cập nhật (tên tùy chọn, vị trí và hình minh họa) khi tính năng được hợp nhất vào ứng dụng.</p>
+<p>Ngoài các đường nối, AstroSphere có thể vẽ <b>tranh minh họa của 85 hình chòm sao</b> — người, con vật hay đồ vật mà mỗi chòm tượng trưng — giống phần mềm Stellarium. Mỗi bức tranh được căn đúng theo vị trí các ngôi sao của chòm, quay cùng bầu trời và hiện ở cả hai khung nhìn. Lớp này <b>tắt sẵn</b>; bật nó ở:</p>
+<ul>
+  <li><b>Chế độ Đầy đủ</b>: bảng <span class="ui">«Sao»</span> → nhóm <span class="ui">«Bầu trời thật»</span> → hộp kiểm <span class="ui">«Hình vẽ chòm sao (như Stellarium)»</span>, ngay dưới <span class="ui">«Chòm sao (đường nối + tên quốc tế)»</span>.</li>
+  <li><b>Chế độ Cơ bản</b>: nhóm <span class="ui">«3. Hiện trên bầu trời»</span> → hộp kiểm thứ tư <span class="ui">«Hình vẽ chòm sao»</span>.</li>
+</ul>
+<div class="shots-row">
+  <figure data-shot="hinh-ve-chom-sao">Giản đồ chân trời ở Hà Nội khi bật «Hình vẽ chòm sao»: nhìn từ ngoài, tranh bị lật như trên quả cầu sao.</figure>
+  <figure data-shot="hinh-ve-chom-sao-nguoi-quan-sat">Cùng bầu trời ở chế độ «Nhìn từ người quan sát»: tranh đúng chiều, như khi ngẩng lên nhìn trời.</figure>
 </div>
+<ul>
+  <li><b>Chiều của tranh.</b> Ở «Nhìn từ người quan sát» (nút con mắt trên giản đồ chân trời, mục 3.3) tranh hiện đúng chiều như trong Stellarium. Nhìn từ bên ngoài vòm trời hay thiên cầu, bạn thấy mặt sau của bầu trời nên tranh bị lật trái – phải, giống trên một quả cầu sao.</li>
+  <li><b>Chòm ghép chung.</b> Puppis và Vela nằm chung trong hình con tàu Argo Navis; Serpens (Cự Xà) nằm trong hình Ophiuchus (Xà Phu) đang cầm con rắn. Vì vậy có 85 bức tranh cho 88 chòm.</li>
+  <li><b>Kết hợp.</b> Bật thêm <span class="ui">«Chòm sao (đường nối + tên quốc tế)»</span> để thấy nét nối và tên chòm nằm trên tranh — dễ nhận ra chòm hơn khi dạy.</li>
+</ul>
+<p class="credit">Tranh của Johan Meuris (Stellarium), giấy phép Free Art License 1.3; ghi công đầy đủ trong hộp «Giới thiệu».</p>
 </section>
 
 <!-- =================================================================================== 5. PHÍM TẮT -->
@@ -1037,6 +1044,7 @@
   <li><b>Vị trí và tính chất hành tinh</b>: phần tử quỹ đạo gần đúng của JPL (Standish), bảng dữ kiện hành tinh NASA NSSDCA, hướng trục quay IAU WGCCRE 2015; Mặt Trăng theo Meeus, «Astronomical Algorithms».</li>
   <li><b>«Bầu trời xưa»</b>: ΔT theo Espenak &amp; Meeus; ma trận tuế sai IAU 2006; độ nghiêng trục theo Laskar; Mặt Trời, Mặt Trăng, hành tinh tính bằng astronomy-engine.</li>
   <li><b>Tên chòm sao tiếng Việt</b>: Wikipedia tiếng Việt, «Danh sách chòm sao» (CC BY-SA 4.0).</li>
+  <li><b>Hình vẽ chòm sao</b>: tranh của Johan Meuris, bộ «modern» của Stellarium, giấy phép Free Art License 1.3.</li>
   <li><b>Đồ họa 3D</b>: Three.js (MIT). <b>Công thức</b>: KaTeX (MIT).</li>
   <li><b>Tham khảo thiết kế</b>: cách tiếp cận trực quan của Rotating Sky Explorer (NAAP, Đại học Nebraska–Lincoln). Mã nguồn, giao diện và tài nguyên AstroSphere do USAC phát triển độc lập.</li>
 </ul>
