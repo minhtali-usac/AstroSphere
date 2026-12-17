@@ -17,8 +17,9 @@ function oklab(hex: string): [number, number, number] {
 }
 const deltaE = (a: string, b: string) => Math.hypot(...oklab(a).map((v, i) => v - oklab(b)[i]));
 
-// The neutral figure tones and the ground disc are not semantic codes; every other scene colour is.
-const SEMANTIC = Object.entries(COLORS).filter(([k]) => !['figure', 'figureSky', 'ground'].includes(k));
+// The neutral figure tones (user figures, background lines, constellation art) and the ground disc are not semantic
+// codes; every other scene colour is.
+const SEMANTIC = Object.entries(COLORS).filter(([k]) => !['figure', 'figureSky', 'figureArt', 'ground'].includes(k));
 
 describe('user star colour (owner decision 2026-10-05)', () => {
   it('is the neutral figure tone, at least ΔE 0,08 OKLab from every semantic scene colour', () => {

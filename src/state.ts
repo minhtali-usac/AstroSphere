@@ -69,6 +69,8 @@ export interface Toggles {
   eqGrid: boolean;
   catalog: boolean;
   constellationLines: boolean;
+  /** Hình vẽ minh họa 88 chòm sao (như Stellarium), tắt mặc định. */
+  constellationArt: boolean;
   ecliptic: boolean;
   galactic: boolean;
   sun: boolean;
@@ -140,6 +142,7 @@ export const DEFAULT_TOGGLES: Toggles = {
   eqGrid: false,
   catalog: true,
   constellationLines: true,
+  constellationArt: false,
   ecliptic: false,
   galactic: false,
   sun: false,

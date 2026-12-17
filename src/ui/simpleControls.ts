@@ -102,7 +102,7 @@ export function simpleControls(store: Store, actions: Actions): { el: HTMLElemen
     ),
   );
 
-  // ------------------------------------------------ 3. Hiện trên bầu trời (ba lớp quan trọng nhất cho người mới)
+  // ------------------------------------------------ 3. Hiện trên bầu trời (ba lớp quan trọng nhất cho người mới, và hình vẽ chòm sao)
   const axis = checkbox(t('simple.axis'), store.state.toggles.poleAxis, (v) => actions.setToggle('poleAxis', v), {
     tip: t('toggleTip.poleAxis'),
     swatch: COLORS.axis,
@@ -112,6 +112,9 @@ export function simpleControls(store: Store, actions: Actions): { el: HTMLElemen
     swatch: COLORS.equator,
   });
   const zoneBox = checkbox(t('simple.zones'), false, (v) => zones(ctx, v), { tip: t('simple.zonesTip') });
+  const art = checkbox(t('simple.art'), store.state.toggles.constellationArt, (v) => actions.setToggle('constellationArt', v), {
+    tip: t('toggleTip.constellationArt'),
+  });
   // Ô mẫu ba màu cho ba vùng (tím · xanh ngọc · đỏ), cùng màu với cảnh 3D.
   const zoneSwatch = h(
     'span',
@@ -131,7 +134,7 @@ export function simpleControls(store: Store, actions: Actions): { el: HTMLElemen
     'fieldset',
     { class: 'simple__group' },
     h('legend', { text: t('simple.layersTitle') }),
-    h('div', { class: 'checks' }, guide('simpleAxis', axis.el), guide('simpleEquator', equator.el), guide('simpleZones', zoneBox.el)),
+    h('div', { class: 'checks' }, guide('simpleAxis', axis.el), guide('simpleEquator', equator.el), guide('simpleZones', zoneBox.el), guide('simpleArt', art.el)),
     zoneKey,
   );
 
@@ -173,6 +176,7 @@ export function simpleControls(store: Store, actions: Actions): { el: HTMLElemen
   const syncLayers = (s: AppState) => {
     axis.set(s.toggles.poleAxis);
     equator.set(s.toggles.equator);
+    art.set(s.toggles.constellationArt);
     const n = ZONE_KEYS.filter((k) => s.toggles[k]).length;
     zoneBox.set(n === ZONE_KEYS.length);
     zoneBox.input.indeterminate = n > 0 && n < ZONE_KEYS.length;
