@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<!--BASE-->
+<title>AstroSphere — Hướng dẫn sử dụng toàn tập</title>
+<meta name="author" content="CLB Thiên văn USAC">
+<meta name="description" content="Sổ tay hướng dẫn sử dụng AstroSphere, mô phỏng thiên cầu và hệ tọa độ thiên văn của CLB Thiên văn USAC">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<!--
+  Nguồn của sổ tay. build.mjs thay:
+    <figure data-shot="mã">Chú thích</figure>  → ảnh chụp từ ứng dụng + số hình + chú giải số (mã trong shots.mjs)
+    <h1>, <h2> trong section.chapter          → đánh số chương, mục và đưa vào mục lục
+    dấu chỗ TOC (chú thích HTML chữ TOC)       → mục lục có số trang
+    {{VERSION}}, {{DATE}}                      → mã commit và ngày dựng
+  Nhãn giao diện viết đúng như src/i18n/vi.json, đặt trong «…».
+-->
+
+<!-- =================================================================================== BÌA -->
+<section class="cover">
+  <div class="cover__band">
+    <div class="cover__logos">
+      <img src="../../src/assets/usac-logo.png" alt="Logo CLB Thiên văn USAC">
+      <img src="../../src/assets/stellar-logo.png" alt="Logo nhóm dự án STELLAR">
+    </div>
+    <p class="cover__org">CLB Thiên văn USAC · Trường ĐH Khoa học Tự nhiên – ĐHQG TP.HCM</p>
+    <h1 class="cover__title" data-notoc>Astro<span>Sphere</span></h1>
+    <p class="cover__sub">Hướng dẫn sử dụng toàn tập</p>
+    <p class="cover__desc">Mô phỏng thiên cầu và hệ tọa độ thiên văn: hai khung nhìn 3D đồng bộ, USACodex, Thử thách SGK, «Bầu trời xưa» và «Bay vào vũ trụ».</p>
+  </div>
+  <figure class="cover__hero"><img src="img/bia.jpg" alt="Màn hình AstroSphere ở chế độ Đầy đủ"></figure>
+  <div class="cover__for"><span>Giáo viên</span><span>Học sinh</span><span>Thành viên CLB</span></div>
+  <div class="cover__foot">
+    <div><strong>CLB THIÊN VĂN USAC</strong>LAN TỎA THIÊN VĂN ĐẾN CỘNG ĐỒNG</div>
+    <div>astrosphere.clbtvusac.com</div>
+  </div>
+</section>
+
+<!-- =================================================================================== THÔNG TIN, MỤC LỤC -->
+<section class="front">
+  <div class="colophon">
+    <h2 data-notoc>AstroSphere — Hướng dẫn sử dụng toàn tập</h2>
+    <p>Sổ tay dành cho giáo viên, học sinh và thành viên CLB Thiên văn USAC. Mọi hình trong sổ tay được chụp trực tiếp từ ứng dụng; tên nút, tên ô và thông báo được ghi đúng như trên màn hình (giao diện tiếng Việt).</p>
+    <p>Phiên bản ứng dụng: mã nguồn <code>{{VERSION}}</code> · Ngày dựng sổ tay: {{DATE}}.</p>
+    <p>Ứng dụng: <b>astrosphere.clbtvusac.com</b> · Góp ý: <b>clb.usac@gmail.com</b> · Fanpage: <b>facebook.com/clbusac</b></p>
+    <p>Phát triển bởi Nhóm dự án Giáo dục Thiên văn và Khoa học Thực nghiệm (STELLAR) – Câu lạc bộ Thiên văn USAC, Trường Đại học Khoa học Tự nhiên – ĐHQG TP.HCM. Nguồn dữ liệu và giấy phép: xem Phụ lục B.</p>
+  </div>
+  <div class="toc-page">
+    <h2 data-notoc>Mục lục</h2>
+    <!--TOC-->
+  </div>
+</section>
+
+<!-- =================================================================================== 1. GIỚI THIỆU -->
+<section class="chapter">
+<h1>Giới thiệu</h1>
+
+<p class="lede"><b>AstroSphere</b> là mô phỏng thiên cầu và các hệ tọa độ thiên văn bằng tiếng Việt (có bản tiếng Anh) của CLB Thiên văn USAC. Ứng dụng chạy ngay trong trình duyệt, không cần tài khoản, và dùng được cả khi không có mạng sau khi đã cài về máy.</p>
+
+<h2>AstroSphere giúp bạn làm gì?</h2>
+<p>Ứng dụng đặt cạnh nhau hai cách nhìn cùng một bầu trời, luôn đồng bộ theo thời gian:</p>
+<ul>
+  <li><b>Giản đồ chân trời</b> — điều bạn <i>nhìn thấy</i>: bạn đứng giữa mặt phẳng chân trời, các sao mọc, lên cao, lặn.</li>
+  <li><b>Thiên cầu</b> — <i>vì sao</i> bầu trời chuyển động như vậy: Trái Đất ở tâm, mọi ngôi sao quay quanh trục thiên cực.</li>
+</ul>
+<p>Đổi vĩ độ, cho thời gian trôi, bật tắt các đường tham chiếu, chọn một ngôi sao để đọc tọa độ của nó ở cả hai hệ (xích đạo α, δ, H và chân trời A, h) cùng giờ mọc, qua kinh tuyến, lặn. Bên cạnh mô phỏng chính còn có:</p>
+<ul>
+  <li><b>Ôn tập</b>: 12 nhiệm vụ ngắn có chấm điểm.</li>
+  <li><b>USACodex</b>: 44 bài giải thích khái niệm và thiên thể, mở khóa dần khi bạn khám phá; bản trang web của chúng gọi là <b>«Sổ tay»</b>.</li>
+  <li><b>Thử thách SGK</b> («Học theo SGK»): 8 mô hình trực quan và 11 hoạt động có chấm điểm theo Chuyên đề Vật lí 10, Bài 4 – 6.</li>
+  <li><b>«Bầu trời xưa»</b>: bầu trời ở một nơi, một ngày bất kỳ từ năm 6001 TCN tới năm 3000.</li>
+  <li><b>«Bay vào vũ trụ»</b>: bay tới hành tinh, các sao và hành tinh quanh sao khác ở đúng vị trí, khoảng cách thật.</li>
+</ul>
+
+<h2>Cách dùng cuốn sổ tay này</h2>
+<ul>
+  <li>Chữ in đậm trong ngoặc kép kiểu Pháp như <span class="ui">«Bảng điều khiển»</span> là <b>nhãn đúng như trên màn hình</b>: tên nút, tên ô, tên thẻ.</li>
+  <li>Phím trên bàn phím được vẽ như <kbd>Space</kbd>, <kbd>F</kbd>, <kbd>Esc</kbd>.</li>
+  <li>Trên các hình, <b>khung cam có số</b> chỉ vào một điều khiển; danh sách số ngay dưới hình cho biết đó là gì. Bài viết bên cạnh nhắc lại số đó trong ngoặc, ví dụ (③).</li>
+  <li>Các hộp <b>Mẹo</b>, <b>Ghi chú</b>, <b>Lưu ý</b> chứa kinh nghiệm dùng thực tế. Hộp viền đứt nét là phần đang được phát triển.</li>
+  <li>Người mới: đọc Chương 2, 3 rồi làm các bài thực hành ở Chương 13. Giáo viên: thêm Chương 7, 8 và 10. Thành viên CLB muốn hiểu sâu: toàn bộ.</li>
+</ul>
+
+<h2>Yêu cầu hệ thống</h2>
+<table>
+  <thead><tr><th style="width:28%">Thành phần</th><th>Yêu cầu</th></tr></thead>
+  <tbody>
+    <tr><td>Trình duyệt</td><td>Bản mới của Chrome, Edge, Firefox hoặc Safari (máy tính, Android, iPhone/iPad). Trình duyệt phải hỗ trợ <b>WebGL</b> (đồ họa 3D) và nên bật <b>tăng tốc phần cứng</b>.</td></tr>
+    <tr><td>Thiết bị</td><td>Máy tính xách tay tầm trung trở lên chạy mượt (mục tiêu ≥ 50 khung hình/giây với khoảng 1000 sao). Máy yếu vẫn dùng được: ứng dụng tự giảm chi tiết (Chương 14).</td></tr>
+    <tr><td>Màn hình</td><td>Từ điện thoại 375 px tới máy chiếu. Màn hình rộng từ 1101 px có <b>bố cục tập trung</b> (mục 2.5); từ 901 px thanh trên cùng có đủ nhãn chữ.</td></tr>
+    <tr><td>Mạng</td><td>Cần mạng ở lần mở đầu tiên. Sau khi cài (mục 1.4), mô phỏng, USACodex và Thử thách SGK chạy offline. Các trang «Sổ tay» và liên kết tra cứu SIMBAD trong bảng danh mục cần mạng.</td></tr>
+    <tr><td>Tài khoản</td><td>Không cần. Lựa chọn và tiến độ của bạn được lưu ngay trong trình duyệt của máy đang dùng (Phụ lục A).</td></tr>
+  </tbody>
+</table>
+
+<h2>Cài AstroSphere về máy và dùng offline</h2>
+<p>AstroSphere là một <i>ứng dụng web cài được</i> (PWA). Khi trình duyệt cho phép cài, cuối trang (chân trang) xuất hiện nút <span class="ui">«⬇ Cài AstroSphere về máy (dùng được khi không có mạng)»</span>.</p>
+<ol class="steps">
+  <li>Mở <b>astrosphere.clbtvusac.com</b> bằng Chrome hoặc Edge (máy tính, Android).</li>
+  <li>Cuộn xuống chân trang, bấm <span class="ui">«⬇ Cài AstroSphere về máy…»</span> rồi xác nhận trong hộp thoại của trình duyệt.</li>
+  <li>Ứng dụng có biểu tượng riêng, mở trong cửa sổ riêng. Thông báo <span class="ui">«AstroSphere đã sẵn sàng dùng offline trên máy này.»</span> cho biết mọi tệp đã được lưu.</li>
+</ol>
+<p><b>Trên iPhone/iPad</b>: nút cài hiện kèm hướng dẫn <span class="ui">«Trên iPhone/iPad: mở trang bằng Safari, bấm nút Chia sẻ rồi chọn «Thêm vào MH chính».»</span></p>
+<p><b>Cập nhật</b>: khi có bản mới, góc màn hình hiện <span class="ui">«Đã có phiên bản mới của AstroSphere.»</span> với nút <span class="ui">«Tải lại»</span>. Bản mới đã tải sẵn; bạn chọn lúc tải lại để không mất cảnh đang xem.</p>
+<div class="note"><p>Nút cài chỉ hiện khi trình duyệt thực sự cho phép cài (ví dụ Firefox trên máy tính không có tính năng này). Nếu đã cài rồi, nút cũng không hiện.</p></div>
+
+<h2>Địa chỉ trang và tham số</h2>
+<p>Có thể thêm tham số vào cuối địa chỉ để mở ứng dụng theo ý muốn — tiện khi gửi đường dẫn cho cả lớp.</p>
+<table>
+  <thead><tr><th style="width:34%">Địa chỉ</th><th>Tác dụng</th></tr></thead>
+  <tbody>
+    <tr><td><code>/?lang=vi</code>, <code>/?lang=en</code></td><td>Mở bằng tiếng Việt hoặc tiếng Anh (ưu tiên hơn lựa chọn đã lưu).</td></tr>
+    <tr><td><code>/?mode=simple</code>, <code>/?mode=full</code></td><td>Mở ở chế độ Cơ bản hoặc Đầy đủ <i>cho lần mở này</i>; không ghi đè lựa chọn đã lưu.</td></tr>
+    <tr><td><code>/?quality=fixed</code></td><td>Tắt việc tự giảm chất lượng trên máy yếu (Chương 14).</td></tr>
+    <tr><td><code>/?codex=latPole</code></td><td>Mở thẳng một bài USACodex (ở đây: «Độ cao thiên cực = vĩ độ»). Các trang «Sổ tay» dùng cách này cho nút mở mô phỏng.</td></tr>
+    <tr><td><code>/?codex=sgk</code></td><td>Mở thẳng «Học theo SGK».</td></tr>
+  </tbody>
+</table>
+<p>Có thể ghép nhiều tham số bằng dấu <code>&amp;</code>, ví dụ <code>/?mode=full&amp;codex=sgk</code>.</p>
+</section>
+
+<!-- =================================================================================== 2. MÀN HÌNH -->
+<section class="chapter">
+<h1>Làm quen với màn hình</h1>
+
+<h2>Bố cục tổng thể</h2>
+<p>Hình 1 là màn hình ở chế độ <b>Đầy đủ</b> trên máy tính. Từ trên xuống: thanh trên cùng (①–④), hai khung nhìn 3D (⑤, ⑥) cùng thẻ thông tin (⑦), dòng cốt lõi (⑧), chú giải màu (⑨) và dải dưới cùng gồm nút <span class="ui">«Số liệu»</span> (⑩), nút <span class="ui">«Bảng điều khiển»</span> (⑪) và chân dung Usui-chan (⑫). Cuộn xuống dưới cùng là chân trang.</p>
+<figure data-shot="tong-quan-day-du">Màn hình chế độ Đầy đủ trên máy tính (1720 × 1000 px).</figure>
+
+<h2>Thanh trên cùng</h2>
+<p>Thanh trên cùng dính ở đỉnh màn hình. Trên màn hình hẹp, một số nút chỉ còn biểu tượng; rê chuột (hoặc dùng chế độ giải thích của Usui-chan) để xem tên.</p>
+<figure data-shot="thanh-cong-cu">Thanh trên cùng ở chế độ Đầy đủ.</figure>
+<table>
+  <thead><tr><th style="width:22%">Nút</th><th style="width:9%">Phím</th><th>Tác dụng</th><th style="width:13%">Có ở</th></tr></thead>
+  <tbody>
+    <tr><td class="k">«Cơ bản | Đầy đủ»</td><td></td><td>Đổi chế độ giao diện (mục 2.3). Lựa chọn được ghi nhớ.</td><td>Cả hai</td></tr>
+    <tr><td class="k">«EN» / «VI»</td><td></td><td>Đổi ngôn ngữ giao diện. Trang tải lại (mục 2.6).</td><td>Cả hai</td></tr>
+    <tr><td class="k">«Ôn tập»</td><td><kbd>L</kbd></td><td>Mở ngăn 12 nhiệm vụ có chấm điểm (Chương 7).</td><td>Đầy đủ</td></tr>
+    <tr><td class="k">«Trình chiếu»</td><td><kbd>F</kbd></td><td>Toàn màn hình, chữ và đường kẻ to, ẩn bảng điều khiển (mục 8.1).</td><td>Đầy đủ</td></tr>
+    <tr><td class="k">«Đặt lại»</td><td></td><td>Đưa mô phỏng về ban đầu, có hỏi lại trước (mục 8.2).</td><td>Cả hai</td></tr>
+    <tr><td class="k">«USACodex»</td><td></td><td>Mở bộ bài giải thích. Con số trên nút là số mục mới chưa đọc (Chương 9).</td><td>Cả hai</td></tr>
+    <tr><td class="k">«Sổ tay»</td><td></td><td>Mở các bài USACodex dạng trang web trong thẻ mới (mục 9.5). Chỉ hiện trên màn hình từ 901 px; ở màn hình hẹp, liên kết này nằm trong hộp USACodex.</td><td>Cả hai</td></tr>
+    <tr><td class="k">«Bay vào vũ trụ»</td><td></td><td>Mở chế độ bay trong vũ trụ (Chương 12).</td><td>Đầy đủ</td></tr>
+    <tr><td class="k">«Bầu trời xưa»</td><td></td><td>Mở bầu trời của quá khứ (Chương 11).</td><td>Cả hai</td></tr>
+    <tr><td class="k">«Trợ giúp»</td><td><kbd>H</kbd> <kbd>?</kbd></td><td>Hướng dẫn ngắn, công thức và phím tắt (mục 8.3).</td><td>Cả hai</td></tr>
+    <tr><td class="k">«Giới thiệu»</td><td></td><td>Thông tin về mô phỏng, dữ liệu và giấy phép (mục 8.3).</td><td>Cả hai</td></tr>
+  </tbody>
+</table>
+
+<h2>Hai chế độ: Cơ bản và Đầy đủ</h2>
+<p>Công tắc <span class="ui">«Chế độ: Cơ bản | Đầy đủ»</span> ở thanh trên cùng chọn mức độ phức tạp của giao diện. Người mới mở ứng dụng lần đầu sẽ ở <b>Cơ bản</b>; lần sau ứng dụng nhớ chế độ bạn chọn gần nhất.</p>
+<table>
+  <thead><tr><th style="width:24%"></th><th>Cơ bản</th><th>Đầy đủ</th></tr></thead>
+  <tbody>
+    <tr><td>Dành cho</td><td>Người mới, học sinh nhỏ tuổi, buổi giới thiệu nhanh</td><td>Giờ học, thuyết trình, tự học sâu</td></tr>
+    <tr><td>Khung nhìn</td><td>Một giản đồ chân trời lớn</td><td>Giản đồ chân trời và thiên cầu</td></tr>
+    <tr><td>Điều khiển</td><td>Dải «Điều khiển nhanh» 3 bước bên phải</td><td>Bốn bảng: Vị trí, Hoạt ảnh, Hiển thị, Sao; dải số liệu</td></tr>
+    <tr><td>Ôn tập, Trình chiếu</td><td>Không (phím <kbd>L</kbd>, <kbd>F</kbd> không làm gì)</td><td>Có</td></tr>
+    <tr><td>Bay vào vũ trụ</td><td>Không có nút trên thanh trên cùng</td><td>Có</td></tr>
+    <tr><td>USACodex, Bầu trời xưa, Trợ giúp</td><td>Có</td><td>Có</td></tr>
+  </tbody>
+</table>
+<p>Khi chuyển sang Cơ bản, ứng dụng tự thoát trình chiếu, đóng ngăn Ôn tập và chọn khung giản đồ chân trời. Vị trí, thời gian và các lớp hiển thị được giữ nguyên.</p>
+
+<h2>Chế độ Cơ bản từng bước</h2>
+<figure data-shot="che-do-co-ban">Chế độ Cơ bản: một giản đồ chân trời lớn và dải «Điều khiển nhanh».</figure>
+<p>Ở lần đầu, phía trên dải điều khiển có lời nhắc <span class="ui">«Bấm vào một ngôi sao trên bầu trời để xem nó ở đâu và có lặn không.»</span> (①). Lời nhắc biến mất sau khi bạn chọn một ngôi sao và không hiện lại ở lần sau.</p>
+<h3>1. Bạn đứng ở đâu?</h3>
+<ul>
+  <li><b>Các nơi chọn nhanh</b> (②): <span class="ui">«Hà Nội»</span>, <span class="ui">«TP.HCM»</span>, <span class="ui">«Xích đạo»</span>, <span class="ui">«Bắc Cực»</span>, <span class="ui">«Sydney (Úc)»</span>. Nút của nơi đang đứng được tô viền cam.</li>
+  <li><b>Thanh trượt «Vĩ độ»</b> (③): kéo từ 90° N (Nam Cực) tới 90° B (Bắc Cực), bước 0,5°. Con số bên phải là vĩ độ hiện tại.</li>
+</ul>
+<h3>2. Bầu trời quay</h3>
+<ul>
+  <li><b>«▶ Bắt đầu» / «⏸ Tạm dừng»</b> (④): cho bầu trời quay hoặc dừng lại (phím <kbd>Space</kbd>). Khi đang dừng, nút có màu cam.</li>
+  <li><b>«Chậm» / «Nhanh»</b> (⑤): bầu trời quay một vòng trong 60 giây hoặc 15 giây.</li>
+</ul>
+<h3>3. Hiện trên bầu trời</h3>
+<ul>
+  <li><span class="ui">«Trục quay của bầu trời»</span> (xanh lam), <span class="ui">«Xích đạo trời»</span> (vàng) và <span class="ui">«Tô màu vùng mọc – lặn»</span> (⑥). Ô cuối tô ba vùng: tím là sao <b>không bao giờ lặn</b> (cận cực), xanh ngọc là sao <b>mọc và lặn</b>, đỏ là sao <b>không bao giờ mọc</b>; chú giải ba màu hiện ngay bên dưới khi bật.</li>
+</ul>
+<p>Thẻ thông tin (⑦) của ngôi sao đang chọn nằm ngay dưới nhóm 3. Dòng cuối (⑧) nhắc bạn chọn <span class="ui">«Đầy đủ»</span> nếu muốn xem thiên cầu, dải số liệu và bài ôn tập. Hai nút nổi trên giản đồ (⑨, ⑩) được mô tả ở mục 3.3.</p>
+
+<h2>Bố cục tập trung, máy tính bảng và điện thoại</h2>
+<p><b>Màn hình từ 1101 px, chế độ Đầy đủ</b>: giản đồ chân trời chiếm phần lớn màn hình. Dải số liệu thu gọn chỉ còn giờ thiên văn và đối tượng đang chọn; bảng điều khiển ẩn. Hai nút ở dải dưới cùng mở chúng ra:</p>
+<ul>
+  <li><span class="ui">«Số liệu»</span>: mở hoặc thu gọn dải số liệu đầy đủ (mục 3.6).</li>
+  <li><span class="ui">«Bảng điều khiển»</span>: mở hoặc thu gọn bảng điều khiển bên phải (Chương 4).</li>
+</ul>
+<p>Trạng thái đóng/mở của hai vùng được nhớ trong phiên làm việc (tới khi đóng thẻ trình duyệt).</p>
+<div class="side">
+  <figure data-shot="dien-thoai-co-ban" class="slim">Điện thoại, chế độ Cơ bản.</figure>
+  <figure data-shot="dien-thoai-day-du" class="slim">Điện thoại, chế độ Đầy đủ.</figure>
+  <div>
+    <p><b>Màn hình hẹp hơn (máy tính bảng, điện thoại)</b>:</p>
+    <ul>
+      <li>Ở chế độ Đầy đủ, hai thẻ <span class="ui">«Giản đồ chân trời»</span> và <span class="ui">«Thiên cầu»</span> phía trên chọn khung nhìn đang hiện.</li>
+      <li>Bảng điều khiển nằm dưới khung nhìn, chọn bằng bốn thẻ <span class="ui">«Vị trí»</span>, <span class="ui">«Hoạt ảnh»</span>, <span class="ui">«Hiển thị»</span>, <span class="ui">«Sao»</span>. Trên điện thoại, bấm lại thẻ đang mở để thu gọn bảng.</li>
+      <li>Thẻ thông tin nổi ở đáy khung nhìn, thu gọn thành một dòng «tên · A …, h …»; chạm để mở đủ.</li>
+      <li>Mọi nút cảm ứng rộng tối thiểu 44 px; trang không bị cuộn ngang ở bề rộng 375 px.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Đổi ngôn ngữ</h2>
+<p>Nút <span class="ui">«EN»</span> (khi đang ở tiếng Việt) hoặc <span class="ui">«VI»</span> (khi đang ở tiếng Anh) nằm cạnh công tắc chế độ. Bấm vào, trang <b>tải lại</b> bằng ngôn ngữ kia, nên cảnh đang xem trở về lúc đầu.</p>
+<p>Ứng dụng chọn ngôn ngữ theo thứ tự: tham số <code>?lang=</code> trên địa chỉ → lựa chọn bạn đã bấm lần trước → ngôn ngữ của trình duyệt (mọi biến thể tiếng Việt cho giao diện tiếng Việt, còn lại là tiếng Anh). Trong bản tiếng Anh, số thập phân dùng dấu chấm và hướng ghi N/S/E/W; bản tiếng Việt dùng dấu phẩy và B/N/Đ/T.</p>
+<div class="note"><p><b>Thử thách SGK</b> bám sách giáo khoa Việt Nam nên chỉ có trong giao diện tiếng Việt. Tên sao và chòm sao trên bầu trời luôn ghi theo tên quốc tế (IAU), tên tiếng Việt hiện trong thẻ thông tin.</p></div>
+
+<h2>Chân trang</h2>
+<p>Cuộn xuống dưới cùng để thấy chữ ký <b>CLB THIÊN VĂN USAC – LAN TỎA THIÊN VĂN ĐẾN CỘNG ĐỒNG</b>, địa chỉ thư góp ý <b>clb.usac@gmail.com</b>, liên kết Fanpage CLB (mở thẻ mới), nút <span class="ui">«Danh mục thiên thể tham khảo (thiên hà, tinh vân, cụm sao, sao chổi)»</span> (mục 8.3) và — khi cài được — nút cài ứng dụng (mục 1.4).</p>
+</section>
+
+<!-- =================================================================================== 3. HAI KHUNG NHÌN -->
+<section class="chapter">
+<h1>Hai khung nhìn 3D</h1>
+<p class="lede">Hai khung nhìn vẽ cùng một trạng thái: đổi vĩ độ, thời gian hay một lớp hiển thị là cả hai đổi theo ngay. Ngôi sao chọn ở khung này cũng được chọn ở khung kia.</p>
+
+<h2>Giản đồ chân trời</h2>
+<p>Người quan sát (mô hình Usui-chan đứng cạnh kính thiên văn) đứng ở tâm một mặt phẳng chân trời màu xanh lá. Vòm trời phía trên là phần bầu trời nhìn thấy được.</p>
+<figure data-shot="khung-chan-troi">Khung «Giản đồ chân trời» lúc mới mở trang: Hà Nội, Polaris đang được chọn.</figure>
+<ul>
+  <li><b>Thiên đỉnh</b> (①) là điểm ngay trên đầu; đường đứt nét dọc là dây dọi.</li>
+  <li><b>Thiên cực Bắc</b> (②) nằm trên trục thiên cực màu xanh lam; độ cao của nó so với chân trời bằng vĩ độ. Ở Nam bán cầu là thiên cực Nam.</li>
+  <li><b>Ngôi sao đang chọn</b> (③) có vòng trắng. Cung hồng là <i>đường thẳng đứng</i> qua sao với số đo độ cao <i>h</i>; cung xanh trên mặt đất là phương vị <i>A</i>.</li>
+  <li><b>Xích đạo trời</b> (④) màu vàng, <b>vòng giờ 0h</b> màu xám nhạt.</li>
+  <li>Bốn hướng <b>B</b>, <b>Đ</b>, <b>N</b>, <b>T</b> (⑤) ghi quanh chân trời.</li>
+  <li>Tên sao sáng ghi theo tên quốc tế; tên chòm sao viết hoa (ví dụ <i>SCORPIUS</i>).</li>
+</ul>
+<p>Dưới khung là <b>dòng cốt lõi</b> (⑧), ví dụ «φ = 21,03° B · Độ cao thiên cực Bắc = 21,03°» — hai con số luôn bằng nhau — và dòng gợi ý <span class="ui">«Kéo để xoay · bấm vào một ngôi sao»</span> (⑨), dòng này nổi bật hơn cho tới lần đầu bạn kéo hay bấm vào khung nhìn.</p>
+
+<h2>Thiên cầu</h2>
+<figure data-shot="khung-thien-cau" class="half">Khung «Thiên cầu»: Trái Đất ở tâm, chấm trắng là người quan sát.</figure>
+<p>Trái Đất (được phóng to rất nhiều để dễ thấy) nằm ở tâm thiên cầu. Chấm trắng (②) là chỗ bạn đứng; mặt phẳng chân trời xanh lá tiếp xúc Trái Đất tại đó. Trục thiên cực xanh lam xuyên qua hai cực, xích đạo trời vàng (③) là hình chiếu của xích đạo Trái Đất. Khi thời gian trôi, cả bầu sao quay quanh trục thiên cực, còn chân trời đứng yên với người quan sát. Nút ⟲ (⑤) đưa camera của khung này về góc mặc định.</p>
+
+<h2>Thao tác với khung nhìn</h2>
+<table>
+  <thead><tr><th style="width:30%">Thao tác</th><th>Kết quả</th></tr></thead>
+  <tbody>
+    <tr><td>Kéo chuột / kéo một ngón</td><td>Xoay góc nhìn quanh cảnh.</td></tr>
+    <tr><td>Cuộn chuột / chụm hai ngón</td><td>Phóng to hoặc thu nhỏ.</td></tr>
+    <tr><td>Bấm (chạm) vào một ngôi sao</td><td>Chọn sao đó; thẻ thông tin hiện số liệu.</td></tr>
+    <tr><td>Rê chuột lên một đường, điểm hay vùng</td><td>Hiện chú thích ngắn (tên và ý nghĩa), ví dụ «Xích đạo trời — các điểm có xích vĩ δ = 0°…». Hình đó được tô đậm ở cả hai khung. Với vật bấm được, chú thích ghi thêm «bấm để xem thông tin».</td></tr>
+    <tr><td><span class="ui">«Góc nhìn mặc định»</span> (⟲) / phím <kbd>C</kbd></td><td>Đưa camera về vị trí ban đầu khi đã xoay tới mức lạc hướng. Phím <kbd>C</kbd> đặt lại cả hai khung.</td></tr>
+    <tr><td><span class="ui">«Nhìn từ người quan sát»</span> (👁)</td><td>Chỉ có ở giản đồ chân trời: đứng vào chỗ người quan sát và ngước nhìn bầu trời như ngoài đời. Kéo để quay đầu nhìn quanh. Bấm lần nữa để ra ngoài.</td></tr>
+  </tbody>
+</table>
+<figure data-shot="nhin-tu-nguoi-quan-sat" class="half">Chế độ «Nhìn từ người quan sát»: nút có viền cam khi đang bật.</figure>
+
+<h2>Chọn thiên thể và thẻ thông tin</h2>
+<p>Có thể chọn: <b>sao sáng thật</b> (khi bật «Sao sáng thật»), <b>sao bạn đã thêm</b> (Chương 4.4), <b>Mặt Trời</b> (khi bật «Mặt Trời theo ngày») và <b>thiên thể sâu</b> (khi bật «Thiên thể sâu»). Khi mở trang, Polaris được chọn sẵn.</p>
+<div class="side">
+  <figure data-shot="the-thong-tin">Thẻ thông tin đã mở «Chi tiết».</figure>
+  <div>
+    <ul>
+      <li><b>Thanh tiêu đề</b> (①): chấm màu (màu vùng trên bầu trời), tên quốc tế; bên dưới là tên tiếng Việt, loại (thuộc chòm nào, sao trong danh mục, sao do bạn nhập…) và cấp sao. Trên màn hình rộng, <b>kéo thanh này để dời thẻ</b> sang chỗ khác.</li>
+      <li><b>Thu gọn / Chi tiết</b> (②) và <b>× Đóng</b> (③, bỏ chọn; phím <kbd>Esc</kbd> cũng bỏ chọn).</li>
+      <li><span class="ui">«Bay tới»</span> (④): chỉ với sao trong danh mục hoặc Mặt Trời; mở «Bay vào vũ trụ» và bay tới đó.</li>
+      <li><b>Hệ tọa độ xích đạo</b> (⑤): Xích kinh α, Xích vĩ δ, Góc giờ H (âm: chưa qua kinh tuyến, dương: đã qua).</li>
+      <li><b>Hệ tọa độ chân trời</b> (⑥): Phương vị A (đo từ Bắc qua Đông), Độ cao h (trên/dưới chân trời).</li>
+      <li><b>Mọc – lặn</b> (⑦): Trạng thái (Cận cực / Mọc và lặn / Không bao giờ mọc), giờ Mọc, Qua kinh tuyến, Lặn, thời gian Ở trên chân trời; với sao không lặn hoặc không mọc là độ cao Thấp nhất / Cao nhất.</li>
+      <li>Dấu <b>?</b> (⑧) cạnh một thuật ngữ mở đúng bài của nó trong USACodex.</li>
+    </ul>
+    <p>Với thiên thể sâu, thẻ có thêm phần <span class="ui">«Định danh &amp; đặc trưng»</span>: định danh, tên quốc tế, kích thước biểu kiến, khoảng cách, đường kính ước tính. Nếu thẻ dài hơn khung, nút <span class="ui">«↓ Còn nữa»</span> cuộn xuống phần tiếp theo.</p>
+  </div>
+</div>
+
+<h2>Chú giải màu và tô đậm</h2>
+<p>Dòng <span class="ui">«Chú giải:»</span> dưới khung nhìn chỉ liệt kê những đường đang bật cùng màu của chúng. Bảng màu cố định trong cả ứng dụng:</p>
+<table class="compact">
+  <thead><tr><th>Màu</th><th>Ý nghĩa</th><th>Màu</th><th>Ý nghĩa</th></tr></thead>
+  <tbody>
+    <tr><td>Vàng</td><td>Xích đạo trời</td><td>Xanh lam</td><td>Trục thiên cực</td></tr>
+    <tr><td>Xanh lá</td><td>Chân trời</td><td>Xám</td><td>Vòng giờ 0h</td></tr>
+    <tr><td>Hồng</td><td>Đường thẳng đứng, độ cao h</td><td>Tím / xanh ngọc / đỏ</td><td>Vùng không lặn / mọc – lặn / không mọc</td></tr>
+  </tbody>
+</table>
+<p><b>Tô đậm liên kết</b>: rê chuột (hoặc dùng phím <kbd>Tab</kbd>) tới một ô số liệu, một hộp kiểm hay dòng «Thiên cực … cao …» thì hình tương ứng được tô đậm trong cả hai khung nhìn. Ngược lại, rê chuột lên một hình trong cảnh cũng tô đậm số liệu của nó.</p>
+
+<h2>Dải số liệu</h2>
+<figure data-shot="dai-so-lieu">Dải số liệu đầy đủ (đã bấm «Số liệu»).</figure>
+<table>
+  <thead><tr><th style="width:30%">Ô</th><th>Ý nghĩa</th></tr></thead>
+  <tbody>
+    <tr><td>Vĩ độ φ</td><td>Vị trí Bắc – Nam của bạn; dương ở bán cầu Bắc.</td></tr>
+    <tr><td>Độ cao thiên cực</td><td>= |φ|, luôn bằng vĩ độ.</td></tr>
+    <tr><td>Góc xích đạo trời – chân trời</td><td>= 90° − |φ|. Góc càng lớn, sao mọc và lặn càng dốc.</td></tr>
+    <tr><td>Kinh độ λ</td><td>Chỉ làm lệch giờ, không đổi dáng trời.</td></tr>
+    <tr><td>Giờ thiên văn (LST)</td><td>LST = GST + λ: dải trời đang đi qua kinh tuyến. Một sao qua kinh tuyến trên khi LST bằng xích kinh của nó.</td></tr>
+    <tr><td>Giờ Greenwich (GST)</td><td>Giờ thiên văn tại kinh tuyến gốc.</td></tr>
+    <tr><td>Giờ Mặt Trời (biểu kiến)</td><td>≈ góc giờ Mặt Trời + 12h; chỉ hiện khi bật «Mặt Trời theo ngày».</td></tr>
+    <tr><td>Đối tượng đang chọn</td><td>α, δ đứng yên; A, h đổi theo giờ.</td></tr>
+  </tbody>
+</table>
+<p>Các ô có dấu <b>?</b> mở bài giải thích trong USACodex. Rê chuột lên tên ô để xem công thức.</p>
+</section>
+
+<!-- =================================================================================== 4. BẢNG ĐIỀU KHIỂN -->
+<section class="chapter">
+<h1>Bốn bảng điều khiển</h1>
+<p class="lede">Ở chế độ Đầy đủ, bốn bảng <span class="ui">«Vị trí»</span>, <span class="ui">«Hoạt ảnh»</span>, <span class="ui">«Hiển thị»</span>, <span class="ui">«Sao»</span> điều khiển mọi thứ trong mô phỏng. Trên màn hình rộng, bấm <span class="ui">«Bảng điều khiển»</span> ở góc dưới phải để mở; dùng phím mũi tên trái/phải để chuyển giữa các thẻ.</p>
+
+<h2>Bảng «Vị trí quan sát»</h2>
+<div class="side">
+  <figure data-shot="bang-vi-tri" class="tall">Bảng «Vị trí quan sát».</figure>
+  <div>
+    <h4>Nhập tọa độ (②)</h4>
+    <p>Gõ <span class="ui">«Vĩ độ»</span> (0–90) và <span class="ui">«Kinh độ»</span> (0–180), chọn <span class="ui">«Bắc/Nam»</span>, <span class="ui">«Đông/Tây»</span> trong hộp bên cạnh, nhấn <kbd>Enter</kbd>. Dùng dấu phẩy hoặc dấu chấm thập phân. Nhập sai, dòng đỏ báo «Vĩ độ phải nằm trong khoảng 0–90°.» hoặc «Kinh độ phải nằm trong khoảng 0–180°.»</p>
+    <h4>Thanh «Kéo vĩ độ» (③)</h4>
+    <p>Từ −90° (Nam Cực) tới +90° (Bắc Cực), bước 0,5°. Kinh độ giữ nguyên.</p>
+    <h4>Dòng thiên cực (④)</h4>
+    <p>«Thiên cực Bắc cao 21,03° — đúng bằng vĩ độ của bạn.» Ở xích đạo: «Hai thiên cực nằm ngay trên chân trời — vì vĩ độ của bạn là 0°.» Dấu ? cạnh dòng mở bài «Độ cao thiên cực = vĩ độ».</p>
+    <h4>Bản đồ thế giới (⑤)</h4>
+    <p>Bấm hoặc kéo để đứng ở bất kỳ đâu. Chấm trắng là các địa điểm ở Việt Nam. Khi bản đồ đang được chọn (phím <kbd>Tab</kbd>), phím mũi tên dời 1°, giữ <kbd>Shift</kbd> dời 10°.</p>
+    <h4>Chọn nhanh (⑥, ⑦)</h4>
+    <p>Rê chuột lên nút để xem tọa độ.</p>
+  </div>
+</div>
+<table class="compact">
+  <thead><tr><th>Nhóm «Việt Nam»</th><th>Vĩ độ</th><th>Kinh độ</th><th>Nhóm «Trường hợp đặc biệt»</th><th>Vĩ độ</th></tr></thead>
+  <tbody>
+    <tr><td>Hà Nội (mặc định)</td><td>21,03° B</td><td>105,85° Đ</td><td>Xích đạo</td><td>0°</td></tr>
+    <tr><td>Huế</td><td>16,46° B</td><td>107,59° Đ</td><td>Bắc Cực</td><td>90° B</td></tr>
+    <tr><td>Đà Nẵng</td><td>16,05° B</td><td>108,20° Đ</td><td>Nam Cực</td><td>90° N</td></tr>
+    <tr><td>TP.HCM</td><td>10,82° B</td><td>106,63° Đ</td><td colspan="2" rowspan="4">Ba nơi đặc biệt <b>giữ nguyên kinh độ hiện tại</b>, chỉ đổi vĩ độ.</td></tr>
+    <tr><td>Cà Mau</td><td>9,18° B</td><td>105,15° Đ</td></tr>
+    <tr><td>Trường Sa</td><td>8,64° B</td><td>111,92° Đ</td></tr>
+    <tr><td>Hoàng Sa</td><td>16,53° B</td><td>111,61° Đ</td></tr>
+  </tbody>
+</table>
+
+<h2>Bảng «Hoạt ảnh»</h2>
+<div class="side">
+  <figure data-shot="bang-hoat-anh" class="mid">Bảng «Hoạt ảnh».</figure>
+  <div>
+    <h4>«▶ Bắt đầu» / «⏸ Tạm dừng» (①)</h4>
+    <p>Cho thời gian trôi hoặc dừng (phím <kbd>Space</kbd>). Mở trang, bầu trời tự quay chậm — trừ khi máy bạn đặt «giảm chuyển động».</p>
+    <h4>Chế độ chạy (②)</h4>
+    <ul>
+      <li><span class="ui">«Chạy liên tục»</span>.</li>
+      <li><span class="ui">«Chạy 1 ngày thiên văn rồi dừng»</span>: dòng «Đã quay được …% ngày thiên văn» theo dõi tiến độ.</li>
+      <li><span class="ui">«Bước theo từng giờ»</span>: nhảy từng giờ thiên văn.</li>
+    </ul>
+    <h4>Thanh «Giờ thiên văn (LST)» (③)</h4>
+    <p>Tua giờ bằng tay từ 0h tới 24h, bước 1 phút. Kéo thanh là bầu trời tự dừng. Khi thanh đang được chọn, phím mũi tên chỉnh từng phút.</p>
+    <h4>«◀ 1 giờ», «1 giờ ▶», «Bây giờ» (④)</h4>
+    <p>Lùi/tiến 1 giờ thiên văn (phím <kbd>←</kbd> <kbd>→</kbd>), hoặc đặt theo giờ thiên văn thực tế lúc này tại vị trí đã chọn (phím <kbd>N</kbd>).</p>
+    <h4>«Tốc độ» (⑤)</h4>
+    <p>Từ 60 giây (chậm, mặc định) tới 5 giây (nhanh) cho một ngày thiên văn. Dòng dưới cho biết nhanh gấp bao nhiêu lần thực tế. Phím <kbd>+</kbd> nhanh hơn 5 giây, <kbd>−</kbd> chậm hơn 5 giây.</p>
+    <p>Ghi chú (⑥): bầu trời quay một vòng trong một <b>ngày thiên văn</b> 23h 56m 04s, không phải 24h.</p>
+  </div>
+</div>
+
+<h2>Bảng «Hiển thị»</h2>
+<p>Các hộp kiểm được xếp thành sáu nhóm theo đúng mạch bài học. Chỉ nhóm đầu mở sẵn; bấm tiêu đề nhóm để mở hay đóng, mỗi tiêu đề có một câu giới thiệu ngắn. Ô màu cạnh tên là màu của hình đó trong cảnh. Khi một khái niệm đang bật, dòng chữ nhỏ bên dưới tóm tắt ý chính của nó; dấu <b>?</b> cuối dòng mở bài USACodex.</p>
+<div class="shots-row">
+  <figure data-shot="bang-hien-thi" class="tall">Bảng «Hiển thị», nhóm «Bầu trời quay» đang mở.</figure>
+  <figure data-shot="bang-hien-thi-mo-rong" class="tall">Nhóm «Mở rộng» (đã bấm «Hạ chí») và nhóm «Nhãn».</figure>
+</div>
+<table class="compact">
+  <thead><tr><th style="width:16%">Nhóm</th><th style="width:30%">Hộp kiểm</th><th>Tác dụng</th></tr></thead>
+  <tbody>
+    <tr><td rowspan="5"><b>Bầu trời quay</b></td><td>Trục thiên cực ✓</td><td>Trục quay biểu kiến của bầu trời, song song trục Trái Đất.</td></tr>
+    <tr><td>Xích đạo trời ✓</td><td>Các điểm có δ = 0°; chia trời thành nửa Bắc và nửa Nam.</td></tr>
+    <tr><td>Vòng giờ 0h ✓</td><td>Nửa vòng lớn nối hai thiên cực qua điểm xuân phân (α = 0h); quay cùng bầu trời.</td></tr>
+    <tr><td>Chân trời trên thiên cầu ✓</td><td>Vẽ vòng chân trời trong khung Thiên cầu.</td></tr>
+    <tr><td>Thiên đỉnh / Thiên để ✓</td><td>Điểm ngay trên đầu và ngay dưới chân.</td></tr>
+    <tr><td rowspan="5"><b>Chân trời của bạn</b></td><td>Kinh tuyến thiên cầu</td><td>Vòng lớn qua Bắc, thiên đỉnh, Nam và hai thiên cực; sao lên cao nhất khi qua vòng này.</td></tr>
+    <tr><td>Đường thẳng đứng qua sao đang chọn ✓</td><td>Vòng lớn qua thiên đỉnh và sao; trên đó đo độ cao h.</td></tr>
+    <tr><td>Lưới chân trời (A, h)</td><td>Vòng độ cao 30°, 60° và đường phương vị mỗi 30°; đứng yên với bạn.</td></tr>
+    <tr><td>Mặt dưới chân trời</td><td>Mặt đất trong suốt: thấy sao đi tiếp dưới chân trời.</td></tr>
+    <tr><td>Độ cao thiên cực (= vĩ độ)</td><td>Cung từ chân trời lên thiên cực.</td></tr>
+    <tr><td rowspan="3"><b>Hai hệ tọa độ</b></td><td>Lưới xích đạo (α, δ)</td><td>Vòng xích vĩ mỗi 30° và vòng giờ mỗi 2h; quay cùng sao.</td></tr>
+    <tr><td>Mặt phẳng xích đạo trời</td><td>Mặt phẳng vuông góc với trục thiên cực.</td></tr>
+    <tr><td>Góc giữa xích đạo trời và chân trời</td><td>Cung đo góc 90° − |φ|.</td></tr>
+    <tr><td rowspan="3"><b>Mọc – lặn</b></td><td>Vùng không bao giờ lặn (cận cực)</td><td>Tô tím vùng sao luôn ở trên chân trời.</td></tr>
+    <tr><td>Vùng mọc – lặn</td><td>Tô xanh ngọc vùng sao mọc và lặn mỗi ngày.</td></tr>
+    <tr><td>Vùng không bao giờ mọc</td><td>Tô đỏ vùng sao luôn ở dưới chân trời. Khi bật vùng, «Chú giải các vùng» hiện bên dưới.</td></tr>
+    <tr><td rowspan="4"><b>Mở rộng</b></td><td>Hoàng đạo</td><td>Đường đi biểu kiến của Mặt Trời trong năm, nghiêng 23,44° so với xích đạo trời.</td></tr>
+    <tr><td>Xích đạo thiên hà (Ngân Hà)</td><td>Mặt phẳng dải Ngân Hà và hướng tâm thiên hà (chòm Sagittarius).</td></tr>
+    <tr><td>Mặt Trời theo ngày</td><td>Đặt Mặt Trời ở vị trí của ngày đã chọn; giản đồ chân trời đổi màu ngày/đêm.</td></tr>
+    <tr><td>Thiên thể sâu (Messier, NGC)</td><td>118 thiên hà (hồng), tinh vân (xanh ngọc), cụm sao (vàng) dạng vòng tròn rỗng; bấm vào để xem số liệu.</td></tr>
+    <tr><td><b>Nhãn</b></td><td>Hiện nhãn ✓</td><td>Bật/tắt mọi chữ trên hai khung; khi bật, chọn riêng: Hướng (B, Đ, N, T) · Thiên cực, thiên đỉnh, người quan sát · Tên các vòng tròn và điểm · Tên sao, chòm sao, Mặt Trời · Số đo góc.</td></tr>
+  </tbody>
+</table>
+<p class="goal">✓ = bật sẵn khi mở trang hoặc sau «Đặt lại».</p>
+<h3>Ngày của Mặt Trời</h3>
+<p>Trong nhóm <span class="ui">«Mở rộng»</span>, ô <span class="ui">«Ngày (vị trí Mặt Trời)»</span> chọn ngày bất kỳ (mặc định hôm nay). Bốn nút <span class="ui">«Xuân phân»</span>, <span class="ui">«Hạ chí»</span>, <span class="ui">«Thu phân»</span>, <span class="ui">«Đông chí»</span> nhảy nhanh tới 20/3, 21/6, 23/9, 22/12 của năm đang chọn và <b>tự bật</b> «Mặt Trời theo ngày». Dòng bên dưới cho biết xích vĩ Mặt Trời δ☉ và độ dài ban ngày tại vĩ độ hiện tại, hoặc «Mặt Trời không lặn (ngày địa cực)» / «Mặt Trời không mọc (đêm địa cực)». Nút <span class="ui">«📋 Bảng tra cứu thiên thể»</span> mở bảng danh mục (mục 8.3).</p>
+
+<h2>Bảng «Điều khiển sao»</h2>
+<div class="side">
+  <figure data-shot="bang-sao" class="tall">Bảng «Điều khiển sao» sau khi thêm chòm Ursa Major.</figure>
+  <div>
+    <h4>Mẫu chòm sao (①–③)</h4>
+    <p>Chọn một trong 16 chòm trong hộp, đọc dòng mô tả (tên IAU, tên tiếng Việt, ghi chú), bấm <span class="ui">«Thêm»</span>. Chòm được vẽ bằng một màu riêng, các sao của nó quay cùng nhau. Chòm đã thêm hiện thành thẻ màu bên dưới; bấm <b>×</b> trên thẻ để xóa.</p>
+    <h4>Thêm sao (④–⑦)</h4>
+    <p><span class="ui">«+1 sao ngẫu nhiên»</span>, <span class="ui">«+10 sao ngẫu nhiên»</span>, hoặc tự nhập: <span class="ui">«Xích kinh α (giờ)»</span> 0–24, dạng <code>6,75</code> hay <code>6h45m</code>; <span class="ui">«Xích vĩ δ (độ)»</span> −90 tới +90, dạng <code>-16,7</code> hay <code>-16°42′</code>; <span class="ui">«Tên (tùy chọn)»</span>. Bấm <span class="ui">«Thêm sao (α, δ)»</span> hoặc <kbd>Enter</kbd>. <span class="ui">«Xóa tất cả sao»</span> xóa mọi sao và chòm bạn đã thêm. Dòng đếm cho biết «Đang có n/400 sao do bạn thêm».</p>
+    <h4>Bầu trời thật (⑧)</h4>
+    <p><span class="ui">«Hiện … sao sáng (cấp ≤ 4,8)»</span>: khoảng 1300 sao sáng nhất theo vị trí thật (dữ liệu HYG). <span class="ui">«Chòm sao (đường nối + tên quốc tế)»</span>: đường nối và tên IAU của 88 chòm.</p>
+    <h4>Vết sao (⑨, ⑩)</h4>
+    <p><span class="ui">«Không»</span>, <span class="ui">«Ngắn (3 giờ)»</span> (mặc định), <span class="ui">«Dài (cả vòng)»</span>. <span class="ui">«Đặt lại vết sao»</span> (phím <kbd>V</kbd>) xóa vết đã vẽ và bắt đầu vẽ lại từ lúc này.</p>
+  </div>
+</div>
+<table class="compact">
+  <thead><tr><th>Mẫu</th><th>Điểm nhận biết</th><th>Mẫu</th><th>Điểm nhận biết</th></tr></thead>
+  <tbody>
+    <tr><td>Ursa Major</td><td>Big Dipper (Bắc Đẩu); Dubhe, Merak chỉ về Polaris</td><td>Leo</td><td>Regulus, gần hoàng đạo</td></tr>
+    <tr><td>Ursa Minor</td><td>Polaris ở đuôi, gần thiên cực Bắc</td><td>Gemini</td><td>Castor và Pollux</td></tr>
+    <tr><td>Cassiopeia</td><td>Hình chữ W, đối diện Big Dipper</td><td>Canis Major</td><td>Sirius, sao sáng nhất trời đêm</td></tr>
+    <tr><td>Orion</td><td>Trên xích đạo trời; Betelgeuse, Rigel</td><td>Taurus</td><td>Aldebaran, cụm Pleiades (M45)</td></tr>
+    <tr><td>Crux</td><td>Chòm nhỏ nhất, gần thiên cực Nam</td><td>Sagittarius</td><td>Hướng tâm Ngân Hà</td></tr>
+    <tr><td>Scorpius</td><td>Antares đỏ, phía Nam xích đạo trời</td><td>Centaurus</td><td>Rigil Kentaurus (α Centauri)</td></tr>
+    <tr><td>Cygnus</td><td>Deneb, trên dải Ngân Hà</td><td>Pegasus</td><td>Great Square of Pegasus</td></tr>
+    <tr><td>Lyra</td><td>Vega</td><td>Aquila</td><td>Altair (Tam giác Mùa hè)</td></tr>
+  </tbody>
+</table>
+
+<!-- TODO(hinh-ve-chom-sao): Một phiên phát triển khác đang thêm lớp hình vẽ chòm sao kiểu Stellarium vào cảnh 3D
+     (song song với sổ tay này). Khi tính năng hợp nhất vào main: thay hộp .todo bên dưới bằng mô tả thật (tên hộp
+     kiểm đúng như vi.json, nằm ở bảng nào, bật sẵn hay không, độ mờ/màu), thêm một hình vào shots.mjs (ví dụ mã
+     'hinh-ve-chom-sao': bật lớp, chụp #view-horizon) và nhắc lại trong bảng thuật ngữ. -->
+<h2>Hình vẽ chòm sao</h2>
+<div class="todo">
+  <p>Một lớp hiển thị mới đang được phát triển: vẽ <b>hình minh họa của các chòm sao</b> (người, con vật, đồ vật mà mỗi chòm tượng trưng) lên bầu trời, theo kiểu các phần mềm thiên văn như Stellarium, chứ không chỉ các đường nối sao. Lớp này sẽ nằm cạnh tùy chọn «Chòm sao (đường nối + tên quốc tế)» ở trên.</p>
+  <p>Mục này sẽ được cập nhật (tên tùy chọn, vị trí và hình minh họa) khi tính năng được hợp nhất vào ứng dụng.</p>
+</div>
+</section>
+
+<!-- =================================================================================== 5. PHÍM TẮT -->
+<section class="chapter">
+<h1>Phím tắt</h1>
+<p class="lede">Phím tắt hoạt động trên màn hình chính khi không có hộp thoại nào mở và bạn không đang gõ vào một ô nhập.</p>
+<table>
+  <thead><tr><th style="width:18%">Phím</th><th>Tác dụng</th><th style="width:16%">Chế độ</th></tr></thead>
+  <tbody>
+    <tr><td><kbd>Space</kbd></td><td>Bắt đầu / tạm dừng bầu trời quay</td><td>Cả hai</td></tr>
+    <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Lùi / tiến 1 giờ thiên văn</td><td>Cả hai</td></tr>
+    <tr><td><kbd>+</kbd> (hoặc <kbd>=</kbd>)</td><td>Nhanh hơn: bớt 5 giây cho một ngày thiên văn (tối thiểu 5 giây)</td><td>Cả hai</td></tr>
+    <tr><td><kbd>−</kbd> (hoặc <kbd>_</kbd>)</td><td>Chậm hơn: thêm 5 giây (tối đa 60 giây)</td><td>Cả hai</td></tr>
+    <tr><td><kbd>N</kbd></td><td>Đặt theo giờ thiên văn hiện tại («Bây giờ»)</td><td>Cả hai</td></tr>
+    <tr><td><kbd>V</kbd></td><td>Đặt lại vết sao</td><td>Cả hai</td></tr>
+    <tr><td><kbd>C</kbd></td><td>Đưa cả hai khung nhìn về góc nhìn mặc định</td><td>Cả hai</td></tr>
+    <tr><td><kbd>H</kbd> hoặc <kbd>?</kbd></td><td>Mở «Hướng dẫn sử dụng» (Trợ giúp)</td><td>Cả hai</td></tr>
+    <tr><td><kbd>L</kbd></td><td>Mở / đóng Ôn tập</td><td>Đầy đủ</td></tr>
+    <tr><td><kbd>F</kbd></td><td>Bật / tắt Trình chiếu (toàn màn hình)</td><td>Đầy đủ</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>Theo thứ tự ưu tiên: đóng hộp thoại (kể cả USACodex) → đóng lời chào hoặc thoát chế độ giải thích của Usui-chan → đóng Ôn tập → bỏ chọn thiên thể</td><td>Cả hai</td></tr>
+  </tbody>
+</table>
+<h3>Phím không bị «cướp»</h3>
+<ul>
+  <li>Đang gõ trong ô nhập, ô chọn hay đang kéo một thanh trượt: không phím tắt nào chạy, kể cả <kbd>Esc</kbd>.</li>
+  <li><kbd>Space</kbd> trên một nút, liên kết, tiêu đề nhóm hay thẻ vẫn bấm nút đó như thường.</li>
+  <li>Phím mũi tên trong một dãy thẻ, thanh trượt hay nhóm lựa chọn (ví dụ công tắc Cơ bản | Đầy đủ) vẫn điều khiển chính nó.</li>
+  <li>Phím kèm <kbd>Ctrl</kbd>, <kbd>Alt</kbd> hay <kbd>⌘</kbd> được để lại cho trình duyệt.</li>
+</ul>
+<h3>Phím trong các chế độ khác</h3>
+<table class="compact">
+  <thead><tr><th style="width:22%">Ở đâu</th><th>Phím</th></tr></thead>
+  <tbody>
+    <tr><td>Bay vào vũ trụ</td><td><kbd>W</kbd> tiến, <kbd>S</kbd> lùi, <kbd>A</kbd> sang trái, <kbd>D</kbd> sang phải, <kbd>R</kbd> lên, <kbd>F</kbd> xuống (bay tự do); giữ <kbd>Shift</kbd> để nhanh gấp 4. <kbd>Esc</kbd> dừng chuyến bay đang diễn ra, hoặc đóng chế độ bay.</td></tr>
+    <tr><td>Bầu trời xưa</td><td><kbd>Enter</kbd> trong ô năm hay ô tọa độ để áp dụng; <kbd>Esc</kbd> đóng hộp. Các phím tắt của màn hình chính tạm tắt khi hộp đang mở.</td></tr>
+    <tr><td>Bản đồ thế giới</td><td>Mũi tên dời 1°, <kbd>Shift</kbd> + mũi tên dời 10°.</td></tr>
+    <tr><td>Chế độ giải thích</td><td><kbd>Tab</kbd> tới một điều khiển để nghe giải thích; <kbd>Enter</kbd>/<kbd>Space</kbd> vẫn dùng điều khiển đó; <kbd>Esc</kbd> thoát.</td></tr>
+  </tbody>
+</table>
+</section>
+
+<!-- =================================================================================== 6. USUI-CHAN -->
+<section class="chapter">
+<h1>Usui-chan và chế độ giải thích</h1>
+<p class="lede">Usui-chan là linh vật của CLB Thiên văn USAC. Chân dung tròn ở góc dưới phải là cửa vào <b>chế độ giải thích</b>: mọi nút trong ứng dụng đều có một lời giải thích ngắn (tối đa hai câu).</p>
+
+<h2>Lời chào lần đầu</h2>
+<div class="side">
+  <figure data-shot="usui-chao">Lời chào của Usui-chan ở lần mở đầu tiên.</figure>
+  <div>
+    <p>Lần đầu mở ứng dụng, sau khi bầu trời đã hiện, Usui-chan chào: <span class="ui">«Chào bạn! Mình là Usui-chan…»</span> kèm lời mời <span class="ui">«Thử bấm vào một ngôi sao trên bầu trời nhé!»</span>.</p>
+    <ul>
+      <li><span class="ui">«Giải thích các nút»</span> (①): bật ngay chế độ giải thích.</li>
+      <li><span class="ui">«Để sau»</span> (②) hoặc <b>×</b>: đóng lời chào.</li>
+    </ul>
+    <p>Lời chào chỉ hiện <b>một lần</b> trên mỗi trình duyệt. Trên điện thoại, nó là một dải mảnh nằm trên thẻ thông tin. Không có lời chào trong chế độ trình chiếu.</p>
+  </div>
+</div>
+
+<h2>Dùng chế độ giải thích</h2>
+<figure data-shot="usui-giai-thich">Chế độ giải thích: rê chuột tới nút «Trình chiếu».</figure>
+<ol class="steps">
+  <li>Bấm vào chân dung Usui-chan (④). Dải trên cùng (①) báo <span class="ui">«Chế độ giải thích — rê chuột hoặc chạm vào một nút · Esc để thoát»</span>.</li>
+  <li><b>Chuột</b>: rê tới bất kỳ nút, ô hay khung nào (②) — bong bóng lời giải thích (③) hiện cạnh nó. Bấm chuột vẫn dùng nút như thường.<br><b>Bàn phím</b>: <kbd>Tab</kbd> tới điều khiển; <kbd>Enter</kbd>/<kbd>Space</kbd> vẫn kích hoạt nó.<br><b>Cảm ứng</b>: chạm lần đầu chỉ hiện lời giải thích; chạm lần hai vào cùng nút, hoặc bấm <span class="ui">«Dùng nút này»</span> trong bong bóng, mới thực sự bấm nút. Hai khung nhìn 3D không bị chặn. Trên điện thoại, bong bóng là một tấm ở đáy màn hình.</li>
+  <li>Nhiều lời giải thích có liên kết <span class="ui">«Đọc thêm trong USACodex»</span> tới bài liên quan.</li>
+  <li>Thoát: phím <kbd>Esc</kbd>, bấm lại chân dung, hoặc nút <span class="ui">«Thoát»</span> trên dải thông báo.</li>
+</ol>
+<div class="tip"><p>Chế độ giải thích cũng chạy trong «Bầu trời xưa»: Usui-chan được «gắn» vào hộp thoại đó để bạn hỏi về từng nút của nó.</p></div>
+</section>
+
+<!-- =================================================================================== 7. ÔN TẬP -->
+<section class="chapter">
+<h1>Ôn tập</h1>
+<p class="lede">Ngăn <span class="ui">«Ôn tập»</span> (phím <kbd>L</kbd>, chỉ ở chế độ Đầy đủ) có 12 nhiệm vụ ngắn. Mỗi nhiệm vụ dựng sẵn bầu trời rồi hỏi bạn một câu — hợp để tự kiểm tra sau khi đã nghịch thử.</p>
+<div class="side">
+  <figure data-shot="on-tap" class="tall">Ngăn «Ôn tập».</figure>
+  <div>
+    <h3>Làm một nhiệm vụ</h3>
+    <ol class="steps">
+      <li>Đọc tên nhiệm vụ và câu hỏi (②).</li>
+      <li>Bấm <span class="ui">«⚙ Thiết lập mô phỏng»</span> (③): ứng dụng đặt vị trí, thêm sao và bật các lớp cần cho nhiệm vụ.</li>
+      <li>Quan sát trên hai khung nhìn, đọc số trong thẻ thông tin hay dải số liệu.</li>
+      <li>Nhập số vào ô trả lời (④), chọn một đáp án, hoặc — với nhiệm vụ thao tác — làm theo yêu cầu trên mô phỏng. Bấm <span class="ui">«Kiểm tra»</span> (⑤).</li>
+      <li>Sai: «Chưa đúng, hãy thử lại hoặc xem gợi ý.» Bấm <span class="ui">«Gợi ý»</span> (⑥) để xem 💡. Đúng: «Chính xác! 🎉» kèm lời giải thích.</li>
+    </ol>
+    <h3>Chấm điểm</h3>
+    <p>Đúng ngay lần đầu và không xem gợi ý: <b>2 điểm</b>; đúng sau đó: <b>1 điểm</b>. Dòng điểm (①) ghi «Điểm: p/24 · Hoàn thành n/12 nhiệm vụ». Tiến độ được lưu trên máy; nút <span class="ui">«Làm lại từ đầu»</span> cuối ngăn xóa điểm để làm lại. Đóng ngăn bằng <b>×</b> (⑦) hoặc <kbd>Esc</kbd>.</p>
+  </div>
+</div>
+<table class="compact">
+  <thead><tr><th style="width:5%">#</th><th style="width:32%">Nhiệm vụ</th><th>Câu hỏi luyện</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Polaris ở Hà Nội</td><td>Độ cao của Polaris so với chân trời</td></tr>
+    <tr><td>2</td><td>Sao cận cực ở xích đạo</td><td>Ở φ = 0°, sao nào không bao giờ lặn?</td></tr>
+    <tr><td>3</td><td>Crux không bao giờ lặn</td><td>Thao tác trên mô phỏng để chòm Crux không lặn</td></tr>
+    <tr><td>4</td><td>Độ nghiêng của xích đạo trời</td><td>Góc xích đạo trời – chân trời ở Hà Nội</td></tr>
+    <tr><td>5</td><td>Sao trên xích đạo trời mọc ở đâu?</td><td>Hướng mọc của sao có δ = 0°</td></tr>
+    <tr><td>6</td><td>Bầu trời ở Bắc Cực</td><td>Số phận của sao có δ = −10° ở φ = 90°</td></tr>
+    <tr><td>7</td><td>Thời gian sao ở trên chân trời</td><td>Số giờ thiên văn sao δ = +30° ở trên chân trời tại Hà Nội</td></tr>
+    <tr><td>8</td><td>Ngày thiên văn</td><td>Bầu trời quay đúng một vòng sau bao lâu?</td></tr>
+    <tr><td>9</td><td>Thiên cực ở thiên đỉnh</td><td>Vĩ độ để thiên cực Bắc nằm đúng thiên đỉnh</td></tr>
+    <tr><td>10</td><td>Sirius qua kinh tuyến</td><td>Thao tác thời gian để Sirius qua kinh tuyến</td></tr>
+    <tr><td>11</td><td>Độ cao cực đại</td><td>Sirius lên cao nhất bao nhiêu độ ở TP.HCM</td></tr>
+    <tr><td>12</td><td>Giới hạn cận cực ở Hà Nội</td><td>Ngưỡng xích vĩ để một sao không bao giờ lặn</td></tr>
+  </tbody>
+</table>
+</section>
+
+<!-- =================================================================================== 8. TRÌNH CHIẾU, ĐẶT LẠI, HỘP THOẠI -->
+<section class="chapter">
+<h1>Trình chiếu, đặt lại và các hộp thông tin</h1>
+
+<h2>Trình chiếu</h2>
+<p>Nút <span class="ui">«Trình chiếu»</span> (phím <kbd>F</kbd>, chế độ Đầy đủ) chuẩn bị màn hình cho máy chiếu trong buổi sinh hoạt: chuyển sang toàn màn hình, đường kẻ dày gấp đôi, nhãn trong cảnh to gần gấp đôi, dòng cốt lõi to lên, bảng điều khiển và dòng gợi ý được ẩn, Usui-chan tạm ẩn. Các phím tắt vẫn dùng được (ví dụ <kbd>Space</kbd>, <kbd>←</kbd> <kbd>→</kbd>, <kbd>C</kbd>).</p>
+<figure data-shot="trinh-chieu">Chế độ trình chiếu.</figure>
+<p>Thoát: bấm lại nút (①, tên «Thoát chế độ trình chiếu»), phím <kbd>F</kbd> hoặc <kbd>Esc</kbd>. Nếu trình duyệt không cho toàn màn hình, bố cục trình chiếu vẫn được áp dụng trong cửa sổ hiện tại.</p>
+
+<h2>Đặt lại</h2>
+<div class="side">
+  <figure data-shot="dat-lai">Hộp «Đặt lại mô phỏng?».</figure>
+  <div>
+    <p>Nút <span class="ui">«Đặt lại»</span> mở hộp hỏi lại; <span class="ui">«Hủy»</span> (①) là lựa chọn mặc định nên bấm nhầm cũng không sao.</p>
+    <p><b>Sẽ đặt lại:</b> vị trí, thời gian, các lớp hiển thị, góc nhìn và ngôi sao đang chọn. Các sao và chòm sao bạn đã thêm sẽ bị xóa.</p>
+    <p><b>Vẫn giữ:</b> chế độ Cơ bản hay Đầy đủ, tiến độ USACodex và Ôn tập.</p>
+    <p>Bấm <span class="ui">«Đặt lại»</span> (②) để xác nhận.</p>
+  </div>
+</div>
+
+<h2>Trợ giúp, Giới thiệu và Danh mục thiên thể</h2>
+<div class="shots-row">
+  <figure data-shot="tro-giup">Hộp «Hướng dẫn sử dụng» (nút «Trợ giúp», phím H).</figure>
+  <figure data-shot="danh-muc">Hộp «Danh mục thiên thể tham khảo».</figure>
+</div>
+<ul>
+  <li><b>«Trợ giúp»</b> (<kbd>H</kbd>): tóm tắt cách dùng hai khung nhìn và bốn bảng, các công thức nền tảng (LST, góc giờ, độ cao, phương vị, điều kiện cận cực, mọc – lặn) và bảng phím tắt.</li>
+  <li><b>«Giới thiệu»</b>: mục đích, phương pháp và độ chính xác (giờ thiên văn theo quy ước IAU 1982; phép đổi tọa độ kiểm chứng với thư viện astronomy-engine, sai số dưới 0,1°; tọa độ J2000.0, chưa hiệu chỉnh tuế sai, chương động, khúc xạ), nguồn dữ liệu và giấy phép.</li>
+  <li><b>«Danh mục thiên thể tham khảo»</b> (chân trang, hoặc nút «📋 Bảng tra cứu thiên thể» trong bảng Hiển thị): bảng thiên hà, tinh vân, cụm sao tiêu biểu (định danh Messier/NGC, tên quốc tế, tên tiếng Việt, loại, α, δ, cấp sao, kích thước, khoảng cách) và bảng sao chổi tuần hoàn (chu kỳ, q, e, i, cận điểm gần nhất và kế tiếp). Bấm vào định danh để mở trang SIMBAD (cần mạng).</li>
+</ul>
+<p>Mọi hộp thoại đóng bằng nút <span class="ui">«Đóng»</span>/<b>×</b> hoặc phím <kbd>Esc</kbd>; tiêu điểm bàn phím trở về nút đã mở hộp.</p>
+</section>
+
+<!-- =================================================================================== 9. USACODEX -->
+<section class="chapter">
+<h1>USACodex và «Sổ tay»</h1>
+<p class="lede"><b>USACodex</b> là bộ 44 bài giải thích mọi khái niệm và thiên thể bạn gặp trong mô phỏng. Mỗi điều mới bạn gặp — bật một lớp hiển thị, chọn một ngôi sao, đổi tới một vĩ độ đặc biệt… — sẽ <b>mở khóa</b> một bài.</p>
+
+<h2>Mở USACodex</h2>
+<p>Bấm <span class="ui">«USACodex»</span> ở thanh trên cùng. Con số tròn trên nút là số bài mới mở khóa mà bạn chưa đọc. Có thể mở thẳng một bài bằng dấu <b>?</b> cạnh thuật ngữ (thẻ thông tin, dải số liệu, bảng Hiển thị) hoặc liên kết «Đọc thêm trong USACodex» của Usui-chan. Khi hộp mở, hai khung nhìn tạm ngừng vẽ để máy nhẹ hơn.</p>
+<figure data-shot="usacodex">Hộp USACodex, danh mục «Nền tảng».</figure>
+<ul>
+  <li>Tiêu đề (①) «USACodex · n/44» và thanh tiến độ (②) cho biết số bài đã khám phá.</li>
+  <li>Cột trái (③) là bảy danh mục, mỗi ô ghi số bài đã khám phá trên tổng số và đánh dấu khi «có mục mới». Dưới vạch «Lớp học» là ô <span class="ui">«Học theo SGK»</span> (④, Chương 10).</li>
+  <li>Bên phải là các thẻ bài (⑤) của danh mục đang chọn, ghi «mới» hoặc «chưa khám phá». <b>Bài chưa khám phá vẫn đọc được</b>; nó sẽ được đánh dấu khi bạn gặp nó trong mô phỏng.</li>
+  <li><span class="ui">«Sổ tay»</span> (⑥) mở bản trang web (mục 9.5); <b>×</b> (⑦) hoặc <kbd>Esc</kbd> đóng hộp.</li>
+</ul>
+
+<h2>Bảy danh mục</h2>
+<table class="compact">
+  <thead><tr><th style="width:17%">Danh mục</th><th>Các bài</th></tr></thead>
+  <tbody>
+    <tr><td><b>Nền tảng</b> (7)</td><td>Thiên cầu · Chân trời · Thiên đỉnh và thiên để · Thiên cực · Xích đạo trời · Kinh tuyến thiên cầu · Chuyển động nhật động</td></tr>
+    <tr><td><b>Hệ tọa độ</b> (7)</td><td>Hệ tọa độ chân trời · Hệ tọa độ xích đạo · Điểm xuân phân γ · Góc giờ H · Giờ thiên văn LST và GST · Độ cao thiên cực = vĩ độ · Góc xích đạo trời – chân trời</td></tr>
+    <tr><td><b>Mọc – lặn</b> (5)</td><td>Sao cận cực · Mọc và lặn · Sao không bao giờ mọc · Qua kinh tuyến · Thời gian trên chân trời</td></tr>
+    <tr><td><b>Mở rộng</b> (4)</td><td>Hoàng đạo · Mặt Trời và mùa · Ngày thiên văn · Ngân Hà và tâm thiên hà</td></tr>
+    <tr><td><b>Sao sáng</b> (10)</td><td>Cấp sao · Màu sao · Polaris · Sirius · Canopus · Vega · Betelgeuse · Rigel · Antares · Sun</td></tr>
+    <tr><td><b>Chòm sao</b> (7)</td><td>Chòm sao · Ursa Major · Ursa Minor · Cassiopeia · Orion · Scorpius · Crux</td></tr>
+    <tr><td><b>Thiên thể sâu</b> (4)</td><td>Thiên thể sâu · M31 · M42 · M45</td></tr>
+  </tbody>
+</table>
+
+<h2>Đọc một bài</h2>
+<figure data-shot="usacodex-bai">Bài «Độ cao thiên cực = vĩ độ».</figure>
+<p>Mỗi bài có tên (①), trạng thái (②), câu dẫn, hình minh họa (③), thân bài và — tùy bài — ô công thức hay bảng số liệu (⑤). Nút <span class="ui">«Xem trong mô phỏng»</span> (④) đóng hộp và dựng sẵn cảnh minh họa cho bài trên hai khung nhìn (đặt vĩ độ, bật lớp, chọn sao…). Mục <span class="ui">«Liên quan»</span> (⑥) dẫn sang các bài gần. Nút <span class="ui">«← tên danh mục»</span> ở đầu bài quay về danh mục.</p>
+
+<h2>Khám phá và mở khóa</h2>
+<p>Khi một bài vừa mở khóa, thẻ của nó có hiệu ứng «Đã mở khóa» và con số trên nút USACodex tăng lên. Đọc bài xong, bài không còn tính là mới. Tiến độ (bài đã khám phá, đã đọc) được lưu trên máy và <b>không</b> bị xóa khi bấm «Đặt lại».</p>
+<div class="tip"><p>Giáo viên có thể giao bài đọc bằng đường dẫn <code>astrosphere.clbtvusac.com/?codex=&lt;mã bài&gt;</code>, hoặc gửi trang «Sổ tay» tương ứng (mục kế tiếp).</p></div>
+
+<h2>«Sổ tay»: USACodex dạng trang web</h2>
+<p>Nút <span class="ui">«Sổ tay»</span> (thanh trên cùng từ 901 px, và đầu hộp USACodex ở mọi bề rộng) mở trong thẻ mới tại <code>/codex/</code> (bản tiếng Anh: <code>/en/codex/</code>). Mỗi bài USACodex là một trang riêng như một bài trong sách: số chương và số bài, hình của bài và hình chụp mô phỏng sau «Xem trong mô phỏng» (đánh số «Hình n»), tóm tắt công thức, bảng số liệu, liên kết bài trước/bài sau, và nút mở đúng bài đó trong ứng dụng. Các mô hình SGK cũng có trang riêng tại <code>/sgk/</code>, mỗi bước «Khám phá từng bước» kèm hình và nhận xét.</p>
+<p>Trang «Sổ tay» hợp để đọc trước buổi học, in ra, hoặc gửi đường dẫn cho cả lớp. Các trang này cần mạng (chúng không nằm trong bản cài offline).</p>
+</section>
+
+<!-- =================================================================================== 10. THỬ THÁCH SGK -->
+<section class="chapter">
+<h1>Thử thách SGK: «Học theo SGK»</h1>
+<p class="lede">Mô hình trực quan và trò chơi theo <b>Chuyên đề học tập Vật lí 10</b> (Kết nối tri thức), chủ đề <b>Trái Đất và Bầu Trời</b>: Bài 4 «Xác định phương hướng», Bài 5 «Chuyển động nhìn thấy của một số thiên thể trên nền trời sao», Bài 6 «Nhật thực, nguyệt thực, thủy triều». Chỉ có trong giao diện tiếng Việt.</p>
+
+<h2>Mở bảng chọn</h2>
+<p>Mở USACodex, bấm ô <span class="ui">«Học theo SGK»</span> dưới vạch «Lớp học» (hoặc dùng địa chỉ <code>/?codex=sgk</code>). Thử thách SGK chỉ đọc dữ liệu của ứng dụng, <b>không</b> thay đổi mô phỏng đang xem.</p>
+<figure data-shot="sgk-bang-chon" class="tall">Bảng chọn «Học theo SGK: Trái Đất và Bầu Trời» (phần đầu).</figure>
+<ul>
+  <li>Hộp <span class="ui">«Dành cho giáo viên»</span> (②) tóm tắt cách dùng. Các nút <span class="ui">«Đi tới»</span> Bài 4, 5, 6 (③) cuộn tới bài đó.</li>
+  <li>Mỗi bài ghi <span class="ui">«Yêu cầu cần đạt»</span> (④) theo Chương trình GDPT 2018, rồi hai phần: <b>Mô hình trực quan</b> (⑤) để giảng và <b>Thử thách</b> (⑥) để học sinh tự kiểm tra.</li>
+  <li><span class="ui">«Tùy chọn»</span> (⑦): «Cho phép xem gợi ý», «Xáo trộn thứ tự câu hỏi và đáp án», «Số câu đố nhanh mỗi bài» (hoặc «Tất cả»).</li>
+  <li>Cuối bảng (⑧): «Đã chọn n hoạt động · khoảng m phút» và nút <span class="ui">«Bắt đầu»</span>.</li>
+</ul>
+
+<h2>Tám mô hình trực quan</h2>
+<table class="compact">
+  <thead><tr><th style="width:30%">Mô hình</th><th style="width:16%">SGK</th><th style="width:14%">Nhãn</th><th>Nội dung</th></tr></thead>
+  <tbody>
+    <tr><td>Bầu trời quay quanh sao Bắc Cực</td><td>Bài 4 · Mục II – V</td><td>Dữ liệu thật</td><td>Các chòm quay quanh sao Bắc Cực, vệt sao, đường dóng tìm sao Bắc Cực, đổi nơi quan sát và mùa.</td></tr>
+    <tr><td>Một ngày của Mặt Trời</td><td>Bài 5 · Mục II</td><td>Dữ liệu thật</td><td>Mặt Trời mọc, lên cao, lặn theo ngày và nơi; cọc đo bóng, biểu đồ độ dài ban ngày.</td></tr>
+    <tr><td>Năm của Trái Đất: bốn mùa và hoàng đạo</td><td>Bài 5 · Mục II và VI</td><td>Dữ liệu thật</td><td>Trục nghiêng không đổi, vì sao có mùa, Mặt Trời qua các chòm hoàng đạo.</td></tr>
+    <tr><td>Một tháng của Mặt Trăng</td><td>Bài 5 · Mục III và VI</td><td>Mô hình đơn giản</td><td>Mặt Trăng trên quỹ đạo, hình Trăng ta thấy và vị trí trên bầu trời theo giờ.</td></tr>
+    <tr><td>Sao Hôm – Sao Mai: Kim tinh và Thủy tinh</td><td>Bài 5 · Mục IV</td><td>Dữ liệu thật</td><td>Vị trí thật năm 2026 – 2027, góc ε với Mặt Trời, lúc chập tối và rạng sáng ở Hà Nội.</td></tr>
+    <tr><td>Địa tâm hay Nhật tâm? Hỏa tinh đi lùi</td><td>Bài 5 · Mục V</td><td>Dữ liệu thật</td><td>Hỏa tinh quanh lần xung đối tháng 2/2027, giải thích theo Copernicus và Ptolemy.</td></tr>
+    <tr><td>Nhật thực và nguyệt thực</td><td>Bài 6</td><td>Dữ liệu thật</td><td>Bóng Trái Đất, quỹ đạo nghiêng của Mặt Trăng, các lần thực có thật năm 2026 – 2027.</td></tr>
+    <tr><td>Thủy triều</td><td>Bài 6</td><td>Mô hình đơn giản</td><td>Nước phình hai phía, hai lần lên xuống mỗi ngày, mạnh nhất quanh mùng 1 và rằm.</td></tr>
+  </tbody>
+</table>
+<p>Nhãn <b>«Dữ liệu thật»</b> nghĩa là vị trí thiên thể được tính theo lịch thiên văn thật; <b>«Mô hình đơn giản»</b> là mô hình minh họa định tính.</p>
+
+<h2>Dùng một mô hình</h2>
+<figure data-shot="sgk-mo-hinh">Mô hình «Bầu trời quay quanh sao Bắc Cực».</figure>
+<ul>
+  <li>Bấm thẻ mô hình hoặc nút <span class="ui">«Mở mô hình»</span>. <span class="ui">«← Bảng chọn»</span> (①) quay lại.</li>
+  <li><span class="ui">«⛶ Trình chiếu»</span> (②) phóng mô hình ra toàn màn hình để chiếu lên lớp; <span class="ui">«✕ Thoát trình chiếu»</span> để về.</li>
+  <li>Khung mô hình (③): nhiều mô hình cho kéo trực tiếp trên hình («Có thể kéo trực tiếp trên hình.»).</li>
+  <li>Cột phải: <span class="ui">«Chạy»</span>/<span class="ui">«Tạm dừng»</span> và các mức tốc độ (④); <span class="ui">«Nơi quan sát»</span> (⑤); <span class="ui">«Thời gian»</span> với thanh giờ, ngày (⑥); các tùy chọn <span class="ui">«Hiển thị»</span> (⑦). Bên dưới là các ô số liệu đổi theo thời gian.</li>
+  <li><span class="ui">«Khám phá từng bước»</span> (⑧): mỗi bước đặt sẵn mô hình và hỏi một câu (Quan sát); bấm <span class="ui">«Xem nhận xét»</span> để hiện lời giải thích (Nhận xét); <span class="ui">«Bước trước»</span>, <span class="ui">«Bước sau»</span> để đi tiếp. Thanh nhỏ bên phải cho biết «Bước i/n».</li>
+  <li>Một số mô hình có nút <span class="ui">«▶ Thử thách: …»</span> dẫn thẳng tới hoạt động tương ứng.</li>
+</ul>
+<div class="note"><p>Mô hình chỉ vẽ khi có gì thay đổi, tự dừng khi cuộn khuất hay chuyển thẻ trình duyệt, và không tự chạy nếu máy đặt «giảm chuyển động». Trên máy yếu, mô hình tự giảm độ phân giải; thêm <code>?quality=fixed</code> vào địa chỉ để tắt.</p></div>
+
+<h2>Mười một hoạt động thử thách</h2>
+<table class="compact">
+  <thead><tr><th style="width:26%">Hoạt động</th><th style="width:19%">SGK</th><th>Học sinh làm gì</th></tr></thead>
+  <tbody>
+    <tr><td>Nối sao thành chòm</td><td>Bài 4 · Mục II, III, IV</td><td>Nối các sao chính của Gấu Lớn, Gấu Bé, Thiên Hậu trên bản đồ sao thật («Hoàn tác», «Xóa hết»).</td></tr>
+    <tr><td>Truy tìm sao Bắc Cực</td><td>Bài 4 · Mục V</td><td>Dùng thước đo theo hai cách của SGK (5 lần đoạn αβ của Gấu Lớn; khoảng 7 lần γδ của Thiên Hậu) để tìm sao Bắc Cực bị giấu.</td></tr>
+    <tr><td>Đố nhanh Bài 4</td><td>Bài 4 · Cả bài</td><td>Trắc nghiệm về bản đồ sao, chòm sao, sao Bắc Cực.</td></tr>
+    <tr><td>Xếp Hệ Mặt Trời</td><td>Bài 5 · Mục I</td><td>Xếp tám hành tinh theo thứ tự, phân loại hành tinh đá và khí.</td></tr>
+    <tr><td>Đường đi của Mặt Trời</td><td>Bài 5 · Mục II</td><td>Kéo Mặt Trời lúc bình minh, giữa trưa, hoàng hôn; chọn đường đi theo mùa.</td></tr>
+    <tr><td>Pha Mặt Trăng</td><td>Bài 5 · Mục III và VI</td><td>Đưa Mặt Trăng quanh Trái Đất để tạo đúng hình Trăng.</td></tr>
+    <tr><td>Sao Hôm – Sao Mai</td><td>Bài 5 · Mục IV và VI</td><td>Kéo Kim tinh, Thủy tinh quanh Mặt Trời để thấy vì sao chúng chỉ hiện gần bình minh hoặc hoàng hôn.</td></tr>
+    <tr><td>Địa tâm hay Nhật tâm?</td><td>Bài 5 · Mục V</td><td>Phân loại ý theo Ptolemy và Copernicus, dựng lại mô hình địa tâm.</td></tr>
+    <tr><td>Bốn mùa trên quỹ đạo</td><td>Bài 5 · Mục VI</td><td>Gắn xuân phân, hạ chí, thu phân, đông chí vào đúng vị trí Trái Đất.</td></tr>
+    <tr><td>Đố nhanh Bài 5</td><td>Bài 5 · Cả bài</td><td>Trắc nghiệm về Mặt Trời, Mặt Trăng, Kim tinh, Thủy tinh, hai mô hình vũ trụ.</td></tr>
+    <tr><td>Đố nhanh Bài 6</td><td>Bài 6 · Cả bài</td><td>Trắc nghiệm về nhật thực, nguyệt thực, thủy triều.</td></tr>
+  </tbody>
+</table>
+
+<h2>Chơi và chấm điểm</h2>
+<figure data-shot="sgk-thu-thach">Hoạt động «Truy tìm sao Bắc Cực».</figure>
+<ol class="steps">
+  <li><b>Chơi một hoạt động</b>: bấm <span class="ui">«▶ Chơi ngay»</span> trên dòng của nó. <b>Chơi một chuỗi</b>: đánh dấu các ô (hoặc <span class="ui">«Chọn cả bài»</span>/<span class="ui">«Bỏ chọn cả bài»</span>), rồi bấm <span class="ui">«Bắt đầu»</span>.</li>
+  <li>Đầu màn chơi (②) ghi «Hoạt động i/n», «Lượt i/n» và điểm. Đọc nhiệm vụ (③), thao tác trên hình (④) — bấm, kéo thẻ vào ô, hay dùng các nút riêng như <span class="ui">«Thêm một đoạn αβ»</span> (⑤).</li>
+  <li>Bấm <span class="ui">«Kiểm tra»</span> (⑥). Đúng ngay lần đầu: <b>+2 điểm</b>; đúng sau khi sửa: <b>+1 điểm</b>. Có thể bấm <span class="ui">«Gợi ý»</span> (⑦, nếu giáo viên cho phép) hay <span class="ui">«Xem đáp án»</span>, rồi <span class="ui">«Tiếp tục →»</span>.</li>
+  <li>Hết một hoạt động: «Hoàn thành «…»» với số điểm và 1–3 sao; <span class="ui">«Hoạt động tiếp theo: … →»</span> hoặc <span class="ui">«Xem bảng điểm →»</span>.</li>
+  <li><span class="ui">«Bảng điểm»</span> ghi tổng điểm từng hoạt động; <span class="ui">«Chơi lại»</span> hoặc <span class="ui">«Về bảng chọn»</span>. Điểm cao nhất của mỗi hoạt động («Tốt nhất …%») được lưu trên máy.</li>
+</ol>
+<div class="tip"><p><b>Gợi ý cho giáo viên</b>: chiếu mô hình bằng «⛶ Trình chiếu» và đi theo «Khám phá từng bước» khi giảng; cuối tiết, chọn sẵn các hoạt động và tùy chọn, rồi cho học sinh lần lượt lên chơi trên cùng máy. Lựa chọn của bạn được nhớ trên máy cho tiết sau.</p></div>
+</section>
+
+<!-- =================================================================================== 11. BẦU TRỜI XƯA -->
+<section class="chapter">
+<h1>«Bầu trời xưa»</h1>
+<p class="lede">Chọn một nơi và một ngày trong quá khứ — từ năm <b>6001 TCN</b> tới năm <b>3000</b> — để xem bầu trời người xưa đã thấy: sao Bắc Cực của thời đó, các chòm sao, Mặt Trời, Mặt Trăng và năm hành tinh nhìn được bằng mắt thường.</p>
+
+<h2>Mở và lần đầu sử dụng</h2>
+<p>Bấm <span class="ui">«Bầu trời xưa»</span> ở thanh trên cùng (có ở cả hai chế độ). Hộp mở toàn màn hình; mô phỏng chính tạm dừng vẽ và không bị thay đổi. Lần đầu, thẻ giới thiệu <span class="ui">«Khám phá bầu trời qua dòng thời gian»</span> giải thích vì sao bầu trời đổi theo thời gian và cách khám phá; bấm <span class="ui">«Bắt đầu khám phá»</span>. Xem lại bất cứ lúc nào bằng nút <span class="ui">«Giới thiệu»</span>.</p>
+<figure data-shot="bau-troi-xua-gioi-thieu" class="half">Thẻ giới thiệu của «Bầu trời xưa».</figure>
+
+<h2>Màn hình «Bầu trời xưa»</h2>
+<figure data-shot="bau-troi-xua">«Bầu trời xưa», thẻ «Thời gian».</figure>
+<ul>
+  <li><span class="ui">«← Về hiện tại»</span> (①) hoặc <kbd>Esc</kbd>: đóng hộp, trở về mô phỏng.</li>
+  <li>Khung bầu trời (③): kéo để xoay, cuộn để lại gần hay ra xa; rê chuột vào một ngôi sao để xem tên, bấm để xem chi tiết. Bầu trời tự quay chậm khi mở (trừ khi máy đặt «giảm chuyển động»).</li>
+  <li>Dãy nút kiểu xem (④): <span class="ui">«Khối 3D»</span> (giống giản đồ chân trời ở trang chính, người quan sát là Usui-chan), <span class="ui">«Bản đồ phẳng»</span> (nhìn thẳng lên trời: phía Bắc ở trên, phía Đông ở bên trái), <span class="ui">«Nhìn từ người quan sát»</span> (đứng vào chỗ Usui-chan; bấm lại là «Nhìn từ ngoài vào») và <span class="ui">«Góc nhìn mặc định»</span>.</li>
+  <li>Năm thẻ (⑤): <span class="ui">«Thời gian»</span>, <span class="ui">«Vị trí»</span>, <span class="ui">«Hoạt ảnh»</span>, <span class="ui">«Hiển thị»</span>, <span class="ui">«Số liệu»</span>.</li>
+</ul>
+
+<h2>Thẻ «Thời gian»</h2>
+<p><span class="ui">«Thời điểm tiêu biểu»</span> (⑥) đặt sẵn nơi, ngày và giờ của một sự kiện, kèm một dòng mô tả:</p>
+<table class="compact">
+  <thead><tr><th style="width:30%">Nút</th><th>Thời điểm</th></tr></thead>
+  <tbody>
+    <tr><td>Kim tự tháp Khufu</td><td>Khoảng 2560 TCN, Giza: sao gần cực nhất là Thuban (α Draconis), không phải Polaris.</td></tr>
+    <tr><td>Cổ Loa</td><td>Khoảng 257 TCN, thời An Dương Vương.</td></tr>
+    <tr><td>Hipparchus phát hiện tuế sai</td><td>Khoảng 127 TCN, đảo Rhodes.</td></tr>
+    <tr><td>Ptolemy viết Almagest</td><td>Khoảng năm 150, Alexandria.</td></tr>
+    <tr><td>Dời đô ra Thăng Long</td><td>Năm 1010, bầu trời các nhà thiên văn nhà Lý đã ngắm.</td></tr>
+    <tr><td>Khách tinh năm 1054</td><td>Sáng 4/7/1054, Khai Phong: «khách tinh» gần ζ Tauri, nay là Tinh vân Con Cua (M1); có dấu trên bầu trời.</td></tr>
+    <tr><td>Hôm nay (đối chiếu)</td><td>Thời điểm hiện tại tại nơi đang xem, để so sánh.</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li><b>Năm</b> (⑦): gõ năm, chọn <span class="ui">«TCN»</span> hoặc <span class="ui">«SCN»</span>, nhấn <kbd>Enter</kbd>. Bên cạnh ghi loại lịch: trước 15/10/1582 dùng <b>lịch Julius</b>, từ đó dùng <b>lịch Gregory</b> (các ngày 5–14/10/1582 không tồn tại).</li>
+  <li><b>Thanh kéo năm</b> (⑧): kéo để lùi hoặc tiến năm; sao dịch chỗ ngay và cực Bắc thiên cầu dời sang sao khác.</li>
+  <li><b>Ngày/Tháng</b> (⑨) và <b>Giờ</b> (⑩): giờ là <i>giờ Mặt Trời trung bình tại nơi đứng</i> — người xưa chưa có múi giờ.</li>
+  <li><span class="ui">«−1000 năm»</span>, <span class="ui">«−100 năm»</span>, <span class="ui">«+100 năm»</span>, <span class="ui">«+1000 năm»</span> (⑪).</li>
+</ul>
+
+<h2>Thẻ «Vị trí» và «Hoạt ảnh»</h2>
+<p><b>Vị trí</b>: giống bảng Vị trí của trang chính (ô <span class="ui">«Vĩ độ φ (°, + Bắc)»</span>, <span class="ui">«Kinh độ λ (°, + Đông)»</span>, thanh vĩ độ, bản đồ thế giới) với các nhóm chọn nhanh <span class="ui">«Nơi quan sát cổ»</span> (Giza, Alexandria, Rhodes, Babylon, Stonehenge, Cổ Loa, Khai Phong, Chichén Itzá), <span class="ui">«Việt Nam»</span>, <span class="ui">«Trường hợp đặc biệt»</span>, và nút <span class="ui">«Dùng nơi đang xem ở mô phỏng»</span>.</p>
+<p><b>Hoạt ảnh</b>: chọn <span class="ui">«Kiểu chạy»</span>:</p>
+<ul>
+  <li><span class="ui">«Quay trong ngày»</span>: bầu trời quay như khi bạn đứng ngắm suốt đêm. Thanh <span class="ui">«Giờ trong ngày»</span>, nút <span class="ui">«−1 giờ»</span>/<span class="ui">«+1 giờ»</span>; tốc độ 5 phút, 20 phút, 1 giờ, 3 giờ hoặc 12 giờ mỗi giây.</li>
+  <li><span class="ui">«Chạy qua các thế kỷ»</span>: giờ và ngày giữ nguyên, chỉ năm trôi (50, 200, 500, 1000 hoặc 2500 năm mỗi giây) với <span class="ui">«Chiều chạy»</span> «Tiến tới» hoặc «Lùi lại». Hãy nhìn cực Bắc thiên cầu dời dần sang những ngôi sao khác.</li>
+</ul>
+<p>Bấm <span class="ui">«Bắt đầu»</span>/<span class="ui">«Tạm dừng»</span> để chạy hay dừng.</p>
+
+<h2>Thẻ «Hiển thị» và «Số liệu»</h2>
+<div class="side">
+  <figure data-shot="bau-troi-xua-hien-thi" class="mid">Thẻ «Hiển thị».</figure>
+  <div>
+    <h4>«Bầu trời đã đổi vì ba điều» (①–③)</h4>
+    <p>Mỗi hiệu ứng có một ô để <b>tắt đi mà so sánh</b>:</p>
+    <ul>
+      <li><b>Trục Trái Đất đổi hướng (tuế sai)</b>: trục xoay chậm, gần 25 800 năm một vòng, nên cực trời dời sang sao khác.</li>
+      <li><b>Các sao tự di chuyển</b>: chuyển động riêng; sao chạy nhanh như Arcturus dời chỗ rõ qua hàng nghìn năm. Dòng ghi chú cho biết đang dùng danh mục chuyển động nào.</li>
+      <li><b>Trái Đất quay chậm dần (ΔT)</b>: cộng dồn qua hàng nghìn năm, Trái Đất quay trễ vài giờ so với đồng hồ đều, nên Mặt Trăng và hành tinh ở chỗ khác.</li>
+    </ul>
+    <h4>Lớp hiển thị (④, ⑤)</h4>
+    <p>«Đường nối chòm sao», «Tên sao sáng», «Hoàng đạo», «Xích đạo trời», «Mặt Trời, Mặt Trăng, hành tinh», và «Hiện sao cả lúc trời sáng» (bình thường ban ngày không thấy sao).</p>
+  </div>
+</div>
+<div class="side">
+  <figure data-shot="bau-troi-xua-so-lieu" class="mid">Thẻ «Số liệu» ở thời điểm «Kim tự tháp Khufu».</figure>
+  <div>
+    <h4>«Bầu trời lúc này» (①)</h4>
+    <p>Ngày lịch (kèm loại lịch), ngày Julius (JD), giờ theo Trái Đất quay (UT) và theo đồng hồ đều (TT), chênh lệch ΔT, Trái Đất quay trễ bao nhiêu độ, sao Bắc Cực thời đó và khoảng cách tới cực, độ nghiêng trục Trái Đất, điểm xuân phân đã dời bao nhiêu, độ cao Mặt Trời (ban ngày, hoàng hôn dân dụng / hàng hải / thiên văn, trời tối hẳn), pha và độ sáng Mặt Trăng.</p>
+    <h4>«Ngôi sao đang chọn» (②)</h4>
+    <p>Bấm một ngôi sao trên bầu trời: cấp sao, độ cao, phương vị, α, δ của thời điểm đó và nó đã dời bao nhiêu độ so với năm 2000.</p>
+    <h4>«Cực Bắc thiên cầu qua các thời đại» (③)</h4>
+    <p>Biểu đồ nhìn quanh cực hoàng đạo: đường chấm là lối đi của cực Bắc thiên cầu, chấm cam là cực ở thời điểm đã chọn.</p>
+    <p>Cuối thẻ là hộp «Bầu trời xưa đáng tin đến đâu?» (④).</p>
+  </div>
+</div>
+<figure data-shot="bau-troi-xua-ban-do" class="half">«Bản đồ phẳng» tại thời điểm «Kim tự tháp Khufu».</figure>
+<div class="warn"><p><b>Độ chính xác</b>: vị trí sao tính từ danh mục Hipparcos cộng chuyển động riêng và tuế sai. Mặt Trời, Mặt Trăng và hành tinh kém chắc chắn hơn khi lùi xa hàng nghìn năm; ΔT trước năm 1600 chỉ biết qua ghi chép nhật nguyệt thực cổ; độ sáng các sao được giữ như hôm nay.</p></div>
+</section>
+
+<!-- =================================================================================== 12. BAY VÀO VŨ TRỤ -->
+<section class="chapter">
+<h1>«Bay vào vũ trụ»</h1>
+<p class="lede">Rời Trái Đất và bay tới các hành tinh, Mặt Trăng, các sao và những hành tinh đã được phát hiện quanh sao khác — ở đúng vị trí và khoảng cách thật. Bay ra xa, bạn sẽ thấy các sao của một chòm thật ra ở rất xa nhau.</p>
+
+<h2>Mở chế độ bay</h2>
+<ul>
+  <li>Nút <span class="ui">«Bay vào vũ trụ»</span> ở thanh trên cùng (chế độ Đầy đủ).</li>
+  <li>Hoặc chọn một sao trong danh mục (hay Mặt Trời) rồi bấm <span class="ui">«Bay tới»</span> trong thẻ thông tin: chế độ bay mở và bay thẳng tới đó.</li>
+</ul>
+<p>Trong lúc dựng cảnh, màn hình ghi «Đang dựng vũ trụ…». Hai khung nhìn chính tạm dừng vẽ cho tới khi bạn đóng chế độ bay.</p>
+<figure data-shot="bay-vao-vu-tru">Chế độ bay lúc mới mở: đang quay quanh Trái Đất, chấm trắng «Bạn ở đây» là nơi bạn đứng trong mô phỏng.</figure>
+
+<h2>Các điều khiển</h2>
+<ul>
+  <li><span class="ui">«← Về Trái Đất»</span> (①) hoặc <kbd>Esc</kbd>: đóng chế độ bay.</li>
+  <li><span class="ui">«Điểm đến»</span> (②): mở hoặc thu gọn danh sách. Ba nhóm (③): <span class="ui">«Hệ Mặt Trời»</span> (Mặt Trời, tám hành tinh, Mặt Trăng, kèm khoảng cách), <span class="ui">«Tìm sao»</span> với ô tìm theo tên (④, ví dụ Sirius, Betelgeuse) và <span class="ui">«Sao có hành tinh»</span> (kèm số hành tinh). Bấm một điểm đến để bay tới: đường bay đi nhanh khi còn xa và chậm dần khi tới gần.</li>
+  <li>Bảng thông tin (⑤): tên, tên tiếng Việt, loại và các số liệu (bán kính, khối lượng, chu kỳ tự quay, độ nghiêng trục, khoảng cách; với sao: nhiệt độ bề mặt, độ trưng, cấp sao nhìn từ Trái Đất, số hành tinh đã xác nhận; với hành tinh ngoài Hệ Mặt Trời: sao chủ, bán trục lớn, chu kỳ, độ lệch tâm, nhiệt độ cân bằng, năm và phương pháp phát hiện). nút <span class="ui">«Bay tới»</span> ngay dưới bảng bay tới thiên thể đang xem.</li>
+  <li>Dải dưới: trạng thái «Đang quay quanh …» / «Bay tự do» / «Đang bay tới … Esc để dừng lại», khoảng cách và tốc độ (⑥); hộp kiểm <span class="ui">«Quỹ đạo»</span> và <span class="ui">«Đường nối chòm sao»</span> (⑦); hai nút giữ <span class="ui">«Lùi»</span>/<span class="ui">«Tiến»</span> (⑧).</li>
+</ul>
+<table class="compact">
+  <thead><tr><th style="width:34%">Thao tác</th><th>Kết quả</th></tr></thead>
+  <tbody>
+    <tr><td>Kéo</td><td>Xoay quanh thiên thể đang chọn</td></tr>
+    <tr><td>Cuộn / chụm hai ngón</td><td>Lại gần hoặc ra xa</td></tr>
+    <tr><td>Bấm vào thiên thể</td><td>Xem thông tin trong bảng</td></tr>
+    <tr><td>Bấm đúp vào thiên thể</td><td>Bay tới</td></tr>
+    <tr><td>Giữ «Tiến» / «Lùi»</td><td>Bay về phía trước / lùi lại; càng xa thiên thể, tốc độ càng lớn</td></tr>
+    <tr><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>R</kbd> <kbd>F</kbd> (+ <kbd>Shift</kbd>)</td><td>Bay tự do: tiến, trái, lùi, phải, lên, xuống (nhanh ×4)</td></tr>
+  </tbody>
+</table>
+
+<h2>Đọc nhãn trung thực của số liệu</h2>
+<p>Mỗi con số không phải phép đo trực tiếp đều có nhãn nhỏ:</p>
+<ul>
+  <li><b>«đo được»</b>: số đo thật; <b>«ước tính»</b>: suy ra từ số đo khác (ví dụ nhiệt độ sao từ chỉ số màu B−V);</li>
+  <li><b>«ứng dụng tự chọn»</b>: không có dữ liệu, ứng dụng tự chọn (ví dụ hướng mặt phẳng quỹ đạo của hành tinh ngoài Hệ Mặt Trời);</li>
+  <li><b>«khoảng cách chưa chắc chắn»</b>: thị sai quá nhỏ hoặc sai số lớn, vị trí chỉ gần đúng.</li>
+</ul>
+<p>Màu sắc và bề mặt thiên thể là hình minh họa theo loại; chỉ lục địa của Trái Đất vẽ từ dữ liệu (Natural Earth), chấm trắng trên Trái Đất là nơi bạn đứng trong mô phỏng. Bay ra xa Mặt Trời, đường nối chòm sao méo đi vì các sao ở những khoảng cách khác nhau.</p>
+</section>
+
+<!-- =================================================================================== 13. BÀI THỰC HÀNH -->
+<section class="chapter">
+<h1>Bài thực hành từng bước</h1>
+<p class="lede">Bảy bài thực hành, mỗi bài 10–15 phút, đi từ dễ tới khó. Bài 1–5 dùng chế độ Đầy đủ (bài 2 làm được cả ở Cơ bản).</p>
+
+<h2>Tìm sao Bắc Cực và đo vĩ độ của bạn</h2>
+<p class="goal"><b>Mục tiêu:</b> thấy rằng độ cao thiên cực bằng vĩ độ, và Polaris gần như đứng yên trong khi cả bầu trời quay.</p>
+<ol class="steps">
+  <li>Bấm <span class="ui">«Đặt lại»</span> → <span class="ui">«Đặt lại»</span>. Vị trí trở về Hà Nội, Polaris được chọn sẵn.</li>
+  <li>Đọc thẻ thông tin: <i>h</i> của Polaris khoảng 20,6°–21,6°. Đọc dòng cốt lõi dưới giản đồ: «φ = 21,03° B · Độ cao thiên cực Bắc = 21,03°».</li>
+  <li>Mở bảng <span class="ui">«Sao»</span>, chọn <span class="ui">«Vết sao»</span> → <span class="ui">«Dài (cả vòng)»</span>, bấm <span class="ui">«Đặt lại vết sao»</span>, rồi <kbd>Space</kbd> và tăng tốc bằng <kbd>+</kbd>.</li>
+  <li>Quan sát: mọi vết là những vòng tròn đồng tâm quanh thiên cực; Polaris vẽ một vòng rất nhỏ (Hình bên).</li>
+  <li>Mở bảng <span class="ui">«Vị trí»</span>, bấm <span class="ui">«TP.HCM»</span> rồi <span class="ui">«Bắc Cực»</span>. Mỗi lần, so độ cao của Polaris với vĩ độ.</li>
+</ol>
+<figure data-shot="vet-sao-polaris">Vết sao «Dài (cả vòng)» ở Hà Nội: các vòng tròn quanh Polaris.</figure>
+<p><b>Kết luận:</b> ở vĩ độ φ (Bắc), thiên cực Bắc cao đúng φ trên đường chân trời phía Bắc. Polaris cách cực chưa tới 1°, nên đo độ cao Polaris là biết gần đúng vĩ độ — cách người đi biển xưa xác định vị trí. Đọc thêm: USACodex › «Độ cao thiên cực = vĩ độ», «Polaris».</p>
+
+<h2>Sao mọc và lặn ở những vĩ độ khác nhau</h2>
+<p class="goal"><b>Mục tiêu:</b> thấy vĩ độ quyết định sao nào không bao giờ lặn, mọc – lặn, hay không bao giờ mọc.</p>
+<ol class="steps">
+  <li>Chuyển sang <span class="ui">«Cơ bản»</span> (hoặc ở Đầy đủ mở nhóm <span class="ui">«Mọc – lặn»</span> của bảng Hiển thị và bật ba vùng).</li>
+  <li>Đánh dấu <span class="ui">«Tô màu vùng mọc – lặn»</span>.</li>
+  <li>Lần lượt bấm <span class="ui">«Bắc Cực»</span>, <span class="ui">«Hà Nội»</span>, <span class="ui">«Xích đạo»</span>. Cho bầu trời quay ở tốc độ <span class="ui">«Nhanh»</span> và quan sát.</li>
+  <li>Kéo thanh <span class="ui">«Vĩ độ»</span> chậm từ 0° lên 90°: vùng tím (cận cực) lớn dần, vùng đỏ (không mọc) cũng lớn dần, vùng xanh ngọc hẹp lại.</li>
+</ol>
+<div class="shots-row">
+  <figure data-shot="vung-bac-cuc">Bắc Cực (φ = 90°).</figure>
+  <figure data-shot="vung-ha-noi">Hà Nội (φ = 21,03°).</figure>
+  <figure data-shot="vung-xich-dao">Xích đạo (φ = 0°).</figure>
+</div>
+<table class="compact">
+  <thead><tr><th>Nơi</th><th>Không bao giờ lặn</th><th>Mọc và lặn</th><th>Không bao giờ mọc</th></tr></thead>
+  <tbody>
+    <tr><td>Bắc Cực, φ = 90°</td><td>Mọi sao có δ &gt; 0°</td><td>Không có</td><td>Mọi sao có δ &lt; 0°</td></tr>
+    <tr><td>Hà Nội, φ = 21,03°</td><td>δ &gt; 68,97°</td><td>−68,97° &lt; δ &lt; 68,97°</td><td>δ &lt; −68,97°</td></tr>
+    <tr><td>Xích đạo, φ = 0°</td><td>Không có</td><td>Mọi sao</td><td>Không có</td></tr>
+  </tbody>
+</table>
+<p>Quy tắc (Bắc bán cầu): sao cận cực khi δ &gt; 90° − φ; không bao giờ mọc khi δ &lt; −(90° − φ). Bấm vào vài ngôi sao để đọc dòng «Trạng thái» trong thẻ thông tin.</p>
+
+<h2>Đổi tọa độ xích đạo sang tọa độ chân trời</h2>
+<p class="goal"><b>Mục tiêu:</b> tự tính độ cao <i>h</i> và phương vị <i>A</i> của Sirius từ α, δ, rồi kiểm tra bằng mô phỏng.</p>
+<div class="side">
+  <figure data-shot="sirius-toa-do" class="mid">Thêm «Sao A» tại vị trí của Sirius.</figure>
+  <div>
+    <ol class="steps">
+      <li><span class="ui">«Đặt lại»</span> để về Hà Nội (φ = 21,03°). Bấm <kbd>Space</kbd> để dừng thời gian.</li>
+      <li>Bảng <span class="ui">«Sao»</span> → nhập <span class="ui">«Xích kinh α (giờ)»</span> <code>6h45m</code>, <span class="ui">«Xích vĩ δ (độ)»</span> <code>-16,7</code>, tên <code>Sao A</code> → <span class="ui">«Thêm sao (α, δ)»</span>.</li>
+      <li>Bảng <span class="ui">«Hoạt ảnh»</span> → kéo thanh <span class="ui">«Giờ thiên văn (LST)»</span> tới <b>8h 45m</b> (bấm vào thanh rồi dùng phím mũi tên để chỉnh từng phút).</li>
+      <li>Tính góc giờ: <i>H</i> = LST − α = 8h45m − 6h45m = 2h = <b>30°</b>.</li>
+      <li>Tính độ cao và phương vị theo công thức bên dưới.</li>
+      <li>Bấm vào «Sao A» trong giản đồ chân trời (hoặc ngôi sao Sirius cạnh nó) và so với thẻ thông tin.</li>
+    </ol>
+  </div>
+</div>
+<p class="formula">sin <i>h</i> = sin φ · sin δ + cos φ · cos δ · cos <i>H</i></p>
+<p class="formula">= sin 21,03° · sin(−16,7°) + cos 21,03° · cos 16,7° · cos 30° = −0,103 + 0,774 = 0,671 &nbsp;⇒&nbsp; <b><i>h</i> ≈ 42,2°</b></p>
+<p class="formula"><i>A</i> = atan2(−cos δ · sin <i>H</i>, sin δ · cos φ − cos δ · cos <i>H</i> · sin φ) = atan2(−0,479; −0,566) &nbsp;⇒&nbsp; <b><i>A</i> ≈ 220°</b> (Tây Nam)</p>
+<p><b>Nhận xét:</b> <i>H</i> dương nghĩa là sao đã qua kinh tuyến và đang đi về phía Tây; Sirius ở nửa trời phía Nam nên phương vị nằm giữa Nam (180°) và Tây (270°). Thẻ thông tin cho kết quả khớp tới khoảng 0,1°. Đổi LST thêm vài giờ: α, δ giữ nguyên, còn <i>A</i>, <i>h</i> đổi liên tục — đúng như dòng «α, δ đứng yên · A, h đổi theo giờ» của dải số liệu.</p>
+<div class="tip"><p>Bật <span class="ui">«Lưới xích đạo (α, δ)»</span> và <span class="ui">«Lưới chân trời (A, h)»</span> trong nhóm «Hai hệ tọa độ» / «Chân trời của bạn» để thấy cùng một ngôi sao nằm trên hai lưới: một lưới quay cùng sao, một lưới đứng yên với bạn.</p></div>
+
+<h2>Ngày thiên văn ngắn hơn ngày Mặt Trời</h2>
+<p class="goal"><b>Mục tiêu:</b> thấy bầu trời quay đúng một vòng sau 23h 56m 04s.</p>
+<ol class="steps">
+  <li>Bảng <span class="ui">«Hoạt ảnh»</span> → <span class="ui">«Chế độ chạy»</span> → <span class="ui">«Chạy 1 ngày thiên văn rồi dừng»</span>.</li>
+  <li>Bấm <span class="ui">«▶ Bắt đầu»</span>, theo dõi dòng «Đã quay được …% ngày thiên văn». Khi dừng, mọi sao trở lại đúng chỗ cũ.</li>
+  <li>Đọc ghi chú cuối bảng và bài USACodex «Ngày thiên văn» để biết vì sao chênh nhau gần 4 phút mỗi ngày.</li>
+</ol>
+
+<h2>Mặt Trời qua bốn mùa</h2>
+<p class="goal"><b>Mục tiêu:</b> so đường đi và độ dài ban ngày của Mặt Trời ở các ngày phân, chí.</p>
+<ol class="steps">
+  <li>Bảng <span class="ui">«Hiển thị»</span> → mở nhóm <span class="ui">«Mở rộng»</span> → bật <span class="ui">«Hoàng đạo»</span>, bấm <span class="ui">«Hạ chí»</span> (tự bật «Mặt Trời theo ngày»).</li>
+  <li>Đọc dòng «Xích vĩ Mặt Trời δ☉ = … · ban ngày dài khoảng … tại vĩ độ này». Bấm vào Mặt Trời để đọc giờ mọc, lặn.</li>
+  <li>Lần lượt bấm <span class="ui">«Thu phân»</span>, <span class="ui">«Đông chí»</span>, <span class="ui">«Xuân phân»</span> và ghi lại δ☉ cùng độ dài ban ngày.</li>
+  <li>Đổi vị trí sang <span class="ui">«Bắc Cực»</span> ở ngày hạ chí: «Mặt Trời không lặn (ngày địa cực)». Ở đông chí: «Mặt Trời không mọc (đêm địa cực)».</li>
+</ol>
+
+<h2>Thuban — sao Bắc Cực của thời Kim tự tháp</h2>
+<p class="goal"><b>Mục tiêu:</b> thấy tuế sai làm thiên cực dời qua các ngôi sao khác nhau.</p>
+<ol class="steps">
+  <li>Mở <span class="ui">«Bầu trời xưa»</span>, bấm <span class="ui">«Kim tự tháp Khufu»</span>.</li>
+  <li>Chọn <span class="ui">«Bản đồ phẳng»</span>; tìm cực Bắc thiên cầu và ngôi sao gần nó (Thuban, α Draconis). Thẻ <span class="ui">«Số liệu»</span> ghi «Sao Bắc Cực thời đó».</li>
+  <li>Thẻ <span class="ui">«Hiển thị»</span>: bỏ chọn «Trục Trái Đất đổi hướng (tuế sai)» — cực lại nằm cạnh Polaris như hôm nay. Bật lại.</li>
+  <li>Thẻ <span class="ui">«Hoạt ảnh»</span> → <span class="ui">«Chạy qua các thế kỷ»</span>, «Tiến tới», 500 năm/giây, bấm <span class="ui">«Bắt đầu»</span>: theo dõi chấm cam trên biểu đồ «Cực Bắc thiên cầu qua các thời đại» ở thẻ «Số liệu».</li>
+</ol>
+
+<h2>Một tiết học với Thử thách SGK</h2>
+<p class="goal"><b>Gợi ý tiến trình 45 phút</b> cho Bài 4 «Xác định phương hướng».</p>
+<ol class="steps">
+  <li><b>Khởi động (5 phút)</b>: chiếu AstroSphere ở chế độ Cơ bản, chọn Hà Nội, cho bầu trời quay; hỏi lớp: «ngôi sao nào gần như đứng yên?».</li>
+  <li><b>Giảng (15 phút)</b>: USACodex › «Học theo SGK» › mô hình «Bầu trời quay quanh sao Bắc Cực», bấm <span class="ui">«⛶ Trình chiếu»</span>, đi theo <span class="ui">«Khám phá từng bước»</span>; ở mỗi bước để học sinh đoán trước khi bấm <span class="ui">«Xem nhận xét»</span>.</li>
+  <li><b>Luyện tập (20 phút)</b>: về bảng chọn, chỉ giữ «Nối sao thành chòm», «Truy tìm sao Bắc Cực», «Đố nhanh Bài 4»; trong «Tùy chọn» đặt số câu đố là 5; bấm <span class="ui">«Bắt đầu»</span> và mời từng nhóm lên.</li>
+  <li><b>Tổng kết (5 phút)</b>: xem <span class="ui">«Bảng điểm»</span>; giao bài đọc «Polaris» trên trang «Sổ tay».</li>
+</ol>
+</section>
+
+<!-- =================================================================================== 14. SỰ CỐ -->
+<section class="chapter">
+<h1>Xử lý sự cố</h1>
+
+<h2>Máy chạy chậm, giật</h2>
+<p>AstroSphere đo tốc độ vẽ liên tục. Nếu trung bình chậm hơn khoảng 36 khung hình/giây, ứng dụng tự giảm chi tiết theo hai mức và báo ở góc màn hình:</p>
+<ul>
+  <li><span class="ui">«Máy chạy hơi chậm nên mô phỏng đã giảm độ phân giải.»</span></li>
+  <li><span class="ui">«Máy chạy chậm nên mô phỏng đã giảm độ phân giải và chỉ vẽ các sao sáng.»</span></li>
+</ul>
+<p>Bấm <span class="ui">«Khôi phục chất lượng»</span> nếu máy bạn đủ khỏe (lựa chọn được nhớ tới khi đóng thẻ), hoặc <b>×</b> để đóng thông báo. Muốn tắt hẳn việc tự giảm, mở địa chỉ với <code>?quality=fixed</code>.</p>
+<p>Thêm vài cách làm nhẹ: tắt «Thiên thể sâu», «Lưới…», «Vết sao»; dùng chế độ Cơ bản (một khung nhìn); đóng các thẻ trình duyệt khác; cắm sạc máy xách tay. Ứng dụng không vẽ khi khung nhìn bị cuộn khuất hay thẻ trình duyệt ở nền.</p>
+
+<h2>Không hiện mô phỏng 3D</h2>
+<table>
+  <thead><tr><th style="width:40%">Thông báo</th><th>Cách xử lý</th></tr></thead>
+  <tbody>
+    <tr><td>«Trình duyệt không hỗ trợ WebGL nên không thể hiển thị mô phỏng 3D. Hãy thử trình duyệt khác hoặc bật tăng tốc phần cứng.»</td><td>Cập nhật trình duyệt; bật «Dùng tăng tốc phần cứng khi có sẵn» (Chrome/Edge: Cài đặt › Hệ thống); cập nhật driver card đồ họa; thử Chrome hoặc Edge. Trên máy công cộng, WebGL có thể bị quản trị viên tắt.</td></tr>
+    <tr><td>«Không tải được phần mô phỏng 3D. Hãy kiểm tra kết nối mạng rồi tải lại trang.»</td><td>Mạng bị ngắt giữa chừng ở lần mở đầu: kết nối lại rồi tải lại trang. Sau khi cài (mục 1.4) sẽ không còn gặp lỗi này khi offline.</td></tr>
+    <tr><td>«Đang tải mô phỏng 3D…» rất lâu</td><td>Máy yếu hoặc mạng chậm ở lần đầu. Chờ thêm; nếu không đổi, tải lại trang.</td></tr>
+    <tr><td>«Không mở được chế độ bay trên trình duyệt này.» / «Không mở được «Bầu trời xưa» trên trình duyệt này.»</td><td>Giống trường hợp WebGL. «Bầu trời xưa» tự chuyển sang «Bản đồ phẳng» khi không vẽ được 3D.</td></tr>
+  </tbody>
+</table>
+
+<h2>Những tình huống khác</h2>
+<table>
+  <thead><tr><th style="width:40%">Hiện tượng</th><th>Nguyên nhân và cách xử lý</th></tr></thead>
+  <tbody>
+    <tr><td>Bầu trời không tự quay khi mở trang</td><td>Máy đặt «giảm chuyển động» (Windows: Hiệu ứng hoạt ảnh; macOS/iOS: Giảm chuyển động). Bấm <kbd>Space</kbd> để chạy. Vết sao lúc đó được vẽ tĩnh.</td></tr>
+    <tr><td>Bấm «EN» rồi mất cảnh đang dựng</td><td>Đổi ngôn ngữ tải lại trang. Hãy đổi ngôn ngữ trước khi dựng cảnh.</td></tr>
+    <tr><td>Trình chiếu không toàn màn hình</td><td>Trình duyệt (hoặc khung nhúng) chặn toàn màn hình; bố cục trình chiếu vẫn dùng được. Nhấn <kbd>F11</kbd> để toàn màn hình bằng tay.</td></tr>
+    <tr><td>Không lưu được tiến độ, chế độ, ngôn ngữ</td><td>Trình duyệt ẩn danh hoặc chặn lưu trữ: ứng dụng vẫn chạy nhưng quên lựa chọn khi đóng. Dùng cửa sổ thường.</td></tr>
+    <tr><td>Phím tắt không chạy</td><td>Đang gõ trong một ô, đang mở hộp thoại, hoặc tiêu điểm ở thanh trượt. Bấm ra vùng trống rồi thử lại. <kbd>L</kbd>, <kbd>F</kbd> không có ở Cơ bản.</td></tr>
+    <tr><td>Không thấy nút «Ôn tập», «Trình chiếu», «Bay vào vũ trụ»</td><td>Đang ở chế độ Cơ bản: chọn «Đầy đủ».</td></tr>
+    <tr><td>Không thấy nút «Sổ tay»</td><td>Màn hình hẹp hơn 901 px: mở USACodex, liên kết «Sổ tay» nằm ở đầu hộp.</td></tr>
+    <tr><td>Không thấy «Học theo SGK»</td><td>Đang dùng giao diện tiếng Anh. Bấm «VI».</td></tr>
+    <tr><td>«Đã đạt giới hạn 400 sao. Hãy xóa bớt sao trước.»</td><td>Bấm «Xóa tất cả sao» hoặc × trên thẻ chòm sao đã thêm.</td></tr>
+    <tr><td>Nhãn chồng lên nhau, khó đọc</td><td>Phóng to (cuộn chuột), hoặc tắt bớt nhóm nhãn trong «Hiển thị › Nhãn».</td></tr>
+    <tr><td>Thẻ thông tin che mất phần trời cần xem</td><td>Kéo thanh tiêu đề để dời thẻ, hoặc bấm «Thu gọn».</td></tr>
+  </tbody>
+</table>
+</section>
+
+<!-- =================================================================================== 15. CÂU HỎI THƯỜNG GẶP -->
+<section class="chapter faq">
+<h1>Câu hỏi thường gặp</h1>
+<h3>AstroSphere có miễn phí, có cần đăng ký không?</h3>
+<p>Miễn phí, không cần tài khoản. Mọi lựa chọn và tiến độ chỉ lưu trong trình duyệt của máy bạn.</p>
+<h3>Vì sao Polaris không nằm đúng thiên cực?</h3>
+<p>Polaris có xích vĩ khoảng +89,3°, cách cực chưa tới 1°, nên nó vẽ một vòng tròn rất nhỏ quanh cực. Ở Hà Nội, độ cao của nó dao động khoảng 20,3°–21,8°.</p>
+<h3>Vì sao đổi kinh độ mà bầu trời không đổi dáng?</h3>
+<p>Kinh độ chỉ làm lệch giờ: cùng vĩ độ thì bầu trời giống nhau, chỉ tới sớm hay muộn hơn. Kinh độ ảnh hưởng tới giờ thiên văn LST = GST + λ.</p>
+<h3>Giờ trong mô phỏng có phải giờ thật không?</h3>
+<p>Khi mở trang, giờ thiên văn được đặt theo lúc này tại vị trí mặc định; sau đó bạn tua tự do. Nút «Bây giờ» (phím <kbd>N</kbd>) đưa về giờ thực tế tại vị trí đang chọn.</p>
+<h3>Mô phỏng chính xác đến đâu?</h3>
+<p>Phép đổi tọa độ được kiểm chứng tự động với thư viện astronomy-engine, sai số dưới 0,1°. Tọa độ sao theo kỷ nguyên J2000.0; chưa tính tuế sai, chương động, khúc xạ khí quyển (muốn xem tuế sai, dùng «Bầu trời xưa»). Kích thước Trái Đất được phóng đại để dễ thấy quan hệ hình học.</p>
+<h3>Tôi có thể dùng AstroSphere ở nơi không có mạng (lớp học, đài quan sát)?</h3>
+<p>Có. Mở ứng dụng một lần khi có mạng và cài về máy (mục 1.4). Sau đó mô phỏng, USACodex và Thử thách SGK chạy offline.</p>
+<h3>Làm sao chiếu lên máy chiếu cho cả lớp xem rõ?</h3>
+<p>Chế độ Đầy đủ › «Trình chiếu» (phím <kbd>F</kbd>). Với mô hình SGK, dùng nút «⛶ Trình chiếu» của mô hình.</p>
+<h3>Học sinh làm Ôn tập trên máy của các em, giáo viên xem điểm thế nào?</h3>
+<p>Điểm lưu riêng trên từng máy, không gửi đi đâu. Hãy cho học sinh chụp dòng điểm hoặc bảng điểm cuối Thử thách SGK.</p>
+<h3>Làm sao xóa toàn bộ tiến độ?</h3>
+<p>Ôn tập có nút «Làm lại từ đầu». Để xóa hết (USACodex, SGK, lựa chọn), xóa dữ liệu trang web của astrosphere.clbtvusac.com trong cài đặt trình duyệt (Phụ lục A).</p>
+<h3>Tôi muốn góp ý hoặc báo lỗi.</h3>
+<p>Gửi thư về <b>clb.usac@gmail.com</b> hoặc nhắn Fanpage CLB Thiên văn USAC. Nên ghi rõ trình duyệt, thiết bị và các bước dẫn tới lỗi.</p>
+</section>
+
+<!-- =================================================================================== 16. THUẬT NGỮ -->
+<section class="chapter">
+<h1>Bảng thuật ngữ</h1>
+<dl class="glossary">
+  <dt>Cận cực (sao)</dt><dd>Sao không bao giờ lặn tại một vĩ độ; ở Bắc bán cầu khi δ &gt; 90° − φ.</dd>
+  <dt>Cấp sao (m)</dt><dd>Độ sáng biểu kiến; số càng nhỏ sao càng sáng.</dd>
+  <dt>Chân trời</dt><dd>Giao tuyến của mặt phẳng chân trời với thiên cầu; độ cao h = 0°.</dd>
+  <dt>Chòm sao</dt><dd>Một trong 88 vùng trời quy ước của IAU, thường kèm hình vẽ nối các sao sáng.</dd>
+  <dt>Chuyển động nhật động</dt><dd>Chuyển động biểu kiến hằng ngày của bầu trời quanh trục thiên cực, do Trái Đất tự quay.</dd>
+  <dt>Chuyển động riêng</dt><dd>Sự dịch chuyển chậm của một ngôi sao trên nền trời do nó chuyển động trong không gian.</dd>
+  <dt>Độ cao (h)</dt><dd>Góc từ đường chân trời lên thiên thể, đo dọc đường thẳng đứng; −90° tới +90°.</dd>
+  <dt>Độ cao thiên cực</dt><dd>Độ cao của thiên cực trên chân trời, bằng |φ|.</dd>
+  <dt>Đường thẳng đứng</dt><dd>Vòng tròn lớn qua thiên đỉnh và thiên thể.</dd>
+  <dt>ΔT</dt><dd>Chênh lệch giữa giờ theo đồng hồ đều (TT) và giờ theo Trái Đất quay (UT).</dd>
+  <dt>Góc giờ (H)</dt><dd>H = LST − α, đo từ kinh tuyến về phía Tây; âm khi sao chưa qua kinh tuyến.</dd>
+  <dt>GST</dt><dd>Giờ thiên văn Greenwich, tại kinh tuyến gốc.</dd>
+  <dt>Hoàng đạo</dt><dd>Đường đi biểu kiến của Mặt Trời trong năm, nghiêng ε = 23,44° so với xích đạo trời.</dd>
+  <dt>Kinh tuyến thiên cầu</dt><dd>Vòng lớn qua Bắc, thiên đỉnh, Nam và hai thiên cực; sao lên cao nhất khi qua đây.</dd>
+  <dt>LST</dt><dd>Giờ thiên văn địa phương, LST = GST + λ; bằng xích kinh của các sao đang qua kinh tuyến trên.</dd>
+  <dt>Ngày thiên văn</dt><dd>Thời gian bầu trời sao quay đúng một vòng: 23h 56m 04s.</dd>
+  <dt>Phương vị (A)</dt><dd>Góc đo dọc chân trời từ Bắc qua Đông tới chân đường thẳng đứng; 0°–360°.</dd>
+  <dt>Qua kinh tuyến</dt><dd>Lúc thiên thể đi qua kinh tuyến trên (H = 0) và lên cao nhất.</dd>
+  <dt>Thiên cầu</dt><dd>Quả cầu tưởng tượng rất lớn, tâm là người quan sát (hay Trái Đất), trên đó ta chiếu vị trí các thiên thể.</dd>
+  <dt>Thiên cực</dt><dd>Hai điểm trục quay Trái Đất kéo dài cắt thiên cầu; δ = ±90°.</dd>
+  <dt>Thiên đỉnh, thiên để</dt><dd>Điểm ngay trên đầu (h = +90°) và ngay dưới chân (h = −90°) người quan sát.</dd>
+  <dt>Thiên thể sâu</dt><dd>Thiên hà, tinh vân, cụm sao ở ngoài Hệ Mặt Trời (danh mục Messier, NGC).</dd>
+  <dt>Tuế sai</dt><dd>Sự đổi hướng rất chậm của trục Trái Đất, gần 26 000 năm một vòng, làm thiên cực và điểm xuân phân dời dần.</dd>
+  <dt>Vĩ độ (φ)</dt><dd>Vị trí Bắc – Nam trên Trái Đất; dương ở bán cầu Bắc.</dd>
+  <dt>Vòng giờ</dt><dd>Nửa vòng lớn nối hai thiên cực; vòng giờ 0h đi qua điểm xuân phân.</dd>
+  <dt>Xích đạo thiên hà</dt><dd>Mặt phẳng của dải Ngân Hà chiếu lên bầu trời.</dd>
+  <dt>Xích đạo trời</dt><dd>Hình chiếu xích đạo Trái Đất lên thiên cầu; các điểm có δ = 0°.</dd>
+  <dt>Xích kinh (α)</dt><dd>«Kinh độ trên bầu trời», đo bằng giờ (0h–24h) theo chiều Đông từ điểm xuân phân.</dd>
+  <dt>Xích vĩ (δ)</dt><dd>«Vĩ độ trên bầu trời», từ −90° tới +90°.</dd>
+  <dt>Điểm xuân phân (γ)</dt><dd>Giao điểm xích đạo trời và hoàng đạo nơi Mặt Trời đi lên phía Bắc; gốc tính xích kinh.</dd>
+</dl>
+</section>
+
+<!-- =================================================================================== PHỤ LỤC -->
+<section class="chapter">
+<h1 data-appendix>Dữ liệu lưu trên trình duyệt</h1>
+<p>AstroSphere không có máy chủ lưu dữ liệu người dùng. Mọi thứ dưới đây chỉ nằm trong trình duyệt của máy bạn; xóa «dữ liệu trang web» của astrosphere.clbtvusac.com trong cài đặt trình duyệt là xóa hết.</p>
+<table class="compact">
+  <thead><tr><th style="width:40%">Nội dung</th><th>Thời hạn</th><th>Bị «Đặt lại» xóa?</th></tr></thead>
+  <tbody>
+    <tr><td>Chế độ Cơ bản / Đầy đủ</td><td>Lâu dài</td><td>Không</td></tr>
+    <tr><td>Ngôn ngữ giao diện đã chọn</td><td>Lâu dài</td><td>Không</td></tr>
+    <tr><td>Tiến độ Ôn tập</td><td>Lâu dài</td><td>Không</td></tr>
+    <tr><td>Tiến độ USACodex (đã khám phá, đã đọc)</td><td>Lâu dài</td><td>Không</td></tr>
+    <tr><td>Thử thách SGK: hoạt động đã chọn, tùy chọn, điểm cao nhất</td><td>Lâu dài</td><td>Không</td></tr>
+    <tr><td>Đã chào (Usui-chan), đã xem giới thiệu «Bầu trời xưa», đã thao tác lần đầu (ẩn lời nhắc)</td><td>Lâu dài</td><td>Không</td></tr>
+    <tr><td>Đóng/mở «Số liệu», «Bảng điều khiển»; «Khôi phục chất lượng»</td><td>Tới khi đóng thẻ</td><td>Không</td></tr>
+    <tr><td>Vị trí, thời gian, lớp hiển thị, sao đã thêm, góc nhìn</td><td>Không lưu (mất khi tải lại trang)</td><td>—</td></tr>
+  </tbody>
+</table>
+
+<h2>Liên hệ</h2>
+<p>CLB Thiên văn USAC — Trường Đại học Khoa học Tự nhiên, ĐHQG TP.HCM. Thư: <b>clb.usac@gmail.com</b> · Fanpage: <b>https://www.facebook.com/clbusac</b>.</p>
+</section>
+
+<section class="chapter">
+<h1 data-appendix>Nguồn dữ liệu và giấy phép</h1>
+<ul>
+  <li><b>Danh mục sao và đường nối chòm sao</b>: d3-celestial (Olaf Frohn, giấy phép BSD-3); dữ liệu sao gốc từ cơ sở dữ liệu HYG.</li>
+  <li><b>Bản đồ địa lý</b>: Natural Earth (phạm vi công cộng), qua gói world-atlas.</li>
+  <li><b>Khoảng cách và chuyển động riêng của sao</b>: Hipparcos, bản xử lý mới (van Leeuwen 2007, danh mục I/311), qua VizieR của CDS Strasbourg.</li>
+  <li><b>Hành tinh ngoài Hệ Mặt Trời</b>: NASA Exoplanet Archive, bảng Planetary Systems Composite Parameters.</li>
+  <li><b>Vị trí và tính chất hành tinh</b>: phần tử quỹ đạo gần đúng của JPL (Standish), bảng dữ kiện hành tinh NASA NSSDCA, hướng trục quay IAU WGCCRE 2015; Mặt Trăng theo Meeus, «Astronomical Algorithms».</li>
+  <li><b>«Bầu trời xưa»</b>: ΔT theo Espenak &amp; Meeus; ma trận tuế sai IAU 2006; độ nghiêng trục theo Laskar; Mặt Trời, Mặt Trăng, hành tinh tính bằng astronomy-engine.</li>
+  <li><b>Tên chòm sao tiếng Việt</b>: Wikipedia tiếng Việt, «Danh sách chòm sao» (CC BY-SA 4.0).</li>
+  <li><b>Đồ họa 3D</b>: Three.js (MIT). <b>Công thức</b>: KaTeX (MIT).</li>
+  <li><b>Tham khảo thiết kế</b>: cách tiếp cận trực quan của Rotating Sky Explorer (NAAP, Đại học Nebraska–Lincoln). Mã nguồn, giao diện và tài nguyên AstroSphere do USAC phát triển độc lập.</li>
+</ul>
+<p>Thông tin đầy đủ: nút «Giới thiệu» trong ứng dụng, và các tệp <code>LICENSE</code>, <code>LICENSE-CONTENT.md</code>, <code>THIRD-PARTY-NOTICES.md</code> của kho mã.</p>
+</section>
+
+</body>
+</html>
