@@ -10,6 +10,8 @@ import flightEn from './flight.en.json';
 import flightVi from './flight.vi.json';
 import historyEn from './history.en.json';
 import historyVi from './history.vi.json';
+import storyEn from './story.en.json';
+import storyVi from './story.vi.json';
 import vi from './vi.json';
 import { canonicalUrl, resolveLang } from './locale';
 import { loadAllFigures, constellationName } from '../data/constellations';
@@ -32,6 +34,7 @@ const PAIRS = [
   ['USACodex', codexVi, codexEn],
   ['Bầu trời xưa', historyVi, historyEn],
   ['Bay vào vũ trụ', flightVi, flightEn],
+  ['Chuyện trời Việt', storyVi, storyEn],
 ] as const;
 
 const VIETNAMESE = /[ăâđêôơưàảãạằắẳẵặầấẩẫậèẻẽẹềếểễệìỉĩịòỏõọồốổỗộờớởỡợùủũụừứửữựỳỷỹỵ]/i;

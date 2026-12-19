@@ -102,6 +102,20 @@
   --hsky-zenith-day: #2c5f98;
   --hsky-horizon-day: #8fb8de;
 
+  /* Chuyện trời Việt (src/story): đất, nước, sân đo bóng theo đêm và ngày; màu cát của tên sao dân gian; giấy lịch. */
+  --story-land-night: #05080a;
+  --story-land-day: #3f5f34;
+  --story-far-day: #6f8f86;
+  --story-water-night: #050b14;
+  --story-water-day: #2f6d86;
+  --story-yard-day: #8c7a5e;
+  --story-gnomon: #8a5a2b;
+  --story-ruler: #cbb98f;
+  --story-shadow: #1a1410;
+  --story-sand: #ecd9a8;
+  --story-paper: #eadfc4;
+  --story-seal: #8c2f24;
+
   color-scheme: dark;
 }
 
@@ -5559,6 +5573,35 @@ body.mode-simple .infocard__fly {
 @media (max-width: 900px) {
   .hsky-dlg__hint {
     display: none;
+  }
+}
+
+/* Sáu nút trên một hàng ở điện thoại hẹp: «USACodex» là một từ dài, thu lại cho vừa nút. */
+@media (max-width: 400px) {
+  body.mode-full .topbar__actions .btn--top.btn--codex .btn__text,
+  body.mode-simple .topbar__actions .btn--top.btn--codex .btn__text {
+    font-size: 11px;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* «Chuyện trời Việt» (src/ui/story.ts): cùng khung hộp thoại, không có thanh đầu riêng; bên trong ở src/story/story.css. */
+.story-dlg[open] {
+  display: block;
+}
+
+.story-dlg > .hsky-dlg__body {
+  height: 100%;
+}
+
+@media (max-width: 899px) {
+  .story-dlg > .guide-avatar {
+    bottom: calc(var(--story-inset, 0px) + 10px);
+  }
+
+  /* Bảng nguồn phủ gần kín màn hình: nép xuống góc, dưới phần chữ. */
+  .story-dlg:has(.story-src:not([hidden])) > .guide-avatar {
+    bottom: 18px;
   }
 }
 

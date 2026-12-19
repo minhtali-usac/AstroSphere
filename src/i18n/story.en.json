@@ -1,0 +1,638 @@
+{
+  "ui": {
+    "title": "Vietnamese Sky Stories",
+    "next": "Next",
+    "back": "Back",
+    "replay": "Replay this stop",
+    "map": "Journey",
+    "sources": "Sources",
+    "free": "Explore freely",
+    "freeOff": "Back to the story",
+    "close": "Close",
+    "skip": "Skip",
+    "helpMe": "Show me",
+    "nextStop": "Stop {n}: {title}",
+    "finish": "Back to the journey map",
+    "stopOf": "Stop {n}/{total}",
+    "beatOf": "Beat {n} of {total}",
+    "narrator": "Told by Usui-chan",
+    "stageAria": "The sky of the story. Drag to look around, scroll to zoom.",
+    "viewAria": "{place}, {date}, {time}",
+    "solarTime": "local solar time",
+    "tapped": "{name}",
+    "tappedWith": "{folk} ({name})",
+    "unnamed": "A star without a name of its own",
+    "noGl": "This browser cannot draw the 3D scene, so Vietnamese Sky Stories cannot open here. Please try another browser.",
+    "cardinal": { "n": "N", "e": "E", "s": "S", "w": "W" },
+    "recentre": "Return to the story's view"
+  },
+  "map": {
+    "kicker": "A journey in twelve stops",
+    "lede": "Long before wall clocks and printed calendars, people in this land read the sky to plant rice, cross the sea, measure shadows and work out when the Moon would be eclipsed. I am Usui-chan. I will take you to the very place and the very night, and you will try it with your own hands.",
+    "real": "The sky at every stop is recomputed for that date, hour and place. The land, houses and boats are only illustrations.",
+    "start": "Begin with stop 1",
+    "resume": "Continue: {title}",
+    "again": "Walk it again from the beginning",
+    "progress": "{n}/{total} stops visited",
+    "done": "You have visited all twelve stops. Pick any of them to see it again.",
+    "doneMark": "visited",
+    "folkGroup": "Handed down by word of mouth",
+    "datedGroup": "Stories with a date",
+    "legend": "How reliable each source is"
+  },
+  "level": {
+    "A": { "name": "Level A", "short": "primary evidence", "desc": "Checked against primary sources; where there are astronomical figures they were recomputed and agree." },
+    "B": { "name": "Level B", "short": "from research", "desc": "From modern research that cites its sources; not every primary source could be checked." },
+    "C": { "name": "Level C", "short": "hypothesis", "desc": "A hypothesis or one person's reading; other readings exist." },
+    "D": { "name": "Level D", "short": "legend", "desc": "Legend and literature. Good for a story, not evidence." }
+  },
+  "layer": {
+    "folk": "Folk sky",
+    "court": "Sky of the chronicles",
+    "peoples": "Skies of Vietnam's peoples",
+    "west": "A missionary's account"
+  },
+  "places": {
+    "delta": "The Red River delta",
+    "muongbi": "Muong Bi, Hoa Binh",
+    "luoyang": "Luoyang",
+    "road": "On the road south, latitude {lat}",
+    "khutuc": "Khu Tuc (assumed location)",
+    "giaochau": "Giao Chau",
+    "sea": "At sea off Giao Chau",
+    "thanglong": "Thang Long",
+    "nuocman": "Nuoc Man, near Quy Nhon",
+    "hue": "Hue",
+    "anywhere": "The sky dome seen from outside"
+  },
+  "groups": {
+    "kinh": { "tua": "Tua Rua", "cay": "Sao Cay (the Plough)", "ba": "Sao Ba", "phong": "Sao Than Nong", "orion": "Sao Cay (the Plough)", "scorpius": "Sao Than Nong", "liet": "Sao Ca Liet" },
+    "cach1": { "phong": "Back", "tam": "The plough" },
+    "cach2": { "phong": "Hat", "tam": "Shoulders", "vi": "Sao Vit (the Duck)" },
+    "muong": { "tua": "Sao Doi" },
+    "cham": { "tua": "bituk bingu rung", "orion": "bituk lingal", "scorpius": "bituk caow" },
+    "van": { "orion": "Sam", "scorpius": "Thuong" },
+    "duong": { "canopus": "The Old Man" },
+    "nay": { "polaris": "Polaris" }
+  },
+  "bodies": { "sun": "Sun", "moon": "Moon", "mercury": "Mercury", "venus": "Venus", "mars": "Mars", "jupiter": "Jupiter", "saturn": "Saturn" },
+  "arc": { "pole": "Celestial pole {alt}", "other": "{alt}" },
+  "limit": "Below this line: never rises in Luoyang",
+  "read": {
+    "tua": "Missing for {n} days · Tua Rua {alt}",
+    "tuaUp": "{alt} high",
+    "tuaDown": "still below the horizon",
+    "both": "Sao Ba: {a} · Antares: {b}",
+    "bothUp": "{alt} high",
+    "bothDown": "set",
+    "moonTua": "Full moon of {date} · {sep} from Sao Doi",
+    "century": "Year {year} · Sao Doi {alt} high",
+    "shadow": "Latitude {lat} · shadow {len} tac, pointing {side}",
+    "shadowNone": "Latitude {lat} · almost no shadow",
+    "toNorth": "north",
+    "toSouth": "south",
+    "fresh": "Latitude {lat} · {n} new bright stars",
+    "sunCover": "{time} · {pct} of the Sun covered",
+    "moonCover": "{time} · {pct} of the Moon covered · {alt} high",
+    "polaris": "{time} · star {alt} high",
+    "clocks": "Hue time {time}"
+  },
+  "free": {
+    "title": "Explore freely",
+    "lede": "Change the hour and the day, and turn the sky as you like. The story waits for you at this beat.",
+    "hour": "Hour of the day",
+    "days": "Day",
+    "daysValue": "{n} days from the story",
+    "daysZero": "the day of the story",
+    "lines": "Folk star figures",
+    "linesHint": "Those of the Kinh. There is not enough evidence to draw Muong or Cham constellations.",
+    "names": "Modern star names",
+    "guides": "Celestial equator and ecliptic",
+    "reset": "Put it back as in the story"
+  },
+  "panel": {
+    "calendars": {
+      "aria": "Two calendar pages for the same day",
+      "ly": "Ly dynasty calendar",
+      "song": "Song dynasty calendar",
+      "lyMonth": "Month 7",
+      "songMonth": "Month 8",
+      "day": "day 1",
+      "ganzhi": "Jiazi",
+      "same": "Both are 24 August 1188"
+    },
+    "latitudes": {
+      "aria": "Latitudes of five provinces, then and now",
+      "old": "Astronomical Bureau",
+      "now": "Today (approximate)",
+      "diff": "{n}′ too low",
+      "rows": { "caobang": "Cao Bang", "hanoi": "Hanoi", "nghean": "Nghe An", "hue": "Hue", "giadinh": "Gia Dinh" }
+    },
+    "clocks": {
+      "aria": "Clocks in Hue and Beijing at the same instant",
+      "hue": "Hue",
+      "beijing": "Beijing",
+      "day21": "21 December",
+      "day22": "22 December",
+      "real": "True solstice",
+      "ktg": "As computed in Hue",
+      "qing": "As computed by the Qing",
+      "midnight": "midnight"
+    },
+    "syzygy": {
+      "month": "Month {n}",
+      "far": "The Moon misses by {sep}",
+      "hit": "{pct} covered",
+      "gather": "Found {n}/2"
+    }
+  },
+  "stops": {
+    "tuarua": {
+      "title": "The cluster that calls for planting",
+      "hook": "Why would a whole village wait for a tiny knot of stars?",
+      "when": "Before dawn, in summer",
+      "beats": [
+        {
+          "t": "It is still dark, yet there are voices in the fields. No clock, no calendar on the wall. A farmer glances at the eastern sky, then turns to hurry the family: plant faster, the season is nearly over.\nWhat did the farmer just see?",
+          "act": {
+            "q": "Find and touch the small huddle of stars in the east.",
+            "ok": "That is it: Tua Rua! Star atlases today call it the Pleiades, or M45.",
+            "far": "Not that one. Look for five or six faint stars packed close together, a little to the left."
+          }
+        },
+        {
+          "t": "Tua Rua appears in many farming verses. What is odd is how small and faint it is. To see why people trusted it, let us go back three months, to the evenings of spring.",
+          "quote": { "text": "If you plough and want a good harvest,\nlet Sao Tua be your measure.", "src": "Folk verse" }
+        },
+        { "t": "Each evening, at the same hour, Tua Rua stands a little lower in the west. In March it is halfway up the sky. In April it is level with the bamboo. And by early May..." },
+        {
+          "t": "Gone. Not there tonight, not there tomorrow. The whole cluster has left the sky.",
+          "act": {
+            "q": "Where do you think Tua Rua went?",
+            "options": [
+              { "a": "It stays underground until next year", "r": "No, it rises and sets every day like any other star. It simply rises together with the Sun. Let me switch off the daylight for you." },
+              { "a": "It is right beside the Sun, lost in the glare", "r": "Exactly! I have switched off the daylight: Tua Rua sits right beside the Sun, rising and setting with it, so nobody can see it." },
+              { "a": "It fades and brightens again", "r": "Those stars shine as they always do. I have switched off the daylight so you can see: it is standing right beside the Sun." }
+            ]
+          }
+        },
+        {
+          "t": "The Sun keeps creeping eastwards and will leave Tua Rua behind. Keep watch the way people once did: out in the field every morning a little after 4, waiting.",
+          "act": {
+            "q": "Drag the day to the first morning Tua Rua peeks above the eastern trees.",
+            "label": "Days since it vanished",
+            "ok": "There it is! About 40 days have passed. And the folk verse counts exactly that: one month and ten days."
+          }
+        },
+        {
+          "t": "Farmers said that Tua Rua had \"turned back\". The spring rice is in, the seedlings for the next crop are ready. Seeing it before dawn means: finish planting now, or be late. So it was also called Sao Ma, the Seedling Star, and Sao Mang, after the solar term Mang Chung.",
+          "quote": { "text": "When sunlight slips between the tropical almonds\nand Tua Rua turns back, planting time is over.", "src": "Folk verse, recorded by Nguyen Van Ngoc, 1928" }
+        },
+        { "t": "And the name itself? Pham Vu Loc suggests that it recalls the awns of an ear of rice. It is a lovely idea, but there is no other linguistic evidence to settle it." },
+        { "t": "So one small cluster did the work of a whole calendar: gone, so wait; back, so plant.\nBut the sky also holds an actual plough. Let us go and find it." }
+      ],
+      "sources": [
+        "Tua Rua verses: Nguyen Van Ngoc, Tuc ngu phong dao (1928), vol. 2; Huinh-Tinh Paulus Cua (1901). Cited from Pham Vu Loc, Ngang trong thien tuong, pp. 24-27.",
+        "The name Sao Mang and the term Mang Chung: Chi nam ngoc am giai nghia; Dai Nam thuc luc, Principal Records, reign III, book 52, f. 9a. Cited from Pham Vu Loc.",
+        "Days of vanishing and return: computed for latitude 20.9° N in 1901. The year is only an example, since the verses give none."
+      ],
+      "caveat": "The explanation of the name Tua Rua is a hypothesis (level C). The real day of return also depends on haze and cloud."
+    },
+    "cay": {
+      "title": "The plough and the Divine Farmer",
+      "hook": "Two giant figures that refuse to meet",
+      "when": "A year in the fields",
+      "beats": [
+        {
+          "t": "A December night, a cold wind, a clear sky. People say there is a plough as big as half the heavens, and anyone walking home late can see it.",
+          "act": {
+            "q": "Find three stars in a row, evenly spaced, in the south-east. Touch them.",
+            "ok": "You have found Sao Cay, the Plough! On today's star maps this is Orion.",
+            "far": "Not quite. Look for three stars of nearly equal brightness in one short line."
+          }
+        },
+        {
+          "t": "The three in a row have their own name, Sao Ba, the Three Stars. Add the string of small stars beside them and you have the ploughshare. Four bright stars mark the corners of the square field.\nSao Ba rises almost due east and sets almost due west, so fishermen also used it to find the way to shore.",
+          "quote": { "text": "Named for stars shaped like a plough, with four stars around them as the bounds of a square field.", "src": "Huinh-Tinh Paulus Cua, Dai Nam quac am tu vi, 1895" }
+        },
+        {
+          "t": "In spring, up before dawn, you meet another figure in the south: Than Nong, the Divine Farmer, bending over. By the ninth lunar month you see him in the evening instead, already leaning to the west.",
+          "quote": { "text": "Spring comes and the Farmer bends low:\ntime to plant beans, does the village know?", "src": "Folk verse" }
+        },
+        {
+          "t": "Everyone agrees that Than Nong lies in the part of the sky now called Scorpius. But which stars are the back and which the hat? The books do not agree. Look at both and judge for yourself.",
+          "act": {
+            "q": "Switch between the two readings.",
+            "options": [
+              { "a": "Reading the folk verse", "r": "Pham Vu Loc follows the folk verse: the four upper stars are the bent back, and the three stars with red Antares are the plough." },
+              { "a": "The book of 1902", "r": "Dang Xuan Bang wrote in 1902: the four upper stars are the hat, the middle three the shoulders, and the curved tail is a separate figure, Sao Vit, the Duck." }
+            ],
+            "ok": "Two readings, two pictures. I keep both, because nobody has shown which one is right."
+          }
+        },
+        {
+          "t": "Let us leave the fields for a moment and open a book. The Zuo Commentary tells of two brothers who fought all day long, until each was sent to a different end of the land. The younger was tied to the star Sam, the elder to the star Thuong. Since then the two stars have never looked each other in the face."
+        },
+        {
+          "t": "Sam is the region of the Plough. Thuong is the region with red Antares. From outside the dome you can see them at almost opposite ends.",
+          "act": {
+            "q": "Challenge: turn the sky and find a time when both stand high. Go all the way round.",
+            "label": "Turn the sky through one day",
+            "ok": "There is none! In a whole day there are only about 20 minutes when both peep above the ground, each on its own horizon, less than 3° up. Under a real sky, mist and trees would hide them."
+          }
+        },
+        {
+          "t": "That is why poets used these two stars to speak of partings.",
+          "quote": { "text": "Sam and Thuong could not keep together", "src": "Nguyen Du, The Tale of Kieu" }
+        },
+        { "t": "For farmers it was handy: the Plough in the cool season, Than Nong in the hot one, always someone up there to remind you of work.\nNow we climb into the mountains, where Tua Rua does not announce planting. It decides when the year ends." }
+      ],
+      "sources": [
+        "Sao Cay and Sao Ba: Huinh-Tinh Paulus Cua, Dai Nam quac am tu vi (1895), vol. I, p. 91. Use of Sao Ba by fishermen: Duong Hoang Loc (2020). Cited from Pham Vu Loc, pp. 28-29.",
+        "Sao Than Nong: verses and reading in Pham Vu Loc, pp. 31-32; Dang Xuan Bang, Nam phuong danh vat bi khao (1902), book 1, f. 4a.",
+        "Sam and Thuong (Shen and Shang): Zuo Commentary, Duke Zhao, year 1."
+      ],
+      "caveat": "How the body of Than Nong maps to single stars is not settled (level B). The tale of the two brothers is legend (level D). Sam and Thuong are names from classical Chinese books, not farmers' names."
+    },
+    "muong": {
+      "title": "The night the full Moon meets Sao Doi",
+      "hook": "Twelve bamboo slips and one special notch",
+      "when": "A Muong year",
+      "beats": [
+        { "t": "In a house on stilts, a ritual master opens a bundle of twelve bamboo slips. Each slip is a month, cut with thirty notches. On every slip one notch carries its own mark, because on that day the Moon passes a certain cluster of stars.\nThis calendar is called Khach Doi, the book of Sao Doi." },
+        { "t": "Sao Doi is the very cluster the Kinh call Tua Rua. One cluster, two uses: in the lowlands it was watched beside the Sun, in the mountains beside the Moon.\nKeep an eye on the Moon while I let four nights go by." },
+        { "t": "Each night the Moon moves about 13° eastwards, so it comes round to Sao Doi again after a little more than 27 days. But from full Moon to full Moon takes over 29 days. So the day of the meeting slips about 2 days earlier every month." },
+        {
+          "t": "Because of that slip, only once a year does the Moon pass Sao Doi just when it is full. That month is thang Chieng, the first month of the new year.",
+          "act": {
+            "q": "You are the calendar keeper of 1896: which full Moon meets Sao Doi?",
+            "label": "Step through the full Moons",
+            "ok": "That is the one! The full Moon stands right beside Sao Doi. The new year begins here, with no need for a court to hand down a calendar."
+          }
+        },
+        {
+          "t": "This way of keeping time has a quiet consequence. The Earth's axis sways very slowly, so Sao Doi too falls behind the seasons. Take the same night, 44 nights before the winter solstice, always at 9 in the evening, and let ten centuries go by.",
+          "act": {
+            "q": "Drag from the year 1000 to the year 2000.",
+            "label": "Year",
+            "ok": "Sao Doi has clearly dropped: in ten centuries it falls about two weeks behind. Pham Vu Loc notes that the Muong first month has drifted from the tenth to the eleventh month of the Kinh calendar. The computation here gives a drift in the same direction."
+          }
+        },
+        {
+          "t": "The Nguyen court noticed too. Its gazetteer records that in Bat Bat and My Luong the local people began the year with month eleven and the month with day two. They lived by their own calendar and used the official one only for official business.",
+          "quote": { "text": "Steamed rice, houses on stilts,\nwater in bamboo, pork off the fire,\ndays run back, months run ahead.", "src": "Muong saying" }
+        },
+        { "t": "Did you notice that I have drawn no Muong constellation here? The evidence at hand is not enough to draw one, so I left the space empty.\nNow let us step even further back and watch three peoples look up at one sky." }
+      ],
+      "sources": [
+        "Khach Doi: Chu Van Khanh (2001), pp. 54-63. Cited from Pham Vu Loc, pp. 72-75.",
+        "Rule of the first month: Pham Vu Loc & Le Thanh Lan (2021), in Exploring the History of Southeast Asian Astronomy, Springer.",
+        "Bat Bat and My Luong: Dai Nam nhat thong chi, 2006 translation, vol. 4, p. 236 (level A).",
+        "Full Moons of 1896 and the drift over ten centuries: recomputed in this app."
+      ],
+      "caveat": "Sources disagree on how many dots mark the day the Moon passes Sao Doi (7 or 5); the objects need to be checked. The year 1896 is only an example."
+    },
+    "bamoc": {
+      "title": "Three peoples, one sky",
+      "hook": "Three languages naming the same stars",
+      "when": "All year round",
+      "beats": [
+        { "t": "We are standing outside the dome of the sky, looking in. The tiny figure in the middle is the observer. The three sand-coloured patches are the Pleiades, Orion and Scorpius." },
+        {
+          "t": "Each community names them in its own language.",
+          "act": {
+            "q": "Listen to the three ways of naming, one by one.",
+            "options": [
+              { "a": "The Kinh", "r": "Tua Rua announces planting. The Plough and Than Nong take turns through the cool and the hot season." },
+              { "a": "The Muong", "r": "Sao Doi decides the first month. I have no source for Muong names of the other two regions, so I will not make any up." },
+              { "a": "The Cham", "r": "The Cham calendar uses all three as year markers: bituk bingu rung, bituk lingal, bituk caow. The spelling follows one English source and still awaits review by Cham specialists." }
+            ],
+            "ok": "You have now heard three voices under a single sky."
+          }
+        },
+        {
+          "t": "Three quite different languages, and yet they picked these very stars.",
+          "act": {
+            "q": "What do you think makes them good season markers?",
+            "options": [
+              { "a": "They are easy to recognise and take turns through the year", "r": "You are on the right track. The Pleiades and Orion are neighbours, Scorpius is nearly opposite. When one side sets the other comes up, which splits the year neatly in two." },
+              { "a": "They are the brightest in the sky", "r": "Not quite. The Pleiades are rather faint, and Sirius, the brightest night star, is not in the set. What helps is that they are easy to recognise and take turns through the year." },
+              { "a": "The three peoples copied one another", "r": "There may have been contact, but I have no evidence of who learned from whom. What can be checked is that they are easy to recognise and take turns through the year." }
+            ]
+          }
+        },
+        { "t": "I am letting a year go by, always looking at 9 in the evening. Winter and spring: the Pleiades, Orion. Summer: Scorpius. Then round again. A clock with one turn a year, readable by anyone who looks up." },
+        { "t": "\"Three peoples, the same three star groups\" is a remark by the AstroSphere team after putting the sources side by side, so I mark it as a hypothesis. Ethnologists still need to check it.\nFrom here on, the stories have dates. The first question comes from an emperor." }
+      ],
+      "sources": [
+        "The three year markers of the Cham calendar: Sakaya (2016), pp. 87-96. Cited from Pham Vu Loc & Le Thanh Lan (2021).",
+        "The comparison of the three communities: AstroSphere team (hypothesis, level C).",
+        "Sky computed for latitude 20.9° N, 9 in the evening, year 1901."
+      ],
+      "caveat": "For the Muong, the sources speak clearly only of Sao Doi. The spelling of the Cham star names has not been confirmed by specialists."
+    },
+    "nhatnam": {
+      "title": "Where the shadow falls south",
+      "hook": "The emperor asks: do you really face north to see the Sun?",
+      "when": "First century and the year 442",
+      "beats": [
+        {
+          "t": "Luoyang, New Year's Day, under Emperor Ming of Han. At the great audience stands Truong Trong, who has come from the commandery of Nhat Nam in the far south. The name sounds like \"south of the Sun\", and the emperor is curious.",
+          "quote": { "han": "日南郡北向視日邪？", "text": "In Nhat Nam, do people face north to look at the Sun?", "src": "Commentary on the Water Classic, book 36" }
+        },
+        {
+          "t": "This is a gnomon, an upright post 8 chi tall. At noon its shadow was measured on a stone scale lying north to south. In Luoyang the noon shadow points north on every day of the year.",
+          "act": {
+            "q": "And in Nhat Nam, at noon on the summer solstice, which way does it point?",
+            "options": [
+              { "a": "Still north, only shorter", "r": "That is what anyone in Luoyang would guess. Let us take the gnomon on a journey and find out." },
+              { "a": "South", "r": "You dare to guess against everything seen in Luoyang! Let us take the gnomon along and check." },
+              { "a": "There is no shadow", "r": "There is such a place along the way, but Nhat Nam lies further still. Let us take the gnomon and look." }
+            ]
+          }
+        },
+        {
+          "t": "Noon on the summer solstice. The scale is divided in tac, 10 tac to 1 chi. An old book says that at the town of Khu Tuc the shadow pointed south by exactly 8 tac.",
+          "act": {
+            "q": "Carry the gnomon south until the shadow points south by 8 tac.",
+            "label": "Travel south",
+            "ok": "8 tac to the south! You have just crossed the tropic. From here on, the noon Sun of the solstice stands north of overhead. The latitude comes out near 18°, which fits central Vietnam."
+          }
+        },
+        {
+          "t": "The Commentary on the Water Classic explains the name of the commandery by this very shadow. Khu Tuc was a town of Lam Ap. Archaeologists still debate where it stood, so the spot we are on is only assumed.",
+          "quote": { "han": "區粟建八尺表，日影度南八寸。自此影以南，在日之南，故以名郡。", "text": "At Khu Tuc an eight-chi gnomon was set up, and the shadow reached eight tac to the south. South of such a shadow is south of the Sun, hence the name of the commandery.", "src": "Commentary on the Water Classic, book 36" }
+        },
+        {
+          "t": "The night gives a sign as well. In Luoyang the pivot of the sky stands over 34° high. Here it has sunk to about 18°. To a northerner, the very heart of the sky seems about to touch the ground.",
+          "quote": { "han": "望北辰星，落在天際。", "text": "Looking for the pole star, one sees it fallen to the edge of the sky.", "src": "Commentary on the Water Classic, book 36" }
+        },
+        {
+          "t": "Now you are the detective. In 442 envoys of the Liu Song measured in Giao Chau and left a single figure: at the summer solstice the shadow points south by 3 tac 2 phan. They gave no latitude, because nobody used latitude then.",
+          "act": {
+            "q": "Find the place where the shadow is 3.2 tac long towards the south.",
+            "label": "Travel south",
+            "ok": "About 21.3° north! The seat of Giao Chau was then around today's Hanoi and Bac Ninh, near 21°. With one post and one ruler, they missed by about a third of a degree."
+          }
+        },
+        { "t": "So what did Truong Trong tell the emperor? That place names need not be taken literally, that the Sun at home also rises in the east, only that it is warm there and shadows fall right below your head.\nA deft answer. Nearly three hundred years after the measurement of 442, another man was sent south, and this time he looked up." }
+      ],
+      "sources": [
+        "Khu Tuc and Truong Trong: Li Daoyuan, Commentary on the Water Classic, book 36.",
+        "Dating Truong Trong to Emperor Ming of Han: Kham dinh Viet su thong giam cuong muc, Preliminary Records, book 2. An Nam chi luoc wrongly has Emperor Ming of Jin.",
+        "The figure of 442: Book of Sui, Treatise on Astronomy: 「影出表南三寸二分」.",
+        "Latitudes: computed from an 80-tac gnomon and the obliquity of the year in question."
+      ],
+      "caveat": "The location of Khu Tuc is assumed. The gnomon and scale shown are only illustrations."
+    },
+    "nam724": {
+      "title": "Stars that were in no book",
+      "hook": "On a dark sea, a court surveyor meets a whole strange sky",
+      "when": "Eighth lunar month, 724",
+      "beats": [
+        {
+          "t": "Off the coast of Giao Chau, shortly before daybreak. The Tang court is measuring shadows and the sky from north to south. The man sent to the far southern end is Yuan Tai. Looking south he sees a star that hardly ever leaves the ground in the capital.",
+          "act": {
+            "q": "Touch the brightest star low in the south.",
+            "ok": "That is the Old Man Star, today called Canopus, the second brightest star of the night. In Luoyang it climbs only about 3° high.",
+            "far": "Not that one. Look for the brightest star low down, almost due south."
+          }
+        },
+        {
+          "t": "And this is what left him astonished.",
+          "quote": { "han": "老人星下，眾星粲然，其明大者甚眾，圖所不載，莫辨其名。", "text": "Below the Old Man Star a host of stars blazes, very many of them large and bright, not drawn on the charts, and nobody knows their names.", "src": "Tang huiyao, book 42" }
+        },
+        {
+          "t": "Why were the charts blank? The red line is the boundary: stars below it never rise in Luoyang. The people who drew the charts there had never seen them.",
+          "act": {
+            "q": "Travel from Luoyang to Giao Chau and watch the strange stars come up.",
+            "label": "Travel south",
+            "ok": "A whole new region of sky! For every degree you go south, the southern horizon drops by one degree. The stars in blue are bright ones that never rose in Luoyang."
+          }
+        },
+        { "t": "I owe you an honest note. In the eighth month of that year, before dawn, Yuan Tai could see only the Old Man and the stars around it. The most brilliant part of the far south, with the Southern Cross, was then rising by day. To meet it, we must wait a few more months." },
+        {
+          "t": "In January, at the first hint of light, a little kite stands over the sea.",
+          "act": {
+            "q": "Find four stars in the shape of a kite, low in the south.",
+            "ok": "Sao Ca Liet! Vietnamese fishermen saw a ponyfish here, with its flat body. Today's star maps call it Crux, the Southern Cross.",
+            "far": "Not yet. The kite is smaller than you think, to the right of two very bright stars."
+          }
+        },
+        {
+          "t": "A constellation with no name in the Tang books has one among fishermen: Sao Ca Liet, also called Sao Nam Tao. A dictionary of 1895 even records the helmsman's rule. How old the name is, I do not know.\nFarewell to the sea. At the next stop it is noon, and the sky is growing dark.",
+          "quote": { "text": "Going out, follow Nam Tao; coming home, follow the Dipper", "src": "A sailors' rule, Dai Nam quac am tu vi" }
+        }
+      ],
+      "sources": [
+        "Yuan Tai's words: Wang Pu, Tang huiyao, book 42.",
+        "Sao Ca Liet and Sao Nam Tao: Huinh-Tinh Paulus Cua, Dai Nam quac am tu vi (1895-1896), I: 283-284, 567; II: 65. Cited from Pham Vu Loc, p. 38.",
+        "Limit of stars that never rise in Luoyang: declination below 34.6° - 90° = −55.4°. Refraction is ignored."
+      ],
+      "caveat": "The history says only \"eighth month\"; 18 September 724 is the day I picked. The fishermen's Nam Tao is not the Southern Dipper of Chinese books."
+    },
+    "nam1188": {
+      "title": "One day, two months",
+      "hook": "Noon goes dark, and two calendars disagree",
+      "when": "24 August 1188",
+      "beats": [
+        { "t": "Thang Long, late morning, not a cloud. The market is still busy. But something is wrong: the sunlight is thinning, shadows look oddly sharp, birds are flying home to roost." },
+        {
+          "t": "I have put on a filter so we can look straight at the Sun. In real life, never look at it with the naked eye.",
+          "act": {
+            "q": "Drag to the moment when most of the Sun is covered.",
+            "label": "Time on the morning of 24 August 1188",
+            "ok": "10:38: nearly 94% of the Sun is gone, with only a thin crescent left. It stands 67° high, almost overhead. Nobody in the capital could have missed it."
+          }
+        },
+        {
+          "t": "The court historian wrote it down at once, as briefly as ever.",
+          "quote": { "han": "秋七月甲子，朔，日食。", "text": "Autumn, the seventh month, day jiazi, the first of the month: the Sun was eclipsed.", "src": "Dai Viet su ky toan thu, Basic Annals, book 4" }
+        },
+        {
+          "t": "But open the Song calendar and the same jiazi day is the first of the eighth month. There was only one eclipse, and nobody can move it.",
+          "act": {
+            "q": "So who wrote it down wrongly?",
+            "options": [
+              { "a": "The Dai Viet historian got the month wrong", "r": "Not so fast. Around those years the Vietnamese chronicle differs from the Song calendar by a month several times. One slip is possible, but a steady difference needs another reason." },
+              { "a": "The Song miscalculated", "r": "The Song calendar was right by its own rules. The answer lies elsewhere." },
+              { "a": "Nobody: these are two calendars", "r": "Yes! Each court had its own calendar, and they inserted the leap month in different places." }
+            ]
+          }
+        },
+        { "t": "Twelve lunar months fall about 11 days short of a year, so every few years a leap month is added. Sooner or later depends on the calculation. The Ly added theirs at a different point from the Song, so the month numbers differ by one. The scholar Hoang Xuan Han held that the Dai Viet calendar went its own way from about 1080." },
+        { "t": "The Moon moves on, the sunlight returns, and it leaves a signature: evidence from the sky that someone in Thang Long was computing a calendar of their own.\nMaking a calendar is hard. Predicting an eclipse is harder, and one man nearly lost his good name for being right." }
+      ],
+      "sources": [
+        "Dai Viet su ky toan thu, Basic Annals, book 4, f. 21a.",
+        "Ly and Song calendars compared: Hoang Xuan Han, Lich va lich Viet Nam (1982); table in Pham Vu Loc, pp. 86-87.",
+        "Solar eclipse of 24 August 1188 at Thang Long: recomputed here, 93.8% of the disc covered, maximum at 10:38."
+      ],
+      "caveat": "The date 1080 is Hoang Xuan Han's judgement; Pham Vu Loc is cautious about that year, although the differences in the 12th century are clear. The market and the birds are my own imagination."
+    },
+    "nam1448": {
+      "title": "A report called false",
+      "hook": "The whole court waits for an eclipse. Nobody sees a thing.",
+      "when": "Before dawn, 13 September 1448",
+      "beats": [
+        {
+          "t": "The Thua Thien Gate, before the fifth watch. The officials stand in rows, ready for the rite to rescue the Moon. The Grand Astrologer Bui Thi Hanh has reported: today, in the hour of Mao, the Moon will be eclipsed. That hour runs from 5 to 7 in the morning.",
+          "act": {
+            "q": "You are standing in that row. Do you believe him?",
+            "options": [
+              { "a": "Yes. There will be an eclipse.", "r": "So you side with Bui Thi Hanh. Let us wait and see." },
+              { "a": "No. Look how round and bright the Moon is.", "r": "Many around you think the same. Let us wait and see." }
+            ]
+          }
+        },
+        {
+          "t": "The Moon is sinking in the west. On the other side of the sky, dawn is on its way.",
+          "act": {
+            "q": "Drag the time and find when most of the Moon is covered.",
+            "label": "Time before dawn",
+            "ok": "5:17, right inside the hour of Mao! The Moon was covered after all. But could you spot the bite?"
+          }
+        },
+        { "t": "Only close up does it show: the Earth's shadow nibbles a tiny piece from the Moon's edge, less than 5% of its face." },
+        { "t": "Now back to where the officials stand. The Moon is only 7° above the horizon, the western sky is brightening, and the bite is minute. Would you swear that you saw it?" },
+        {
+          "t": "The Moon sets at almost the moment the shadow leaves it. The officials go home. And the historian puts down one heavy word: 「妄」, reckless falsehood.",
+          "quote": { "han": "時亨妄奏是月十六日卯時月食，詔百官詣承天門救月，不見食。", "text": "Thi Hanh falsely reported that on the 16th of this month, in the hour of Mao, the Moon would be eclipsed. The officials were ordered to the Thua Thien Gate to rescue the Moon, and no eclipse was seen.", "src": "Dai Viet su ky toan thu, year 1448" }
+        },
+        { "t": "Nearly six hundred years later the computation does him justice: the right day, the right hour. What was missing that morning was a darker sky and a bigger bite.\nThe next stop is also a night of waiting for an eclipse. This time the Moon is overhead, and the quarrel is about the date." }
+      ],
+      "sources": [
+        "Dai Viet su ky toan thu, Basic Annals, book 11, year 1448.",
+        "Analysis of this case: Pham Vu Loc, p. 92.",
+        "Partial lunar eclipse of 13 September 1448 at Thang Long: recomputed, maximum at 5:17, umbral phase from about 4:43 to 5:51."
+      ],
+      "caveat": "The chronicle does not say whether the sky was clear. Refraction is not included here, so moonset may differ by a few minutes."
+    },
+    "nam1620": {
+      "title": "Waking the prince at midnight",
+      "hook": "The fifteenth or the sixteenth? A household waits for a red Moon",
+      "when": "Night of 9 December 1620",
+      "beats": [
+        { "t": "The port of Nuoc Man, close to 11 at night. Servants of the prince Nguyen Phuc Ky come running: he must be woken at once, a missionary says the Moon is about to be eclipsed.\nThe man who tells this story is Christoforo Borri, an Italian missionary who lived in Dang Trong, the southern realm." },
+        {
+          "t": "The prince's astronomer had also computed this eclipse, but he placed it on the fifteenth, the day called Ram. The lord's own astronomer had not found it at all.",
+          "act": {
+            "q": "A lunar eclipse happens only when the Moon is fullest. On which day was that?",
+            "options": [
+              { "a": "On Ram, the 15th", "r": "Everyone thinks so! But full Moon can fall on the 16th or even the 17th, because the Moon moves now faster, now slower. That month it was the night of the 16th." },
+              { "a": "On the 16th", "r": "Right, as the saying goes: the Moon of the sixteenth is rounder than that of the fifteenth. The Moon moves now faster, now slower, so the fullest day shifts. Borri too gives the 16th." }
+            ]
+          }
+        },
+        {
+          "t": "The Moon stands over 70° high in an open night sky. Nobody has to squint as they did at the Thua Thien Gate.",
+          "act": {
+            "q": "Drag until the Earth's shadow has swallowed the whole Moon.",
+            "label": "Time of night",
+            "ok": "The Moon does not go out, it turns the colour of copper. Light filtered through the air around the Earth's rim tints it: you are seeing the glow of every sunset on Earth thrown onto the Moon."
+          }
+        },
+        { "t": "Borri says people believed a dragon was swallowing the Moon. So guns were fired, and bells, drums, trumpets and kitchen pots all sounded together to drive it away." },
+        { "t": "The dragon's head and tail have a proper place in the calculation: the two points where the Moon's path crosses the Sun's, called La Hau and Ke Do in the calendar books. Only a full Moon near one of them can be eclipsed." },
+        { "t": "More than an hour and a half later the shadow draws back bit by bit. The dragon lets go. In all, the Moon spent 96 minutes fully inside the shadow.", "quote": { "text": "Borri has the eclipse begin at about 11 at night. The computation gives 22:46.", "src": "Compared with Borri, Relatione, Rome, 1631" } },
+        { "t": "Bear in mind that Borri was a missionary who wished to show that his own calculations were better. Some details of the rite he may only have heard from others.\nBeing a day or an hour off could cost you your face. Yet two hundred years later someone dared to announce two solar eclipses at once, two years ahead." }
+      ],
+      "sources": [
+        "Christoforo Borri, Relatione della nuova missione (Rome, 1631), pp. 179-192. After the extracts translated by Pham Vu Loc, pp. 107-112.",
+        "Critique of Borri as a source: Volkov (2008). Cited from Pham Vu Loc, p. 112.",
+        "Total lunar eclipse of 9-10 December 1620: recomputed, beginning 22:46, maximum 0:33, total for 96 minutes."
+      ],
+      "caveat": "The times are level A; the customs are level B, since Borri may have had them second-hand. Old Nuoc Man lay in the Tuy Phuoc area of Binh Dinh, part of Gia Lai province since 2025."
+    },
+    "nam1817": {
+      "title": "Announced twice",
+      "hook": "Two years before the Sun was covered, he had already named the months",
+      "when": "Hue, 1815 and 1817",
+      "beats": [
+        {
+          "t": "Hue, 1815. Nguyen Huu Than has been an envoy to China and brought home a set of calendar books in 42 volumes. Now he tells the Gia Long emperor something easy to check, and easy to be shamed by.",
+          "quote": { "text": "By my calculation of the heavens, in months 4 and 10 of the year Dinh Suu there will be eclipses of the Sun.", "src": "Dai Nam liet truyen, book 26, from the Vietnamese translation" }
+        },
+        {
+          "t": "The Sun can be eclipsed only on the first day of a lunar month. But not on every one: the Moon usually passes above or below. I will let you see through both the daylight and the ground.",
+          "act": {
+            "q": "Here are the twelve first days of the months of that year. Find the two with an eclipse at Hue.",
+            "ok": "Months 4 and 10, exactly the two he had named. You tried them one by one; he had to work them out by hand, two years ahead."
+          }
+        },
+        { "t": "16 May 1817, the first day of the fourth month. Past noon, the whole court is looking west." },
+        { "t": "Right on time. At 15:40 only a crescent of the Sun is left: 88% is covered." },
+        { "t": "The year is not over. 9 November, the first day of the tenth month. The Sun has just cleared the rooftops." },
+        { "t": "At 7:29 in the morning three quarters of the Sun are gone. Right again." },
+        { "t": "With the new methods, from 1813 the Nguyen dynasty had a calendar called Hiep Ky, used until 1945.\nThe calculations were good now, but one question was left: where on Earth is the citadel of Hue? To find out, one has to look up at the sky again." }
+      ],
+      "sources": [
+        "The report: Dai Nam liet truyen, Principal Records, first collection, book 26.",
+        "The two solar eclipses at Hue, recomputed: 16 May 1817, 88% covered, maximum 15:40; 9 November 1817, 75% covered, maximum 7:29.",
+        "Hiep Ky calendar: Dai Nam thuc luc, Principal Records, reign I, book 45, f. 17a. Cited from Pham Vu Loc, p. 126."
+      ],
+      "caveat": "The records confirm that both eclipses took place; they do not describe the court watching them."
+    },
+    "docuc": {
+      "title": "Measuring the capital with one star",
+      "hook": "No satellites, no maps. Only the heart of the sky",
+      "when": "Under Minh Mang",
+      "beats": [
+        { "t": "The Minh Mang emperor wants to know exactly where Hue lies, and takes the measurement in hand himself.\nThe secret is short: the height of the celestial pole in degrees is your latitude. But the pole is an empty point, with no star exactly on it." },
+        {
+          "t": "The nearest star is Polaris, and at that time it was still about 1.6° off. It runs in a small circle round the pole: highest at one moment, lowest half a turn later. Take the mean of both and you have it.",
+          "act": {
+            "q": "The star is now at its highest. Drag through the night until it is at its lowest.",
+            "label": "Time through the night",
+            "ok": "Highest 18.0°, lowest 14.9°. Add them and halve: 16.5°. You have just measured the latitude of Hue with a single star!"
+          }
+        },
+        { "t": "The emperor announced 16°22′30″. The citadel of Hue really lies at about 16°28′. That is some 6 arc minutes off, or a little over 10 km on the ground. For the instruments of the day, very good." },
+        { "t": "The records do not say which star or instrument he used. Measuring twice is one way it could be done, shown to you by me. The year is uncertain as well: some sources give 1828, others 1837." },
+        { "t": "The Astronomical Bureau then listed latitudes for the provinces. Hue and Gia Dinh are very close. Further north the figures drift, by as much as 30 or 40 arc minutes. Perhaps the distant provinces were worked out from road distances rather than measured on the spot; that is our team's guess." },
+        { "t": "From 1839 the country's calendar was computed for the meridian of Hue itself, with no borrowed hours from another capital.\nIt sounds only reasonable. But forty-two years later this very reasonable step left the whole Bureau speechless before the emperor." }
+      ],
+      "sources": [
+        "The measurement and the table: Kham dinh Dai Nam hoi dien su le, book 259; Dang Xuan Bang, Su hoc bi khao, pp. 91-93. Cited from Pham Vu Loc, p. 150, and Pham Vu Loc & Le Thanh Lan (2021), table 3.11.",
+        "Position of Polaris around 1837: recomputed with precession and proper motion."
+      ],
+      "caveat": "The year is 1837 or 1828, not settled. The two-step method in the challenge is not in the records; today's provincial latitudes are approximate, taken at the old seats."
+    },
+    "nam1881": {
+      "title": "A solstice on two days",
+      "hook": "The emperor asks one question and the whole Bureau falls silent",
+      "when": "21 December 1881",
+      "beats": [
+        {
+          "t": "Hue, under Tu Duc. Two calendars lie on the emperor's desk. Ours puts the winter solstice on 21 December. The Qing one says the 22nd. The emperor asks why. The Astronomical Bureau has no answer and is reprimanded.",
+          "act": {
+            "q": "If you were at the Bureau, what would you say?",
+            "options": [
+              { "a": "The Qing calendar is wrong", "r": "The Qing were off by about 45 minutes, but our side was off by almost 40. The errors are alike, so that does not explain it." },
+              { "a": "We made a mistake", "r": "Do not confess yet! Both sides were off by nearly the same amount. The cause lies elsewhere." },
+              { "a": "The two capitals keep different hours", "r": "If only you had been there that day! Let me show you." }
+            ]
+          }
+        },
+        {
+          "t": "Beijing lies almost 9° of longitude east of Hue, so the Sun gets there 35 minutes earlier. Midnight does too.",
+          "act": {
+            "q": "Find a moment when Hue is still on the 21st while Beijing is already on the 22nd.",
+            "label": "Time in Hue",
+            "ok": "That is the gap! It is only 35 minutes wide. Whatever falls into it gets two dates, even though it happens at a single instant."
+          }
+        },
+        { "t": "The true solstice came at 23:11 Hue time, which is 23:46 in Beijing. Close to midnight, but still the 21st in both places." },
+        { "t": "Both sides computed it a little late. Hue got 23:49, still the 21st. The Qing got 0:31, already the 22nd. In Hue time, the Qing figure is 23:56: the two are only 7 minutes apart.\nThey computed almost the same instant. Only the page of the calendar differed." },
+        { "t": "The old story returned almost a century later. From 1968 the North computed its calendar by Hanoi time instead of Beijing time, and Tet Mau Than came there one day earlier than in China. The same Moon, the same midnight, a different place to stand." },
+        { "t": "From the farmer waiting for Tua Rua to the official computing the solstice, everyone asked the sky the same thing: what day is it, and where am I?\nThank you for walking all twelve stops with me. If the sky is clear tonight, step outside and say hello to Tua Rua." }
+      ],
+      "sources": [
+        "The event of 1881: Dai Nam thuc luc, Principal Records, reign IV, book 66, f. 29b. Cited from Pham Vu Loc, p. 150.",
+        "The true solstice: recomputed, 16:01 universal time on 21 December 1881.",
+        "The calendar by Hanoi time from 1968: Hoang Xuan Han, Lich va lich Viet Nam (1982)."
+      ],
+      "caveat": "The hours of both sides are converted from traditional hours and quarters (Ty so 3 khac 4 phan, Ty chinh 2 khac 1 phan) to modern time."
+    }
+  }
+}

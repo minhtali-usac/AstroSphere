@@ -39,7 +39,9 @@
     "history": "Bầu trời xưa",
     "historyTip": "Chọn một nơi và một ngày trong quá khứ để xem bầu trời người xưa đã thấy",
     "handbook": "Sổ tay",
-    "handbookTip": "Đọc mọi bài USACodex dưới dạng trang web, kèm hình (mở thẻ mới)"
+    "handbookTip": "Đọc mọi bài USACodex dưới dạng trang web, kèm hình (mở thẻ mới)",
+    "story": "Chuyện trời Việt",
+    "storyTip": "Mười hai câu chuyện về bầu trời của người Việt xưa: tự tay tìm sao, đo bóng nắng, chờ nhật thực"
   },
   "pwa": {
     "install": "⬇ Cài AstroSphere về máy (dùng được khi không có mạng)",
@@ -684,7 +686,27 @@
       "historyIntro": "Xem lại phần giới thiệu: vì sao bầu trời đổi theo năm tháng và cách khám phá.",
       "historyMode": "Đổi giữa khối 3D giống giản đồ chân trời ngoài trang chính và bản đồ phẳng nhìn thẳng lên trời.",
       "historyCamera": "Đưa góc nhìn 3D về chỗ ban đầu.",
-      "historyFirstPerson": "Đứng vào chỗ Usui-chan để ngước nhìn bầu trời như người xưa. Kéo để quay đầu nhìn quanh."
+      "historyFirstPerson": "Đứng vào chỗ Usui-chan để ngước nhìn bầu trời như người xưa. Kéo để quay đầu nhìn quanh.",
+      "story": "Đi qua mười hai chặng kể chuyện về bầu trời của người Việt xưa. Ở mỗi chặng bạn được tự tay thử trên bầu trời tính lại đúng ngày giờ ấy.",
+      "storyClose": "Đóng «Chuyện trời Việt» và trở về mô phỏng. Phím Esc cũng làm được việc này.",
+      "storyView": "Kéo để nhìn quanh, cuộn hoặc chụm hai ngón để phóng to. Chạm vào một ngôi sao để xem tên.",
+      "storyMap": "Mở bản đồ mười hai chặng để nhảy tới bất kỳ câu chuyện nào. Phím tắt: M.",
+      "storyNode": "Bấm để tới thẳng chặng này. Chấm đầy là chặng bạn đã xem.",
+      "storyStart": "Vào chặng đầu tiên, hoặc đi tiếp từ chặng đang dở.",
+      "storySources": "Xem chuyện này dựa vào tư liệu nào, tin được tới đâu và còn điều gì chưa chắc.",
+      "storyFree": "Tạm rời lời kể để tự đổi ngày giờ và ngắm bầu trời này. Bấm lần nữa để về đúng nhịp đang dở.",
+      "storyBack": "Quay lại nhịp trước. Phím mũi tên trái cũng được.",
+      "storyNext": "Nghe tiếp câu chuyện. Phím mũi tên phải cũng được.",
+      "storyReplay": "Kể lại chặng này từ đầu.",
+      "storyHelp": "Mình sẽ tìm đáp án và chỉ cho bạn xem.",
+      "storyDial": "Kéo chậm thôi và nhìn bầu trời đổi theo. Khi đúng chỗ, câu trả lời sẽ hiện ra.",
+      "storyChoice": "Chọn điều bạn đoán. Đoán lệch cũng không sao, câu chuyện sẽ giải thích ngay.",
+      "storySwitch": "Bấm lần lượt từng nút để so các cách gọi và cách nhìn.",
+      "storyMonth": "Xem Mặt Trăng đi qua gần Mặt Trời thế nào vào ngày mồng Một của tháng này.",
+      "storyHour": "Kéo để đổi giờ trong ngày và xem bầu trời quay.",
+      "storyDay": "Lùi hoặc tiến tới nửa năm quanh ngày trong lời kể.",
+      "storyLayers": "Chọn những gì hiện trên trời: hình sao dân gian, tên sao ngày nay, xích đạo trời và hoàng đạo.",
+      "storyFreeReset": "Trả ngày, giờ và góc nhìn về như trong lời kể."
     }
   },
   "flight": {
@@ -703,5 +725,10 @@
     "closeTip": "Đóng «Bầu trời xưa» và trở lại mô phỏng (Esc)",
     "wait": "Đang dựng bầu trời xưa…",
     "failed": "Không mở được «Bầu trời xưa» trên trình duyệt này."
+  },
+  "story": {
+    "title": "Chuyện trời Việt",
+    "wait": "Đang đưa bạn về đêm xưa…",
+    "failed": "Không mở được «Chuyện trời Việt» trên trình duyệt này. Bấm Esc để quay lại."
   }
 }

@@ -23,6 +23,7 @@ import { focusLayout, FOCUS_MIN_WIDTH } from './ui/focusLayout';
 import { pageIcon, pencilIcon } from './ui/icons';
 import { flightButton, initFlight, isFlightOpen } from './ui/flight';
 import { historyButton, initHistory, isHistoryOpen } from './ui/history';
+import { initStory, isStoryOpen, storyButton } from './ui/story';
 import { dataBar, infoCard } from './ui/infoCard';
 import { locationPanel } from './ui/locationPanel';
 import { bindUiMode, initialUiMode, modeSwitch } from './ui/mode';
@@ -155,6 +156,7 @@ const topbar = h(
     handbookLink(), // «Sổ tay»: các bài USACodex dạng trang web tĩnh (src/seo/pages.ts)
     flightButton(), // «Bay vào vũ trụ»
     historyButton(), // «Bầu trời xưa»
+    storyButton(), // «Chuyện trời Việt»
     button(t('top.help'), () => dialogs.help(), { cls: 'btn--top btn--top-aux', icon: '?', title: t('top.helpTip'), guide: 'help' }),
     button(t('top.about'), () => dialogs.about(), { cls: 'btn--top btn--top-aux', icon: 'i', title: t('top.aboutTip'), guide: 'about' }),
   ),
@@ -549,6 +551,7 @@ mountQualityNotice(quality, app);
 initFlight({ store, suspend: (on) => loop.suspend('flight', on) });
 // «Bầu trời xưa»: hộp thoại riêng với canvas 2D; hai khung nhìn chính cũng ngừng vẽ cho tới khi đóng.
 initHistory({ store, guide: guideUi, suspend: (on) => loop.suspend('history', on) });
+initStory({ guide: guideUi, suspend: (on) => loop.suspend('story', on) });
 
 // ---------------------------------------------------------------- Chế độ Cơ bản / Đầy đủ (redesign-2 R2)
 // Cơ bản chỉ có giản đồ chân trời: tắt trình chiếu, đóng ngăn Ôn tập, chọn thẻ "Giản đồ chân trời" (để thiên cầu
@@ -609,7 +612,7 @@ const ARROW_OWNERS = '[role=tablist],[role=slider],[role=radiogroup]';
 window.addEventListener('keydown', (e) => {
   // Ưu tiên Esc: 1) hộp thoại gốc, kể cả Codex (trình duyệt tự đóng) → 2) lời chào / chế độ giải thích của
   // Usui-chan → 3) ngăn Ôn tập → 4) bỏ chọn.
-  if (e.ctrlKey || e.metaKey || e.altKey || dialogs.isOpen() || isCodexOpen() || isFlightOpen() || isHistoryOpen() || confirmReset.isOpen()) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || dialogs.isOpen() || isCodexOpen() || isFlightOpen() || isHistoryOpen() || isStoryOpen() || confirmReset.isOpen()) return;
   const target = e.target instanceof HTMLElement ? e.target : null;
   // Tính "đang gõ" TRƯỚC khi xử lý Esc: Esc trong ô nhập không được bỏ chọn hay đóng ngăn.
   const typing = !!target && (!!target.closest('input,select,textarea') || target.isContentEditable || target.getAttribute('role') === 'slider');
