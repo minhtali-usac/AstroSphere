@@ -14,49 +14,14 @@ import { H } from '../../history/text';
 import type { Pick, Scene as SkySceneData, ViewHandlers } from '../../history/view';
 import { COLORS } from '../colors';
 import { horVec } from '../frames';
-import { createStarMaterial, makeStarPoints, sizeForMagnitude } from '../starMaterial';
+import { createStarMaterial, sizeForMagnitude } from '../starMaterial';
+import { cssColor, loadUsui, pointSet, put, touch, type PointSet } from './parts';
 
 const R = 10;
 const DEG = Math.PI / 180;
 const MAX_LABELS = 36;
 const TARGET = new THREE.Vector3(0, R * 0.2, 0);
 const HOME = new THREE.Vector3(R * 1.17, R * 1.0, R * 2.42).add(TARGET);
-
-function put(arr: Float32Array, i: number, alt: number, az: number, r = R): void {
-  const ch = Math.cos(alt * DEG);
-  arr[3 * i] = ch * Math.sin(az * DEG) * r;
-  arr[3 * i + 1] = Math.sin(alt * DEG) * r;
-  arr[3 * i + 2] = -ch * Math.cos(az * DEG) * r;
-}
-
-interface PointSet {
-  points: THREE.Points;
-  pos: Float32Array;
-  col: Float32Array;
-  size: Float32Array;
-  alpha: Float32Array;
-}
-
-function pointSet(n: number, material: THREE.ShaderMaterial): PointSet {
-  const pos = new Float32Array(3 * n);
-  const col = new Float32Array(3 * n);
-  const size = new Float32Array(n);
-  const alpha = new Float32Array(n);
-  return { points: makeStarPoints({ positions: pos, colors: col, sizes: size, alphas: alpha }, material), pos, col, size, alpha };
-}
-
-const touch = (p: PointSet): void => {
-  const g = p.points.geometry;
-  g.getAttribute('position').needsUpdate = true;
-  g.getAttribute('aColor').needsUpdate = true;
-  g.getAttribute('aSize').needsUpdate = true;
-  g.getAttribute('aAlpha').needsUpdate = true;
-};
-
-function cssColor(name: string, fallback: string): THREE.Color {
-  const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  return new THREE.Color(v || fallback);
-}
 
 export class HistoryDome {
   private readonly renderer: THREE.WebGLRenderer;
@@ -284,35 +249,17 @@ export class HistoryDome {
   private loadModel(): void {
     if (this.modelRequested) return;
     this.modelRequested = true;
-    import('three/addons/loaders/GLTFLoader.js').then(({ GLTFLoader }) =>
-      new GLTFLoader().load(`${import.meta.env.BASE_URL}models/usui-chan.glb`, (gltf) => {
+    loadUsui(R * 0.2)
+      .then((model) => {
         if (this.disposed) return;
-        const model = gltf.scene;
-        const box = new THREE.Box3().setFromObject(model);
-        const size = box.getSize(new THREE.Vector3());
-        const k = (R * 0.2) / Math.max(size.y, 1e-6);
-        model.scale.setScalar(k);
-        const center = box.getCenter(new THREE.Vector3());
-        model.position.set(-center.x * k, -box.min.y * k + R * 0.004, -center.z * k);
-        model.traverse((o) => {
-          const mesh = o as THREE.Mesh;
-          if (!mesh.isMesh) return;
-          mesh.frustumCulled = false;
-          for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
-            if (!m.transparent) continue;
-            m.transparent = false;
-            m.alphaTest = Math.max(m.alphaTest, 0.5);
-            m.depthWrite = true;
-            m.needsUpdate = true;
-          }
-        });
+        model.position.y += R * 0.004;
         this.person.clear();
         this.person.add(model);
         this.schedule();
-      }),
-    ).catch(() => {
-      /* giữ hình nhân đơn giản */
-    });
+      })
+      .catch(() => {
+        /* giữ hình nhân đơn giản */
+      });
   }
 
   draw(sc: SkySceneData): void {
