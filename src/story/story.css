@@ -144,58 +144,57 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ------------------------------------------------------------ Thẻ lời dẫn */
+/* ------------------------------------------------------------ Lời kể kiểu phụ đề phim */
+/* Viền tối trên dưới như màn ảnh rộng: chữ luôn đọc được mà không cần khung đè lên cảnh. */
+.story-cine {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, color-mix(in srgb, var(--bg) 92%, transparent), color-mix(in srgb, var(--bg) 66%, transparent) 130px, transparent 300px),
+    radial-gradient(ellipse at 50% 45%, transparent 62%, color-mix(in srgb, var(--bg) 46%, transparent));
+}
+
 .story-card {
   position: absolute;
-  left: var(--space-4);
-  bottom: var(--space-4);
+  left: 50%;
+  bottom: var(--space-3);
   z-index: 3;
   display: flex;
   flex-direction: column;
-  width: 400px;
+  width: min(860px, calc(100% - 220px));
   max-height: calc(100% - 92px);
-  border: 1px solid var(--border);
+  border: 1px solid transparent;
   border-radius: var(--radius-lg);
-  background: color-mix(in srgb, var(--surface-quiet) 93%, transparent);
-  box-shadow: var(--shadow-pop);
+  transform: translateX(-50%);
 }
 
-.story-card__face {
-  position: absolute;
-  top: -26px;
-  left: var(--space-4);
-  z-index: 2;
-  border-radius: 50%;
-  border: 2px solid var(--accent);
-  background: var(--surface);
+/* Tới thử thách mới có khung. */
+.story-card.is-act,
+.story-free {
+  width: min(620px, calc(100% - 220px));
+  border-color: var(--border);
+  background: color-mix(in srgb, var(--surface-quiet) 88%, transparent);
+  box-shadow: var(--shadow-pop);
 }
 
 .story-card__scroll {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
-  padding: var(--space-4);
-}
-
-.story-card:not(.story-free) .story-card__scroll {
-  padding-top: 0;
+  padding: 8px var(--space-4);
 }
 
 .story-badges {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  padding-top: 12px;
-  padding-bottom: 4px;
-  background: var(--surface-quiet);
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 4px 8px;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 10px;
   min-height: 22px;
-  padding-left: 60px;
   font-size: 12px;
-  color: var(--muted);
+  color: var(--text-quiet);
 }
 
 .story-level {
@@ -205,6 +204,7 @@
   font-size: 12px;
   color: var(--text);
   white-space: nowrap;
+  background: var(--glass);
 }
 
 .story-level--A {
@@ -219,66 +219,95 @@
 
 .story-speech {
   display: grid;
+  align-content: center;
+  min-height: 2.8em;
+  margin-top: 6px;
+  font-size: clamp(19px, 1.75vw, 25px);
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 1px 3px var(--bg), 0 0 14px var(--bg);
+}
+
+.is-act .story-speech {
+  min-height: 0;
+  font-size: 17px;
+  text-shadow: none;
+}
+
+.story-all {
+  display: grid;
   gap: 10px;
-  margin-top: 10px;
-  font-size: 16px;
-  line-height: 1.55;
+  font-size: 17px;
+  font-weight: 400;
+  text-wrap: wrap;
 }
 
 .story-line {
-  animation: story-in 0.6s ease both;
+  animation: story-in 0.7s ease both;
 }
 
 @keyframes story-in {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(8px);
   }
 }
 
 .story-quote {
-  padding: 2px 0 2px 12px;
-  border-left: 3px solid var(--story-sand);
   white-space: pre-line;
   font-style: italic;
-  color: var(--text-quiet);
+  font-weight: 400;
+  color: var(--story-sand);
 }
 
 .story-quote__han {
   font-style: normal;
-  font-size: 18px;
-  color: var(--story-sand);
+  font-size: 1.35em;
+  letter-spacing: 0.08em;
 }
 
 .story-quote footer {
-  font-size: 12px;
+  margin-top: 4px;
+  font-size: 13px;
   font-style: normal;
-  color: var(--muted);
+  color: var(--text-quiet);
 }
 
 .story-nav {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  padding: 10px var(--space-4);
-  border-top: 1px solid var(--border);
+  padding: 4px var(--space-4) 8px;
 }
 
 .story-nav .btn {
   min-height: var(--tap);
 }
 
+.story-nav .btn:not(.btn--primary) {
+  background: var(--glass);
+}
+
 .story-back:disabled {
   opacity: 0.35;
 }
 
-.story-replay {
+.story-replay,
+.story-icon {
   min-width: var(--tap);
   justify-content: center;
 }
 
-.story-replay .btn__text {
+.story-replay .btn__text,
+.story-icon .btn__text {
   display: none;
+}
+
+.story-icon.is-off {
+  color: var(--subtle);
+  text-decoration: line-through;
 }
 
 .story-next {
@@ -322,12 +351,27 @@
 .story-act:not(:empty) {
   display: grid;
   gap: 10px;
+  position: relative;
   justify-items: start;
-  margin-top: 14px;
+  margin-top: 10px;
   padding: 12px;
   border: 1px solid var(--accent-a46);
   border-radius: var(--radius);
   background: var(--accent-a12);
+}
+
+/* «Chỉ giúp mình» nằm cùng hàng với câu hỏi, để khung thấp và chừa chỗ cho trời. */
+.story-act > .btn--small {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+
+.story-act:has(> .btn--small:not([hidden])) .story-q {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding-right: 120px;
 }
 
 .story-act.is-done {
@@ -444,12 +488,13 @@
   inset: 0;
   z-index: 4;
   display: grid;
-  align-content: center;
+  align-content: end;
   justify-items: center;
   gap: 12px;
-  padding: 24px;
+  padding: 24px 24px 9vh;
   text-align: center;
-  background: color-mix(in srgb, var(--bg) 66%, transparent);
+  text-shadow: 0 2px 18px var(--bg), 0 0 4px var(--bg);
+  background: linear-gradient(to top, color-mix(in srgb, var(--bg) 88%, transparent), transparent 70%);
   cursor: pointer;
   transition: opacity 0.7s ease;
 }
@@ -469,7 +514,7 @@
 }
 
 .story-chapter__title {
-  max-width: 20ch;
+  max-width: 24ch;
   font-size: clamp(30px, 6vw, 60px);
   font-weight: 800;
   line-height: 1.1;
@@ -494,7 +539,11 @@
 .story-card,
 .story-where,
 .story-panels {
-  transition: opacity 0.5s ease;
+  transition: opacity 0.5s ease 0.55s;
+}
+
+.story.is-chapter .story-card {
+  transition-delay: 0s;
 }
 
 /* ------------------------------------------------------------ Nguồn */
@@ -575,7 +624,7 @@
 /* ------------------------------------------------------------ Bảng hình */
 .story-panels {
   position: absolute;
-  inset: 130px var(--space-4) auto 440px;
+  inset: 84px 16px auto;
   z-index: 2;
   display: grid;
   justify-items: center;
@@ -1008,30 +1057,30 @@
   }
 
   .story-card {
-    inset: auto 0 0;
+    left: 0;
+    bottom: 0;
     width: 100%;
-    max-height: 56%;
+    max-height: 60%;
+    transform: none;
+  }
+
+  .story-card.is-act,
+  .story-free {
+    width: 100%;
     border-width: 1px 0 0;
     border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   }
 
   .story-card__scroll {
-    padding: 12px;
-  }
-
-  .story-card__face {
-    width: 44px;
-    height: 44px;
-    top: -22px;
-  }
-
-  .story-badges {
-    padding-left: 48px;
+    padding: 8px 12px;
   }
 
   .story-speech {
-    font-size: 15px;
-    line-height: 1.5;
+    font-size: 18px;
+  }
+
+  .is-act .story-speech {
+    font-size: 16px;
   }
 
   .story-nav {
@@ -1040,6 +1089,20 @@
 
   .story-nav .btn {
     padding-inline: 12px;
+    white-space: nowrap;
+  }
+
+  .story-nav .story-icon {
+    padding-inline: 0;
+  }
+
+  /* Hẹp: kể lại từ đầu thì chạm vào chặng trên bản đồ. */
+  .story-nav .story-replay {
+    display: none;
+  }
+
+  .story-dots {
+    gap: 4px;
   }
 
   .story-panels {
@@ -1165,7 +1228,7 @@
   }
 }
 
-/* Điện thoại xoay ngang: thẻ lời dẫn nằm bên trái, không che hết trời. */
+/* Điện thoại xoay ngang: khung lời kể không che hết trời. */
 @media (max-width: 899px) and (max-height: 500px) {
   .story-card {
     max-height: 62%;

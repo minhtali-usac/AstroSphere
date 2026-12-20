@@ -115,6 +115,33 @@
   --story-sand: #ecd9a8;
   --story-paper: #eadfc4;
   --story-seal: #8c2f24;
+  /* Đạo cụ của các bối cảnh: mái tranh, gỗ, tre, lá, áo, ngói, gạch, đèn... */
+  --story-thatch: #8a6f45;
+  --story-wood: #5b3f28;
+  --story-bamboo: #b09a5e;
+  --story-leaf: #35592f;
+  --story-leaf2: #5f8a3c;
+  --story-skin: #c48d66;
+  --story-brown: #7a4e33;
+  --story-white: #dcd5c3;
+  --story-red: #a83a2c;
+  --story-blue: #33568c;
+  --story-green: #37704f;
+  --story-dark: #2a2624;
+  --story-roof: #a3563a;
+  --story-wall: #b59a73;
+  --story-stone: #8d8a82;
+  --story-sail: #b5784a;
+  --story-buffalo: #4c4744;
+  --story-gold: #d9a441;
+  --story-brick: #8f5a42;
+  --story-lamp: #ffb45c;
+  --story-firefly: #d4f07a;
+  --story-hat: #d8c48e;
+  --story-lacquer: #8f2a1f;
+  --story-hair: #1b1614;
+  --story-iris: #140d0a;
+  --story-lip: #9c5347;
 
   color-scheme: dark;
 }

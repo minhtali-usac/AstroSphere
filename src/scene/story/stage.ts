@@ -2,7 +2,8 @@
 // phóng vào tận đĩa Mặt Trời, hạ xuống cây biểu, hoặc lùi hẳn ra ngoài để nhìn cả vòm trời; mọi thứ là cùng một cảnh, nên
 // không có hình nào vẽ sẵn: sao, Mặt Trời, Mặt Trăng, bóng nắng và bóng Trái Đất đều đặt theo số vừa tính (src/story).
 //
-// Vẽ theo yêu cầu: session gọi draw(); không có vòng lặp riêng. Đất, nhà, thuyền và vân đĩa Mặt Trăng là minh hoạ.
+// Hai mức vẽ: draw() khi cảnh đổi (đặt lại sao, ánh sáng, nhãn), tick() cho chuyển động nền giữa hai lần đổi (nước, gió,
+// người, máy quay trôi nhẹ) mà không tính lại bầu trời. Đất, người, nhà, thuyền và vân đĩa Mặt Trăng là minh hoạ.
 
 import * as THREE from 'three';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
@@ -18,9 +19,12 @@ import { centroidOf, groupStars } from '../../story/sky';
 import { COLORS } from '../colors';
 import { horVec } from '../frames';
 import { cssColor, loadUsui, pointSet, put, touch, type PointSet } from '../history/parts';
-import { createStarMaterial, sizeForMagnitude } from '../starMaterial';
+import { sizeForMagnitude } from '../starMaterial';
 import { buildLandscape, type LandKind } from './landscape';
-import { glowMaterial, groundMaterial, landMaterial, moonMaterial, skyMaterial, sunMaterial } from './shaders';
+import { rng, type KitMaterials } from './kit';
+import { blobMaterial, propLight, propMaterial } from './propShader';
+import { buildSet, type SetState, type StageSet } from './sets';
+import { birdMaterial, fireflyMaterial, glowMaterial, groundMaterial, lampMaterial, landMaterial, mistMaterial, moonMaterial, skyMaterial, starfieldMaterial, sunMaterial } from './shaders';
 
 const R = 400;
 const DEG = Math.PI / 180;
@@ -54,6 +58,10 @@ export interface StageFrame {
   fov: number;
   dist: number;
   ty: number;
+  /** Chỗ đứng của máy quay trên mặt đất (m, Đông và Nam tính từ chỗ người xem). */
+  px: number;
+  pz: number;
+  hour: number;
   stars: StarSet;
   bodies: readonly BodyState[];
   sunR: number;
@@ -88,6 +96,12 @@ export interface StagePick {
   star?: number;
   body?: BodyId;
 }
+
+/** Cực Bắc thiên hà và tâm Ngân Hà (xích kinh, xích vĩ J2000, độ). */
+const unit = (ra: number, dec: number): THREE.Vector3 => new THREE.Vector3(Math.cos(dec * DEG) * Math.cos(ra * DEG), Math.cos(dec * DEG) * Math.sin(ra * DEG), Math.sin(dec * DEG));
+const GAL_N = unit(192.85948, 27.12825);
+const GAL_C = unit(266.40499, -28.93617);
+const GAL = [GAL_N, GAL_C, GAL_N.clone().cross(GAL_C)] as const;
 
 const raw = (name: string): THREE.Vector3 => {
   const c = cssColor(name, '#888888').convertLinearToSRGB();
@@ -156,13 +170,44 @@ export class StoryStage {
   private readonly camera = new THREE.PerspectiveCamera(50, 1, 0.05, 4000);
   /** Mọi thứ trên trời: đi theo máy ảnh khi nhìn từ mặt đất, để hướng luôn đúng. */
   private readonly sky = new THREE.Group();
-  private readonly starMat = createStarMaterial();
+  private readonly mirrorSky = new THREE.Group();
+  private readonly time: THREE.IUniform<number> = { value: 0 };
+  private readonly scale: THREE.IUniform<number> = { value: 600 };
+  private readonly starMat = starfieldMaterial(this.time);
+  private readonly mirrorMat = starfieldMaterial(this.time, true);
+  private readonly light = propLight(this.time);
+  /** Chưa có bóng đổ: bộ lấy mẫu vẫn cần một ảnh chiều sâu đúng kiểu. */
+  private readonly noShadow = new THREE.DepthTexture(1, 1);
+  private readonly kit: KitMaterials = {
+    lit: propMaterial(this.light, false, false),
+    glow: propMaterial(this.light, false, true),
+    mirrorLit: propMaterial(this.light, true, false),
+    mirrorGlow: propMaterial(this.light, true, true),
+    lamp: lampMaterial(this.light, raw('--story-lamp'), this.scale),
+    blob: blobMaterial(),
+  };
+  private readonly sets = new Map<LandKind, StageSet>();
+  private set: StageSet | null = null;
+  private readonly props = new THREE.Group();
+  private readonly fireMat = fireflyMaterial(this.time, raw('--story-firefly'), this.scale);
+  private readonly birdMat = birdMaterial(this.time);
+  private readonly mistMat = mistMaterial(this.light);
+  private readonly fireflies: THREE.Points;
+  private readonly birds: THREE.Mesh;
+  private readonly mist = new THREE.Group();
+  private readonly catcher: THREE.Mesh;
+  private readonly hemi = new THREE.HemisphereLight(COLORS.zenith, COLORS.grid, 1.5);
+  private readonly state: SetState = { t: 0, hour: 0, sun: 0, gnomon: false };
+  private figKey = '';
+  private figT0 = -99;
+  private figShown = 1;
+  private motion = false;
   private readonly stars: PointSet;
   private readonly planets: PointSet;
   private readonly mags: ArrayLike<number>;
   private readonly baseCol: Float32Array;
   private readonly skyMat = skyMaterial();
-  private readonly groundMat = groundMaterial(R);
+  private readonly groundMat = groundMaterial(R, this.time);
   private readonly landMat = landMaterial();
   private readonly sunMat = sunMaterial();
   private readonly glowMat = glowMaterial();
@@ -173,6 +218,7 @@ export class StoryStage {
   private readonly glow: THREE.Mesh;
   private readonly moon: THREE.Mesh;
   private readonly figure = new Segments(64, COLORS.figure, 2.4, 0.95);
+  private readonly halo = new Segments(64, COLORS.figure, 9, 0.16);
   private readonly ring = new Segments(120, COLORS.figure, 1.8, 0.85);
   private readonly equator = new Segments(180, COLORS.equator, 1.4, 0.7);
   private readonly ecliptic = new Segments(180, COLORS.ecliptic, 1.4, 0.8);
@@ -183,7 +229,7 @@ export class StoryStage {
   private readonly shadow: THREE.Mesh;
   private readonly tip: THREE.Mesh;
   private readonly sunLight = new THREE.DirectionalLight(COLORS.zenith, 2.6);
-  private readonly person = new THREE.Group();
+  private readonly usui = new THREE.Group();
   private readonly labels: CSS2DObject[] = [];
   /** Vị trí trên màn hình của các tên đã đặt trong khung hình này. */
   private readonly spots = new Float32Array(128);
@@ -206,6 +252,8 @@ export class StoryStage {
     farD: raw('--story-far-day'),
     waterN: raw('--story-water-night'),
     waterD: raw('--story-water-day'),
+    lamp: raw('--story-lamp'),
+    sand: raw('--story-sand'),
     yardD: raw('--story-yard-day'),
     sun: raw('--sgk-sun'),
     moon: raw('--sgk-moon'),
@@ -226,15 +274,19 @@ export class StoryStage {
   private w = 0;
   private h = 0;
   private inset = 0;
-  private insetX = 0;
+  private insetTo = 0;
   private modelAsked = false;
   private disposed = false;
 
   /** ends: chữ ghi hướng ở hai đầu thước đo bóng. */
   constructor(host: HTMLElement, ends: { n: string; s: string }) {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    // Màn hình thường: vẽ dày gấp rưỡi rồi thu lại cho nét; máy yếu thì session hạ xuống (setPixelRatio).
+    this.renderer.setPixelRatio(Math.min(Math.max(window.devicePixelRatio || 1, 1.5), 2));
     this.renderer.shadowMap.enabled = true;
+    this.noShadow.compareFunction = THREE.LessEqualCompare;
+    this.noShadow.needsUpdate = true;
+    this.light.uShadow.value = this.noShadow;
     this.scene.background = cssColor('--bg', '#0a0a0a');
     const dom = this.renderer.domElement;
     dom.className = 'story-gl';
@@ -263,7 +315,6 @@ export class StoryStage {
 
     const cat = catalogArrays();
     this.mags = cat.mag;
-    this.starMat.depthTest = false;
     this.stars = pointSet(cat.ra.length, this.starMat);
     this.baseCol = new Float32Array(3 * cat.ra.length);
     for (let i = 0; i < cat.ra.length; i++) this.baseCol.set(bvToRgb(cat.bv[i]), 3 * i);
@@ -280,7 +331,48 @@ export class StoryStage {
       this.sky.add(p.points);
     }
     this.sky.add(dome, this.glow, this.sun, this.moon);
-    this.scene.add(this.sky, this.ground, this.land, this.yard, this.person);
+    // Sao soi trên mặt nước: cùng dữ liệu, lật qua mặt đất.
+    for (const src of [this.stars, this.planets]) {
+      const m = new THREE.Points(src.points.geometry, this.mirrorMat);
+      m.renderOrder = -3;
+      m.frustumCulled = false;
+      this.mirrorSky.add(m);
+    }
+    this.mirrorSky.scale.y = -1;
+
+    const r = rng(5);
+    const fg = new THREE.BufferGeometry();
+    const fp: number[] = [];
+    const fs: number[] = [];
+    for (let i = 0; i < 90; i++) {
+      const [a, d] = [r() * 2 * Math.PI, 4 + 20 * r()];
+      fp.push(Math.cos(a) * d, 0.3 + 2.2 * r() * r(), Math.sin(a) * d);
+      fs.push(r());
+    }
+    fg.setAttribute('position', new THREE.Float32BufferAttribute(fp, 3));
+    fg.setAttribute('aSeed', new THREE.Float32BufferAttribute(fs, 1));
+    this.fireflies = new THREE.Points(fg, this.fireMat);
+    const bg = new THREE.BufferGeometry();
+    const bp: number[] = [];
+    const bs: number[] = [];
+    for (let i = 0; i < 46; i++) {
+      const seed = [r(), r(), r(), i % 3 ? 0.1 + 0.12 * r() : r()];
+      for (const z of [-1, 1]) {
+        bp.push(0.35, 0, 0, -0.25, 0, 0, -0.15, 0.1, z * 0.95);
+        for (let k = 0; k < 3; k++) bs.push(...seed);
+      }
+    }
+    bg.setAttribute('position', new THREE.Float32BufferAttribute(bp, 3));
+    bg.setAttribute('aBird', new THREE.Float32BufferAttribute(bs, 4));
+    this.birds = new THREE.Mesh(bg, this.birdMat);
+    for (const [rad, h] of [[150, 13], [70, 6], [30, 2.8]] as const) {
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, h, 40, 1, true).translate(0, h / 2 - 0.2, 0), this.mistMat);
+      m.renderOrder = 13;
+      this.mist.add(m);
+    }
+    this.fireflies.renderOrder = this.birds.renderOrder = 14;
+    this.fireflies.frustumCulled = this.birds.frustumCulled = false;
+    this.scene.add(this.sky, this.mirrorSky, this.ground, this.land, this.props, this.yard, this.usui, this.mist, this.fireflies, this.birds);
 
     // Sân đo bóng: cây biểu, thước khuê nằm dọc Bắc - Nam (vạch mỗi tấc), bóng.
     const ink = cssColor('--story-shadow', '#1a1410');
@@ -302,13 +394,15 @@ export class StoryStage {
     this.shadow = new THREE.Mesh(strip, new THREE.MeshBasicMaterial({ color: ink, transparent: true, opacity: 0.75, depthWrite: false }));
     this.tip = new THREE.Mesh(new THREE.CircleGeometry(0.028, 24), new THREE.MeshBasicMaterial({ color: cssColor('--accent', '#f26522') }));
     this.tip.rotation.x = -Math.PI / 2;
-    const catcher = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({ opacity: 0.34 }));
-    catcher.rotation.x = -Math.PI / 2;
-    catcher.position.y = 0.002;
-    catcher.receiveShadow = true;
+    this.catcher = new THREE.Mesh(new THREE.PlaneGeometry(70, 70), new THREE.ShadowMaterial({ opacity: 0.42, depthWrite: false }));
+    this.catcher.rotation.x = -Math.PI / 2;
+    this.catcher.position.y = 0.002;
+    this.catcher.renderOrder = 3;
+    this.catcher.receiveShadow = true;
+    this.scene.add(this.catcher);
     // Trời và đất vẽ ở lượt trong suốt, nên mọi thứ đứng trên sân cũng phải vào lượt đó, sau chúng.
-    [ruler, marks, catcher, this.shadow, this.tip, pole].forEach((o, i) => {
-      o.renderOrder = i + 1;
+    [ruler, marks, this.shadow, this.tip, pole].forEach((o, i) => {
+      o.renderOrder = i + 4;
       (o.material as THREE.Material).transparent = true;
       this.yard.add(o);
     });
@@ -327,10 +421,10 @@ export class StoryStage {
       }
     }
     this.sunLight.castShadow = true;
-    this.sunLight.shadow.mapSize.set(1024, 1024);
+    this.sunLight.shadow.mapSize.set(2048, 2048);
     const sc = this.sunLight.shadow.camera;
-    [sc.left, sc.right, sc.top, sc.bottom, sc.near, sc.far] = [-3, 3, 3, -3, 0.5, 24];
-    this.scene.add(this.sunLight, this.sunLight.target, new THREE.HemisphereLight(COLORS.zenith, COLORS.grid, 1.5));
+    [sc.near, sc.far] = [0.5, 90];
+    this.scene.add(this.sunLight, this.sunLight.target, this.hemi);
 
     for (let i = 0; i < MAX_LABELS; i++) {
       const o = makeLabel('lbl', '');
@@ -341,19 +435,23 @@ export class StoryStage {
   }
 
   private segments(): Segments[] {
-    return [this.trail, this.equator, this.ecliptic, this.limit, this.figure, this.ring, this.arc];
+    return [this.trail, this.equator, this.ecliptic, this.limit, this.halo, this.figure, this.ring, this.arc];
   }
 
   get canvas(): HTMLCanvasElement {
     return this.renderer.domElement;
   }
 
-  /** Phần đáy và phần trái (px) bị khung lời dẫn che; cảnh được đẩy đi để tâm nhìn nằm giữa phần còn trống. */
-  resize(w: number, h: number, inset: number, insetX: number): void {
+  /** Phần đáy (px) bị phụ đề và thử thách che; cảnh trượt lên dần để tâm nhìn nằm giữa phần còn trống. */
+  setInset(px: number): void {
+    this.insetTo = px;
+    if (!this.motion) this.inset = px;
+    if (!this.motion && this.last) this.draw(this.last);
+  }
+
+  resize(w: number, h: number): void {
     this.w = Math.max(120, Math.floor(w));
     this.h = Math.max(120, Math.floor(h));
-    this.inset = inset;
-    this.insetX = insetX;
     this.renderer.setSize(this.w, this.h);
     this.labelRenderer.setSize(this.w, this.h);
     if (this.last) this.draw(this.last);
@@ -365,6 +463,17 @@ export class StoryStage {
     let g = this.landCache.get(kind);
     if (!g) this.landCache.set(kind, (g = buildLandscape(kind, R * 0.96)));
     this.land.geometry = g;
+    let set = this.sets.get(kind);
+    if (!set) {
+      this.sets.set(kind, (set = buildSet(kind, this.kit)));
+      this.props.add(set.root);
+      if (set.mirror) this.props.add(set.mirror);
+    }
+    for (const x of this.sets.values()) {
+      x.root.visible = x === set;
+      if (x.mirror) x.mirror.visible = x === set;
+    }
+    this.set = set;
   }
 
   private askModel(): void {
@@ -375,10 +484,27 @@ export class StoryStage {
         if (this.disposed) return;
         model.traverse((o) => {
           o.castShadow = true;
-          o.renderOrder = 8;
-          if (o instanceof THREE.Mesh) for (const m of [o.material].flat() as THREE.Material[]) m.transparent = true;
+          o.renderOrder = 10;
+          if (o instanceof THREE.Mesh) for (const m of [o.material].flat() as THREE.MeshStandardMaterial[]) {
+            m.transparent = true;
+            m.metalness = 0; // mô hình khai là kim loại nên không bắt ánh sáng trời
+            m.roughness = 1;
+          }
         });
-        this.person.add(model);
+        // Chỉ giữ người: bệ, cờ và kính thiên văn của mô hình không hợp với cảnh xưa.
+        const box = new THREE.Box3();
+        model.updateMatrixWorld(true);
+        for (const o of model.getObjectsByProperty('isMesh', true)) {
+          let keep = false;
+          o.traverseAncestors((a) => (keep ||= /^(Body|Face)/.test(a.name)));
+          keep ||= /^(Body|Face)/.test(o.name);
+          o.visible = keep;
+          if (keep) box.expandByObject(o, true);
+        }
+        const k = 1.52 / Math.max(0.1, box.max.y - box.min.y);
+        model.scale.multiplyScalar(k);
+        model.position.set((model.position.x - (box.min.x + box.max.x) / 2) * k, (model.position.y - box.min.y) * k, (model.position.z - (box.min.z + box.max.z) / 2) * k);
+        this.usui.add(model);
         if (this.last) this.draw(this.last);
       })
       .catch(() => {
@@ -429,31 +555,81 @@ export class StoryStage {
     out[3 * i + 2] = -(z * cP - X * sP) * R * 0.99;
   }
 
+  /** Đặt máy quay. Khi có chuyển động nền, máy trôi rất nhẹ như người cầm, để cảnh gần và trời xa tách lớp. */
+  private aim(f: StageFrame): void {
+    const outside = f.dist > R;
+    const aspect = this.w / this.h;
+    // Khung dọc (điện thoại): góc nhìn tính theo chiều hẹp, nới một phần để cảnh không quá chật.
+    const half = Math.tan((f.fov / 2) * DEG);
+    let tan = aspect < 1 ? half / Math.pow(aspect, 0.75) : half;
+    // Nhìn từ ngoài: cả vòm trời phải lọt vào phần màn hình còn trống (trừ phụ đề và thanh trên).
+    if (outside) {
+      const free = Math.max(160, Math.min(this.w - 24, this.h - this.inset - 90));
+      tan = Math.max(tan, (R / Math.sqrt(f.dist * f.dist - R * R)) * 1.06 * (this.h / free));
+    }
+    this.camera.fov = (2 * Math.atan(tan)) / DEG;
+    this.camera.aspect = aspect;
+    this.camera.setViewOffset(this.w, this.h, 0, this.inset / 2, this.w, this.h);
+    this.scale.value = (this.h * this.renderer.getPixelRatio()) / (2 * tan);
+    const t = this.time.value;
+    const sway = this.motion ? smooth(8, 45, f.fov) * (f.dist > 0.5 && !outside ? 0.35 : 1) : 0;
+    horVec(f.alt + 0.28 * sway * Math.sin(t * 0.17 + 1), f.az + 0.75 * sway * Math.sin(t * 0.11), 1, this.look);
+    const floor = this.set && !outside ? this.set.spec.eye : 0;
+    this.camera.position.set(
+      f.px - this.look.x * f.dist + (outside ? 0 : 0.16 * sway * Math.sin(t * 0.13 + 2)),
+      floor + f.ty - this.look.y * f.dist + (outside ? 0 : 0.05 * sway * Math.sin(t * 0.23)),
+      f.pz - this.look.z * f.dist,
+    );
+    this.camera.lookAt(this.v.copy(this.camera.position).add(this.look));
+    this.camera.updateMatrixWorld();
+    if (outside) this.sky.position.set(0, 0, 0);
+    else this.sky.position.copy(this.camera.position);
+    this.mirrorSky.position.copy(this.sky.position);
+  }
+
+  /** Vật động, nét vẽ chòm sao đang hiện dần, rồi vẽ. */
+  private paint(f: StageFrame): void {
+    this.aim(f);
+    this.state.t = this.time.value;
+    this.set?.tick(this.state);
+    if (this.figShown < 1) this.drawFigure(f);
+    const sh = this.sunLight.shadow;
+    this.light.uShadow.value = sh.map?.depthTexture ?? this.noShadow;
+    this.light.uShadowM.value = sh.matrix;
+    this.light.uShadowOn.value = this.sunLight.castShadow && sh.map ? 1 : 0;
+    this.renderer.render(this.scene, this.camera);
+    this.labelRenderer.render(this.scene, this.camera);
+  }
+
+  /** Chuyển động nền: t là số giây từ lúc mở. */
+  tick(t: number): void {
+    this.clock(t);
+    if (this.last && this.w && !this.disposed) this.paint(this.last);
+  }
+
+  /** Đặt đồng hồ nền trước khi draw() trong lúc máy quay đang lướt. */
+  clock(t: number): void {
+    this.motion = true;
+    this.time.value = t;
+    this.inset += (this.insetTo - this.inset) * 0.05;
+  }
+
+  /** Máy yếu: giảm độ phân giải. */
+  setPixelRatio(k: number): void {
+    this.renderer.setPixelRatio(k);
+    this.starMat.uniforms.uPixelRatio.value = this.mirrorMat.uniforms.uPixelRatio.value = k;
+  }
+  get pixelRatio(): number {
+    return this.renderer.getPixelRatio();
+  }
+
   draw(f: StageFrame): void {
     if (this.disposed) return;
     this.last = f;
     if (!this.w) return;
     const outside = f.dist > R;
-
-    // ------------------------------------------------ Máy ảnh
-    const aspect = this.w / this.h;
-    // Khung dọc (điện thoại): góc nhìn tính theo chiều hẹp, nới một phần để cảnh không quá chật.
-    const half = Math.tan((f.fov / 2) * DEG);
-    let tan = aspect < 1 ? half / Math.pow(aspect, 0.75) : half;
-    // Nhìn từ ngoài: cả vòm trời phải lọt vào phần màn hình còn trống (trừ khung lời dẫn và thanh trên).
-    if (outside) {
-      const free = Math.max(160, Math.min(this.w - this.insetX, this.h - this.inset - 110));
-      tan = Math.max(tan, (R / Math.sqrt(f.dist * f.dist - R * R)) * 1.06 * (this.h / free));
-    }
-    this.camera.fov = (2 * Math.atan(tan)) / DEG;
-    this.camera.aspect = aspect;
-    this.camera.setViewOffset(this.w, this.h, -this.insetX / 2, this.inset / 2, this.w, this.h);
-    horVec(f.alt, f.az, 1, this.look);
-    this.camera.position.set(-this.look.x * f.dist, f.ty - this.look.y * f.dist, -this.look.z * f.dist);
-    this.camera.lookAt(this.v.copy(this.camera.position).add(this.look));
-    this.camera.updateMatrixWorld();
-    if (outside) this.sky.position.set(0, 0, 0);
-    else this.sky.position.copy(this.camera.position);
+    this.setLand(f.land);
+    this.aim(f);
 
     // ------------------------------------------------ Ánh sáng
     const sun = f.bodies[0];
@@ -478,7 +654,10 @@ export class StoryStage {
     sk.uOut.value = outside ? 1 : 0;
     vec(sk.uSun).copy(sunDir);
 
-    this.drawGround(f, outside, lens, dusk, smooth(-8, 10, sun.alt) * dim, hor);
+    // Trăng sáng làm chìm bớt sao; khi trăng bị che, sao và dải Ngân Hà hiện lại.
+    const moonlight = smooth(-1, 25, moon.alt) * Math.pow((1 - Math.cos(moon.elongation * DEG)) / 2, 1.5) * (1 - (f.umbra?.covered ?? 0));
+    this.drawGround(f, outside, lens, dusk, smooth(-8, 10, sun.alt) * dim, hor, zen);
+    this.drawLight(f, outside, { day, dusk, dim, covered, moonlight, sunAlt: sun.alt }, hor, zen);
 
     // ------------------------------------------------ Nhãn
     let n = 0;
@@ -500,7 +679,9 @@ export class StoryStage {
     };
 
     // ------------------------------------------------ Sao
-    const limit = Math.max(limitingMagnitude(sun.alt), -3 + 9 * Math.max(f.xray, outside ? 1 : 0)) - 4 * lens;
+    const limit = Math.max(limitingMagnitude(sun.alt), -3 + 9 * Math.max(f.xray, outside ? 1 : 0)) - 4 * lens - (outside ? 0 : 0.9 * moonlight);
+    sk.uMilky.value = fadeOf(limit, 4.9) * (outside ? 0.6 : 1) * (1 - 0.7 * moonlight);
+    this.galaxy(f);
     const st = f.stars;
     const boost = 1 + 0.5 * (1 - smooth(8, 50, f.fov)) - (outside ? 0.25 : 0);
     const S = this.stars;
@@ -531,16 +712,14 @@ export class StoryStage {
     touch(S);
 
     // Đường nối và vòng khoanh của các nhóm sao.
-    this.figure.clear();
-    for (const id of f.draw) {
-      for (const [a, b] of GROUPS[id].segs) {
-        const ia = catalogIndexByHip(a);
-        const ib = catalogIndexByHip(b);
-        if (ia !== undefined && ib !== undefined) this.figure.add(S.pos, ia, S.pos, ib);
-      }
+    const key = f.draw.join();
+    if (key !== this.figKey) {
+      this.figKey = key;
+      this.figT0 = this.motion ? this.time.value : -99;
     }
     this.figure.material.opacity = 0.9 * groupFade;
-    this.figure.flush();
+    this.halo.material.opacity = 0.16 * groupFade;
+    this.drawFigure(f);
     this.ring.clear();
     for (const id of f.show) {
       if (!RINGED.has(id)) continue;
@@ -626,10 +805,113 @@ export class StoryStage {
     this.drawYard(f, outside, sun.alt, sun.az, dim);
 
     const pr = this.renderer.getPixelRatio();
-    this.starMat.uniforms.uPixelRatio.value = pr;
-    this.starMat.uniforms.uBelowDim.value = outside ? 0.45 : 1;
-    this.renderer.render(this.scene, this.camera);
-    this.labelRenderer.render(this.scene, this.camera);
+    const su = this.starMat.uniforms;
+    su.uPixelRatio.value = this.mirrorMat.uniforms.uPixelRatio.value = pr;
+    su.uBelowDim.value = outside ? 0.45 : 1;
+    su.uTwinkle.value = this.mirrorMat.uniforms.uTwinkle.value = this.motion && !outside ? 1 : 0;
+    this.mirrorMat.uniforms.uBelowDim.value = 0;
+    this.mirrorMat.uniforms.uK.value = f.land === 'sea' || f.land === 'harbour' ? 0.3 : 0.5;
+    this.mirrorSky.visible = !outside && !f.through && lens < 0.5 && !!this.set?.mirror;
+    this.paint(f);
+  }
+
+  /** Nối sao từng nét một, như có người đang vẽ. */
+  private drawFigure(f: StageFrame): void {
+    let total = 0;
+    for (const id of f.draw) total += GROUPS[id].segs.length;
+    const p = ((this.time.value - this.figT0) / (0.9 + 0.13 * total)) * total;
+    this.figShown = total ? Math.min(1, p / total) : 1;
+    this.figure.clear();
+    this.halo.clear();
+    const pos = this.stars.pos;
+    let i = 0;
+    for (const id of f.draw) {
+      for (const [a, b] of GROUPS[id].segs) {
+        const k = Math.min(1, p - i++);
+        const ia = catalogIndexByHip(a);
+        const ib = catalogIndexByHip(b);
+        if (k <= 0 || ia === undefined || ib === undefined) continue;
+        for (let c = 0; c < 3; c++) this.pair[c] = pos[3 * ia + c] + (pos[3 * ib + c] - pos[3 * ia + c]) * k;
+        this.figure.add(pos, ia, this.pair, 0);
+        this.halo.add(pos, ia, this.pair, 0);
+      }
+    }
+    this.figure.flush();
+    this.halo.flush();
+  }
+
+  /** Hướng của cực và tâm Ngân Hà trên bầu trời lúc này (có tuế sai). */
+  private galaxy(f: StageFrame): void {
+    const m = f.m.rot;
+    const [sT, cT] = [Math.sin(f.m.lst * DEG), Math.cos(f.m.lst * DEG)];
+    const [sP, cP] = [Math.sin(f.lat * DEG), Math.cos(f.lat * DEG)];
+    const u = this.skyMat.uniforms;
+    GAL.forEach((g, i) => {
+      this.toSky(m[0] * g.x + m[1] * g.y + m[2] * g.z, m[3] * g.x + m[4] * g.y + m[5] * g.z, m[6] * g.x + m[7] * g.y + m[8] * g.z, sT, cT, sP, cP, this.pair, 0);
+      vec(i === 0 ? u.uGalN : i === 1 ? u.uGalC : u.uGalQ)
+        .fromArray(this.pair)
+        .normalize();
+    });
+  }
+
+  /** Ánh sáng lên người, nhà, cây; sương, đom đóm, chim. */
+  private drawLight(f: StageFrame, outside: boolean, k: { day: number; dusk: number; dim: number; covered: number; moonlight: number; sunAlt: number }, hor: THREE.Vector3, zen: THREE.Vector3): void {
+    const p = this.pal;
+    const l = this.light;
+    const spec = this.set!.spec;
+    l.uHor.value.copy(hor);
+    l.uZen.value.copy(zen);
+    l.uGlow.value.copy(p.hd).multiplyScalar(1.25);
+    l.uSun.value.copy(this.sunDir);
+    l.uMoon.value.copy(this.moonDir);
+    const high = smooth(1, 18, k.sunAlt);
+    mix3(l.uSunCol.value, p.hd, p.sun, 0.35 + 0.65 * high);
+    l.uSunCol.value.multiply(l.uSunCol.value).multiplyScalar((0.7 + 0.9 * high) * smooth(-1, 4, k.sunAlt) * (1 - 0.8 * k.covered) * (outside ? 0.6 : 1));
+    l.uMoonCol.value.copy(p.moon).multiplyScalar(0.6 * k.moonlight * (1 - k.day));
+    const on = outside ? 0.9 : 1 - smooth(-3, 7, k.sunAlt);
+    l.uOn.value = on;
+    const lamp = this.set!.light;
+    if (lamp) l.uLamp.value.fromArray(lamp);
+    l.uLampCol.value.copy(p.lamp).multiply(p.lamp).multiplyScalar(lamp && !outside ? on : 0);
+    l.uAmb.value = outside ? 150 : 21 - 19.6 * k.day;
+    l.uFog.value = outside ? 0 : 0.0016 + 0.005 * spec.mist * (1 - 0.6 * k.day);
+    l.uRim.value = outside ? 0.4 : k.dusk * 1.5 + 0.1 * k.day;
+
+    // Nhìn từ ngoài vòm trời: bối cảnh thành mô hình đặt giữa đĩa đất.
+    const grow = f.land === 'three' ? 9 : 1 + 4.5 * smooth(30, R, f.dist);
+    this.props.scale.setScalar(grow);
+    this.props.visible = !f.through && !(f.filter && f.fov < 9);
+    if (this.set!.mirror) this.set!.mirror.visible = !outside;
+    this.state.hour = ((f.hour % 24) + 24) % 24;
+    this.state.sun = k.sunAlt;
+    this.state.gnomon = f.gnomon;
+
+    const inside = !outside && !f.through;
+    this.mist.visible = inside && spec.mist > 0.01 && !f.gnomon;
+    this.mistMat.uniforms.uK.value = spec.mist * (0.62 - 0.42 * k.day);
+    this.mistMat.uniforms.uDusk.value = k.dusk;
+    const dark = 1 - smooth(-9, -5, k.sunAlt);
+    this.fireflies.visible = inside && spec.fireflies && this.motion && dark > 0;
+    this.fireMat.uniforms.uK.value = dark;
+    this.birds.visible = inside && spec.birds && this.motion && k.sunAlt > 10;
+    this.birdMat.uniforms.uK.value = 0.85;
+    vec(this.birdMat.uniforms.uColor).copy(p.landN);
+
+    // Bóng đổ dưới nắng, chỉ trên đất khô.
+    const moonlit = k.sunAlt < -6 && k.moonlight > 0.25;
+    const lit = inside && (k.sunAlt > 2 || moonlit) && !f.filter && f.fov > 9;
+    this.sunLight.castShadow = lit;
+    this.catcher.visible = lit && spec.dry;
+    if (lit) {
+      const half = f.gnomon ? 5 : 17;
+      const sc = this.sunLight.shadow.camera;
+      if (sc.right !== half) {
+        [sc.left, sc.right, sc.top, sc.bottom] = [-half, half, half, -half];
+        sc.updateProjectionMatrix();
+      }
+      (this.catcher.material as THREE.ShadowMaterial).opacity = moonlit ? 0.4 * k.moonlight : 0.5 * (1 - 0.45 * k.covered);
+    }
+    this.hemi.intensity = outside ? 2.4 : 1 + 1.1 * k.day + 0.3 * k.dusk;
   }
 
   /** Vòng khoanh bán kính góc r (độ) quanh một hướng. */
@@ -653,16 +935,32 @@ export class StoryStage {
     this.stars.col[3 * i + 2] = c.b;
   }
 
-  private drawGround(f: StageFrame, outside: boolean, lens: number, dusk: number, sunUp: number, hor: THREE.Vector3): void {
-    this.setLand(f.land);
+  private drawGround(f: StageFrame, outside: boolean, lens: number, dusk: number, sunUp: number, hor: THREE.Vector3, zen: THREE.Vector3): void {
     const p = this.pal;
     const water = f.land === 'sea' || f.land === 'harbour';
     const paddy = f.land === 'paddy' || f.land === 'mountain';
     const g = this.groundMat.uniforms;
-    g.uKind.value = water ? 1 : paddy ? 0 : 2;
-    mix3(vec(g.uNear), water ? p.waterN : p.landN, water ? p.waterD : paddy ? p.landD : p.yardD, sunUp);
+    g.uKind.value = outside ? 3 : water ? 1 : paddy ? 0 : 2;
+    mix3(vec(g.uNear), water ? p.waterN : p.landN, water ? p.waterD : paddy || f.land === 'three' ? p.landD : p.yardD, sunUp);
+    if (!water && !paddy) vec(g.uNear).addScaledVector(zen, 1.2 * (1 - sunUp));
     mix3(vec(g.uFar), p.landN, water ? p.waterD : p.farD, sunUp);
-    vec(g.uSky).copy(hor).lerp(p.hd, dusk * 0.45);
+    // Nhìn từ ngoài vòm trời: mô hình thu nhỏ nằm trên một đĩa đất sáng vừa đủ để thấy nhà cửa.
+    if (outside) {
+      mix3(vec(g.uNear), p.landN, p.landD, 0.5);
+      mix3(vec(g.uFar), p.landN, p.waterD, 0.3);
+    }
+    vec(g.uHor).copy(hor);
+    vec(g.uZen).copy(zen);
+    vec(g.uGlow).copy(p.hd).multiplyScalar(1.25);
+    g.uDusk.value = dusk;
+    vec(g.uSun).copy(this.sunDir);
+    vec(g.uMoon).copy(this.moonDir);
+    const [sun, moon] = f.bodies;
+    vec(g.uSunCol).copy(p.sun).multiplyScalar(smooth(-1, 3, sun.alt) * (1 - lens) * (1 - f.xray));
+    vec(g.uMoonCol).copy(p.moon).multiplyScalar(smooth(-1, 4, moon.alt) * Math.pow((1 - Math.cos(moon.elongation * DEG)) / 2, 1.5) * (1 - 0.95 * (f.umbra?.covered ?? 0)) * (1 - smooth(-8, 2, sun.alt)));
+    const lamp = this.set!.light;
+    if (lamp) vec(g.uLamp).fromArray(lamp);
+    vec(g.uLampCol).copy(p.lamp).multiplyScalar(lamp && !outside ? 0.75 * (1 - smooth(-5, 5, sun.alt)) : 0);
     g.uAlpha.value = f.through ? 0 : outside ? 0.82 : 1;
     const l = this.landMat.uniforms;
     mix3(vec(l.uNear), p.landN, p.landD, sunUp * 0.8).multiplyScalar(0.75);
@@ -676,17 +974,23 @@ export class StoryStage {
 
   private drawYard(f: StageFrame, outside: boolean, sunAlt: number, sunAz: number, dim: number): void {
     this.yard.visible = f.gnomon;
-    this.person.visible = f.gnomon || outside;
+    this.usui.visible = outside || (!f.through && !f.filter);
     for (const o of this.rulerLabels) {
       const k = Math.abs(o.position.z / TAC);
       // Nhìn xa chỉ ghi vài số; cúi sát mới ghi đủ.
       o.visible = f.gnomon && (f.dist < 2.6 ? k < 25 : k >= 20 && Math.round(k) !== 23);
     }
-    if (this.person.visible) this.askModel();
+    if (this.usui.visible) this.askModel();
+    if (!outside) {
+      const { usui, eye } = this.set!.spec;
+      this.usui.scale.setScalar(1);
+      this.usui.position.set(usui[1] * Math.sin(usui[0] * DEG), usui[3] ?? eye, -usui[1] * Math.cos(usui[0] * DEG));
+      this.usui.rotation.y = Math.PI - usui[2] * DEG;
+      // Ban đêm, trăng sáng thay Mặt Trời mà đổ bóng.
+      this.sunLight.position.copy(sunAlt < -6 ? this.moonDir : this.sunDir).multiplyScalar(45);
+      this.sunLight.intensity = sunAlt > 0.5 ? 2.6 * dim : sunAlt < -6 ? 0.7 * Math.max(0, this.moonDir.y) : 0;
+    }
     if (f.gnomon) {
-      this.person.scale.setScalar(1);
-      this.person.position.set(-1.7, 0, -1.15);
-      this.person.rotation.y = 0.9;
       const lit = sunAlt > 0.5;
       this.shadow.visible = this.tip.visible = lit;
       if (lit) {
@@ -696,13 +1000,11 @@ export class StoryStage {
         this.shadow.rotation.set(-Math.PI / 2, -a, 0, 'YXZ');
         this.shadow.scale.set(0.05, Math.max(0.02, len), 1);
         this.tip.position.set(Math.sin(a) * len, 0.016, -Math.cos(a) * len);
-        this.sunLight.position.copy(this.sunDir).multiplyScalar(10);
       }
-      this.sunLight.intensity = lit ? 2.6 * dim : 0;
     } else if (outside) {
-      this.person.scale.setScalar(44);
-      this.person.position.set(0, 0, 0);
-      this.person.rotation.y = f.lat >= 0 ? Math.PI : 0;
+      this.usui.scale.setScalar(44);
+      this.usui.position.set(0, 0, 0);
+      this.usui.rotation.y = f.lat >= 0 ? Math.PI : 0;
       this.sunLight.position.set(5, 8, 8);
       this.sunLight.intensity = 1.6;
     }
@@ -758,6 +1060,8 @@ export class StoryStage {
   dispose(): void {
     this.disposed = true;
     for (const g of this.landCache.values()) g.dispose();
+    this.props.traverse((o) => (o as THREE.Mesh).geometry?.dispose());
+    for (const m of Object.values(this.kit)) (m as THREE.Material).dispose();
     for (const s of this.segments()) s.dispose();
     this.renderer.dispose();
     this.renderer.forceContextLoss();

@@ -2,7 +2,8 @@
 //
 // Mười hai chặng kể chuyện trên một bầu trời tính thật. Kịch bản ở stops.ts, chữ ở src/i18n/story.*.json, phép tính ở
 // ephem.ts và sky.ts, hình ở src/scene/story/stage.ts. Tệp này giữ nhịp kể: chuyển cảnh, thử thách, bản đồ hành trình,
-// chế độ tự khám phá. Không đổi trạng thái của mô phỏng chính; chỉ vẽ khi có gì đó thay đổi.
+// chế độ tự khám phá. Lời kể hiện từng câu như phụ đề phim và tự chạy trong một nhịp; tới thử thách thì chờ người xem.
+// Không đổi trạng thái của mô phỏng chính; ngừng vẽ khi mở bản đồ hoặc khi thẻ trình duyệt bị ẩn.
 
 import './story.css';
 import avatarUrl from '../assets/guide/usui-avatar.webp';
@@ -15,13 +16,16 @@ import type { GroupId } from './asterisms';
 import { fromJdUt, type SolarPeak } from './ephem';
 import { buildPanel, type Panel } from './panels';
 import { groupStars, Sky } from './sky';
+import { StorySound } from './sound';
 import { newMoons1817, sceneAt, SITES, STOP_IDS, STOPS, type Dial, type Level, type PanelId, type Scene, type StopId } from './stops';
-import { beatText, clockText, dateText, fmt, groupName, num, T, type ActText } from './text';
+import { beatText, captionMs, captions, clockText, dateText, fmt, groupName, num, T, type ActText } from './text';
 
 export const STORY_STORAGE_KEY = 'astrosphere.story.v1';
 interface StoryState {
   done: StopId[];
   last: StopId | null;
+  /** Tắt tiếng. */
+  mute?: boolean;
 }
 const isStop = (v: unknown): v is StopId => (STOP_IDS as readonly unknown[]).includes(v);
 const isStoryState = (v: unknown): v is StoryState => isPlainObject(v) && Array.isArray(v.done) && v.done.every(isStop) && (v.last === null || isStop(v.last));
@@ -32,7 +36,7 @@ export interface StorySession {
   dispose(): void;
 }
 
-const NUMS = ['lat', 'lon', 'day', 'hour', 'fov', 'dist', 'ty', 'xray'] as const;
+const NUMS = ['lat', 'lon', 'day', 'hour', 'fov', 'dist', 'ty', 'px', 'pz', 'xray'] as const;
 const FREE_NAMED: readonly GroupId[] = ['tua', 'cay', 'phong', 'liet'];
 const FREE_SHOW: readonly GroupId[] = ['tua'];
 const FREE_DRAW: readonly GroupId[] = ['cay', 'ruong', 'phong', 'tam', 'vi', 'liet'];
@@ -61,7 +65,8 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
   const saved = readJson(STORY_STORAGE_KEY, isStoryState, { done: [], last: null });
   const done = new Set<StopId>(saved.done);
   let last = saved.last;
-  const save = () => writeJson(STORY_STORAGE_KEY, { done: [...done], last });
+  const sound = new StorySound(saved.mute !== true);
+  const save = () => writeJson(STORY_STORAGE_KEY, { done: [...done], last, ...(sound.enabled ? {} : { mute: true }) });
 
   // ------------------------------------------------------------ Trạng thái
   let stopIdx = 0;
@@ -87,6 +92,16 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
   let panelId: PanelId | null = null;
   let raf = 0;
   let lastT = 0;
+  /** Cảnh đã đổi, cần tính lại bầu trời (không chỉ là chuyển động nền). */
+  let dirty = true;
+  /** Giây của chuyển động nền: nước, gió, người. */
+  let clock = 0;
+  let beatAt = 0;
+  /** Câu phụ đề của nhịp đang kể, câu đang hiện, và lúc hiện câu kế tiếp. */
+  let caps: (string | HTMLElement)[] = [];
+  let line = 0;
+  let nextLineAt = Infinity;
+  let playing = !reduced;
   let disposed = false;
   let timers: number[] = [];
   const later = (f: () => void, ms: number) => {
@@ -120,13 +135,14 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
   const backBtn = button(T.ui.back, () => step(-1), { cls: 'story-back', guide: 'storyBack' });
   const replayBtn = button(T.ui.replay, () => goStop(stopIdx, true), { cls: 'story-replay', icon: '↺', title: T.ui.replay, guide: 'storyReplay' });
   const nextBtn = button(T.ui.next, () => step(1), { cls: 'btn--primary story-next', guide: 'storyNext' });
+  const playBtn = button('', () => setPlaying(!playing), { cls: 'story-icon', icon: '❚❚', guide: 'storyPlay' });
+  const soundBtn = button('', () => toggleSound(), { cls: 'story-icon', icon: '♪', guide: 'storySound' });
   const nextText = nextBtn.querySelector<HTMLElement>('.btn__text')!;
   const card = h(
     'section',
     { class: 'story-card', 'aria-label': T.ui.narrator },
-    h('img', { class: 'story-card__face', src: avatarUrl, alt: '', width: 52, height: 52 }),
     scroll,
-    h('div', { class: 'story-nav' }, backBtn, replayBtn, dots, nextBtn),
+    h('div', { class: 'story-nav' }, backBtn, replayBtn, playBtn, soundBtn, dots, nextBtn),
   );
 
   // ------------------------------------------------------------ Trang mở chặng
@@ -223,7 +239,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     h('details', { class: 'story-map__legend' }, h('summary', { text: T.map.legend }), ...(['A', 'B', 'C', 'D'] as const).map((l) => h('p', null, levelBadge(l), ` ${T.level[l].desc}`))),
   );
 
-  const root = h('div', { class: 'story' }, top, stageHost, where, panelHost, card, freeBox, sources, tip, veil, map, chapter);
+  const root = h('div', { class: 'story' }, top, stageHost, h('div', { class: 'story-cine', 'aria-hidden': 'true' }), where, panelHost, card, freeBox, sources, tip, veil, map, chapter);
   clear(o.host);
   o.host.append(root);
 
@@ -246,7 +262,11 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     // Nhìn rộng thì hạ mắt xuống một chút cho thấy chân trời.
     return { az: w.az, alt: w.alt - (cur.follow && cur.fov > 12 ? Math.min(6, cur.fov / 9) : 0) };
   }
-  const fovNow = (): number => clamp(cur.fov * drag.zoom, 0.7, 100);
+  const fovNow = (): number => {
+    // Nhịp chỉ kể, không có gì phải bấm: máy quay tiến vào rất chậm.
+    const push = reduced || free || picking || dial || cur.fov < 20 ? 0 : 0.05 * (1 - Math.exp(-(clock - beatAt) / 14));
+    return clamp(cur.fov * drag.zoom * (1 - push), 0.7, 100);
+  };
 
   function labelsNow(outside: boolean, visible: boolean, fov: number): StageLabel[] {
     const out: StageLabel[] = [];
@@ -278,6 +298,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
   function render(): void {
     if (!stage || disposed) return;
     sky.update(cur);
+    sound.scene(cur.land, sky.alt('sun') < -4 && cur.dist < 400);
     const dest = destView();
     if (tween) {
       const k = ease(clamp((performance.now() - tween.t0) / tween.ms, 0, 1));
@@ -301,6 +322,9 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
       fov,
       dist: cur.dist,
       ty: cur.ty,
+      px: cur.px,
+      pz: cur.pz,
+      hour: cur.hour,
       stars: sky.stars,
       bodies: sky.bodies,
       sunR: sky.solar.sunR,
@@ -329,13 +353,38 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
   }
 
   function schedule(): void {
+    dirty = true;
+    wake();
+  }
+  function wake(): void {
     if (!raf && !disposed) raf = requestAnimationFrame(frame);
+  }
+  /** Có chuyển động nền không: không khi giảm chuyển động, đang mở bản đồ, hoặc thẻ bị ẩn. */
+  const alive = () => !reduced && !!stage && !disposed && !mapOpen && !document.hidden;
+
+  // Máy yếu: khung hình chậm kéo dài thì hạ độ phân giải từng nấc.
+  const fixed = new URLSearchParams(location.search).get('quality') === 'fixed';
+  let slow = 0;
+  function pace(ms: number): void {
+    if (fixed || !stage || ms > 250) return;
+    slow = slow * 0.95 + (ms > 27 ? 1 : 0) * 0.05;
+    if (slow > 0.6 && stage.pixelRatio > 0.8) {
+      stage.setPixelRatio(Math.max(0.75, stage.pixelRatio * 0.8));
+      slow = 0;
+    }
   }
 
   function frame(now: number): void {
     raf = 0;
     const dt = Math.min(0.1, (now - lastT) / 1000);
+    if (alive()) {
+      pace(now - lastT);
+      clock += dt;
+      stage!.clock(clock);
+    }
     lastT = now;
+    const redraw = dirty;
+    dirty = false;
     let busy = false;
     if (tween) {
       const k = clamp((performance.now() - tween.t0) / tween.ms, 0, 1);
@@ -366,9 +415,13 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
       cur = { ...target };
       if (dial.shown !== dial.value) busy = true;
     }
-    render();
-    if (dial && !tween && !pending && !free) dialRead(dial);
+    if (busy || redraw) {
+      render();
+      if (dial && !tween && !pending && !free) dialRead(dial);
+    } else if (alive()) stage!.tick(clock);
     if (busy) schedule();
+    else if (alive()) wake();
+    if (now > nextLineAt) autoLine();
   }
 
   /** Chuyển sang cảnh mới: lướt tới, hoặc (khi đổi nơi, đổi ngày, đổi kiểu nhìn) mờ dần rồi hiện. */
@@ -434,17 +487,40 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     const x = T.stops[stopNow().id];
     fillSources();
     syncTitle();
-    moveTo(sceneAt(stopNow(), 0), { cut: true });
-    showBeat();
-    if (quiet) return focusCard();
+    const first = sceneAt(stopNow(), 0);
+    sound.start();
+    if (quiet) {
+      moveTo(first, { cut: true });
+      showBeat();
+      return focusCard();
+    }
+    sound.cue('bell');
     setText(chapNo, `${fmt(T.ui.stopOf, { n: i + 1, total: STOPS.length })} · ${x.when}`);
     setText(chapTitle, x.title);
     setText(chapHook, x.hook);
     chapter.hidden = false;
     chapter.classList.remove('is-out');
     root.classList.add('is-chapter');
+    showBeat();
     focusCard();
-    later(endChapter, 3400);
+    // Lần đầu tới một nơi phải dựng bối cảnh (tới vài giây): tên chặng hiện trên nền tối trước, dựng xong mới mở màn.
+    pending = true;
+    tween = null;
+    target = first;
+    veil.classList.add('is-on');
+    const open = !reduced && stopNow().open;
+    later(() => {
+      pending = false;
+      // Người xem đã bấm đi tiếp hoặc mở chế độ tự khám phá trước khi màn kịp mở.
+      if (beat || free) return veil.classList.remove('is-on');
+      moveTo({ ...first, ...open }, { cut: true });
+      later(() => {
+        veil.classList.remove('is-on');
+        // Cảnh mở: máy quay vào từ khung cảnh có người, rồi ngước lên trời.
+        if (open && !beat && !free) moveTo(first, { ms: 8500, glide: true });
+        later(endChapter, 4600);
+      }, 60);
+    }, 420);
   }
   function syncTitle(): void {
     setText(kicker, mapOpen ? T.map.kicker : fmt(T.ui.stopOf, { n: stopIdx + 1, total: STOPS.length }));
@@ -456,6 +532,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     chapter.classList.add('is-out');
     root.classList.remove('is-chapter');
     later(() => (chapter.hidden = true), reduced ? 0 : 700);
+    showLine(0);
   }
   const chapterOn = () => !chapter.hidden && !chapter.classList.contains('is-out');
   const focusCard = () => nextBtn.focus({ preventScroll: true });
@@ -469,7 +546,9 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
   function step(d: 1 | -1): void {
     if (mapOpen || free) return;
     if (chapterOn()) return endChapter();
+    if (d > 0 && line < caps.length - 1) return showLine(line + 1);
     const beats = stopNow().beats;
+    if (d < 0 && line > 0) return showLine(line - 1);
     if (d < 0 && beat === 0) return;
     if (d > 0 && beat === beats.length - 1) {
       if (stopIdx === STOPS.length - 1) openMap();
@@ -492,24 +571,22 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     tip.hidden = true;
     clear(badges);
     badges.append(h('span', { class: 'story-layer', text: T.layer[b.layer ?? s.layer] }), levelBadge(b.level ?? s.level));
-    clear(speech);
-    x.t.split('\n').forEach((line, i) => speech.append(h('p', { class: 'story-line', style: { animationDelay: `${i * 0.45}s` }, text: line })));
+    caps = reduced ? [h('div', { class: 'story-all' }, ...x.t.split('\n').map((t) => h('p', { text: t })))] : captions(x.t);
     if (x.quote) {
-      speech.append(
-        h(
-          'blockquote',
-          { class: 'story-quote story-line', style: { animationDelay: '0.6s' } },
-          x.quote.han ? h('p', { class: 'story-quote__han', lang: 'zh-Hant', text: x.quote.han }) : null,
-          h('p', { text: x.quote.text }),
-          h('footer', { text: x.quote.src }),
-        ),
+      const q = h(
+        'blockquote',
+        { class: 'story-quote' },
+        x.quote.han ? h('p', { class: 'story-quote__han', lang: 'zh-Hant', text: x.quote.han }) : null,
+        h('p', { text: x.quote.text }),
+        h('footer', { text: x.quote.src }),
       );
+      if (reduced) (caps[0] as HTMLElement).append(q);
+      else caps.push(q);
     }
     clear(actHost);
     actHost.classList.remove('is-done');
+    beatAt = clock;
     if (b.act && x.act) buildAct(x.act);
-    backBtn.disabled = beat === 0;
-    syncNext(!b.act);
     clear(dots);
     dots.setAttribute('aria-label', fmt(T.ui.beatOf, { n: beat + 1, total: s.beats.length }));
     s.beats.forEach((_, i) => dots.append(h('i', { class: i === beat ? 'is-now' : i < beat ? 'is-past' : '' })));
@@ -521,13 +598,64 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
       panel = want ? buildPanel(want) : null;
       if (panel) panelHost.append(panel.el);
     }
-    card.classList.toggle('is-end', beat === s.beats.length - 1);
+    if (b.cue) sound.cue(b.cue);
+    showLine(0);
+  }
+
+  /** Hiện một câu phụ đề; hết câu cuối thì mở thử thách (nếu có). */
+  function showLine(i: number): void {
+    line = i;
+    const x = caps[i];
+    clear(speech);
+    const text = typeof x === 'string' ? x : (x.textContent ?? '');
+    speech.append(h('div', { class: 'story-line' }, typeof x === 'string' ? h('p', { text: x }) : x));
+    backBtn.disabled = beat === 0 && i === 0;
+    const end = i === caps.length - 1;
+    const act = !!actNow();
+    card.classList.toggle('is-act', end && act);
+    actHost.hidden = !(end && act);
+    // Đang ở trang mở chặng thì chưa tính giờ; gặp thử thách hoặc hết chặng thì chờ người xem.
+    const wait = end && (act || beat === stopNow().beats.length - 1);
+    nextLineAt = chapterOn() || wait ? Infinity : performance.now() + captionMs(text) * (end ? 1.25 : 1);
+    syncNext(!act || !end || actHost.classList.contains('is-done'));
+    scroll.scrollTop = 0;
     measure();
+  }
+  function autoLine(): void {
+    // Người xem đang dừng, đang đọc nguồn, hay cảnh còn đang lướt: đợi thêm.
+    if (!playing || free || mapOpen || !sources.hidden || pending || pointers.size || (tween && line === caps.length - 1)) {
+      nextLineAt = performance.now() + 900;
+      return;
+    }
+    nextLineAt = Infinity;
+    step(1);
+  }
+  function setPlaying(on: boolean): void {
+    playing = on;
+    syncToggles();
+    if (on && nextLineAt < Infinity) nextLineAt = performance.now() + 1200;
+  }
+  function toggleSound(): void {
+    sound.setEnabled(!sound.enabled);
+    save();
+    syncToggles();
+  }
+  function syncToggles(): void {
+    const set = (b: HTMLButtonElement, icon: string, text: string) => {
+      setText(b.querySelector<HTMLElement>('.btn__icon') ?? b, icon);
+      b.setAttribute('aria-label', text);
+      b.title = text;
+    };
+    set(playBtn, playing ? '❚❚' : '▶', playing ? T.ui.hold : T.ui.play);
+    set(soundBtn, '♪', sound.enabled ? T.ui.soundOff : T.ui.soundOn);
+    soundBtn.classList.toggle('is-off', !sound.enabled);
+    playBtn.hidden = reduced;
   }
 
   /** Chữ trên nút đi tiếp: «Bỏ qua» khi thử thách chưa xong, tên chặng sau khi hết chặng. */
   function syncNext(solvedNow: boolean): void {
-    const end = beat === stopNow().beats.length - 1;
+    const end = beat === stopNow().beats.length - 1 && line === caps.length - 1;
+    card.classList.toggle('is-end', end);
     const n = stopIdx + 1;
     nextBtn.classList.toggle('btn--primary', solvedNow);
     setText(nextText, !solvedNow ? T.ui.skip : !end ? T.ui.next : n < STOPS.length ? fmt(T.ui.nextStop, { n: n + 1, title: T.stops[STOPS[n].id].title }) : T.ui.finish);
@@ -550,6 +678,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     say(text, 'is-ok');
     if (helpBtn) helpBtn.hidden = true;
     actHost.classList.add('is-done');
+    sound.cue('found');
     syncNext(true);
   }
 
@@ -748,6 +877,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     leaveFree();
     mapOpen = true;
     map.hidden = false;
+    sound.hush(true);
     root.classList.add('is-map');
     mapBtn.setAttribute('aria-pressed', 'true');
     const all = done.size === STOPS.length;
@@ -768,6 +898,8 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     mapOpen = false;
     map.hidden = true;
     root.classList.remove('is-map');
+    sound.start();
+    wake();
     mapBtn.setAttribute('aria-pressed', 'false');
   }
   function closeMap(): void {
@@ -962,12 +1094,17 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     const [w, ht] = [root.clientWidth, root.clientHeight];
     if (!w || !ht) return;
     const el = free ? freeBox : card;
-    const [ix, iy] = mapOpen ? [0, 0] : w >= 900 ? [el.offsetWidth + 24, 0] : [0, el.offsetHeight];
-    o.dialog.style.setProperty('--story-inset', `${iy}px`);
-    const key = `${w},${ht},${ix},${iy}`;
-    if (key === box) return;
-    box = key;
-    stage.resize(w, ht, iy, ix);
+    // Chỉ chừa chỗ cho phụ đề ngắn; khi thử thách mở ra mới đẩy cảnh lên theo chiều cao thật của khung.
+    const open = free || !actHost.hidden;
+    const full = el.offsetHeight + 16;
+    const inset = mapOpen ? 0 : open ? Math.min(full, ht * 0.55) : Math.min(full, w < 700 ? 190 : 150);
+    o.dialog.style.setProperty('--story-inset', `${mapOpen ? 0 : full}px`);
+    const size = `${w},${ht}`;
+    if (size !== box) {
+      box = size;
+      stage.resize(w, ht);
+    }
+    stage.setInset(inset);
     schedule();
   }
   const ro = new ResizeObserver(measure);
@@ -979,6 +1116,13 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     veil.classList.remove('is-on');
   }
 
+  const onHide = () => {
+    sound.hush(document.hidden || mapOpen);
+    if (!document.hidden) wake();
+  };
+  document.addEventListener('visibilitychange', onHide);
+  syncToggles();
+
   // Trang đầu: bản đồ hành trình trên nền trời thật (đêm đông, đồng bằng Bắc Bộ).
   moveTo({ ...sceneAt(STOPS[1], 0), alt: 24, fov: 80 }, { cut: true });
   openMap();
@@ -987,12 +1131,25 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     (window as unknown as Record<string, unknown>).__story = {
       go(i: number, b = 0) {
         goStop(i, true);
-        while (beat < b) step(1);
+        while (beat < b) {
+          line = caps.length - 1;
+          step(1);
+        }
+        showLine(caps.length - 1);
+      },
+      /** Thử một góc máy: đổi vài số của cảnh rồi vẽ ngay. */
+      look(p: Partial<Scene>) {
+        tween = null;
+        pending = false;
+        clearTimers();
+        Object.assign(target, p);
+        cur = { ...target };
+        render();
       },
       sky,
       stage,
       get state() {
-        return { stop: stopNow().id, beat, cur, view, drag, busy: !!tween || !!raf || pending };
+        return { stop: stopNow().id, beat, cur, view, drag, line, lines: caps.length, busy: !!tween || dirty || pending || !!dial?.auto || (!!dial && dial.shown !== dial.value) };
       },
     };
   }
@@ -1012,6 +1169,8 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
       window.clearTimeout(tipTimer);
       if (raf) cancelAnimationFrame(raf);
       ro.disconnect();
+      document.removeEventListener('visibilitychange', onHide);
+      sound.dispose();
       o.dialog.removeEventListener('keydown', onKey);
       stage?.dispose();
       clear(o.host);

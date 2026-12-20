@@ -5,6 +5,7 @@ import en from '../i18n/story.en.json';
 import { altAzSeparation } from './ephem';
 import { GROUPS } from './asterisms';
 import { Sky } from './sky';
+import { captions } from './text';
 import { sceneAt, STOP_IDS, STOPS, type Scene } from './stops';
 
 interface BeatText {
@@ -21,6 +22,15 @@ const strings = (v: unknown, out: string[] = []): string[] => {
 };
 
 describe('lời dẫn', () => {
+  it('phụ đề giữ nguyên mọi chữ của lời kể, và câu nào cũng đủ ngắn để đọc kịp', () => {
+    for (const file of [vi, en as typeof vi])
+      for (const id of STOP_IDS)
+        for (const b of beatsOf(file, id)) {
+          const cut = captions(b.t);
+          expect(cut.join(' ')).toBe(b.t.replace(/\s+/g, ' '));
+          for (const c of cut) expect(c.length, c).toBeLessThan(215);
+        }
+  });
   it('đủ mười hai chặng, số nhịp và thử thách khớp kịch bản ở cả hai ngôn ngữ', () => {
     expect(STOPS.map((s) => s.id)).toEqual([...STOP_IDS]);
     for (const file of [vi, en as typeof vi]) {

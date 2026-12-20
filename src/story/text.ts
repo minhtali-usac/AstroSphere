@@ -45,3 +45,24 @@ export function clockText(hour: number): string {
   const m = ((Math.round(hour * 60) % 1440) + 1440) % 1440;
   return `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
 }
+
+/**
+ * Chia lời kể của một nhịp thành từng câu phụ đề: mỗi lần hiện một hoặc hai câu ngắn (không quá `max` ký tự khi gộp).
+ * Dấu xuống dòng trong kịch bản luôn mở câu mới.
+ */
+export function captions(text: string, max = 92): string[] {
+  const out: string[] = [];
+  for (const para of text.split('\n')) {
+    let cur = '';
+    for (const s of para.split(/(?<=[.?!…])\s+(?=[\p{Lu}\d«“「])/u)) {
+      if (cur && cur.length + s.length + 1 > max) {
+        out.push(cur);
+        cur = s;
+      } else cur = cur ? `${cur} ${s}` : s;
+    }
+    if (cur) out.push(cur);
+  }
+  return out;
+}
+/** Thời gian để một câu ở lại trên màn hình (ms): vừa đọc kịp, vừa kịp nhìn cảnh. */
+export const captionMs = (s: string): number => Math.max(3000, 1500 + s.length * 62);

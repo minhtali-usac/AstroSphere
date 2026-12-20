@@ -1,5 +1,6 @@
 // Kiểm tra nghiệm thu «Chuyện trời Việt»: chơi trọn mười hai chặng bằng chính các nút trên màn hình.
 //
+// Lời kể tự chạy được dừng lại để máy tự bấm qua từng câu phụ đề.
 // Mỗi nhịp: chờ cảnh đứng yên, giải thử thách (chọn, xem hết các cách, «Chỉ giúp mình», mười hai tháng), kiểm không có
 // lỗi trong console, không cuộn ngang, vùng chạm đủ 44 px (điện thoại), khung vẽ không trống. Cuối cùng kiểm bản đồ, tự
 // khám phá, nguồn, phím Esc, trả tiêu điểm và tiến độ đã lưu.
@@ -80,6 +81,7 @@ await settle();
 await layout('bản đồ');
 await shot('map');
 
+let held = false;
 const order = (process.env.STOPS ?? '0,1,2,3,4,5,6,7,8,9,10,11').split(',').map(Number);
 for (const i of order) {
   // Chặng đầu vào bằng nút trên bản đồ; chặng kế tiếp bằng nút «Chặng n».
@@ -89,12 +91,22 @@ for (const i of order) {
   check(`${tag}: có trang mở chặng`, await page.locator('.story-chapter').isVisible());
   await page.keyboard.press('ArrowRight');
   await page.locator('.story-chapter').waitFor({ state: 'hidden' });
+  if (!held) {
+    await page.locator('.story-nav .story-icon').first().click();
+    held = true;
+  }
   const beats = await page.locator('.story-dots i').count();
   for (let b = 0; b < beats; b++) {
     const id = `${tag}-${b + 1}`;
     await settle();
+    let st = await page.evaluate(() => window.__story.state);
+    if (OUT && st.lines > 1) await shot(`${id}-0`);
+    while (st.line < st.lines - 1) {
+      await layout(`${id} câu ${st.line + 1}`);
+      await page.locator('.story-card:not(.story-free) .story-next').click();
+      st = await page.evaluate(() => window.__story.state);
+    }
     await page.waitForTimeout(900); // chữ hiện dần
-    const st = await page.evaluate(() => window.__story.state);
     check(`${id}: đúng nhịp`, st.beat === b, `${st.stop} ${st.beat}`);
     await layout(id);
     await shot(id);

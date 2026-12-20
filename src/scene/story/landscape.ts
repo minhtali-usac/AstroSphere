@@ -3,7 +3,7 @@
 
 import * as THREE from 'three';
 
-export type LandKind = 'paddy' | 'mountain' | 'sea' | 'citadel' | 'harbour' | 'hue' | 'yard';
+export type LandKind = 'paddy' | 'mountain' | 'sea' | 'citadel' | 'harbour' | 'hue' | 'yard' | 'three';
 
 type Pt = [number, number]; // (phương vị, độ cao), độ
 const DEG = Math.PI / 180;
@@ -125,6 +125,7 @@ export function buildLandscape(kind: LandKind, R: number): THREE.BufferGeometry 
   const b = new Builder(R);
   const [n1, n2] = [wave(11), wave(29)];
   // Dải đất mỏng che khe giữa mặt đất và chân trời ở mọi nơi (trừ biển, nơi mặt nước chạy tới chân trời).
+  if (kind === 'three') return pack(b);
   if (kind !== 'sea') b.ridge(0, 360, (x) => 0.12 + 0.25 * n1(x * 3), 0.5, 1);
   if (kind === 'paddy') {
     b.ridge(250, 400, (x) => -0.4 + 2.2 * n1(x) * Math.sin(((x - 250) / 150) * Math.PI), 0.9, 0.5);
@@ -182,6 +183,10 @@ export function buildLandscape(kind: LandKind, R: number): THREE.BufferGeometry 
     palace(b, 300, 9, 2, 0.3);
     for (const [az, h] of [[238, 4.4], [326, 4.6], [290, 4], [200, 3.8]] as const) palm(b, az, h);
   }
+  return pack(b);
+}
+
+function pack(b: Builder): THREE.BufferGeometry {
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(b.pos, 3));
   g.setAttribute('aDepth', new THREE.Float32BufferAttribute(b.depth, 1));

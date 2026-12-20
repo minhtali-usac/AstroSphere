@@ -2,9 +2,18 @@
 // bóng Trái Đất. Mọi màu vào là giá trị sRGB đọc từ token, không qua chuyển đổi không gian màu.
 
 import * as THREE from 'three';
+import type { PropLight } from './propShader';
 
 /** Nhiễu nhỏ để dải màu trời đêm không hiện vằn. */
 const DITHER = /* glsl */ `float dither(vec2 p) { return (fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 255.0; }`;
+const NOISE = /* glsl */ `
+  float hash3(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+  float noise3(vec3 x) {
+    vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(mix(hash3(i), hash3(i + vec3(1, 0, 0)), f.x), mix(hash3(i + vec3(0, 1, 0)), hash3(i + vec3(1, 1, 0)), f.x), f.y),
+      mix(mix(hash3(i + vec3(0, 0, 1)), hash3(i + vec3(1, 0, 1)), f.x), mix(hash3(i + vec3(0, 1, 1)), hash3(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+  }
+  float fbm(vec3 p) { return 0.5 * noise3(p) + 0.27 * noise3(p * 2.03 + 7.0) + 0.15 * noise3(p * 4.1 + 3.0) + 0.08 * noise3(p * 8.3); }`;
 const PROJECT = 'gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);';
 const DISC_VERT = /* glsl */ `varying vec2 vP; void main() { vP = position.xy; ${PROJECT} }`;
 
@@ -17,10 +26,10 @@ export const skyMaterial = () =>
   new THREE.ShaderMaterial({
     ...FLAT,
     side: THREE.BackSide,
-    uniforms: { uZenith: V(), uHorizon: V(), uGlow: V(), uSun: V(), uDusk: F(), uOut: F(), uHalo: F() },
+    uniforms: { uZenith: V(), uHorizon: V(), uGlow: V(), uSun: V(), uDusk: F(), uOut: F(), uHalo: F(), uMilky: F(), uGalN: V(), uGalC: V(), uGalQ: V() },
     vertexShader: /* glsl */ `varying vec3 vDir; void main() { vDir = position; ${PROJECT} }`,
     fragmentShader: /* glsl */ `
-      uniform vec3 uZenith, uHorizon, uGlow, uSun; uniform float uDusk, uOut, uHalo; varying vec3 vDir; ${DITHER}
+      uniform vec3 uZenith, uHorizon, uGlow, uSun; uniform float uDusk, uOut, uHalo, uMilky; uniform vec3 uGalN, uGalC, uGalQ; varying vec3 vDir; ${DITHER} ${NOISE}
       void main() {
         vec3 d = normalize(vDir);
         if (uOut > 0.5 && d.y < 0.0) discard;
@@ -30,41 +39,205 @@ export const skyMaterial = () =>
         c = mix(c, uGlow, uDusk * exp(-up * 5.5) * pow(toward, 3.0));
         float near = max(dot(d, uSun), 0.0);
         c += uHalo * (0.30 * pow(near, 350.0) + 0.12 * pow(near, 24.0)) * vec3(1.0, 0.93, 0.78);
+        // Dải Ngân Hà: vị trí tính từ toạ độ thiên hà; mây sao và khe tối chỉ là minh hoạ.
+        float b = dot(d, uGalN);
+        if (uMilky > 0.004 && abs(b) < 0.5) {
+          float core = 0.5 + 0.5 * dot(d, uGalC);
+          vec3 g = vec3(dot(d, uGalC), dot(d, uGalQ), b * 2.2);
+          float n = fbm(g * 5.0 + 3.0);
+          float w = 0.10 + 0.10 * core * core;
+          float band = exp(-(b * b) / (w * w));
+          float rift = smoothstep(0.42, 0.66, fbm(g * 7.0 + vec3(9.0, 2.0, 0.0))) * exp(-(b * b) / (w * w * 0.16)) * smoothstep(0.35, 0.8, core);
+          float k = band * (0.35 + 1.1 * n) * (0.42 + 1.1 * core * core * core) * (1.0 - 0.75 * rift);
+          c += uMilky * k * mix(vec3(0.20, 0.25, 0.36), vec3(0.36, 0.31, 0.27), core * core) * smoothstep(-0.02, 0.22, d.y + uOut);
+        }
         gl_FragColor = vec4(c + dither(gl_FragCoord.xy), mix(1.0, 0.62, uOut));
       }`,
   });
 
-/** uKind: 0 ruộng nước, 1 mặt biển, 2 sân gạch. */
-export const groundMaterial = (radius: number) =>
+/** Mặt đất. uKind: 0 ruộng nước, 1 mặt biển, 2 sân gạch, 3 cát và sàn. Mặt nước soi màu trời, vệt Mặt Trời và vệt trăng. */
+export const groundMaterial = (radius: number, time: THREE.IUniform<number>) =>
   new THREE.ShaderMaterial({
     ...FLAT,
-    uniforms: { uNear: V(), uFar: V(), uSky: V(), uKind: F(), uAlpha: F(1), uR: F(radius) },
-    vertexShader: /* glsl */ `varying vec2 vQ; void main() { vQ = position.xy; ${PROJECT} }`,
+    uniforms: {
+      uNear: V(), uFar: V(), uHor: V(), uZen: V(), uGlow: V(), uSun: V(), uMoon: V(), uSunCol: V(), uMoonCol: V(), uLamp: V(), uLampCol: V(),
+      uKind: F(), uAlpha: F(1), uR: F(radius), uDusk: F(), uTime: time,
+    },
+    vertexShader: /* glsl */ `varying vec3 vW; void main() { vW = (modelMatrix * vec4(position, 1.0)).xyz; ${PROJECT} }`,
     fragmentShader: /* glsl */ `
-      uniform vec3 uNear, uFar, uSky; uniform float uKind, uAlpha, uR; varying vec2 vQ; ${DITHER}
+      uniform vec3 uNear, uFar, uHor, uZen, uGlow, uSun, uMoon, uSunCol, uMoonCol, uLamp, uLampCol;
+      uniform float uKind, uAlpha, uR, uDusk, uTime; varying vec3 vW; ${DITHER} ${NOISE}
       float line(float x, float w) {
         float f = abs(fract(x) - 0.5);
         float a = fwidth(x);
         return (1.0 - smoothstep(w, w + a * 1.5, 0.5 - f)) * (1.0 - smoothstep(0.12, 0.5, a));
       }
+      vec3 skyAt(vec3 d) {
+        vec3 c = mix(uHor, uZen, pow(clamp(d.y, 0.0, 1.0), 0.42));
+        float toward = 0.5 + 0.5 * dot(normalize(d.xz + 1e-5), normalize(uSun.xz + 1e-5));
+        return mix(c, uGlow, uDusk * exp(-max(d.y, 0.0) * 5.5) * pow(toward, 3.0));
+      }
       void main() {
-        float r = length(vQ);
+        vec2 q = vec2(vW.x, -vW.z);
+        float r = length(q);
+        vec3 V = normalize(vW - cameraPosition);
+        float far = length(vW - cameraPosition);
         vec3 c = mix(uNear, uFar, smoothstep(2.0, uR * 0.5, r));
-        if (uKind < 0.5) {
-          // Ô ruộng phản chiếu trời, bờ ruộng sẫm.
-          vec2 q = vQ * 0.12;
-          q.x += 0.25 * sin(q.y * 1.3);
-          q.y += 0.2 * sin(q.x * 0.9);
-          float b = max(line(q.x, 0.045), line(q.y * 1.7, 0.06));
-          c = mix(mix(c, uSky, 0.42), uNear * 0.8, b);
-        } else if (uKind < 1.5) {
-          float s = sin(vQ.x * 1.9 + 2.0 * sin(vQ.y * 0.31)) * sin(vQ.y * 2.7 + 1.5 * sin(vQ.x * 0.23));
-          c = mix(c, uSky, 0.30 + 0.16 * s * (1.0 - smoothstep(6.0, 90.0, r)));
-        } else {
-          float b = max(line(vQ.x * 1.25, 0.02), line(vQ.y * 1.25, 0.02));
-          c *= 1.0 - 0.16 * b * (1.0 - smoothstep(6.0, 30.0, r));
+        if (uKind < 1.5) {
+          float sea = step(0.5, uKind);
+          float calm = 1.0 - smoothstep(20.0, 260.0, far);
+          vec2 g = vec2(0.0);
+          g += 0.50 * vec2(0.8, 0.6) * cos(dot(q, vec2(0.8, 0.6)) * 0.9 + uTime * 1.1);
+          g += 0.42 * vec2(-0.5, 0.86) * cos(dot(q, vec2(-0.5, 0.86)) * 1.7 - uTime * 1.5);
+          g += 0.34 * vec2(0.3, -0.95) * cos(dot(q, vec2(0.3, -0.95)) * 3.3 + uTime * 2.1 + 1.3 * sin(q.x * 0.4));
+          g += 0.26 * vec2(0.95, 0.3) * cos(dot(q, vec2(0.95, 0.3)) * 6.1 - uTime * 2.6 + sin(q.y * 0.7));
+          float amp = mix(0.018, 0.10, sea) * (0.35 + 0.65 * calm);
+          vec3 N = normalize(vec3(-g.x * amp, 1.0, g.y * amp));
+          vec3 M = reflect(V, N);
+          M.y = abs(M.y);
+          float fres = clamp(0.06 + 0.94 * pow(1.0 - max(dot(-V, N), 0.0), 4.0), 0.0, 1.0);
+          vec3 w = mix(c, skyAt(M), clamp(fres + mix(0.42, 0.18, sea), 0.0, 0.94));
+          float s0 = max(dot(M, uSun), 0.0), m0 = max(dot(M, uMoon), 0.0);
+          float tight = mix(1400.0, 260.0, sea);
+          w += uSunCol * (pow(s0, tight) + 0.16 * pow(s0, 24.0)) + uMoonCol * (0.9 * pow(m0, tight) + 0.10 * pow(m0, 30.0));
+          if (sea < 0.5) {
+            // Bờ ruộng sẫm chia ô nước.
+            vec2 p = q * 0.12;
+            p.x += 0.25 * sin(p.y * 1.3);
+            p.y += 0.2 * sin(p.x * 0.9);
+            float b = max(line(p.x, 0.045), line(p.y * 1.7, 0.06));
+            w = mix(w, uNear * 0.8, b);
+          }
+          c = w;
+        } else if (uKind < 2.5) {
+          float b = max(line(q.x * 1.25, 0.02), line(q.y * 1.25, 0.02));
+          float tone = fract(sin(dot(floor(q * 1.25), vec2(12.9, 78.2))) * 43758.5);
+          vec2 cell = abs(fract(q * 1.25) - 0.5);
+          float edge = smoothstep(0.44, 0.5, max(cell.x, cell.y)) * (1.0 - smoothstep(4.0, 22.0, r));
+          float wear = fbm(vec3(q * 2.2, 1.0)) + 0.5 * (fbm(vec3(q * 11.0, 4.0)) - 0.5) * (1.0 - smoothstep(3.0, 18.0, r));
+          c *= (0.66 + 0.66 * wear) * (1.0 - 0.28 * edge);
+          c *= (0.92 + 0.14 * tone * (1.0 - smoothstep(10.0, 50.0, r))) * (1.0 - 0.2 * b * (1.0 - smoothstep(6.0, 40.0, r)));
+          // Gạch ướt sương bắt một chút ánh trời.
+          c = mix(c, skyAt(reflect(V, vec3(0.0, 1.0, 0.0))), 0.10);
         }
+        // Vũng sáng quanh ngọn đèn.
+        vec3 L = uLamp - vW;
+        c += uLampCol * (0.35 + c * 2.5) * (L.y / (0.6 + dot(L, L)));
+        c = mix(c, uHor, 0.75 * smoothstep(90.0, uR, r));
         gl_FragColor = vec4(c + dither(gl_FragCoord.xy), uAlpha);
+      }`,
+  });
+
+const ADD = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending } as const;
+
+/** Quầng sáng quanh đèn, cửa sổ, bếp lửa. Cỡ tính bằng mét. */
+export const lampMaterial = (l: PropLight, color: THREE.Vector3, scale: THREE.IUniform<number>) =>
+  new THREE.ShaderMaterial({
+    ...ADD,
+    uniforms: { uTime: l.uTime, uOn: l.uOn, uColor: { value: color }, uScale: scale },
+    vertexShader: /* glsl */ `
+      attribute float aSize; uniform float uScale, uTime; varying float vK;
+      void main() {
+        vec4 m = modelViewMatrix * vec4(position, 1.0);
+        float p = position.x * 3.1 + position.z * 7.7;
+        vK = 0.9 + 0.1 * sin(uTime * 7.0 + p) * sin(uTime * 4.3 + p * 1.7);
+        gl_PointSize = clamp(aSize * length(modelMatrix[0].xyz) * uScale / max(0.1, -m.z), 2.0, 420.0);
+        gl_Position = projectionMatrix * m;
+      }`,
+    fragmentShader: /* glsl */ `uniform vec3 uColor; uniform float uOn; varying float vK;
+      void main() { float d = length(gl_PointCoord - 0.5) * 2.0; float a = pow(max(0.0, 1.0 - d), 2.4); gl_FragColor = vec4(uColor, a * 0.62 * vK * uOn); }`,
+  });
+
+/** Đom đóm bay lượn quanh chỗ đứng. */
+export const fireflyMaterial = (time: THREE.IUniform<number>, color: THREE.Vector3, scale: THREE.IUniform<number>) =>
+  new THREE.ShaderMaterial({
+    ...ADD,
+    uniforms: { uTime: time, uColor: { value: color }, uScale: scale, uK: F() },
+    vertexShader: /* glsl */ `
+      attribute float aSeed; uniform float uTime, uScale, uK; varying float vK;
+      void main() {
+        float s = aSeed * 6.283;
+        vec3 p = position + vec3(1.3 * sin(uTime * 0.31 + s * 5.0), 0.45 * sin(uTime * 0.53 + s * 9.0), 1.3 * cos(uTime * 0.27 + s * 7.0));
+        vK = uK * pow(max(0.0, sin(uTime * (0.8 + aSeed) + s * 11.0)), 3.0);
+        vec4 m = modelViewMatrix * vec4(p, 1.0);
+        gl_PointSize = clamp(0.16 * uScale / max(0.3, -m.z), 2.5, 40.0);
+        gl_Position = projectionMatrix * m;
+      }`,
+    fragmentShader: /* glsl */ `uniform vec3 uColor; varying float vK;
+      void main() { float d = length(gl_PointCoord - 0.5) * 2.0; gl_FragColor = vec4(uColor, vK * pow(max(0.0, 1.0 - d), 2.0)); }`,
+  });
+
+/** Đàn chim bay về tổ: mỗi con hai cánh, vỗ theo thời gian. */
+export const birdMaterial = (time: THREE.IUniform<number>) =>
+  new THREE.ShaderMaterial({
+    transparent: true,
+    side: THREE.DoubleSide,
+    uniforms: { uTime: time, uK: F(), uColor: V() },
+    vertexShader: /* glsl */ `
+      attribute vec4 aBird; uniform float uTime; varying float vK;
+      void main() {
+        float s = aBird.w;
+        float run = fract(uTime * 0.035 + s * 0.35);
+        vec3 c = vec3(mix(95.0, -120.0, run), 17.0 + aBird.y * 9.0 + 2.0 * sin(uTime * 0.6 + s * 20.0), 46.0 + aBird.z * 24.0 - 30.0 * run);
+        c.x += aBird.x * 26.0;
+        vec3 p = position;
+        p.y += abs(p.z) * 0.8 * sin(uTime * 9.0 + s * 40.0);
+        vK = smoothstep(0.0, 0.06, run) * (1.0 - smoothstep(0.9, 1.0, run));
+        gl_Position = projectionMatrix * viewMatrix * vec4(c + p * 0.9, 1.0);
+      }`,
+    fragmentShader: /* glsl */ `uniform vec3 uColor; uniform float uK; varying float vK; void main() { gl_FragColor = vec4(uColor, uK * vK); }`,
+  });
+
+/** Dải sương là là quanh chỗ đứng, mỏng dần lên cao. */
+export const mistMaterial = (l: PropLight) =>
+  new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+    uniforms: { uTime: l.uTime, uHor: l.uHor, uGlow: l.uGlow, uSun: l.uSun, uDusk: F(), uK: F() },
+    vertexShader: /* glsl */ `varying vec2 vU; varying vec3 vP; void main() { vU = uv; vP = position; ${PROJECT} }`,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uHor, uGlow, uSun; uniform float uTime, uDusk, uK; varying vec2 vU; varying vec3 vP; ${NOISE}
+      void main() {
+        float n = fbm(vec3(vP.xz * 0.045 + vec2(uTime * 0.02, 0.0), vU.y * 2.0 + uTime * 0.015));
+        float a = uK * smoothstep(0.30, 0.75, n) * pow(1.0 - vU.y, 1.6) * smoothstep(0.0, 0.08, vU.y + 0.05);
+        float toward = 0.5 + 0.5 * dot(normalize(vP.xz), normalize(uSun.xz + 1e-5));
+        vec3 c = mix(uHor * 1.25 + 0.02, uGlow, uDusk * 0.5 * pow(toward, 3.0));
+        gl_FragColor = vec4(c, a);
+      }`,
+  });
+
+/** Sao có lõi sáng và quầng mềm, lung linh nhẹ khi gần chân trời. mirror: bóng sao trên mặt nước. */
+export const starfieldMaterial = (time: THREE.IUniform<number>, mirror = false) =>
+  new THREE.ShaderMaterial({
+    ...ADD,
+    depthTest: false,
+    uniforms: { uTime: time, uPixelRatio: F(1), uBelowDim: F(1), uTwinkle: F(1), uK: F(1) },
+    vertexShader: /* glsl */ `
+      attribute float aSize; attribute vec3 aColor; attribute float aAlpha;
+      uniform float uTime, uPixelRatio, uBelowDim, uTwinkle, uK; varying vec3 vC; varying float vA, vG;
+      void main() {
+        float s = fract(position.x * 12.9898 + position.z * 78.233) * 6.283;
+        float up = clamp(position.y / 400.0, 0.0, 1.0);
+        float tw = 1.0 + uTwinkle * (0.12 + 0.30 * (1.0 - up)) * sin(uTime * (2.0 + s * 0.6) + s * 9.0) * sin(uTime * 1.3 + s * 5.0);
+        vC = aColor;
+        vA = aAlpha * uK * tw * (position.y < 0.0 ? uBelowDim : 1.0);
+        vG = smoothstep(2.2, 7.0, aSize);
+        gl_PointSize = aSize * uPixelRatio * (1.5 + 2.6 * vG);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        ${mirror ? 'gl_Position.x += 0.0035 * sin(uTime * 2.1 + s * 8.0 + position.y * 0.1) * gl_Position.w; gl_Position.y += 0.002 * sin(uTime * 1.6 + s * 3.0) * gl_Position.w;' : ''}
+      }`,
+    fragmentShader: /* glsl */ `
+      varying vec3 vC; varying float vA, vG;
+      void main() {
+        vec2 p = (gl_PointCoord - 0.5) * 2.0;
+        float d = length(p);
+        if (d > 1.0) discard;
+        float c = mix(0.62, 0.24, vG);
+        float core = 1.0 - smoothstep(c * 0.55, c, d);
+        float halo = pow(1.0 - d, 2.6);
+        float ray = vG * pow(1.0 - d, 2.0) * max(exp(-abs(p.x) * 26.0), exp(-abs(p.y) * 26.0));
+        gl_FragColor = vec4(mix(vC, vec3(1.0), 0.45 * core), vA * clamp(core + 0.5 * halo + 0.45 * ray, 0.0, 1.0));
       }`,
   });
 
