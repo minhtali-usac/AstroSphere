@@ -516,7 +516,7 @@
 .story-chapter__title {
   max-width: 24ch;
   font-size: clamp(30px, 6vw, 60px);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.1;
   text-wrap: balance;
   animation-delay: 0.25s;
@@ -667,7 +667,7 @@
 .story-cal__month {
   margin-top: 12px !important;
   font-size: 25px;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .story-cal__day,
@@ -732,7 +732,7 @@
 
 .story-clock__time {
   font-size: 28px;
-  font-weight: 800;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1023,7 +1023,96 @@
 }
 
 /* ------------------------------------------------------------ Hẹp */
+/* Ảnh chụp thật: hiện khi phóng gần một thiên thể có ảnh, mờ dần vào. */
+.story-photo {
+  position: absolute;
+  top: 132px;
+  right: var(--space-4);
+  z-index: 2;
+  width: clamp(200px, 23vw, 330px);
+  margin: 0;
+  padding: 8px 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--glass);
+  box-shadow: 0 10px 30px var(--bg);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  pointer-events: none;
+}
+.story-photo.is-on {
+  opacity: 1;
+  transform: none;
+}
+.story-photo img {
+  display: block;
+  width: 100%;
+  max-height: 34vh;
+  object-fit: cover;
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--bg);
+}
+.story-photo figcaption {
+  padding: 8px 4px 0;
+}
+.story-photo__kicker {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--story-sand);
+}
+.story-photo__title {
+  margin: 2px 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+.story-photo__text {
+  margin: 0 0 6px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text);
+}
+.story-photo__credit {
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+/* Lời kể không bị bôi đen khi bấm liên tiếp lên cảnh. */
+.story-cine,
+.story-card {
+  user-select: none;
+}
+.story-speech {
+  user-select: text;
+}
+
 @media (max-width: 899px) {
+  .story-photo {
+    top: 104px;
+    right: 8px;
+    width: min(34vw, 150px);
+    padding: 4px 4px 5px;
+  }
+  .story-photo img {
+    max-height: 16vh;
+  }
+  .story-photo figcaption {
+    padding: 4px 2px 0;
+  }
+  .story-photo__kicker,
+  .story-photo__text {
+    display: none;
+  }
+  .story-photo__title {
+    margin: 0 0 2px;
+    font-size: 12px;
+  }
+  .story-photo__credit {
+    font-size: 10px;
+  }
   .story-top {
     gap: 6px;
     padding: 6px 8px;
@@ -1236,6 +1325,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .story-photo {
+    transition: none;
+  }
   .story *,
   .story *::before {
     animation: none !important;

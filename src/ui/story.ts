@@ -1,7 +1,7 @@
 // «Chuyện trời Việt»: phần tải ngay, giữ thật nhỏ: nút trên thanh trên cùng và hộp thoại toàn màn hình. Sân khấu, lời
 // dẫn và phép tính chỉ tải khi mở lần đầu (src/story/index.ts).
 //
-// Esc lần lượt: đóng lớp đang mở trong câu chuyện (nguồn, tự khám phá, bản đồ) → lời giải thích của Usui-chan → đóng hộp.
+// Esc lần lượt: đóng lớp đang mở trong câu chuyện (nguồn, tự khám phá, bản đồ) → đóng hộp.
 
 import { t } from '../i18n';
 import type { Guide } from '../guide/boot';
@@ -37,7 +37,6 @@ function buildDialog(): HTMLDialogElement {
     session?.dispose();
     session = null;
     ctx.guide.close();
-    ctx.guide.dock(null);
     ctx.suspend(false);
     (opener?.isConnected ? opener : document.querySelector<HTMLElement>('.btn--top-story'))?.focus();
   });
@@ -50,7 +49,6 @@ function openStory(): void {
   if (d.open) return;
   opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   d.showModal();
-  ctx.guide.dock(d);
   ctx.suspend(true);
   setText(status, t('story.wait'));
   status.hidden = false;

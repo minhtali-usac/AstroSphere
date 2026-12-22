@@ -6,7 +6,11 @@
 // Không đổi trạng thái của mô phỏng chính; ngừng vẽ khi mở bản đồ hoặc khi thẻ trình duyệt bị ẩn.
 
 import './story.css';
-import avatarUrl from '../assets/guide/usui-avatar.webp';
+import lunarUrl from '../assets/story/lunar.webp';
+import orionUrl from '../assets/story/orion.webp';
+import pleiadesUrl from '../assets/story/pleiades.webp';
+import rhoUrl from '../assets/story/rho.webp';
+import solarUrl from '../assets/story/solar.webp';
 import { fmtDeg, fmtLat } from '../astro/format';
 import { catalogArrays, getCatalogStar } from '../data/catalog';
 import { RINGED, ringRadius, StoryStage, type StageLabel } from '../scene/story/stage';
@@ -19,6 +23,12 @@ import { groupStars, Sky } from './sky';
 import { StorySound } from './sound';
 import { newMoons1817, sceneAt, SITES, STOP_IDS, STOPS, type Dial, type Level, type PanelId, type Scene, type StopId } from './stops';
 import { beatText, captionMs, captions, clockText, dateText, fmt, groupName, num, T, type ActText } from './text';
+
+type PhotoId = keyof typeof T.photo;
+const PHOTO_URL: Record<PhotoId, string> = { pleiades: pleiadesUrl, orion: orionUrl, rho: rhoUrl, solar: solarUrl, lunar: lunarUrl };
+const PHOTO_OF: Partial<Record<GroupId, PhotoId>> = { tua: 'pleiades', cay: 'orion', ba: 'orion', orion: 'orion', ruong: 'orion', tam: 'rho', scorpius: 'rho' };
+const PHOTO_GROUPS = Object.keys(PHOTO_OF) as GroupId[];
+const RAD = Math.PI / 180;
 
 export const STORY_STORAGE_KEY = 'astrosphere.story.v1';
 interface StoryState {
@@ -231,7 +241,6 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     h(
       'div',
       { class: 'story-map__intro' },
-      h('img', { src: avatarUrl, alt: '', width: 72, height: 72 }),
       h('div', null, h('p', { class: 'story-map__lede', text: T.map.lede }), h('p', { class: 'story-map__real', text: T.map.real })),
       h('div', { class: 'story-map__go' }, goBtn, progress),
     ),
@@ -239,7 +248,51 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     h('details', { class: 'story-map__legend' }, h('summary', { text: T.map.legend }), ...(['A', 'B', 'C', 'D'] as const).map((l) => h('p', null, levelBadge(l), ` ${T.level[l].desc}`))),
   );
 
-  const root = h('div', { class: 'story' }, top, stageHost, h('div', { class: 'story-cine', 'aria-hidden': 'true' }), where, panelHost, card, freeBox, sources, tip, veil, map, chapter);
+  // ------------------------------------------------------------ Ảnh thật khi phóng to
+  const photoImg = h('img', { alt: '', decoding: 'async' });
+  const photoTitle = h('p', { class: 'story-photo__title' });
+  const photoText = h('p', { class: 'story-photo__text' });
+  const photoCredit = h('p', { class: 'story-photo__credit' });
+  const photoBox = h('figure', { class: 'story-photo', hidden: true }, photoImg, h('figcaption', null, h('p', { class: 'story-photo__kicker', text: T.ui.photo }), photoTitle, photoText, photoCredit));
+  let photoShown: PhotoId | null = null;
+  let photoTimer = 0;
+  function showPhoto(id: PhotoId | null): void {
+    if (id === photoShown) return;
+    photoShown = id;
+    clearTimeout(photoTimer);
+    if (!id) {
+      photoBox.classList.remove('is-on');
+      photoTimer = window.setTimeout(() => (photoBox.hidden = true), 450);
+      return;
+    }
+    const p = T.photo[id];
+    photoImg.setAttribute('src', PHOTO_URL[id]);
+    photoImg.setAttribute('alt', p.title);
+    setText(photoTitle, p.title);
+    setText(photoText, p.text);
+    setText(photoCredit, p.credit);
+    photoBox.hidden = false;
+    photoTimer = window.setTimeout(() => photoBox.classList.add('is-on'), 30);
+  }
+  /** Ảnh chụp thật của vật đang ở giữa khung hình, khi đã phóng đủ gần. */
+  function photoNow(az: number, alt: number, fov: number, outside: boolean): PhotoId | null {
+    if (outside || fov > 36 || picking || mapOpen) return null;
+    const near = (id: GroupId | 'sun' | 'moon'): boolean => {
+      const w = sky.where(id);
+      const c = Math.sin(alt * RAD) * Math.sin(w.alt * RAD) + Math.cos(alt * RAD) * Math.cos(w.alt * RAD) * Math.cos((w.az - az) * RAD);
+      return Math.acos(clamp(c, -1, 1)) / RAD < fov * 0.42;
+    };
+    if (sky.sunCovered > 0.25 && sky.alt('sun') > -1 && near('sun')) return 'solar';
+    if (sky.moonCovered > 0.3 && sky.alt('moon') > -1 && near('moon')) return 'lunar';
+    for (const id of free ? PHOTO_GROUPS : [cur.follow, cur.pin, ...cur.show]) {
+      if (!id || id === 'sun' || id === 'moon') continue;
+      const p = PHOTO_OF[id];
+      if (p && sky.alt(id) > -1 && near(id)) return p;
+    }
+    return null;
+  }
+
+  const root = h('div', { class: 'story' }, top, stageHost, h('div', { class: 'story-cine', 'aria-hidden': 'true' }), where, photoBox, panelHost, card, freeBox, sources, tip, veil, map, chapter);
   clear(o.host);
   o.host.append(root);
 
@@ -306,7 +359,9 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     } else view = dest;
     const outside = isOutside(cur);
     const fov = fovNow();
-    const [lo, hi] = altRange(cur);
+    const [lo0, hi] = altRange(cur);
+    const skyFirst = !free && !outside && !cur.follow && !cur.gnomon && !cur.through && !cur.filter && cur.xray < 0.4 && cur.dist < 1;
+    const lo = skyFirst ? Math.max(lo0, fov * 0.26 - 2) : lo0;
     const bodyLabels: Partial<Record<keyof typeof T.bodies, string>> = {};
     if (fov > 3) for (const id of free ? (Object.keys(T.bodies) as (keyof typeof T.bodies)[]) : cur.bodies) bodyLabels[id] = T.bodies[id];
     let arc = null;
@@ -347,6 +402,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
       pin: cur.pin,
       bodyLabels,
     });
+    showPhoto(photoNow(view.az + drag.az, clamp(view.alt + drag.alt, lo, hi), fov, outside));
     setText(place, fmt(T.places[cur.place], { lat: fmtLat(cur.lat, 1) }));
     setText(when, `${dateText(cur.day, cur.hour)} · ${clockText(cur.hour)}`);
     panel?.update(cur.hour, beat);
