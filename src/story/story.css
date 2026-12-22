@@ -290,6 +290,14 @@
   text-decoration: line-through;
 }
 
+.story-voice svg {
+  display: block;
+}
+
+.story-voice:not(.is-off) .story-voice__off {
+  display: none;
+}
+
 .story-next {
   margin-left: auto;
   text-align: left;

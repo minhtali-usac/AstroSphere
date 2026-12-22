@@ -93,6 +93,7 @@
       "## Cơ sở dữ liệu & nền tảng",
       "- **Danh mục sao và đường nối chòm sao:** d3-celestial của Olaf Frohn, phát hành theo giấy phép BSD-3; dữ liệu sao có nguồn gốc từ cơ sở dữ liệu HYG.",
       "- **Hình vẽ chòm sao:** tranh của Johan Meuris trong Stellarium (văn hóa bầu trời «modern»), phát hành theo Free Art License 1.3.",
+      "- **Giọng kể trong «Chuyện trời Việt»:** giọng máy, tạo bằng VieNeu-TTS v3 Turbo (Apache 2.0), giọng «Đức Trí».",
       "- **Bản đồ địa lý:** Natural Earth (phạm vi công cộng) thông qua gói world-atlas.",
       "- **Khoảng cách sao (chế độ «Bay vào vũ trụ»):** thị sai Hipparcos, bản xử lý mới (van Leeuwen 2007, danh mục I/311), qua dịch vụ VizieR của CDS Strasbourg.",
       "- **Hành tinh ngoài Hệ Mặt Trời:** NASA Exoplanet Archive, bảng Planetary Systems Composite Parameters. Nghiên cứu này sử dụng NASA Exoplanet Archive, do Viện Công nghệ California vận hành theo hợp đồng với NASA trong Chương trình Khám phá Ngoại hành tinh.",

@@ -30,8 +30,10 @@
       "w": "T"
     },
     "recentre": "Đưa góc nhìn về lời kể",
-    "soundOn": "Bật tiếng",
-    "soundOff": "Tắt tiếng",
+    "soundOn": "Bật tiếng nền",
+    "soundOff": "Tắt tiếng nền",
+    "voiceOn": "Bật giọng kể",
+    "voiceOff": "Tắt giọng kể",
     "play": "Kể tiếp",
     "hold": "Dừng kể",
     "photo": "Ảnh chụp thật",
@@ -40,7 +42,7 @@
   "map": {
     "kicker": "Hành trình mười hai chặng",
     "lede": "Trước khi có đồng hồ tích tắc và tờ lịch treo tường, người trên đất Việt đã ngước lên bầu trời để gieo mạ, vượt biển, đo bóng nắng và tính ngày trăng khuyết. Mười hai chặng đường sau đây sẽ đưa bạn về đúng nơi, đúng đêm xưa, để tự mình ngẩng đầu đọc lại cuốn sách của sao trời.",
-    "real": "Bầu trời ở mỗi chặng được tính lại theo đúng ngày, giờ và nơi chốn. Đất, nhà, thuyền chỉ là hình minh hoạ.",
+    "real": "Bầu trời ở mỗi chặng được tính lại theo đúng ngày, giờ và nơi chốn. Đất, nhà, thuyền chỉ là hình minh hoạ. Giọng kể do máy đọc (VieNeu-TTS).",
     "start": "Bắt đầu từ chặng 1",
     "resume": "Đi tiếp: {title}",
     "again": "Đi lại từ đầu",
