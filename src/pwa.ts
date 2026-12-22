@@ -95,7 +95,7 @@ export function initPwa(footer: HTMLElement): void {
         },
       }),
     );
-  window.addEventListener('load', () => {
+  const register = () => {
     sw.register('./sw.js')
       .then((reg) => {
         if (reg.waiting && sw.controller) offerUpdate(reg.waiting);
@@ -111,7 +111,10 @@ export function initPwa(footer: HTMLElement): void {
       .catch(() => {
         /* không đăng ký được (trình duyệt chặn, chế độ riêng tư…): trang vẫn chạy bình thường khi có mạng */
       });
-  });
+  };
+  // main.ts được nhập sau bảng chuỗi (boot.ts) nên sự kiện load thường đã qua: khi ấy đăng ký ngay.
+  if (document.readyState === 'complete') register();
+  else window.addEventListener('load', register);
   sw.addEventListener('controllerchange', () => {
     if (!wantReload) return;
     wantReload = false;

@@ -66,7 +66,7 @@ The browser acceptance checks:
 
 - `public/manifest.webmanifest` + icons in `public/icons/` (rendered from `src/assets/usac-logo.png`).
 - `vite build` writes `dist/sw.js` from `scripts/sw.template.js` (the `pwa` plugin in `vite.config.ts`): it precaches every file in `dist` except `CNAME`, `.vite/` and the KaTeX `.ttf`/`.woff` fonts, under a cache named by a content hash. Never edit `dist/sw.js`.
-- `src/pwa.ts` registers it (production only), shows the footer install button (only when the browser offers install, or on iOS with "Thêm vào MH chính" instructions) and the "Đã có phiên bản mới · Tải lại" notice. A new version waits until the user reloads, so an open tab never loses its lazy chunks.
+- `src/pwa.ts` registers it (production only; at once when the page has already loaded, because `boot.ts` imports `main.ts` late and `load` may be over), shows the footer install button (only when the browser offers install, or on iOS with "Thêm vào MH chính" instructions) and the "Đã có phiên bản mới · Tải lại" notice. A new version waits until the user reloads, so an open tab never loses its lazy chunks.
 - Any new runtime file must live in `dist` (bundled or in `public/`) so it is precached; the app must not fetch from other origins.
 - Exception: the static pages for search engines (`codex/`, `en/`, `sgk/`, `shots/`, `pages.css`) are not part of the app and are not precached. The service worker answers navigations to the app (scope root or `index.html`, any query) with the cached `index.html`; any other navigation goes to the network and falls back to the app offline.
 
