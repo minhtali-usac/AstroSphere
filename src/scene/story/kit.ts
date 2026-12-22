@@ -40,6 +40,27 @@ export const facing = (az: number): number => Math.PI - az * DEG;
 
 export type P3 = readonly [number, number, number];
 type Uv = readonly [number, number];
+interface Shape {
+  p: ArrayLike<number>;
+  n: ArrayLike<number>;
+  uv: ArrayLike<number>;
+}
+const SHAPES = new Map<string, Shape>();
+/** Hình dựng sẵn, dùng lại giữa các lần dựng cảnh (người, cột, vò... lặp lại rất nhiều). */
+function shape(key: string, make: () => THREE.BufferGeometry): Shape {
+  let s = SHAPES.get(key);
+  if (!s) {
+    if (SHAPES.size > 900) SHAPES.clear();
+    const g = make();
+    const n = g.index ? g.toNonIndexed() : g;
+    s = { p: n.getAttribute('position').array, n: n.getAttribute('normal').array, uv: n.getAttribute('uv').array };
+    if (n !== g) n.dispose();
+    g.dispose();
+    SHAPES.set(key, s);
+  }
+  return s;
+}
+
 /** Một vòng của khối uốn: tâm, bán kính ngang, bán kính trước sau. */
 export type Ring = readonly [x: number, y: number, z: number, rx: number, rz?: number];
 
@@ -112,15 +133,12 @@ export class Kit {
     this.tri(c, a, d, e, shade, uv && [uv[0], uv[2], uv[3]]);
   }
 
-  /** Hình có sẵn của three.js, giữ pháp tuyến mượt của nó. su, sv: mét trên một đơn vị uv. */
-  private geo(c: Ink, g: THREE.BufferGeometry, t: THREE.Matrix4, shade: number, su: number, sv: number): void {
-    const n = g.index ? g.toNonIndexed() : g;
-    const [p, no, uv] = [n.getAttribute('position'), n.getAttribute('normal'), n.getAttribute('uv')];
+  /** Hình có sẵn của three.js (dựng một lần cho mỗi kích cỡ), giữ pháp tuyến mượt của nó. su, sv: mét trên một đơn vị uv. */
+  private geo(c: Ink, key: string, make: () => THREE.BufferGeometry, t: THREE.Matrix4, shade: number, su: number, sv: number): void {
+    const { p, n, uv } = shape(key, make);
     this.within(t, () => {
-      for (let i = 0; i < p.count; i++) this.vertex(c, [p.getX(i), p.getY(i), p.getZ(i)], [no.getX(i), no.getY(i), no.getZ(i)], [uv.getX(i) * su, uv.getY(i) * sv], shade);
+      for (let i = 0, j = 0; j < p.length; i += 2, j += 3) this.vertex(c, [p[j], p[j + 1], p[j + 2]], [n[j], n[j + 1], n[j + 2]], [uv[i] * su, uv[i + 1] * sv], shade);
     });
-    if (n !== g) n.dispose();
-    g.dispose();
   }
 
   box(c: Ink, x: number, y: number, z: number, w: number, h: number, d: number, ry = 0, shade = 1): void {
@@ -148,16 +166,16 @@ export class Kit {
     const len = d.length();
     const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
     const t = new THREE.Matrix4().compose(A.add(B).multiplyScalar(0.5), q, new THREE.Vector3(1, 1, 1));
-    this.geo(c, new THREE.CylinderGeometry(r1, r0, len, seg), t, shade, 2 * Math.PI * Math.max(r0, r1), len);
+    this.geo(c, `c${r1.toFixed(3)},${r0.toFixed(3)},${len.toFixed(3)},${seg}`, () => new THREE.CylinderGeometry(r1, r0, len, seg), t, shade, 2 * Math.PI * Math.max(r0, r1), len);
   }
 
   ball(c: Ink, x: number, y: number, z: number, rx: number, ry = rx, rz = rx, shade = 1): void {
     const n = Math.max(rx, ry, rz) < 0.06 ? 8 : 20;
-    this.geo(c, new THREE.SphereGeometry(1, n, Math.ceil(n * 0.7)), new THREE.Matrix4().makeScale(rx, ry, rz).setPosition(x, y, z), shade, 6 * rx, 3 * ry);
+    this.geo(c, `s${n}`, () => new THREE.SphereGeometry(1, n, Math.ceil(n * 0.7)), new THREE.Matrix4().makeScale(rx, ry, rz).setPosition(x, y, z), shade, 6 * rx, 3 * ry);
   }
 
   cone(c: Ink, x: number, y: number, z: number, r: number, h: number, seg = 16, shade = 1): void {
-    this.geo(c, new THREE.ConeGeometry(r, h, seg), new THREE.Matrix4().setPosition(x, y + h / 2, z), shade, 6.28 * r, h);
+    this.geo(c, `k${r.toFixed(3)},${h.toFixed(3)},${seg}`, () => new THREE.ConeGeometry(r, h, seg), new THREE.Matrix4().setPosition(x, y + h / 2, z), shade, 6.28 * r, h);
   }
 
   /** Khối uốn mượt qua các vòng bầu dục (kín hai đầu); fold: độ sâu nếp gấp theo chiều dài (áo vải), waves: số nếp quanh thân. */

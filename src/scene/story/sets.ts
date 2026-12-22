@@ -30,8 +30,6 @@ export interface StageSet {
 export interface SetSpec {
   /** Độ cao sàn nơi người xem đứng (boong thuyền, cầu cảng). */
   eye: number;
-  /** Usui-chan đứng ở đâu (phương vị, khoảng cách, hướng mặt, độ cao sàn). */
-  usui: readonly [number, number, number, number?];
   mist: number;
   fireflies: boolean;
   birds: boolean;
@@ -160,7 +158,7 @@ const FARM: Ink = 'brown';
 
 function paddy(b: SetBuilder): void {
   const r = rng(7);
-  rice(b, r, 2.5, 26, 3600);
+  rice(b, r, 2.5, 26, 2200);
   // Bờ ruộng nơi đang đứng, và lối đi về phía nhà.
   b.put(64, 0, 64, (k) =>
     k.loft('sand', Array.from({ length: 24 }, (_, i): Ring => [0.18 * Math.sin(i * 0.7), -0.06, -1.6 + i * 1.5, 0.72 + 0.07 * Math.sin(i * 2.1), 0.19 + 0.02 * Math.sin(i * 1.3)]), 28, 9, () => 0.02, 0.36),
@@ -229,7 +227,7 @@ function slips(k: Kit): void {
 
 function mountain(b: SetBuilder): void {
   const r = rng(19);
-  rice(b, r, 7, 24, 1500, (az) => az > 60 && az < 130);
+  rice(b, r, 7, 24, 900, (az) => az > 60 && az < 130);
   // Sàn tre ngoài nhà: ông mo ngồi bên bếp lửa với xâu thẻ lịch.
   b.put(92, 4.4, 270, (k) => {
     k.box('bamboo', 0, 0.42, 0, 4.6, 0.09, 3.2, 0, 0.8);
@@ -448,14 +446,14 @@ function hue(b: SetBuilder): void {
 
 const BUILD: Record<LandKind, (b: SetBuilder) => void> = { paddy, mountain, three, yard, sea, citadel, harbour, hue };
 const SPECS: Record<LandKind, SetSpec> = {
-  paddy: { eye: 0.12, usui: [95, 3.9, 250], mist: 0.75, fireflies: true, birds: false, dry: false },
-  mountain: { eye: 0, usui: [108, 4.2, 290, 0.52], mist: 0.9, fireflies: true, birds: false, dry: false },
-  three: { eye: 0, usui: [0, 0, 180], mist: 0, fireflies: false, birds: false, dry: true },
-  yard: { eye: 0, usui: [232, 2.3, 90], mist: 0.15, fireflies: false, birds: false, dry: true },
-  sea: { eye: 1.6, usui: [150, 3.1, 322], mist: 0.35, fireflies: false, birds: false, dry: false },
-  citadel: { eye: 0, usui: [93, 5, 262], mist: 0.35, fireflies: false, birds: true, dry: true },
-  harbour: { eye: 1, usui: [62, 4.3, 250], mist: 0.3, fireflies: false, birds: false, dry: false },
-  hue: { eye: 0, usui: [91, 4.6, 258], mist: 0.35, fireflies: false, birds: false, dry: true },
+  paddy: { eye: 0.12, mist: 0.75, fireflies: true, birds: false, dry: false },
+  mountain: { eye: 0, mist: 0.9, fireflies: true, birds: false, dry: false },
+  three: { eye: 0, mist: 0, fireflies: false, birds: false, dry: true },
+  yard: { eye: 0, mist: 0.15, fireflies: false, birds: false, dry: true },
+  sea: { eye: 1.6, mist: 0.35, fireflies: false, birds: false, dry: false },
+  citadel: { eye: 0, mist: 0.35, fireflies: false, birds: true, dry: true },
+  harbour: { eye: 1, mist: 0.3, fireflies: false, birds: false, dry: false },
+  hue: { eye: 0, mist: 0.35, fireflies: false, birds: false, dry: true },
 };
 /** Nơi có mặt nước: người và cảnh soi bóng. */
 const WET: ReadonlySet<LandKind> = new Set<LandKind>(['paddy', 'mountain', 'sea', 'harbour']);

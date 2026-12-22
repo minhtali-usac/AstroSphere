@@ -284,7 +284,7 @@ export function tree(k: Kit, h: number, r: () => number): void {
     const c: P3 = [Math.cos(a) * q, h * (0.62 + 0.22 * r()), Math.sin(a) * q];
     k.limb('wood', [0.07, h * (0.34 + 0.02 * i), 0.01], c, h * 0.017, h * 0.006, 7);
     k.ball('leaf', c[0], c[1], c[2], s * 0.85, s * 0.62, s * 0.85, 0.5);
-    for (let j = 0; j < 220; j++) {
+    for (let j = 0; j < 150; j++) {
       const z = 2 * r() - 1;
       const b = r() * 2 * Math.PI;
       const m = Math.sqrt(1 - z * z);

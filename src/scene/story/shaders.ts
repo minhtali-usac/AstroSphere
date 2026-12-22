@@ -278,15 +278,16 @@ export const glowMaterial = () =>
 
 /**
  * Đĩa Mặt Trăng. uLight: hướng Mặt Trời trong hệ của đĩa; uShadow: tâm bóng Trái Đất, uUmbra và uPen: bán kính bóng tối và
- * nửa tối, tất cả tính theo bán kính Mặt Trăng. Phần không được chiếu mang màu trời phía sau. Các vệt tối chỉ là minh hoạ.
+ * nửa tối, tất cả tính theo bán kính Mặt Trăng. Phần không được chiếu mang màu trời phía sau. uTex: ảnh mặt gần của Mặt Trăng
+ * (NASA/GSFC/Đại học bang Arizona, LRO); khi chưa tải xong, vài vệt tối minh hoạ thay vào.
  */
 export const moonMaterial = () =>
   new THREE.ShaderMaterial({
     ...FLAT,
-    uniforms: { uLight: V(), uColor: V(), uBlood: V(), uSky: V(), uShadow: V(), uUmbra: F(), uPen: F(), uTotal: F(), uRim: F(), uHasShadow: F(), uAtmos: F(1) },
+    uniforms: { uLight: V(), uColor: V(), uBlood: V(), uSky: V(), uShadow: V(), uUmbra: F(), uPen: F(), uTotal: F(), uRim: F(), uHasShadow: F(), uAtmos: F(1), uTex: { value: null as THREE.Texture | null }, uHasTex: F() },
     vertexShader: DISC_VERT,
     fragmentShader: /* glsl */ `
-      uniform vec3 uLight, uColor, uBlood, uSky, uShadow; uniform float uUmbra, uPen, uTotal, uRim, uHasShadow, uAtmos; varying vec2 vP;
+      uniform vec3 uLight, uColor, uBlood, uSky, uShadow; uniform float uUmbra, uPen, uTotal, uRim, uHasShadow, uAtmos, uHasTex; uniform sampler2D uTex; varying vec2 vP;
       float spot(vec2 p, vec2 c, vec2 s) { vec2 q = (p - c) / s; return exp(-dot(q, q)); }
       void main() {
         float r = length(vP);
@@ -299,6 +300,7 @@ export const moonMaterial = () =>
           + 0.5 * spot(vP, vec2(0.42, 0.18), vec2(0.20, 0.18)) + 0.5 * spot(vP, vec2(-0.58, 0.02), vec2(0.24, 0.42))
           + 0.35 * spot(vP, vec2(-0.2, -0.28), vec2(0.28, 0.16)) + 0.35 * spot(vP, vec2(0.62, 0.0), vec2(0.14, 0.20));
         float tone = 1.0 - 0.30 * min(maria, 1.0);
+        if (uHasTex > 0.5) tone = clamp(0.22 + 1.45 * texture2D(uTex, vP * 0.497 + 0.5).r, 0.0, 1.2);
         vec3 c = uColor * tone;
         if (uHasShadow > 0.5) {
           float d = length(vP - uShadow.xy);

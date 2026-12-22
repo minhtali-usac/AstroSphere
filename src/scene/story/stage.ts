@@ -18,17 +18,18 @@ import { coveredFraction } from '../../story/ephem';
 import { centroidOf, groupStars } from '../../story/sky';
 import { COLORS } from '../colors';
 import { horVec } from '../frames';
-import { cssColor, loadUsui, pointSet, put, touch, type PointSet } from '../history/parts';
+import { cssColor, pointSet, put, touch, type PointSet } from '../history/parts';
 import { sizeForMagnitude } from '../starMaterial';
 import { buildLandscape, type LandKind } from './landscape';
 import { rng, type KitMaterials } from './kit';
 import { blobMaterial, propLight, propMaterial } from './propShader';
+import moonUrl from '../../assets/story/moon.webp';
 import { buildSet, type SetState, type StageSet } from './sets';
 import { birdMaterial, fireflyMaterial, glowMaterial, groundMaterial, lampMaterial, landMaterial, mistMaterial, moonMaterial, skyMaterial, starfieldMaterial, sunMaterial } from './shaders';
 
 const R = 400;
 const DEG = Math.PI / 180;
-/** Cây biểu 8 thước cao 2 đơn vị (≈ 2 m), vừa tầm với Usui-chan. */
+/** Cây biểu 8 thước cao 2 đơn vị (≈ 2 m), vừa tầm một người đứng. */
 const GNOMON = 2;
 const TAC = GNOMON / 80;
 const MAX_LABELS = 26;
@@ -217,19 +218,19 @@ export class StoryStage {
   private readonly sun: THREE.Mesh;
   private readonly glow: THREE.Mesh;
   private readonly moon: THREE.Mesh;
+  private moonTex: THREE.Texture | null = null;
   private readonly figure = new Segments(64, COLORS.figure, 2.4, 0.95);
   private readonly halo = new Segments(64, COLORS.figure, 9, 0.16);
   private readonly ring = new Segments(120, COLORS.figure, 1.8, 0.85);
   private readonly equator = new Segments(180, COLORS.equator, 1.4, 0.7);
   private readonly ecliptic = new Segments(180, COLORS.ecliptic, 1.4, 0.8);
   private readonly limit = new Segments(180, COLORS.neverRise, 2, 0.85);
-  private readonly arc = new Segments(90, COLORS.azimuth, 2.4, 1);
+  private readonly arc = new Segments(140, COLORS.azimuth, 2, 1);
   private readonly trail = new Segments(4200, COLORS.figure, 1.2, 0.5);
   private readonly yard = new THREE.Group();
   private readonly shadow: THREE.Mesh;
   private readonly tip: THREE.Mesh;
   private readonly sunLight = new THREE.DirectionalLight(COLORS.zenith, 2.6);
-  private readonly usui = new THREE.Group();
   private readonly labels: CSS2DObject[] = [];
   /** Vị trí trên màn hình của các tên đã đặt trong khung hình này. */
   private readonly spots = new Float32Array(128);
@@ -275,14 +276,13 @@ export class StoryStage {
   private h = 0;
   private inset = 0;
   private insetTo = 0;
-  private modelAsked = false;
   private disposed = false;
 
   /** ends: chữ ghi hướng ở hai đầu thước đo bóng. */
   constructor(host: HTMLElement, ends: { n: string; s: string }) {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    // Màn hình thường: vẽ dày gấp rưỡi rồi thu lại cho nét; máy yếu thì session hạ xuống (setPixelRatio).
-    this.renderer.setPixelRatio(Math.min(Math.max(window.devicePixelRatio || 1, 1.5), 2));
+    // Vẽ đúng độ phân giải của màn hình (tối đa 2): nhẹ máy; máy yếu thì session hạ xuống (setPixelRatio).
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.shadowMap.enabled = true;
     this.noShadow.compareFunction = THREE.LessEqualCompare;
     this.noShadow.needsUpdate = true;
@@ -305,6 +305,13 @@ export class StoryStage {
     this.sun = new THREE.Mesh(quad, this.sunMat);
     this.glow = new THREE.Mesh(quad, this.glowMat);
     this.moon = new THREE.Mesh(quad, this.moonMat);
+    new THREE.TextureLoader().load(moonUrl, (tex) => {
+      if (this.disposed) return tex.dispose();
+      this.moonTex = tex;
+      this.moonMat.uniforms.uTex.value = tex;
+      this.moonMat.uniforms.uHasTex.value = 1;
+      if (this.last) this.draw(this.last);
+    });
     this.glow.renderOrder = -13;
     this.sun.renderOrder = -12;
     this.moon.renderOrder = -11;
@@ -372,7 +379,7 @@ export class StoryStage {
     }
     this.fireflies.renderOrder = this.birds.renderOrder = 14;
     this.fireflies.frustumCulled = this.birds.frustumCulled = false;
-    this.scene.add(this.sky, this.mirrorSky, this.ground, this.land, this.props, this.yard, this.usui, this.mist, this.fireflies, this.birds);
+    this.scene.add(this.sky, this.mirrorSky, this.ground, this.land, this.props, this.yard, this.mist, this.fireflies, this.birds);
 
     // Sân đo bóng: cây biểu, thước khuê nằm dọc Bắc - Nam (vạch mỗi tấc), bóng.
     const ink = cssColor('--story-shadow', '#1a1410');
@@ -421,7 +428,7 @@ export class StoryStage {
       }
     }
     this.sunLight.castShadow = true;
-    this.sunLight.shadow.mapSize.set(2048, 2048);
+    this.sunLight.shadow.mapSize.set(1536, 1536);
     const sc = this.sunLight.shadow.camera;
     [sc.near, sc.far] = [0.5, 90];
     this.scene.add(this.sunLight, this.sunLight.target, this.hemi);
@@ -474,42 +481,6 @@ export class StoryStage {
       if (x.mirror) x.mirror.visible = x === set;
     }
     this.set = set;
-  }
-
-  private askModel(): void {
-    if (this.modelAsked) return;
-    this.modelAsked = true;
-    loadUsui(GNOMON * 0.78)
-      .then((model) => {
-        if (this.disposed) return;
-        model.traverse((o) => {
-          o.castShadow = true;
-          o.renderOrder = 10;
-          if (o instanceof THREE.Mesh) for (const m of [o.material].flat() as THREE.MeshStandardMaterial[]) {
-            m.transparent = true;
-            m.metalness = 0; // mô hình khai là kim loại nên không bắt ánh sáng trời
-            m.roughness = 1;
-          }
-        });
-        // Chỉ giữ người: bệ, cờ và kính thiên văn của mô hình không hợp với cảnh xưa.
-        const box = new THREE.Box3();
-        model.updateMatrixWorld(true);
-        for (const o of model.getObjectsByProperty('isMesh', true)) {
-          let keep = false;
-          o.traverseAncestors((a) => (keep ||= /^(Body|Face)/.test(a.name)));
-          keep ||= /^(Body|Face)/.test(o.name);
-          o.visible = keep;
-          if (keep) box.expandByObject(o, true);
-        }
-        const k = 1.52 / Math.max(0.1, box.max.y - box.min.y);
-        model.scale.multiplyScalar(k);
-        model.position.set((model.position.x - (box.min.x + box.max.x) / 2) * k, (model.position.y - box.min.y) * k, (model.position.z - (box.min.z + box.max.z) / 2) * k);
-        this.usui.add(model);
-        if (this.last) this.draw(this.last);
-      })
-      .catch(() => {
-        /* không có người cũng không sao */
-      });
   }
 
   /** Hai trục của một đĩa trên trời, theo mắt người nhìn: `right` sang phải, `up` hướng thiên đỉnh. */
@@ -791,6 +762,14 @@ export class StoryStage {
         put(this.strip, i, (f.arc.alt * i) / steps, f.arc.az, R * 0.985);
         if (i) this.arc.add(this.strip, i - 1, this.strip, i);
       }
+      // Vạch chia như thước đo góc: mỗi độ một vạch ngắn, mỗi năm độ một vạch dài.
+      const every = f.arc.alt <= 40 ? 1 : 5;
+      for (let d = every, j = 91; d < f.arc.alt - 0.2 && j < 180; d += every, j += 2) {
+        const w = (d % 5 === 0 ? 0.9 : 0.4) * Math.min(1, f.fov / 40) / Math.cos(d * DEG);
+        put(this.strip, j, d, f.arc.az - w, R * 0.985);
+        put(this.strip, j + 1, d, f.arc.az + w, R * 0.985);
+        this.arc.add(this.strip, j, this.strip, j + 1);
+      }
       label(f.arc.text, horVec(f.arc.alt / 2, f.arc.az, R * 0.985, this.v), 'lbl lbl--star story-lbl--arc', 0.5);
     }
     this.arc.flush();
@@ -974,18 +953,12 @@ export class StoryStage {
 
   private drawYard(f: StageFrame, outside: boolean, sunAlt: number, sunAz: number, dim: number): void {
     this.yard.visible = f.gnomon;
-    this.usui.visible = outside || (!f.through && !f.filter);
     for (const o of this.rulerLabels) {
       const k = Math.abs(o.position.z / TAC);
       // Nhìn xa chỉ ghi vài số; cúi sát mới ghi đủ.
       o.visible = f.gnomon && (f.dist < 2.6 ? k < 25 : k >= 20 && Math.round(k) !== 23);
     }
-    if (this.usui.visible) this.askModel();
     if (!outside) {
-      const { usui, eye } = this.set!.spec;
-      this.usui.scale.setScalar(1);
-      this.usui.position.set(usui[1] * Math.sin(usui[0] * DEG), usui[3] ?? eye, -usui[1] * Math.cos(usui[0] * DEG));
-      this.usui.rotation.y = Math.PI - usui[2] * DEG;
       // Ban đêm, trăng sáng thay Mặt Trời mà đổ bóng.
       this.sunLight.position.copy(sunAlt < -6 ? this.moonDir : this.sunDir).multiplyScalar(45);
       this.sunLight.intensity = sunAlt > 0.5 ? 2.6 * dim : sunAlt < -6 ? 0.7 * Math.max(0, this.moonDir.y) : 0;
@@ -1002,9 +975,6 @@ export class StoryStage {
         this.tip.position.set(Math.sin(a) * len, 0.016, -Math.cos(a) * len);
       }
     } else if (outside) {
-      this.usui.scale.setScalar(44);
-      this.usui.position.set(0, 0, 0);
-      this.usui.rotation.y = f.lat >= 0 ? Math.PI : 0;
       this.sunLight.position.set(5, 8, 8);
       this.sunLight.intensity = 1.6;
     }
@@ -1059,6 +1029,7 @@ export class StoryStage {
 
   dispose(): void {
     this.disposed = true;
+    this.moonTex?.dispose();
     for (const g of this.landCache.values()) g.dispose();
     this.props.traverse((o) => (o as THREE.Mesh).geometry?.dispose());
     for (const m of Object.values(this.kit)) (m as THREE.Material).dispose();
