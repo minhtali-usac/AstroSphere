@@ -1099,6 +1099,8 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
   /** Từ cảnh của nhịp đang kể: bỏ mọi phần riêng của lời kể, giữ nơi, ngày, giờ và hướng nhìn. */
   function enterFree(): void {
     const s: Scene = { ...sceneAt(stopNow(), beat), follow: null, filter: false, through: false, arc: null, trailFrom: null, spin: null, limitLat: null, pin: null };
+    // Trời đang tự xoay: khám phá tiếp từ đúng giờ đang hiện.
+    if (sceneAt(stopNow(), beat).spin !== null) s.hour = cur.hour;
     if (s.hour >= 24) {
       s.hour -= 24;
       s.day += 1;

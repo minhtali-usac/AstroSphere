@@ -715,7 +715,8 @@ export class StoryStage {
     const free = Math.max(150, this.h - this.inset - TOP);
     // Khung dọc (điện thoại): góc nhìn tính theo chiều hẹp, nới một phần để cảnh không quá chật.
     let tan = Math.tan((fov / 2) * DEG);
-    if (aspect < 1) tan /= Math.pow(aspect, 0.75);
+    // Có ảnh thật bên phải thì bề ngang còn lại hẹp hơn, nới thêm một chút.
+    if (aspect < 1) tan *= (1 + (0.5 * this.aside) / this.w) / Math.pow(aspect, 0.75);
     // Nhìn từ ngoài: cả vòm trời phải lọt vào phần màn hình còn trống (trừ phụ đề và thanh trên).
     if (outsideDist) return Math.max(tan, (R / Math.sqrt(outsideDist * outsideDist - R * R)) * 1.08 * (this.h / Math.min(this.w - 24 - this.aside, free)));
     // Thử thách mở ra chiếm nửa màn hình: lùi góc nhìn một chút để hình sao vẫn nằm trọn trong phần trống.

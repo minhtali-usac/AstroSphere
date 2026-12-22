@@ -62,8 +62,8 @@
     "luoyang": "Luoyang",
     "road": "On the road south, latitude {lat}",
     "khutuc": "Khu Tuc (assumed location)",
-    "giaochau": "Giao Chau",
-    "sea": "At sea off Giao Chau",
+    "giaochau": "Jiaozhou",
+    "sea": "At sea off Jiaozhou",
     "thanglong": "Thang Long",
     "nuocman": "Nuoc Man, near Quy Nhon",
     "hue": "Hue",
@@ -168,7 +168,7 @@
     },
     "latitudes": {
       "aria": "Latitudes of five provinces, then and now",
-      "old": "Astronomical Bureau",
+      "old": "Observatory",
       "now": "Today (approximate)",
       "diff": "{n}′ too low",
       "rows": {
@@ -278,7 +278,7 @@
         {
           "t": "A night in the twelfth month: a north wind, a crystal sky. People say a great plough spans half the sky, and anyone walking home at night can see it.",
           "act": {
-            "q": "Find three evenly spaced stars in a straight line in the south-east, and touch them.",
+            "q": "Find three evenly spaced stars in a straight line in the southeast, and touch them.",
             "ok": "That is Sao Cay, the Plough. On modern star maps this is the constellation Orion.",
             "far": "Not quite. Look for three stars of nearly equal brightness in a short row."
           }
@@ -475,7 +475,7 @@
           "t": "Luoyang, New Year's Day, in the reign of Emperor Ming of Han. At the great audience stands Zhang Zhong, an official come up from Rinan, the commandery at the far end of the south. Its name, which sounds like «south of the Sun», makes the emperor curious.",
           "quote": {
             "han": "日南郡北向視日邪？",
-            "text": "In Nhat Nam, do people face north to look at the Sun?",
+            "text": "In Rinan, do people face north to look at the Sun?",
             "src": "Commentary on the Water Classic, book 36"
           }
         },
@@ -536,8 +536,8 @@
         }
       ],
       "sources": [
-        "Khu Tuc and Truong Trong: Li Daoyuan, Commentary on the Water Classic, book 36.",
-        "Dating Truong Trong to Emperor Ming of Han: Kham dinh Viet su thong giam cuong muc, Preliminary Records, book 2. An Nam chi luoc wrongly has Emperor Ming of Jin.",
+        "Khu Tuc and Zhang Zhong (Truong Trong): Li Daoyuan, Commentary on the Water Classic, book 36.",
+        "Dating Zhang Zhong to Emperor Ming of Han: Kham dinh Viet su thong giam cuong muc, Preliminary Records, book 2. An Nam chi luoc wrongly has Emperor Ming of Jin.",
         "The figure of 442: Book of Sui, Treatise on Astronomy: 「影出表南三寸二分」.",
         "Latitudes: computed from an 80-tac gnomon and the obliquity of the year in question."
       ],
@@ -724,7 +724,7 @@
             "q": "A lunar eclipse happens only when the Moon is fullest. On which day was that?",
             "options": [
               {
-                "a": "On Ram, the 15th",
+                "a": "On the calendar's full-moon day, the 15th",
                 "r": "Everyone thinks so. But the full Moon sometimes falls on the sixteenth or even the seventeenth, because its motion is sometimes fast, sometimes slow. That month it was the sixteenth."
               },
               {
@@ -845,7 +845,7 @@
     },
     "nam1881": {
       "title": "A solstice on two days",
-      "hook": "The emperor asks one question and the whole Bureau falls silent",
+      "hook": "The emperor asks one question and the whole Observatory falls silent",
       "when": "21 December 1881",
       "beats": [
         {
@@ -930,7 +930,7 @@
     },
     "crux": {
       "title": "The Southern Cross (Crux)",
-      "text": "Four bright stars form the kite. The dark patch below is the Coalsack, a cloud of dust that hides the stars behind it.",
+      "text": "Four bright stars form the kite. The dark patch beside it is the Coalsack, a cloud of dust that hides the stars behind it.",
       "credit": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center (ISS006-E-28028, Donald R. Pettit)"
     }
   }

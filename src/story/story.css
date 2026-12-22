@@ -1305,6 +1305,28 @@
 }
 
 /* Điện thoại xoay ngang: khung lời kể không che hết trời. */
+/* Rất hẹp: chặng nhiều nhịp thì hàng chấm nhỏ lại, rồi nhường chỗ cho nút đi tiếp. */
+@media (max-width: 389px) {
+  .story-dots {
+    gap: 3px;
+  }
+  .story-dots i {
+    width: 5px;
+    height: 5px;
+  }
+  .story-dots .is-now {
+    width: 12px;
+  }
+}
+
+@media (max-width: 359px) {
+  .story-dots {
+    visibility: hidden;
+    width: 0;
+    overflow: hidden;
+  }
+}
+
 @media (max-width: 899px) and (max-height: 500px) {
   .story-card {
     max-height: 62%;
