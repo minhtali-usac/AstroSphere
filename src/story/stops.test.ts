@@ -116,7 +116,7 @@ describe('cảnh của lời dẫn', () => {
     const sky = (id: (typeof STOP_IDS)[number], i: number) => new Sky(sceneAt(STOPS.find((s) => s.id === id)!, i));
     expect(sky('tuarua', 1).alt('tua')).toBeGreaterThan(30);
     expect(sky('cay', 2).alt('scorpius')).toBeGreaterThan(20);
-    expect(sky('cay', 7).alt('ba')).toBeGreaterThan(20);
+    expect(sky('cay', 9).alt('ba')).toBeGreaterThan(20);
     expect(sky('nam724', 5).alt('liet')).toBeGreaterThan(8);
     expect(sky('nam1448', 4).alt('moon')).toBeLessThan(1.5);
     expect(sky('nam1620', 3).moonCovered).toBe(1);

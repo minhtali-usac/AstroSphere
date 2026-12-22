@@ -76,11 +76,13 @@
       "phong": "Sao Thần Nông",
       "orion": "Sao Cày",
       "scorpius": "Sao Thần Nông",
-      "liet": "Sao Cá Liệt"
+      "liet": "Sao Cá Liệt",
+      "vi": "Sao Vịt"
     },
     "cach1": {
       "phong": "Lưng",
-      "tam": "Cái cày"
+      "tam": "Cái cày",
+      "vi": "Sao Vịt"
     },
     "cach2": {
       "phong": "Mũ",
@@ -288,9 +290,19 @@
           }
         },
         {
-          "t": "Sang xuân, dậy trước bình minh sẽ gặp một hình khác ở phía Nam: ông Thần Nông đang khom lưng. Phải tới tháng Chín âm lịch, người ta mới thấy ông vào buổi tối, khi ông đã ngả về phía Tây.",
+          "t": "Sang xuân, dậy trước bình minh sẽ gặp một hình khác ở phía Đông Nam: ông Thần Nông cầm cày, mặt quay về hướng Đông, cả tấm thân khom úp xuống phía chân trời.",
           "quote": {
             "text": "Sang xuân Thần cúi lom khom,\nLà mùa trồng đậu, dân làng biết chăng?",
+            "src": "Ca dao"
+          }
+        },
+        {
+          "t": "Giữa xuân, cũng vào giờ ấy, Thần đã dời về phía Nam và tấm lưng dựng dần lên. Hình không đổi, chỉ có bầu trời xoay. Phía dưới ông, một con vịt bơi giữa dải Ngân Hà: Sao Vịt."
+        },
+        {
+          "t": "Phải tới tháng Chín âm lịch, người ta mới gặp lại ông vào buổi tối. Vừa tắt nắng, ông đã ngả về phía Tây, lưng không còn khom nữa.",
+          "quote": {
+            "text": "Bước sang tháng chín rõ trăng,\nLưng Thần hơi đứng là đang gặt mùa.",
             "src": "Ca dao"
           }
         },
@@ -301,7 +313,7 @@
             "options": [
               {
                 "a": "Đọc theo ca dao",
-                "r": "Anh Phạm Vũ Lộc đọc theo ca dao: bốn sao phía trên là tấm lưng khom, ba sao có Antares đỏ là cái cày."
+                "r": "Anh Phạm Vũ Lộc đọc theo ca dao: Thần quay mặt về Đông, bốn sao ở đầu con bọ cạp (trong sách là Sao Phòng) là tấm lưng, ba sao có Antares đỏ (Sao Tâm) là cái cày."
               },
               {
                 "a": "Theo sách năm 1902",
@@ -336,6 +348,7 @@
       "sources": [
         "Sao Cày, Sao Ba: Huình-Tịnh Paulus Của, Đại Nam quấc âm tự vị (1895), tập I, tr. 91. Ngư dân dùng Sao Ba: Dương Hoàng Lộc (2020). Dẫn theo Phạm Vũ Lộc, tr. 28-29.",
         "Sao Thần Nông: ca dao và cách đọc ở Phạm Vũ Lộc, tr. 31-32; Đặng Xuân Bảng, Nam phương danh vật bị khảo (1902), quyển Thượng, tờ 4a.",
+        "Hình Thần Nông và con vịt: tranh minh hoạ ngày nay, tạo bằng AI, bố cục theo phác hoạ của Nguyễn Cao Việt trong sách của Phạm Vũ Lộc, tr. 32.",
         "Sâm và Thương: Tả truyện, Chiêu công năm 1."
       ],
       "caveat": "Cách ứng thân hình Thần Nông với từng ngôi sao chưa thống nhất. Chuyện hai anh em là truyền thuyết. «Sâm» và «Thương» là tên trong sách chữ Hán, không phải tên nhà nông gọi."

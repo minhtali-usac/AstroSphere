@@ -76,11 +76,13 @@
       "phong": "Sao Than Nong",
       "orion": "Sao Cay (the Plough)",
       "scorpius": "Sao Than Nong",
-      "liet": "Sao Ca Liet"
+      "liet": "Sao Ca Liet",
+      "vi": "Sao Vit (the Duck)"
     },
     "cach1": {
       "phong": "Back",
-      "tam": "The plough"
+      "tam": "The plough",
+      "vi": "Sao Vit (the Duck)"
     },
     "cach2": {
       "phong": "Hat",
@@ -288,9 +290,19 @@
           }
         },
         {
-          "t": "In spring, rise before dawn and another figure appears in the south: Than Nong, the Divine Farmer, bending at his work. Not until the ninth lunar month is he seen in the evening, already leaning to the west.",
+          "t": "In spring, rise before dawn and another figure appears in the southeast: Than Nong, the Divine Farmer, plough in hand, facing east, his whole body bent down towards the horizon.",
           "quote": {
             "text": "Spring comes and the Farmer bends low:\ntime to plant beans, does the village know?",
+            "src": "Folk verse"
+          }
+        },
+        {
+          "t": "By the middle of spring, at that same hour, he has moved to the south and his back has slowly straightened. The figure has not changed; only the sky has turned. Below him a duck swims in the Milky Way: Sao Vit, the Duck."
+        },
+        {
+          "t": "Not until the ninth lunar month is he seen again in the evening. The Sun has barely set, and he already leans to the west, no longer bent.",
+          "quote": {
+            "text": "The ninth month comes, the Moon shines clear;\nthe Farmer's back stands straighter: harvest is here.",
             "src": "Folk verse"
           }
         },
@@ -301,7 +313,7 @@
             "options": [
               {
                 "a": "Reading the folk verse",
-                "r": "Pham Vu Loc reads it through the folk songs: the four upper stars are the bent back, and the three stars around red Antares are the plough."
+                "r": "Pham Vu Loc reads it through the folk songs: the Farmer faces east, the four stars at the scorpion's head (Fang in the Chinese books) are his back, and the three stars around red Antares (Xin) are the plough."
               },
               {
                 "a": "The book of 1902",
@@ -336,6 +348,7 @@
       "sources": [
         "Sao Cay and Sao Ba: Huinh-Tinh Paulus Cua, Dai Nam quac am tu vi (1895), vol. I, p. 91. Use of Sao Ba by fishermen: Duong Hoang Loc (2020). Cited from Pham Vu Loc, pp. 28-29.",
         "Sao Than Nong: verses and reading in Pham Vu Loc, pp. 31-32; Dang Xuan Bang, Nam phuong danh vat bi khao (1902), book 1, f. 4a.",
+        "The figures of Than Nong and the duck: modern illustrations made with AI, laid out after a sketch by Nguyen Cao Viet in Pham Vu Loc's book, p. 32.",
         "Sam and Thuong (Shen and Shang): Zuo Commentary, Duke Zhao, year 1."
       ],
       "caveat": "How the body of Than Nong maps to single stars is not settled. The tale of the two brothers is legend. Sam and Thuong are names from classical Chinese books, not farmers' names."

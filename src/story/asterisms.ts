@@ -5,6 +5,9 @@
 
 export type GroupId = 'tua' | 'cay' | 'ruong' | 'ba' | 'phong' | 'tam' | 'vi' | 'orion' | 'scorpius' | 'liet' | 'canopus' | 'polaris';
 
+/** Đồ hình trải lên trời (src/scene/story/skyArt.ts). */
+export type ArtId = 'thannong' | 'vit';
+
 export interface Group {
   hips: readonly number[];
   /** Cặp số HIP được nối. */

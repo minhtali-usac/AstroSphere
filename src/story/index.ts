@@ -18,7 +18,7 @@ import { catalogArrays, getCatalogStar } from '../data/catalog';
 import { RINGED, ringRadius, StoryStage, type StageLabel } from '../scene/story/stage';
 import { button, checkbox, clear, guide, h, setText } from '../ui/dom';
 import { isPlainObject, readJson, writeJson } from '../ui/storage';
-import type { GroupId } from './asterisms';
+import type { ArtId, GroupId } from './asterisms';
 import { fromJdUt, type SolarPeak } from './ephem';
 import { buildPanel, type Panel } from './panels';
 import { groupStars, Sky } from './sky';
@@ -61,6 +61,13 @@ const FREE_NAMED: readonly GroupId[] = ['tua', 'cay', 'phong', 'liet'];
 const FREE_SHOW: readonly GroupId[] = ['tua'];
 const FREE_DRAW: readonly GroupId[] = ['cay', 'ruong', 'phong', 'tam', 'vi', 'liet'];
 const NONE: readonly GroupId[] = [];
+const NO_ART: readonly ArtId[] = [];
+/** Chữ của các nhóm sao có đồ hình nằm cạnh hình, không đè lên hình (độ từ tâm ảnh: phải, xuống). */
+const ART_SPOT: Partial<Record<GroupId, { art: ArtId; at: readonly [number, number]; name?: readonly [number, number] }>> = {
+  phong: { art: 'thannong', at: [16, -8], name: [4.5, -18.4] },
+  tam: { art: 'thannong', at: [-6.6, 0.2] },
+  vi: { art: 'vit', at: [0.5, 16.4] },
+};
 const ease = (t: number): number => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const wrap180 = (x: number): number => ((((x + 180) % 360) + 360) % 360) - 180;
 const clamp = (x: number, a: number, b: number): number => Math.min(b, Math.max(a, x));
@@ -370,7 +377,9 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
         const at = sky.where(id);
         // Chữ nằm ngay trên vòng khoanh, hoặc trên sao cao nhất của nhóm, để không che hình.
         const top = outside ? at.alt : RINGED.has(id) ? at.alt + ringRadius({ fov, dist: cur.dist }) : Math.max(...groupStars(id).map((i) => sky.stars.alt[i])) + fov * 0.01;
-        out.push({ text, az: at.az, alt: top });
+        const k = free ? undefined : ART_SPOT[id];
+        const spot = k && cur.art.includes(k.art) ? (cur.names === 'kinh' && k.name) || k.at : undefined;
+        out.push({ text, az: at.az, alt: top, spot });
       }
     }
     if (cur.limitLat !== null && cur.limitLat - cur.lat > 1.5) out.push({ text: T.limit, alt: cur.limitLat - cur.lat + 1.8, az: 180, cls: 'soft' });
@@ -425,6 +434,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
       land: cur.land,
       show: free ? (freeOpt.lines ? FREE_SHOW : NONE) : cur.show,
       draw: free ? (freeOpt.lines ? FREE_DRAW : NONE) : cur.draw,
+      art: free ? NO_ART : cur.art,
       labels: labelsNow(outside, outside || sky.alt('sun') < -6 || cur.xray > 0.4, fov),
       xray: cur.xray,
       equator: cur.equator || (free && freeOpt.guides),

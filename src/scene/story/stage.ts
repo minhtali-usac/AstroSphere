@@ -12,7 +12,7 @@ import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js
 import { bvToRgb, catalogArrays, catalogIndexByHip } from '../../data/catalog';
 import { BODY_IDS, type BodyId, type BodyState } from '../../history/bodies';
 import { limitingMagnitude, type Moment, type StarSet } from '../../history/model';
-import { GROUPS, type GroupId } from '../../story/asterisms';
+import { GROUPS, type ArtId, type GroupId } from '../../story/asterisms';
 import { coveredFraction } from '../../story/ephem';
 import { centroidOf, groupStars } from '../../story/sky';
 import { COLORS } from '../colors';
@@ -25,6 +25,7 @@ import { blobMaterial, propLight, propMaterial } from './propShader';
 import milkyUrl from '../../assets/story/milkyway.webp';
 import moonUrl from '../../assets/story/moon.webp';
 import faintUrl from '../../assets/story/stars.bin?url';
+import { artMesh, artVec, SKY_ART } from './skyArt';
 import { buildSet, type SetState, type StageSet } from './sets';
 import { birdMaterial, faintStarMaterial, fireflyMaterial, glowMaterial, groundMaterial, lampMaterial, landMaterial, mistMaterial, moonMaterial, skyMaterial, starfieldMaterial, sunMaterial } from './shaders';
 
@@ -51,6 +52,8 @@ export interface StageLabel {
   alt: number;
   az: number;
   cls?: 'dir' | 'soft';
+  /** Chỗ đặt chữ cạnh đồ hình, độ từ tâm ảnh (xem skyArt.ts), thay cho alt và az. */
+  spot?: readonly [number, number];
 }
 
 export interface StageFrame {
@@ -75,6 +78,8 @@ export interface StageFrame {
   /** Nhóm sao được khoanh và nhóm được vẽ đường nối. */
   show: readonly GroupId[];
   draw: readonly GroupId[];
+  /** Đồ hình trải lên trời. */
+  art: readonly ArtId[];
   labels: readonly StageLabel[];
   /** 0..1: bỏ ánh sáng ban ngày để thấy sao quanh Mặt Trời. */
   xray: number;
@@ -321,6 +326,9 @@ export class StoryStage {
   private readonly pair = new Float32Array(6);
   /** J2000 sang bầu trời lúc này (có tuế sai). */
   private readonly turn = new THREE.Matrix3();
+  private readonly art = new Map<ArtId, ReturnType<typeof artMesh>>();
+  private artFade = 0;
+  private artT = 0;
   private readonly v = new THREE.Vector3();
   private readonly right = new THREE.Vector3();
   private readonly up = new THREE.Vector3();
@@ -730,6 +738,7 @@ export class StoryStage {
     this.state.t = this.time.value;
     this.set?.tick(this.state);
     if (this.figShown < 1) this.drawFigure(f);
+    this.fadeArt(f);
     const sh = this.sunLight.shadow;
     this.light.uShadow.value = sh.map?.depthTexture ?? this.noShadow;
     this.light.uShadowM.value = sh.matrix;
@@ -874,6 +883,8 @@ export class StoryStage {
     this.figure.material.opacity = 0.9 * groupFade;
     this.halo.material.opacity = 0.16 * groupFade;
     this.drawFigure(f);
+    this.artFade = groupFade;
+    this.placeArt(f);
     this.ring.clear();
     for (const id of f.show) {
       if (!RINGED.has(id)) continue;
@@ -968,7 +979,8 @@ export class StoryStage {
 
     for (const l of f.labels) {
       if (l.alt < -0.6 && !outside) continue;
-      label(l.text, horVec(l.alt, l.az, R * 0.985, this.v), l.cls === 'dir' ? 'lbl lbl--dir' : l.cls === 'soft' ? 'lbl lbl--catalog' : 'lbl lbl--star story-lbl', l.cls ? 0.5 : 1.7);
+      const at = l.spot ? artVec(l.spot[0], l.spot[1], this.v).applyMatrix3(this.turn).multiplyScalar(R * 0.985) : horVec(l.alt, l.az, R * 0.985, this.v);
+      label(l.text, at, l.cls === 'dir' ? 'lbl lbl--dir' : l.cls === 'soft' ? 'lbl lbl--catalog' : 'lbl lbl--star story-lbl', l.cls || l.spot ? 0.5 : 1.7);
     }
     for (let i = n; i < this.labels.length; i++) this.labels[i].visible = false;
 
@@ -983,6 +995,37 @@ export class StoryStage {
     this.mirrorMat.uniforms.uK.value = f.land === 'sea' || f.land === 'harbour' ? 0.3 : 0.5;
     this.mirrorSky.visible = !outside && !f.through && lens < 0.5 && !!this.set?.mirror;
     this.paint(f);
+  }
+
+  /** Đồ hình xoay cùng bầu trời; ảnh chỉ tải khi có cảnh cần tới. */
+  private placeArt(f: StageFrame): void {
+    for (const id of f.art) {
+      if (this.art.has(id)) continue;
+      const mesh = artMesh(id, R * 0.985);
+      mesh.renderOrder = -16;
+      this.art.set(id, mesh);
+      this.sky.add(mesh);
+      this.picture(SKY_ART[id].url, (tex) => {
+        tex.colorSpace = THREE.SRGBColorSpace;
+        mesh.material.map = tex;
+        mesh.material.needsUpdate = true;
+      });
+    }
+    for (const mesh of this.art.values()) {
+      mesh.matrix.setFromMatrix3(this.turn);
+      mesh.matrixWorldNeedsUpdate = true;
+    }
+  }
+
+  private fadeArt(f: StageFrame): void {
+    const dt = Math.min(0.1, Math.max(0, this.time.value - this.artT));
+    this.artT = this.time.value;
+    for (const [id, mesh] of this.art) {
+      const m = mesh.material;
+      const to = m.map && f.art.includes(id) ? 0.95 * this.artFade : 0;
+      m.opacity = this.motion ? m.opacity + Math.min(dt * 0.7, Math.max(-dt * 1.4, to - m.opacity)) : to;
+      mesh.visible = m.opacity > 0.004;
+    }
   }
 
   /** Nối sao từng nét một, như có người đang vẽ. */

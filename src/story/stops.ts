@@ -4,7 +4,7 @@
 
 import type { LandKind } from '../scene/story/landscape';
 import type { BodyId } from '../history/bodies';
-import type { GroupId } from './asterisms';
+import type { ArtId, GroupId } from './asterisms';
 import { apparentNoon, dayOf, fromJdUt, moonPhases, solarPeak, summerSolstice, winterSolstice, type Site, type SolarPeak } from './ephem';
 
 /** Mức tin cậy của tư liệu: A chứng cứ gốc, B nghiên cứu có dẫn nguồn, C giả thuyết, D truyền thuyết. */
@@ -34,6 +34,8 @@ export interface Scene {
   follow: 'sun' | 'moon' | GroupId | null;
   show: GroupId[];
   draw: GroupId[];
+  /** Đồ hình trải lên các sao. */
+  art: ArtId[];
   names: NameSet;
   bodies: BodyId[];
   equator: boolean;
@@ -144,6 +146,7 @@ export const DEFAULT_SCENE: Scene = {
   follow: null,
   show: [],
   draw: [],
+  art: [],
   names: 'kinh',
   bodies: [],
   equator: false,
@@ -227,18 +230,22 @@ export const STOPS: readonly Stop[] = [
     beats: [
       { act: { kind: 'find', group: 'cay', after: { show: ['cay'], draw: ['cay', 'ruong'], fov: 44, alt: 38 } } },
       { scene: { follow: 'ba', fov: 30, show: ['ba'], draw: ['cay', 'ruong'] } },
-      { scene: { day: dayOf(1902, 3, 1), hour: 4.4, follow: null, az: 158, alt: 31, fov: 60, show: ['phong'], draw: ['phong', 'tam', 'vi'] } },
+      // Đầu xuân, trước bình minh: Thần còn ở phía Đông, mặt và ngực úp về phía chân trời.
+      { scene: { day: dayOf(1902, 2, 10), hour: 4.6, follow: null, az: 140, alt: 30, fov: 48, show: ['phong'], draw: ['phong', 'tam'], art: ['thannong'] } },
+      // Cũng giờ ấy, hơn một tháng sau (vừa qua trăng non, Ngân Hà rõ): hình đã xoay dựng lên ở phía Nam.
+      { scene: { day: dayOf(1902, 3, 14), az: 171, alt: 38, fov: 56, show: ['phong', 'vi'], draw: ['phong', 'tam', 'vi'], art: ['thannong', 'vit'] }, glide: true, ms: 12000 },
+      { scene: { day: dayOf(1902, 10, 10), hour: 18.6, az: 224, alt: 25, fov: 52 } },
       {
-        scene: { fov: 50, az: 156, alt: 31 },
+        scene: { day: dayOf(1902, 3, 14), hour: 4.6, fov: 54, az: 171, alt: 39 },
         act: {
           kind: 'switch',
           options: [
-            { names: 'cach1', show: ['phong', 'tam'], draw: ['phong', 'tam'] },
-            { names: 'cach2', show: ['phong', 'tam', 'vi'], draw: ['phong', 'tam', 'vi'] },
+            { names: 'cach1', show: ['phong', 'tam', 'vi'], draw: ['phong', 'tam', 'vi'], art: ['thannong', 'vit'] },
+            { names: 'cach2', show: ['phong', 'tam', 'vi'], draw: ['phong', 'tam', 'vi'], art: ['vit'] },
           ],
         },
       },
-      { layer: 'court', scene: { ...OUTSIDE, place: 'delta', day: dayOf(1902, 3, 1), hour: 22, names: 'van', show: ['orion', 'scorpius'], draw: ['cay', 'ruong', 'phong', 'tam', 'vi'] }, ms: 2600 },
+      { layer: 'court', scene: { ...OUTSIDE, place: 'delta', day: dayOf(1902, 3, 1), hour: 22, names: 'van', show: ['orion', 'scorpius'], draw: ['cay', 'ruong', 'phong', 'tam', 'vi'], art: [] }, ms: 2600 },
       {
         layer: 'court',
         act: {
