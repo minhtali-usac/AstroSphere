@@ -1,6 +1,7 @@
 {
   "ui": {
     "title": "Vietnamese Sky Stories",
+    "begin": "Begin",
     "next": "Next",
     "back": "Back",
     "replay": "Replay this stop",

@@ -1,9 +1,11 @@
 import { createHash } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { join, relative, resolve, sep } from 'node:path';
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join, relative, resolve, sep } from 'node:path';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
-import { buildPages, NO_SHOTS, PAGE_DIRS, sitemap, type CodexContent, type GamesContent, type Shot, type Shots } from './src/seo/pages.ts';
+import { buildPages, NO_SHOTS, PAGE_DIRS, sitemap, type CodexContent, type GamesContent, type Page, type Shot, type Shots } from './src/seo/pages.ts';
+import { storyPages, type StoryContent } from './src/seo/story.ts';
+import { STORY_BASE } from './src/story/paths.ts';
 
 /** Ảnh chụp từ ứng dụng (scripts/capture-shots.mjs): chỉ giữ ảnh có thật trong public/, thiếu tệp thì trang bỏ hình. */
 function loadShots(root: string): Shots {
@@ -19,10 +21,13 @@ function loadShots(root: string): Shots {
 
 /**
  * Trang tĩnh cho công cụ tìm kiếm (src/seo/pages.ts): mỗi bài USACodex (vi + en) và mỗi mô hình SGK một trang HTML,
- * cùng /pages.css và sitemap.xml. Phát ra trong generateBundle nên đã nằm trong dist trước khi `pwa` duyệt dist.
+ * cùng /pages.css. Phát ra trong generateBundle nên đã nằm trong dist trước khi `pwa` duyệt dist. Sau khi index.html đã
+ * ghi xong thì thêm trang riêng cho «Chuyện trời Việt» và từng chặng (src/seo/story.ts), rồi sitemap.xml cho tất cả.
  */
 function seoPages(): Plugin {
   let root = '.';
+  let pages: Page[] = [];
+  const json = (rel: string): unknown => JSON.parse(readFileSync(resolve(root, rel), 'utf8'));
   return {
     name: 'astrosphere-seo-pages',
     apply: 'build',
@@ -30,8 +35,7 @@ function seoPages(): Plugin {
       root = config.root;
     },
     generateBundle() {
-      const json = (rel: string): unknown => JSON.parse(readFileSync(resolve(root, rel), 'utf8'));
-      const pages = buildPages(
+      pages = buildPages(
         json('src/i18n/codex.vi.json') as CodexContent,
         json('src/i18n/codex.en.json') as CodexContent,
         json('src/i18n/games.vi.json') as GamesContent,
@@ -39,7 +43,19 @@ function seoPages(): Plugin {
       );
       for (const p of pages) this.emitFile({ type: 'asset', fileName: p.file, source: p.html });
       this.emitFile({ type: 'asset', fileName: 'pages.css', source: readFileSync(resolve(root, 'src/seo/pages.css'), 'utf8') });
-      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap(pages) });
+    },
+    writeBundle({ dir }) {
+      const out = dir ?? resolve(root, 'dist');
+      const story = storyPages(
+        readFileSync(join(out, 'index.html'), 'utf8'),
+        { vi: json('src/i18n/story.vi.json') as StoryContent, en: json('src/i18n/story.en.json') as StoryContent },
+        (rel) => existsSync(resolve(root, 'public', rel)),
+      );
+      for (const p of story) {
+        mkdirSync(dirname(join(out, p.file)), { recursive: true });
+        writeFileSync(join(out, p.file), p.html);
+      }
+      writeFileSync(join(out, 'sitemap.xml'), sitemap([...pages, ...story]));
     },
   };
 }
@@ -85,8 +101,9 @@ function pwa(): Plugin {
       const urls = ['./', ...files.map((rel) => `./${rel}`)];
       const sw = template
         .replace("const VERSION = '__VERSION__';", `const VERSION = '${hash.digest('hex').slice(0, 12)}';`)
-        .replace('const FILES = __FILES__;', `const FILES = ${JSON.stringify(urls, null, 2)};`);
-      if (/^const (VERSION|FILES) = .*__/m.test(sw)) throw new Error('pwa: scripts/sw.template.js thiếu dòng VERSION/FILES');
+        .replace('const FILES = __FILES__;', `const FILES = ${JSON.stringify(urls, null, 2)};`)
+        .replace('const STORY = __STORY__;', `const STORY = ${JSON.stringify(Object.values(STORY_BASE))};`);
+      if (/^const (VERSION|FILES|STORY) = .*__/m.test(sw)) throw new Error('pwa: scripts/sw.template.js thiếu dòng VERSION/FILES/STORY');
       writeFileSync(join(outDir, 'sw.js'), sw);
     },
   };
@@ -94,8 +111,9 @@ function pwa(): Plugin {
 
 export default defineConfig({
   plugins: [seoPages(), pwa()],
-  // Đường dẫn tương đối để có thể triển khai trên bất kỳ máy chủ tĩnh nào.
-  base: './',
+  // Đường dẫn tính từ gốc tên miền: «Chuyện trời Việt» mở ứng dụng ở địa chỉ con (/chuyen-troi-viet/<chặng>/) và đổi
+  // địa chỉ trong lúc chạy, nên đường dẫn tương đối sẽ trỏ sai chỗ. Ứng dụng phải nằm ở gốc một tên miền.
+  base: '/',
   build: {
     target: 'es2022',
     // dist/.vite/manifest.json: docs/redesign/uat/bundle-size.mjs đọc để đo gói khởi động.

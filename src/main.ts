@@ -6,7 +6,7 @@ import { Animator } from './animator';
 import { codexButton, isCodexOpen, openCodex } from './codex/triggers';
 import { createGuide } from './guide/boot';
 import { t } from './i18n';
-import { LANG, canonicalUrl, switchLang } from './i18n/locale';
+import { LANG, canonicalUrl, isStoryPath, switchLang } from './i18n/locale';
 import { startFrameLoop, type FrameView } from './runtime/frameLoop';
 import { initPwa } from './pwa';
 import { createQuality } from './runtime/quality';
@@ -23,7 +23,7 @@ import { focusLayout, FOCUS_MIN_WIDTH } from './ui/focusLayout';
 import { pageIcon, pencilIcon } from './ui/icons';
 import { flightButton, initFlight, isFlightOpen } from './ui/flight';
 import { historyButton, initHistory, isHistoryOpen } from './ui/history';
-import { initStory, isStoryOpen, storyButton } from './ui/story';
+import { initStory, isStoryOpen, openStory, storyButton } from './ui/story';
 import { dataBar, infoCard } from './ui/infoCard';
 import { locationPanel } from './ui/locationPanel';
 import { bindUiMode, initialUiMode, modeSwitch } from './ui/mode';
@@ -54,19 +54,17 @@ const app = document.getElementById('app')!;
 applyDocumentLanguage();
 
 /** index.html viết sẵn bằng tiếng Việt; bản tiếng Anh đổi ngôn ngữ, tiêu đề, mô tả và manifest PWA lúc chạy.
- *  Thẻ canonical thêm ở đây vì cùng một tệp HTML phục vụ cả `/`, `/?lang=vi` và `/?lang=en`. */
+ *  Thẻ canonical thêm ở đây vì cùng một tệp HTML phục vụ cả `/`, `/?lang=vi` và `/?lang=en`; trang riêng của
+ *  «Chuyện trời Việt» đã có sẵn thẻ này. */
 function applyDocumentLanguage(): void {
   document.documentElement.lang = LANG;
-  const canonical = document.createElement('link');
-  canonical.rel = 'canonical';
-  canonical.href = canonicalUrl(location.search);
-  document.head.append(canonical);
+  if (!document.querySelector('link[rel="canonical"]')) document.head.append(h('link', { rel: 'canonical', href: canonicalUrl(location.search) }));
   // Phần giới thiệu tĩnh trong index.html có hai khối vi/en: chỉ giữ khối đúng ngôn ngữ giao diện.
   document.querySelector(`#site-intro > [lang]:not([lang="${LANG}"])`)?.remove();
   if (LANG === 'vi') return;
   document.title = t('meta.title');
   document.querySelector('meta[name="description"]')?.setAttribute('content', t('meta.description'));
-  document.querySelector('link[rel="manifest"]')?.setAttribute('href', './manifest.en.webmanifest');
+  document.querySelector('link[rel="manifest"]')?.setAttribute('href', '/manifest.en.webmanifest');
 }
 
 // ---------------------------------------------------------------- Ngăn Ôn tập và hộp thoại (tải động khi dùng lần đầu)
@@ -552,6 +550,8 @@ initFlight({ store, suspend: (on) => loop.suspend('flight', on) });
 // «Bầu trời xưa»: hộp thoại riêng với canvas 2D; hai khung nhìn chính cũng ngừng vẽ cho tới khi đóng.
 initHistory({ store, guide: guideUi, suspend: (on) => loop.suspend('history', on) });
 initStory({ guide: guideUi, suspend: (on) => loop.suspend('story', on) });
+// Đường dẫn riêng của câu chuyện hoặc của một chặng: mở thẳng.
+if (isStoryPath(location.pathname)) openStory();
 
 // ---------------------------------------------------------------- Chế độ Cơ bản / Đầy đủ (redesign-2 R2)
 // Cơ bản chỉ có giản đồ chân trời: tắt trình chiếu, đóng ngăn Ôn tập, chọn thẻ "Giản đồ chân trời" (để thiên cầu

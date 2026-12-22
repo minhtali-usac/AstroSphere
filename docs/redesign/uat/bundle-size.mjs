@@ -24,7 +24,7 @@ const gz = (file) => gzipSync(readFileSync(join(dist, file))).length / 1000;
 const html = readFileSync(join(dist, 'index.html'), 'utf8');
 const manifest = JSON.parse(readFileSync(join(dist, '.vite/manifest.json'), 'utf8'));
 
-const strip = (p) => p.replace(/^\.\//, '');
+const strip = (p) => p.replace(/^\.?\//, '');
 const entryFiles = new Set();
 for (const m of html.matchAll(/<script[^>]+type="module"[^>]+src="([^"]+\.js)"/g)) entryFiles.add(strip(m[1]));
 for (const m of html.matchAll(/<link[^>]+rel="modulepreload"[^>]+href="([^"]+\.js)"/g)) entryFiles.add(strip(m[1]));

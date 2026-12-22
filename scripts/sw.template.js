@@ -1,11 +1,11 @@
 /* AstroSphere — service worker (PWA, dùng offline).
  *
- * Tệp này là KHUÔN: lúc `vite build`, plugin `pwa` trong vite.config.ts thay __VERSION__ và __FILES__ rồi ghi
+ * Tệp này là KHUÔN: lúc `vite build`, plugin `pwa` trong vite.config.ts thay __VERSION__, __FILES__ và __STORY__ rồi ghi
  * thành dist/sw.js. Đừng sửa dist/sw.js bằng tay.
  *
  * - Cài đặt: lưu sẵn MỌI tệp của bản build (cả các phần tải lười: three.js, KaTeX, Thử thách SGK, Usui-chan) vào
  *   một bộ nhớ đệm mang số phiên bản, nên sau lần mở đầu tiên ứng dụng chạy được hoàn toàn không cần mạng.
- * - Trang (điều hướng) tới ứng dụng (gốc phạm vi hoặc index.html, kèm mọi tham số): luôn trả index.html của chính
+ * - Trang (điều hướng) tới ứng dụng (gốc phạm vi, index.html, đường dẫn riêng của «Chuyện trời Việt»; kèm mọi tham số): luôn trả index.html của chính
  *   phiên bản này, để HTML và các tệp mã luôn cùng một bản. Điều hướng khác (trang tĩnh cho công cụ tìm kiếm,
  *   không lưu sẵn): tải mạng; mất mạng thì trả ứng dụng.
  * - Tệp khác: lấy từ bộ nhớ đệm trước, thiếu thì tải mạng rồi lưu thêm. `ignoreVary`: script module gửi kèm header
@@ -17,6 +17,7 @@
 const VERSION = '__VERSION__';
 const CACHE = `astrosphere-${VERSION}`;
 const FILES = __FILES__;
+const STORY = __STORY__;
 const INDEX = new URL('./index.html', self.registration.scope).href;
 const SCOPE_PATH = new URL(self.registration.scope).pathname;
 
@@ -45,7 +46,7 @@ self.addEventListener('fetch', (event) => {
 
   if (req.mode === 'navigate') {
     const appIndex = () => caches.match(INDEX, { cacheName: CACHE, ignoreVary: true });
-    if (url.pathname === SCOPE_PATH || url.href.split(/[?#]/)[0] === INDEX) {
+    if (url.pathname === SCOPE_PATH || url.href.split(/[?#]/)[0] === INDEX || STORY.some((base) => `${url.pathname}/`.startsWith(base))) {
       event.respondWith(appIndex().then((hit) => hit || fetch(req)));
     } else {
       // Trang tĩnh (codex/, en/, sgk/ — src/seo/pages.ts) không được lưu sẵn: tải mạng, mất mạng thì mở ứng dụng.

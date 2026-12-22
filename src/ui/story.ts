@@ -18,7 +18,6 @@ interface StoryContext {
 let ctx: StoryContext;
 let dlg: HTMLDialogElement | null = null;
 let session: StorySession | null = null;
-let opener: HTMLElement | null = null;
 const host = h('div', { class: 'hsky-dlg__body' });
 const status = h('p', { class: 'hsky-dlg__status', role: 'status' });
 
@@ -38,16 +37,15 @@ function buildDialog(): HTMLDialogElement {
     session = null;
     ctx.guide.close();
     ctx.suspend(false);
-    (opener?.isConnected ? opener : document.querySelector<HTMLElement>('.btn--top-story'))?.focus();
+    document.querySelector<HTMLElement>('.btn--top-story')?.focus();
   });
   document.body.append(d);
   return d;
 }
 
-function openStory(): void {
+export function openStory(): void {
   const d = (dlg ??= buildDialog());
   if (d.open) return;
-  opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   d.showModal();
   ctx.suspend(true);
   setText(status, t('story.wait'));
