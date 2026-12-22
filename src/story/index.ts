@@ -25,6 +25,7 @@ import { groupStars, Sky } from './sky';
 import { StorySound } from './sound';
 import { DEFAULT_SCENE, newMoons1817, sceneAt, SITES, STOP_IDS, STOPS, type Dial, type PanelId, type Scene, type StopId } from './stops';
 import { beatText, captionMs, captions, clockText, dateText, fmt, groupName, num, T, type ActText } from './text';
+import { StoryVoice } from './voice';
 
 type PhotoId = keyof typeof T.photo;
 const PHOTO_URL: Record<PhotoId, string> = { pleiades: pleiadesUrl, orion: orionUrl, rho: rhoUrl, solar: solarUrl, lunar: lunarUrl, canopus: canopusUrl, crux: cruxUrl };
@@ -44,8 +45,10 @@ export const STORY_STORAGE_KEY = 'astrosphere.story.v1';
 interface StoryState {
   done: StopId[];
   last: StopId | null;
-  /** Tắt tiếng. */
+  /** Tắt tiếng nền. */
   mute?: boolean;
+  /** Tắt giọng kể. */
+  silent?: boolean;
 }
 const isStop = (v: unknown): v is StopId => (STOP_IDS as readonly unknown[]).includes(v);
 const isStoryState = (v: unknown): v is StoryState => isPlainObject(v) && Array.isArray(v.done) && v.done.every(isStop) && (v.last === null || isStop(v.last));
@@ -57,6 +60,9 @@ export interface StorySession {
 }
 
 const NUMS = ['lat', 'lon', 'day', 'hour', 'fov', 'dist', 'ty', 'px', 'pz', 'xray'] as const;
+/** Biểu tượng micro của nút giọng kể, có vạch chéo khi tắt. */
+const MIC =
+  '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/><path class="story-voice__off" d="M4 4l16 16"/></svg>';
 const FREE_NAMED: readonly GroupId[] = ['tua', 'cay', 'phong', 'liet'];
 const FREE_SHOW: readonly GroupId[] = ['tua'];
 const FREE_DRAW: readonly GroupId[] = ['cay', 'ruong', 'phong', 'tam', 'vi', 'liet'];
@@ -93,7 +99,14 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
   const done = new Set<StopId>(saved.done);
   let last = saved.last;
   const sound = new StorySound(saved.mute !== true);
-  const save = () => writeJson(STORY_STORAGE_KEY, { done: [...done], last, ...(sound.enabled ? {} : { mute: true }) });
+  const save = () => writeJson(STORY_STORAGE_KEY, { done: [...done], last, ...(sound.enabled ? {} : { mute: true }), ...(voiceOn ? {} : { silent: true }) });
+  let voiceOn = saved.silent !== true;
+  const voice = new StoryVoice(voiceOn, (talking, ended) => {
+    sound.duck(talking);
+    // Kể xong câu cuối của nhịp: nghỉ một chút rồi sang nhịp sau.
+    if (ended && !waiting4me()) nextLineAt = performance.now() + 350;
+  });
+  const voiceKey = () => `${stopNow().id}-${beat}`;
 
   // ------------------------------------------------------------ Trạng thái
   let stopIdx = 0;
@@ -168,12 +181,15 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
   const nextBtn = button(T.ui.next, () => step(1), { cls: 'btn--primary story-next', guide: 'storyNext' });
   const playBtn = button('', () => setPlaying(!playing), { cls: 'story-icon', icon: '❚❚', guide: 'storyPlay' });
   const soundBtn = button('', () => toggleSound(), { cls: 'story-icon', icon: '♪', guide: 'storySound' });
+  const voiceBtn = button('', () => toggleVoice(), { cls: 'story-icon story-voice', icon: ' ', guide: 'storySound' });
+  voiceBtn.querySelector('.btn__icon')!.innerHTML = MIC;
+  voiceBtn.hidden = !StoryVoice.available;
   const nextText = nextBtn.querySelector<HTMLElement>('.btn__text')!;
   const card = h(
     'section',
     { class: 'story-card', 'aria-label': T.ui.narrator },
     scroll,
-    h('div', { class: 'story-nav' }, backBtn, replayBtn, playBtn, soundBtn, dots, nextBtn),
+    h('div', { class: 'story-nav' }, backBtn, replayBtn, playBtn, voiceBtn, soundBtn, dots, nextBtn),
   );
 
   // ------------------------------------------------------------ Trang mở chặng
@@ -540,6 +556,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     } else if (alive()) stage!.tick(clock);
     if (busy) schedule();
     else if (alive()) wake();
+    followVoice();
     if (now > nextLineAt) autoLine();
   }
 
@@ -664,6 +681,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     syncTitle();
     const first = sceneAt(stopNow(), 0);
     sound.start();
+    voice.wake();
     if (quiet) {
       moveTo(first, { cut: true });
       showBeat();
@@ -752,6 +770,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     dial = null;
     picking = false;
     tip.hidden = true;
+    voice.stop();
     clear(badges);
     badges.append(h('span', { class: 'story-layer', text: T.layer[b.layer ?? s.layer] }));
     caps = reduced ? [h('div', { class: 'story-all' }, ...x.t.split('\n').map((t) => h('p', { text: t })))] : captions(x.t);
@@ -783,6 +802,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     }
     if (b.cue) sound.cue(b.cue);
     showLine(0);
+    if (beat + 1 < s.beats.length) void voice.load(`${s.id}-${beat + 1}`);
   }
 
   /** Hiện một câu phụ đề; hết câu cuối thì mở thử thách (nếu có). */
@@ -798,12 +818,27 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     card.classList.toggle('is-act', end && act);
     actHost.hidden = !(end && act);
     // Đang ở trang mở chặng thì chưa tính giờ; gặp thử thách hoặc hết chặng thì chờ người xem.
-    const wait = end && (act || beat === stopNow().beats.length - 1);
-    nextLineAt = chapterOn() || wait ? Infinity : performance.now() + captionMs(text) * (end ? 1.25 : 1);
+    lineMs = captionMs(text) * (end ? 1.25 : 1);
+    armLine();
+    if (chapterOn()) void voice.load(voiceKey());
+    else voice.tell(voiceKey(), i);
     syncNext(!act || !end || actHost.classList.contains('is-done'));
     scroll.scrollTop = 0;
     measure();
   }
+  let lineMs = 0;
+  /** Câu cuối trước một thử thách hoặc cuối chặng: đứng lại chờ người xem. */
+  const waiting4me = () => line === caps.length - 1 && (!!actNow() || beat === stopNow().beats.length - 1);
+  function armLine(): void {
+    nextLineAt = chapterOn() || waiting4me() ? Infinity : performance.now() + lineMs;
+  }
+  /** Giọng đang kể thì phụ đề đổi theo giọng; không có giọng thì theo giờ đọc. */
+  function followVoice(): void {
+    if (voice.at(voiceKey()) < 0) return;
+    nextLineAt = Infinity;
+    if (line < caps.length - 1 && voice.past(voiceKey(), line)) showLine(line + 1);
+  }
+  const syncVoice = () => voice.hold((!playing && !reduced) || free || mapOpen || !sources.hidden || document.hidden);
   function autoLine(): void {
     // Người xem đang dừng, đang đọc nguồn, cảnh còn đang lướt hay trời còn đang xoay: đợi thêm.
     if (!playing || free || mapOpen || !sources.hidden || pending || pointers.size || ((tween || spinning()) && line === caps.length - 1)) {
@@ -816,12 +851,22 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
   function setPlaying(on: boolean): void {
     playing = on;
     syncToggles();
+    syncVoice();
     if (on && nextLineAt < Infinity) nextLineAt = performance.now() + 1200;
   }
   function toggleSound(): void {
     sound.setEnabled(!sound.enabled);
     save();
     syncToggles();
+  }
+  function toggleVoice(): void {
+    voiceOn = !voiceOn;
+    voice.setEnabled(voiceOn);
+    save();
+    syncToggles();
+    if (!started || chapterOn()) return;
+    if (voiceOn) voice.tell(voiceKey(), line);
+    else armLine();
   }
   function syncToggles(): void {
     const set = (b: HTMLButtonElement, icon: string, text: string) => {
@@ -832,6 +877,10 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     set(playBtn, playing ? '❚❚' : '▶', playing ? T.ui.hold : T.ui.play);
     set(soundBtn, '♪', sound.enabled ? T.ui.soundOff : T.ui.soundOn);
     soundBtn.classList.toggle('is-off', !sound.enabled);
+    const v = voiceOn ? T.ui.voiceOff : T.ui.voiceOn;
+    voiceBtn.setAttribute('aria-label', v);
+    voiceBtn.title = v;
+    voiceBtn.classList.toggle('is-off', !voiceOn);
     playBtn.hidden = reduced;
   }
 
@@ -857,8 +906,9 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     measure();
     verdict.scrollIntoView({ block: 'nearest' });
   }
-  function solve(text: string): void {
+  function solve(text: string, ...parts: string[]): void {
     say(text, 'is-ok');
+    voice.say(voiceKey(), ...parts);
     if (helpBtn) helpBtn.hidden = true;
     actHost.classList.add('is-done');
     sound.cue('found');
@@ -889,7 +939,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
               b.classList.toggle('is-right', j === act.right);
               b.disabled = true;
             });
-            solve(op.r);
+            solve(op.r, `r${i}`);
             focusCard();
             if (act.after) moveTo({ ...target, ...act.after }, { ms: act.ms, glide: act.glide });
           },
@@ -912,8 +962,11 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
               b.classList.toggle('is-picked', j === i);
             });
             moveTo({ ...target, ...act.options[i] });
-            if (seen.size === btns.length) solve(`${op.r} ${x.ok ?? ''}`.trim());
-            else say(op.r);
+            if (seen.size === btns.length) solve(`${op.r} ${x.ok ?? ''}`.trim(), `r${i}`, ...(x.ok ? ['ok'] : []));
+            else {
+              say(op.r);
+              voice.say(voiceKey(), `r${i}`);
+            }
           },
         }),
       );
@@ -990,7 +1043,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     // Chỉ tính là xong khi đã dừng ở đó, không phải lướt ngang qua.
     if (!s.solved && s.shown === s.value && !s.auto && s.d.done(s.shown, sky, s.seen)) {
       s.solved = true;
-      solve(beatText(stopNow().id, beat).act!.ok!);
+      solve(beatText(stopNow().id, beat).act!.ok!, 'ok');
     }
   }
 
@@ -998,7 +1051,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     const act = actNow();
     if (act?.kind !== 'find') return;
     picking = false;
-    solve(beatText(stopNow().id, beat).act!.ok!);
+    solve(beatText(stopNow().id, beat).act!.ok!, 'ok');
     focusCard();
     moveTo({ ...target, show: [act.group], ...act.after }, { ms: 1600 });
   }
@@ -1025,7 +1078,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
           setText(result, `${fmt(M.month, { n: i + 1 })} (${dateText(t.day)}): ${hit ? fmt(M.hit, { pct: pct(p.covered) }) : fmt(M.far, { sep: deg1(p.sep) })}`);
           moveTo({ ...target, ...t, fov: hit ? 5 : 16 }, { cut: true });
           if (hit) hits.add(i);
-          if (hits.size === 2) solve(x.ok!);
+          if (hits.size === 2) solve(x.ok!, 'ok');
           else if (hits.size) say(fmt(M.gather, { n: hits.size }));
         },
       }),
@@ -1044,6 +1097,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
   function openSources(on: boolean): void {
     if (sources.hidden !== on) return;
     sources.hidden = !on;
+    syncVoice();
     srcBtn.setAttribute('aria-expanded', String(on));
     (on ? srcClose : srcBtn).focus();
   }
@@ -1062,6 +1116,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     mapOpen = true;
     map.hidden = false;
     sound.hush(true);
+    syncVoice();
     root.classList.add('is-map');
     mapBtn.setAttribute('aria-pressed', 'true');
     const all = done.size === STOPS.length;
@@ -1084,6 +1139,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     map.hidden = true;
     root.classList.remove('is-map');
     sound.start();
+    syncVoice();
     wake();
     mapBtn.setAttribute('aria-pressed', 'false');
   }
@@ -1134,6 +1190,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
   }
   function leaveFree(): void {
     free = false;
+    syncVoice();
     freeBtn.setAttribute('aria-pressed', 'false');
     root.classList.remove('is-free');
     card.hidden = false;
@@ -1147,6 +1204,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
       endChapter();
       if (mapOpen) closeMap();
       free = true;
+      syncVoice();
       freeBtn.setAttribute('aria-pressed', 'true');
       root.classList.add('is-free');
       card.hidden = true;
@@ -1240,6 +1298,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
       const p = stage.project(c.alt, c.az);
       if ((p && Math.hypot(p.x - x, p.y - y) < radius + 14) || (hit?.star !== undefined && groupStars(act.group).includes(hit.star))) return found();
       say(beatText(stopNow().id, beat).act!.far!, 'is-far');
+      voice.say(voiceKey(), 'far');
     }
     tip.hidden = !hit;
     if (!hit) return;
@@ -1306,6 +1365,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
 
   const onHide = () => {
     sound.hush(document.hidden || mapOpen);
+    syncVoice();
     if (!document.hidden) wake();
   };
   document.addEventListener('visibilitychange', onHide);
@@ -1358,6 +1418,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
       if (raf) cancelAnimationFrame(raf);
       ro.disconnect();
       document.removeEventListener('visibilitychange', onHide);
+      voice.dispose();
       sound.dispose();
       o.dialog.removeEventListener('keydown', onKey);
       stage?.dispose();

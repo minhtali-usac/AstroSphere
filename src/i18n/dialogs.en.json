@@ -94,6 +94,7 @@
       "## Data Sources & Technology",
       "- **Star Catalogue & Constellation Lines:** Based on d3-celestial by Olaf Frohn, released under the BSD-3-Clause License. The underlying stellar data are derived from the HYG Database.",
       "- **Constellation Art:** illustrations by Johan Meuris from Stellarium (the «modern» sky culture), released under the Free Art License 1.3.",
+      "- **Narrator of «Vietnamese Sky Stories» (Vietnamese interface):** a synthetic voice made with VieNeu-TTS v3 Turbo (Apache 2.0), voice «Đức Trí».",
       "- **Geographic Maps:** Natural Earth (public domain), distributed through the world-atlas package.",
       "- **Stellar Distances (Fly Through Space Mode):** Based on Hipparcos trigonometric parallaxes, New Reduction (van Leeuwen, 2007; Catalogue I/311), accessed through the VizieR service of CDS Strasbourg.",
       "- **Exoplanets:** NASA Exoplanet Archive, using the Planetary Systems Composite Parameters table. This research has made use of the NASA Exoplanet Archive, operated by the California Institute of Technology under contract with NASA as part of the Exoplanet Exploration Program.",

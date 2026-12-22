@@ -31,6 +31,8 @@ export class StorySound {
   private night = true;
   private note = 4;
   private nextNote = 0;
+  /** Độ lớn chung; nhỏ lại khi có giọng kể. */
+  private level = 0.55;
 
   constructor(private on: boolean) {}
 
@@ -68,9 +70,15 @@ export class StorySound {
       window.setTimeout(() => this.master.gain.value < 0.01 && void c.suspend(), 900);
     } else {
       void c.resume();
-      this.master.gain.setTargetAtTime(0.55, c.currentTime, 0.8);
+      this.master.gain.setTargetAtTime(this.level, c.currentTime, 0.8);
       this.timer = window.setInterval(() => this.sprinkle(), 240);
     }
+  }
+
+  duck(on: boolean): void {
+    this.level = on ? 0.26 : 0.55;
+    const c = this.ctx;
+    if (c && this.on && this.master.gain.value > 0.02) this.master.gain.setTargetAtTime(this.level, c.currentTime, on ? 0.25 : 1);
   }
 
   scene(land: LandKind, night: boolean): void {

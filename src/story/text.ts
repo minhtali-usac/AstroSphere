@@ -1,15 +1,19 @@
 // Chữ của «Chuyện trời Việt» (src/i18n/story.*.json): chỉ phần tải lười nhập tệp này.
 
 import { LANG, pick } from '../i18n/locale';
-import en from '../i18n/story.en.json';
-import vi from '../i18n/story.vi.json';
+import type vi from '../i18n/story.vi.json';
 import { jdToCalendar } from '../astro/history';
 import type { StopId } from './stops';
 import type { GroupId } from './asterisms';
 
 export { fmt, num } from '../history/text';
 
-export const T: typeof vi = LANG === 'en' ? (en as typeof vi) : vi;
+/** Bảng chữ của ngôn ngữ đang dùng. Có sau `loadText()`; src/story/boot.ts gọi nó trước khi nhập phần còn lại. */
+export let T: typeof vi;
+/** Chỉ tải tệp của một ngôn ngữ: lời kể hai thứ tiếng cộng lại quá nặng để tải cùng lúc. */
+export async function loadText(): Promise<void> {
+  T = LANG === 'en' ? ((await import('../i18n/story.en.json')).default as typeof vi) : (await import('../i18n/story.vi.json')).default;
+}
 
 export interface Quote {
   text: string;
@@ -48,14 +52,20 @@ export function clockText(hour: number): string {
 
 /**
  * Chia lời kể của một nhịp thành từng câu phụ đề: mỗi lần hiện một hoặc hai câu ngắn (không quá `max` ký tự khi gộp).
- * Dấu xuống dòng trong kịch bản luôn mở câu mới.
+ * Dấu xuống dòng trong kịch bản luôn mở câu mới; câu quá dài được ngắt ở dấu phẩy, chấm phẩy hay hai chấm.
  */
 export function captions(text: string, max = 92): string[] {
   const out: string[] = [];
   for (const para of text.split('\n')) {
     let cur = '';
     for (const s of para.split(/(?<=[.?!…])\s+(?=[\p{Lu}\d«“「])/u)) {
-      if (cur && cur.length + s.length + 1 > max) {
+      const parts = clauses(s);
+      if (parts.length > 1) {
+        // Câu bị ngắt đứng riêng, không ghép nửa câu với câu bên cạnh.
+        if (cur) out.push(cur);
+        out.push(...parts);
+        cur = '';
+      } else if (cur && cur.length + s.length + 1 > max) {
         out.push(cur);
         cur = s;
       } else cur = cur ? `${cur} ${s}` : s;
@@ -63,6 +73,18 @@ export function captions(text: string, max = 92): string[] {
     if (cur) out.push(cur);
   }
   return out;
+}
+/** Câu dài hơn `max` ký tự: ngắt ở dấu câu gần giữa nhất (ưu tiên «;» và «:»), lặp lại tới khi đủ ngắn. */
+function clauses(s: string, max = 118): string[] {
+  if (s.length <= max) return [s];
+  let cut = 0;
+  let best = Infinity;
+  for (const m of s.matchAll(/[,;:]\s+/g)) {
+    const at = m.index + 1;
+    const off = Math.abs(at - s.length / 2) * (m[0][0] === ',' ? 1 : 0.5);
+    if (at >= 28 && s.length - at >= 28 && off < best) [cut, best] = [at, off];
+  }
+  return cut ? [...clauses(s.slice(0, cut), max), ...clauses(s.slice(cut).trimStart(), max)] : [s];
 }
 /** Thời gian để một câu ở lại trên màn hình (ms): vừa đọc kịp, vừa kịp nhìn cảnh. */
 export const captionMs = (s: string): number => Math.max(3000, 1500 + s.length * 62);

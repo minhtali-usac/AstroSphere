@@ -58,6 +58,8 @@ function pwa(): Plugin {
     rel === 'CNAME' ||
     rel === 'pages.css' ||
     rel.startsWith('.vite/') ||
+    // Giọng kể (src/assets/story/voice): nặng, chỉ tải khi nghe; service worker giữ lại những tệp đã nghe.
+    rel.endsWith('.mp3') ||
     PAGE_DIRS.some((d) => rel.startsWith(d)) ||
     /\.(ttf|woff)$/.test(rel);
   const walk = (dir: string): string[] =>

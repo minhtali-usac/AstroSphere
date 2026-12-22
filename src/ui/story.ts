@@ -1,5 +1,5 @@
 // «Chuyện trời Việt»: phần tải ngay, giữ thật nhỏ: nút trên thanh trên cùng và hộp thoại toàn màn hình. Sân khấu, lời
-// dẫn và phép tính chỉ tải khi mở lần đầu (src/story/index.ts).
+// dẫn và phép tính chỉ tải khi mở lần đầu (src/story/boot.ts).
 //
 // Esc lần lượt: đóng lớp đang mở trong câu chuyện (nguồn, tự khám phá, bản đồ) → đóng hộp.
 
@@ -52,7 +52,8 @@ function openStory(): void {
   ctx.suspend(true);
   setText(status, t('story.wait'));
   status.hidden = false;
-  import('../story')
+  import('../story/boot')
+    .then((m) => m.loadStory())
     .then((m) => {
       // Người dùng đã đóng (hoặc đóng rồi mở lại) trong lúc đang tải: không dựng hai lần.
       if (!d.open || session) return;

@@ -28,7 +28,7 @@ describe('lời dẫn', () => {
         for (const b of beatsOf(file, id)) {
           const cut = captions(b.t);
           expect(cut.join(' ')).toBe(b.t.replace(/\s+/g, ' '));
-          for (const c of cut) expect(c.length, c).toBeLessThan(215);
+          for (const c of cut) expect(c.length, c).toBeLessThan(160);
         }
   });
   it('đủ mười hai chặng, số nhịp và thử thách khớp kịch bản ở cả hai ngôn ngữ', () => {
