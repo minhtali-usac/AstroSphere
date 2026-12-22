@@ -46,7 +46,7 @@ self.addEventListener('fetch', (event) => {
 
   if (req.mode === 'navigate') {
     const appIndex = () => caches.match(INDEX, { cacheName: CACHE, ignoreVary: true });
-    if (url.pathname === SCOPE_PATH || url.href.split(/[?#]/)[0] === INDEX || STORY.some((base) => `${url.pathname}/`.startsWith(base))) {
+    if (url.pathname === SCOPE_PATH || url.href.split(/[?#]/)[0] === INDEX || `${url.pathname}/`.startsWith(STORY)) {
       event.respondWith(appIndex().then((hit) => hit || fetch(req)));
     } else {
       // Trang tĩnh (codex/, en/, sgk/ — src/seo/pages.ts) không được lưu sẵn: tải mạng, mất mạng thì mở ứng dụng.
