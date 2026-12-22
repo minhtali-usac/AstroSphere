@@ -624,7 +624,7 @@ body.learn-open .layout {
 
 .lbl--dir {
   font-size: calc(17px * var(--lbl-k, 1));
-  font-weight: 800;
+  font-weight: 700;
   color: var(--scene-dir);
 }
 
@@ -691,7 +691,7 @@ body.learn-open .layout {
 
 .lbl--key.is-em {
   background: var(--bg);
-  font-weight: 800;
+  font-weight: 700;
   box-shadow: 0 0 0 1px var(--border-control);
 }
 
@@ -1667,7 +1667,7 @@ kbd {
 
 .learn__badge {
   margin-left: auto;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .learn__badge[data-kind='ok'] {
