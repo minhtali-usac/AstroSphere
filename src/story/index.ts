@@ -452,7 +452,9 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     showPhoto(photoNow(view.az + drag.az, clamp(view.alt + drag.alt, lo, hi), fov, outside));
     turnPhoto();
     setText(place, fmt(T.places[cur.place], { lat: fmtLat(cur.lat, 1) }));
-    setText(when, `${dateText(cur.day, cur.hour)} · ${clockText(cur.hour)}`);
+    // Trời đang tự xoay thì đồng hồ nhảy từng 5 phút cho dễ đọc.
+    const shown = cur.spin === null ? cur.hour : Math.floor(cur.hour * 12 + 1e-6) / 12;
+    setText(when, `${dateText(cur.day, shown)} · ${clockText(shown)}`);
     panel?.update(cur.hour, beat);
   }
 
@@ -478,6 +480,11 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     }
   }
 
+  /** Tốc độ trời xoay lúc nhanh nhất (giờ trong ngày mỗi giây) và tốc độ hiện tại. */
+  const SPIN = 0.42;
+  let spinV = 0;
+  /** Cảnh vết sao còn chưa xoay tới giờ cuối. */
+  const spinning = () => cur.spin !== null && cur.hour < cur.spin;
   function frame(now: number): void {
     raf = 0;
     if (loading) return;
@@ -521,7 +528,13 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
       cur = { ...target };
       if (dial.shown !== dial.value) busy = true;
     }
-    if (busy || redraw) {
+    // Cảnh vết sao: cả bầu trời quay quanh thiên cực, nhanh dần rồi chậm lại khi gần sáng.
+    const turning = playing && spinning() && !tween && !pending && !free && alive();
+    if (turning) {
+      spinV = Math.min(SPIN, spinV + dt * SPIN * 0.5, 0.03 + (cur.spin! - cur.hour) * 0.5);
+      cur.hour = Math.min(cur.spin!, cur.hour + spinV * dt);
+    } else spinV = 0;
+    if (busy || redraw || turning) {
       render();
       if (dial && !tween && !pending && !free) dialRead(dial);
     } else if (alive()) stage!.tick(clock);
@@ -538,7 +551,8 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
       next.gnomon !== cur.gnomon ||
       isOutside(next) !== isOutside(cur) ||
       (!opts.glide && (Math.abs(next.day - cur.day) > 0.5 || Math.abs(next.lat - cur.lat) > 3 || Math.abs(next.hour - cur.hour) > 3));
-    target = next;
+    // Giảm chuyển động: hiện luôn vết sao của cả đêm.
+    target = reduced && next.spin !== null ? { ...next, hour: next.spin } : next;
     opening = false;
     const apply = () => {
       pending = false;
@@ -791,8 +805,8 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     measure();
   }
   function autoLine(): void {
-    // Người xem đang dừng, đang đọc nguồn, hay cảnh còn đang lướt: đợi thêm.
-    if (!playing || free || mapOpen || !sources.hidden || pending || pointers.size || (tween && line === caps.length - 1)) {
+    // Người xem đang dừng, đang đọc nguồn, cảnh còn đang lướt hay trời còn đang xoay: đợi thêm.
+    if (!playing || free || mapOpen || !sources.hidden || pending || pointers.size || ((tween || spinning()) && line === caps.length - 1)) {
       nextLineAt = performance.now() + 900;
       return;
     }
@@ -1082,7 +1096,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
   // ------------------------------------------------------------ Tự khám phá
   /** Từ cảnh của nhịp đang kể: bỏ mọi phần riêng của lời kể, giữ nơi, ngày, giờ và hướng nhìn. */
   function enterFree(): void {
-    const s: Scene = { ...sceneAt(stopNow(), beat), follow: null, filter: false, through: false, arc: null, trailFrom: null, limitLat: null, pin: null };
+    const s: Scene = { ...sceneAt(stopNow(), beat), follow: null, filter: false, through: false, arc: null, trailFrom: null, spin: null, limitLat: null, pin: null };
     if (s.hour >= 24) {
       s.hour -= 24;
       s.day += 1;

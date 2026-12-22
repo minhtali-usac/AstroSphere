@@ -46,6 +46,8 @@ export interface Scene {
   /** Nhìn xuyên mặt đất (khi Mặt Trời ở dưới chân trời mà vẫn cần so vị trí). */
   through: boolean;
   trailFrom: number | null;
+  /** Trời tự xoay từ `hour` tới giờ này như phim tua nhanh, vết sao dài dần; null = đứng yên. */
+  spin: number | null;
   arc: 'pole' | 'sun' | 'moon' | GroupId | null;
   pin: GroupId | null;
 }
@@ -156,6 +158,7 @@ export const DEFAULT_SCENE: Scene = {
   filter: false,
   through: false,
   trailFrom: null,
+  spin: null,
   arc: null,
   pin: null,
 };
@@ -344,9 +347,9 @@ export const STOPS: readonly Stop[] = [
         },
       },
       { scene: { ...YARD, lat: 17.9, place: 'khutuc' }, ms: 2200 },
-      { scene: { gnomon: false, dist: 0, ty: 1.6, day: dayOf(500, 12, 20), hour: 23, az: 0, alt: 16, fov: 58, arc: 'pole', trailFrom: 19 }, ms: 2200 },
+      { scene: { gnomon: false, dist: 0, ty: 1.6, day: dayOf(500, 12, 20), hour: 20.5, az: 0, alt: 16, fov: 58, arc: 'pole', trailFrom: 19, spin: 29 }, ms: 2200 },
       {
-        scene: { ...YARD, ...YARD_CLOSE, arc: null, trailFrom: null, place: 'road', day: SOLSTICE_442, hour: NOON_442, lat: 23.4 },
+        scene: { ...YARD, ...YARD_CLOSE, arc: null, trailFrom: null, spin: null, place: 'road', day: SOLSTICE_442, hour: NOON_442, lat: 23.4 },
         act: {
           kind: 'dial',
           min: 0,
@@ -516,8 +519,8 @@ export const STOPS: readonly Stop[] = [
         },
       },
       { scene: { hour: 30.06, arc: 'pole' }, ms: 1500 },
-      { scene: { hour: 23, trailFrom: 18.08, xray: 0, fov: 52, alt: 18 }, ms: 2200 },
-      { panel: 'latitudes', scene: { show: [], trailFrom: null, arc: null, pin: null } },
+      { scene: { hour: 20.5, trailFrom: 19, spin: 29, xray: 0, fov: 52, alt: 18 }, ms: 2200 },
+      { panel: 'latitudes', scene: { show: [], trailFrom: null, spin: null, arc: null, pin: null } },
       { scene: { az: 125, alt: 14, fov: 62 }, ms: 2600 },
     ],
   },

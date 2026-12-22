@@ -132,15 +132,24 @@ class Segments {
   readonly material: LineMaterial;
   private readonly buf: THREE.InstancedInterleavedBuffer;
   private readonly geom = new LineSegmentsGeometry();
+  private readonly tint: THREE.InstancedInterleavedBuffer | null;
   private n = 0;
 
-  constructor(private readonly max: number, color: string, width: number, opacity: number) {
+  constructor(private readonly max: number, color: string, width: number, opacity: number, tinted = false) {
     this.buf = new THREE.InstancedInterleavedBuffer(new Float32Array(max * 6), 6, 1);
     this.buf.setUsage(THREE.DynamicDrawUsage);
     this.geom.setAttribute('instanceStart', new THREE.InterleavedBufferAttribute(this.buf, 3, 0));
     this.geom.setAttribute('instanceEnd', new THREE.InterleavedBufferAttribute(this.buf, 3, 3));
+    this.tint = tinted ? new THREE.InstancedInterleavedBuffer(new Float32Array(max * 6), 6, 1) : null;
+    if (this.tint) {
+      this.tint.setUsage(THREE.DynamicDrawUsage);
+      this.geom.setAttribute('instanceColorStart', new THREE.InterleavedBufferAttribute(this.tint, 3, 0));
+      this.geom.setAttribute('instanceColorEnd', new THREE.InterleavedBufferAttribute(this.tint, 3, 3));
+    }
     this.geom.instanceCount = 0;
-    this.material = new LineMaterial({ color: new THREE.Color(color).getHex(), linewidth: width, transparent: true, opacity, depthTest: false, depthWrite: false });
+    // Vết sao lấy màu sáng nhất (Max) thay vì cộng dồn: chỗ nối hai đoạn không nổi thành hạt.
+    const blend = tinted ? { vertexColors: true, blending: THREE.CustomBlending, blendEquation: THREE.MaxEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor } as const : {};
+    this.material = new LineMaterial({ ...blend, color: new THREE.Color(color).getHex(), linewidth: width, transparent: true, opacity, depthTest: false, depthWrite: false });
     this.line = new LineSegments2(this.geom, this.material);
     this.line.frustumCulled = false;
   }
@@ -160,10 +169,22 @@ class Segments {
     }
   }
 
+  /** Màu của đoạn vừa thêm: màu sao `c` (từ vị trí i), sáng `from` ở đầu và `to` ở cuối. */
+  shade(c: ArrayLike<number>, i: number, from: number, to: number): void {
+    if (!this.tint || !this.n) return;
+    const o = (this.n - 1) * 6;
+    const out = this.tint.array as Float32Array;
+    for (let k = 0; k < 3; k++) {
+      out[o + k] = c[i + k] * from;
+      out[o + 3 + k] = c[i + k] * to;
+    }
+  }
+
   flush(): void {
     this.geom.instanceCount = this.n;
     this.line.visible = this.n > 0;
     if (this.n) this.buf.needsUpdate = true;
+    if (this.n && this.tint) this.tint.needsUpdate = true;
   }
 
   dispose(): void {
@@ -287,7 +308,7 @@ export class StoryStage {
   private readonly ecliptic = new Segments(180, COLORS.ecliptic, 1.4, 0.8);
   private readonly limit = new Segments(180, COLORS.neverRise, 2, 0.85);
   private readonly arc = new Segments(140, COLORS.azimuth, 2, 1);
-  private readonly trail = new Segments(4200, COLORS.figure, 1.2, 0.5);
+  private readonly trail = new Segments(9000, '#ffffff', 1.5, 0.95, true);
   private readonly yard = new THREE.Group();
   private readonly shadow: THREE.Mesh;
   private readonly tip: THREE.Mesh;
@@ -1226,12 +1247,16 @@ export class StoryStage {
       const [sP, cP] = [Math.sin(f.lat * DEG), Math.cos(f.lat * DEG)];
       const v = f.stars.vec;
       for (let i = 0; i < f.stars.n; i++) {
-        if (v[3 * i + 2] < 0.78 || this.mags[i] > 3.6) continue;
+        // Mọi sao thấy rõ của nửa trời Bắc; sao mờ để vết mờ, đuôi vết tan dần.
+        if (v[3 * i + 2] < 0.42 || this.mags[i] > 4.4) continue;
+        const glow = 0.16 + 0.62 * Math.pow(Math.max(0, 1 - Math.max(0, this.mags[i]) / 4.8), 1.3);
         for (let s = 0; s <= steps; s++) {
           const a = (f.trailFrom + (span * s) / steps) * DEG;
           const j = s % 2;
           this.toSky(v[3 * i], v[3 * i + 1], v[3 * i + 2], Math.sin(a), Math.cos(a), sP, cP, this.pair, j);
-          if (s) this.trail.add(this.pair, 1 - j, this.pair, j);
+          if (!s) continue;
+          this.trail.add(this.pair, 1 - j, this.pair, j);
+          this.trail.shade(this.baseCol, 3 * i, glow * Math.pow((s - 1) / steps, 0.8), glow * Math.pow(s / steps, 0.8));
         }
       }
     }
