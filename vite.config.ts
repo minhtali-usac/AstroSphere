@@ -48,7 +48,7 @@ function seoPages(): Plugin {
       const out = dir ?? resolve(root, 'dist');
       const story = storyPages(
         readFileSync(join(out, 'index.html'), 'utf8'),
-        { vi: json('src/i18n/story.vi.json') as StoryContent, en: json('src/i18n/story.en.json') as StoryContent },
+        json('src/i18n/story.vi.json') as StoryContent,
         (rel) => existsSync(resolve(root, 'public', rel)),
       );
       for (const p of story) {
@@ -102,7 +102,7 @@ function pwa(): Plugin {
       const sw = template
         .replace("const VERSION = '__VERSION__';", `const VERSION = '${hash.digest('hex').slice(0, 12)}';`)
         .replace('const FILES = __FILES__;', `const FILES = ${JSON.stringify(urls, null, 2)};`)
-        .replace('const STORY = __STORY__;', `const STORY = ${JSON.stringify(Object.values(STORY_BASE))};`);
+        .replace('const STORY = __STORY__;', `const STORY = ${JSON.stringify(STORY_BASE)};`);
       if (/^const (VERSION|FILES|STORY) = .*__/m.test(sw)) throw new Error('pwa: scripts/sw.template.js thiếu dòng VERSION/FILES/STORY');
       writeFileSync(join(outDir, 'sw.js'), sw);
     },

@@ -78,11 +78,14 @@ await Promise.all([
     await is('xem cả hành trình', '/chuyen-troi-viet/', 'Chuyện trời Việt | AstroSphere');
     ok('nút bản đồ bắt đầu từ chặng 1', (await p.locator('.story-map .story-next').innerText()).includes('chặng 1'));
   }),
-  run('tiếng Anh', {}, async ({ p, ok, is }) => {
-    await p.goto(`${BASE}/en/vietnamese-sky-stories/one-day-two-months/`);
+  run('tiếng Anh', { locale: 'en-GB' }, async ({ p, ok, at }) => {
+    await p.goto(`${BASE}/?lang=en`);
+    await p.locator('.btn--top-story').click();
+    await p.locator('.story-node').first().click();
+    ok('chuyện mở bình thường, địa chỉ giữ nguyên', at() === '/?lang=en' && (await p.locator('.story-top').innerText()).includes('Stop 1/12'), at());
+    await p.goto(`${BASE}/chuyen-troi-viet/mot-ngay-hai-thang/`);
     await p.locator('.story-cover').waitFor();
-    await is('đúng chặng, tiếng Anh dù trình duyệt tiếng Việt', '/en/vietnamese-sky-stories/one-day-two-months/', 'One day, two months | Vietnamese Sky Stories');
-    ok('chữ tiếng Anh', (await p.locator('.story-cover').innerText()).includes('Stop 7/12'));
+    ok('đường dẫn riêng luôn là tiếng Việt', (await p.locator('.story-cover').innerText()).includes('Chặng 7/12'));
   }),
   run('từ trong ứng dụng', {}, async ({ p, is }) => {
     await p.goto(`${BASE}/?lang=vi&quality=fixed`);
