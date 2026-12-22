@@ -29,13 +29,14 @@ export const propLight = (time: THREE.IUniform<number>) => ({
 export type PropLight = ReturnType<typeof propLight>;
 
 const VERT = /* glsl */ `
-  attribute vec3 color; attribute float aMat;
+  attribute vec4 color;
   varying vec3 vC, vN, vW; varying vec2 vT; flat varying float vM; uniform float uTime;
   #ifdef SHADOW
     uniform mat4 uShadowM; varying vec4 vS;
   #endif
   void main() {
-    vC = color * color;
+    float aMat = floor(color.a * 255.0 + 0.5);
+    vC = color.rgb * color.rgb;
     vT = uv;
     vM = aMat;
     vN = mat3(modelMatrix) * normal;

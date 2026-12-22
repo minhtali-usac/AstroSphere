@@ -44,6 +44,7 @@ interface Shape {
   p: ArrayLike<number>;
   n: ArrayLike<number>;
   uv: ArrayLike<number>;
+  i: ArrayLike<number>;
 }
 const SHAPES = new Map<string, Shape>();
 /** Hình dựng sẵn, dùng lại giữa các lần dựng cảnh (người, cột, vò... lặp lại rất nhiều). */
@@ -52,9 +53,7 @@ function shape(key: string, make: () => THREE.BufferGeometry): Shape {
   if (!s) {
     if (SHAPES.size > 900) SHAPES.clear();
     const g = make();
-    const n = g.index ? g.toNonIndexed() : g;
-    s = { p: n.getAttribute('position').array, n: n.getAttribute('normal').array, uv: n.getAttribute('uv').array };
-    if (n !== g) n.dispose();
+    s = { p: g.getAttribute('position').array, n: g.getAttribute('normal').array, uv: g.getAttribute('uv').array, i: g.index!.array };
     g.dispose();
     SHAPES.set(key, s);
   }
@@ -64,19 +63,45 @@ function shape(key: string, make: () => THREE.BufferGeometry): Shape {
 /** Một vòng của khối uốn: tâm, bán kính ngang, bán kính trước sau. */
 export type Ring = readonly [x: number, y: number, z: number, rx: number, rz?: number];
 
-interface Part {
-  pos: number[];
-  nor: number[];
-  col: number[];
-  uv: number[];
-  mat: number[];
+/** Các mảng đỉnh tự nới gấp đôi khi đầy: không tạo mảng con cho từng đỉnh, nên dựng nhanh và không gây dọn rác. */
+class Part {
+  /** Số đỉnh, số chỉ số. */
+  n = 0;
+  m = 0;
+  pos = new Float32Array(3 * 256);
+  uv = new Float32Array(2 * 256);
+  /** Pháp tuyến (byte thứ tư bỏ trống cho thẳng hàng), màu (căn bậc hai) kèm mã chất liệu. */
+  nor = new Int8Array(4 * 256);
+  col = new Uint8Array(4 * 256);
+  idx = new Uint32Array(3 * 256);
+
+  room(v: number, i: number): void {
+    let cap = this.uv.length / 2;
+    if (this.n + v > cap) {
+      while (this.n + v > cap) cap *= 2;
+      const grow = <T extends Float32Array | Int8Array | Uint8Array>(old: T, out: T): T => (out.set(old), out);
+      this.pos = grow(this.pos, new Float32Array(3 * cap));
+      this.uv = grow(this.uv, new Float32Array(2 * cap));
+      this.nor = grow(this.nor, new Int8Array(4 * cap));
+      this.col = grow(this.col, new Uint8Array(4 * cap));
+    }
+    let ci = this.idx.length;
+    if (this.m + i > ci) {
+      while (this.m + i > ci) ci *= 2;
+      const x = new Uint32Array(ci);
+      x.set(this.idx);
+      this.idx = x;
+    }
+  }
 }
-const part = (): Part => ({ pos: [], nor: [], col: [], uv: [], mat: [] });
+
+/** Đồ nháp của loft(): toạ độ các vòng. */
+let LOFT = new Float64Array(4096);
 
 export class Kit {
   /** Khối nhận ánh sáng, và khối tự sáng (cửa sổ, lửa). */
-  private readonly lit = part();
-  private readonly glow = part();
+  private readonly lit = new Part();
+  private readonly glow = new Part();
   /** Đèn: quầng sáng (x, y, z, cỡ). */
   readonly lamps: [number, number, number, number][] = [];
   /** Bóng mờ dưới chân (x, y, z, bán kính). */
@@ -84,6 +109,9 @@ export class Kit {
   private m = new THREE.Matrix4();
   private readonly nm = new THREE.Matrix3();
   private readonly v = new THREE.Vector3();
+  /** Khối đang ghi và màu, chất liệu của nó. */
+  private out = this.lit;
+  private readonly rgbm = new Uint8Array(4);
 
   private within(m: THREE.Matrix4, f: () => void): void {
     const keep = this.m;
@@ -105,28 +133,64 @@ export class Kit {
     this.within(new THREE.Matrix4().makeBasis(x, y, z).setPosition(o), f);
   }
 
-  private vertex(c: Ink, p: P3, n: P3, uv: Uv, shade: number): void {
-    const out = c === 'lamp' ? this.glow : this.lit;
+  /** Chọn mực cho các đỉnh sắp ghi và dành chỗ cho v đỉnh, i chỉ số. */
+  private pen(c: Ink, shade: number, v: number, i: number): void {
     const k = ink(c);
-    const v = this.v;
-    v.set(p[0], p[1], p[2]).applyMatrix4(this.m);
-    out.pos.push(v.x, v.y, v.z);
-    v.set(n[0], n[1], n[2]).applyMatrix3(this.nm).normalize();
-    out.nor.push(v.x, v.y, v.z);
-    out.col.push(k.r * shade, k.g * shade, k.b * shade);
-    out.uv.push(uv[0], uv[1]);
-    out.mat.push(MAT[c]);
+    this.out = c === 'lamp' ? this.glow : this.lit;
+    this.out.room(v, i);
+    const q = this.rgbm;
+    q[0] = Math.min(255, Math.sqrt(k.r * shade) * 255);
+    q[1] = Math.min(255, Math.sqrt(k.g * shade) * 255);
+    q[2] = Math.min(255, Math.sqrt(k.b * shade) * 255);
+    q[3] = MAT[c];
+  }
+
+  /** Ghi một đỉnh đã qua phép biến đổi hiện tại. */
+  private vert(x: number, y: number, z: number, nx: number, ny: number, nz: number, u: number, v: number): void {
+    const o = this.out;
+    const e = this.m.elements;
+    const f = this.nm.elements;
+    const i = o.n++;
+    const p = 3 * i;
+    o.pos[p] = e[0] * x + e[4] * y + e[8] * z + e[12];
+    o.pos[p + 1] = e[1] * x + e[5] * y + e[9] * z + e[13];
+    o.pos[p + 2] = e[2] * x + e[6] * y + e[10] * z + e[14];
+    const a = f[0] * nx + f[3] * ny + f[6] * nz;
+    const b = f[1] * nx + f[4] * ny + f[7] * nz;
+    const c = f[2] * nx + f[5] * ny + f[8] * nz;
+    const k = 127 / (Math.sqrt(a * a + b * b + c * c) || 1);
+    const q = 4 * i;
+    o.nor[q] = a * k;
+    o.nor[q + 1] = b * k;
+    o.nor[q + 2] = c * k;
+    o.col[q] = this.rgbm[0];
+    o.col[q + 1] = this.rgbm[1];
+    o.col[q + 2] = this.rgbm[2];
+    o.col[q + 3] = this.rgbm[3];
+    o.uv[2 * i] = u;
+    o.uv[2 * i + 1] = v;
+  }
+
+  private face(a: number, b: number, c: number): void {
+    const o = this.out;
+    o.idx[o.m] = a;
+    o.idx[o.m + 1] = b;
+    o.idx[o.m + 2] = c;
+    o.m += 3;
   }
 
   /** Tam giác phẳng. Không cho uv thì lấy theo mặt phẳng gần nhất, tính bằng mét. */
   tri(c: Ink, a: P3, b: P3, d: P3, shade = 1, uv?: readonly [Uv, Uv, Uv]): void {
     const [ux, uy, uz, wx, wy, wz] = [b[0] - a[0], b[1] - a[1], b[2] - a[2], d[0] - a[0], d[1] - a[1], d[2] - a[2]];
-    const n: P3 = [uy * wz - uz * wy, uz * wx - ux * wz, ux * wy - uy * wx];
-    const [ax, ay, az] = [Math.abs(n[0]), Math.abs(n[1]), Math.abs(n[2])];
-    const flat = (p: P3): Uv => (ay >= ax && ay >= az ? [p[0], p[2]] : ax >= az ? [p[2], p[1]] : [p[0], p[1]]);
-    this.vertex(c, a, n, uv ? uv[0] : flat(a), shade);
-    this.vertex(c, b, n, uv ? uv[1] : flat(b), shade);
-    this.vertex(c, d, n, uv ? uv[2] : flat(d), shade);
+    const [nx, ny, nz] = [uy * wz - uz * wy, uz * wx - ux * wz, ux * wy - uy * wx];
+    const [ax, ay, az] = [Math.abs(nx), Math.abs(ny), Math.abs(nz)];
+    const [iu, iv] = ay >= ax && ay >= az ? [0, 2] : ax >= az ? [2, 1] : [0, 1];
+    this.pen(c, shade, 3, 3);
+    const n = this.out.n;
+    this.vert(a[0], a[1], a[2], nx, ny, nz, uv ? uv[0][0] : a[iu], uv ? uv[0][1] : a[iv]);
+    this.vert(b[0], b[1], b[2], nx, ny, nz, uv ? uv[1][0] : b[iu], uv ? uv[1][1] : b[iv]);
+    this.vert(d[0], d[1], d[2], nx, ny, nz, uv ? uv[2][0] : d[iu], uv ? uv[2][1] : d[iv]);
+    this.face(n, n + 1, n + 2);
   }
   quad(c: Ink, a: P3, b: P3, d: P3, e: P3, shade = 1, uv?: readonly [Uv, Uv, Uv, Uv]): void {
     this.tri(c, a, b, d, shade, uv && [uv[0], uv[1], uv[2]]);
@@ -135,9 +199,12 @@ export class Kit {
 
   /** Hình có sẵn của three.js (dựng một lần cho mỗi kích cỡ), giữ pháp tuyến mượt của nó. su, sv: mét trên một đơn vị uv. */
   private geo(c: Ink, key: string, make: () => THREE.BufferGeometry, t: THREE.Matrix4, shade: number, su: number, sv: number): void {
-    const { p, n, uv } = shape(key, make);
+    const { p, n, uv, i } = shape(key, make);
     this.within(t, () => {
-      for (let i = 0, j = 0; j < p.length; i += 2, j += 3) this.vertex(c, [p[j], p[j + 1], p[j + 2]], [n[j], n[j + 1], n[j + 2]], [uv[i] * su, uv[i + 1] * sv], shade);
+      this.pen(c, shade, uv.length / 2, i.length);
+      const n0 = this.out.n;
+      for (let a = 0, b = 0; b < p.length; a += 2, b += 3) this.vert(p[b], p[b + 1], p[b + 2], n[b], n[b + 1], n[b + 2], uv[a] * su, uv[a + 1] * sv);
+      for (let a = 0; a < i.length; a += 3) this.face(n0 + i[a], n0 + i[a + 1], n0 + i[a + 2]);
     });
   }
 
@@ -181,53 +248,69 @@ export class Kit {
   /** Khối uốn mượt qua các vòng bầu dục (kín hai đầu); fold: độ sâu nếp gấp theo chiều dài (áo vải), waves: số nếp quanh thân. */
   loft(c: Ink, rings: readonly Ring[], seg = 20, waves = 0, fold: (t: number) => number = () => 0, shade = 1): void {
     const n = rings.length;
+    const row = seg + 1;
     const C = rings.map((r) => new THREE.Vector3(r[0], r[1], r[2]));
     const along = C[n - 1].clone().sub(C[0]).normalize();
     const ref = Math.abs(along.z) > 0.75 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(0, 0, 1);
-    const grid: THREE.Vector3[][] = [];
-    const uv: Uv[][] = [];
+    const [T, X, Z] = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+    if (LOFT.length < 3 * n * row) LOFT = new Float64Array(6 * n * row);
+    const P = LOFT;
+    const V: number[] = [];
     let len = 0;
-    for (let i = 0; i < n; i++) {
-      const T = C[Math.min(n - 1, i + 1)].clone().sub(C[Math.max(0, i - 1)]).normalize();
-      const X = new THREE.Vector3().crossVectors(T, ref).normalize();
-      const Z = new THREE.Vector3().crossVectors(X, T);
-      const [, , , rx, rz = rx] = rings[i];
+    for (let i = 0, o = 0; i < n; i++) {
+      T.copy(C[Math.min(n - 1, i + 1)]).sub(C[Math.max(0, i - 1)]).normalize();
+      X.crossVectors(T, ref).normalize();
+      Z.crossVectors(X, T);
+      const [cx, cy, cz, rx, rz = rx] = rings[i];
       if (i) len += C[i].distanceTo(C[i - 1]) + Math.abs(rx - rings[i - 1][3]);
+      V.push(len);
       const f = fold(i / (n - 1));
-      const row: THREE.Vector3[] = [];
-      const tex: Uv[] = [];
-      for (let j = 0; j <= seg; j++) {
+      for (let j = 0; j <= seg; j++, o += 3) {
         const a = (j / seg) * 2 * Math.PI - Math.PI;
-        const k = 1 + f * (Math.cos(a * waves) + 0.45 * Math.cos(a * (waves * 2 + 1) + i * 0.4));
-        row.push(C[i].clone().addScaledVector(X, Math.sin(a) * rx * k).addScaledVector(Z, Math.cos(a) * rz * k));
-        tex.push([(j / seg) * 6.28 * Math.max(rx, rz), len]);
+        const k = f ? 1 + f * (Math.cos(a * waves) + 0.45 * Math.cos(a * (waves * 2 + 1) + i * 0.4)) : 1;
+        const [s, q] = [Math.sin(a) * rx * k, Math.cos(a) * rz * k];
+        P[o] = cx + X.x * s + Z.x * q;
+        P[o + 1] = cy + X.y * s + Z.y * q;
+        P[o + 2] = cz + X.z * s + Z.z * q;
       }
-      grid.push(row);
-      uv.push(tex);
     }
-    const nor = grid.map((g, i) =>
-      g.map((_, j): P3 => {
+    this.pen(c, shade, n * row + 2 * (row + 1), 6 * n * seg);
+    const n0 = this.out.n;
+    const girth = (i: number, j: number): number => (j / seg) * 6.28 * Math.max(rings[i][3], rings[i][4] ?? rings[i][3]);
+    for (let i = 0, o = 0; i < n; i++) {
+      const [lo, hi] = [3 * row * Math.max(0, i - 1), 3 * row * Math.min(n - 1, i + 1)];
+      const at = 3 * row * i;
+      for (let j = 0; j <= seg; j++, o += 3) {
         const J = j % seg;
-        const du = g[(J + 1) % seg].clone().sub(g[(J + seg - 1) % seg]);
-        const dv = grid[Math.min(n - 1, i + 1)][J].clone().sub(grid[Math.max(0, i - 1)][J]);
-        return du.cross(dv).normalize().toArray();
-      }),
-    );
-    const P = grid.map((g) => g.map((p): P3 => p.toArray()));
+        const [a, b, d] = [at + 3 * ((J + 1) % seg), at + 3 * ((J + seg - 1) % seg), 3 * J];
+        const [ux, uy, uz] = [P[a] - P[b], P[a + 1] - P[b + 1], P[a + 2] - P[b + 2]];
+        const [wx, wy, wz] = [P[hi + d] - P[lo + d], P[hi + d + 1] - P[lo + d + 1], P[hi + d + 2] - P[lo + d + 2]];
+        this.vert(P[o], P[o + 1], P[o + 2], uy * wz - uz * wy, uz * wx - ux * wz, ux * wy - uy * wx, girth(i, j), V[i]);
+      }
+    }
     for (let i = 0; i < n - 1; i++)
-      for (let j = 0; j < seg; j++)
-        for (const [a, b] of [[i, j], [i, j + 1], [i + 1, j + 1], [i, j], [i + 1, j + 1], [i + 1, j]] as const) this.vertex(c, P[a][b], nor[a][b], uv[a][b], shade);
+      for (let j = 0; j < seg; j++) {
+        const a = n0 + i * row + j;
+        this.face(a, a + 1, a + row + 1);
+        this.face(a, a + row + 1, a + row);
+      }
     for (const i of [0, n - 1]) {
-      const [o, m]: [P3, P3] = [C[i].toArray(), along.clone().multiplyScalar(i ? 1 : -1).toArray()];
-      for (let j = 0; j < seg; j++) for (const [p, t] of [[o, uv[i][j]], [P[i][j], uv[i][j]], [P[i][j + 1], uv[i][j + 1]]] as const) this.vertex(c, p, m, t, shade);
+      const k = i ? 1 : -1;
+      const m = this.out.n;
+      this.vert(C[i].x, C[i].y, C[i].z, along.x * k, along.y * k, along.z * k, 0, V[i]);
+      for (let j = 0, o = 3 * row * i; j <= seg; j++, o += 3) this.vert(P[o], P[o + 1], P[o + 2], along.x * k, along.y * k, along.z * k, girth(i, j), V[i]);
+      for (let j = 0; j < seg; j++) this.face(m, m + 1 + j, m + 2 + j);
     }
   }
 
   /** Một chiếc lá, pháp tuyến cho trước để cả tán bắt sáng mượt. */
   leaf(c: Ink, a: P3, b: P3, d: P3, n: P3, shade = 1): void {
-    this.vertex(c, a, n, [0, 0], shade);
-    this.vertex(c, b, n, [1, 0], shade);
-    this.vertex(c, d, n, [0.5, 1], shade);
+    this.pen(c, shade, 3, 3);
+    const k = this.out.n;
+    this.vert(a[0], a[1], a[2], n[0], n[1], n[2], 0, 0);
+    this.vert(b[0], b[1], b[2], n[0], n[1], n[2], 1, 0);
+    this.vert(d[0], d[1], d[2], n[0], n[1], n[2], 0.5, 1);
+    this.face(k, k + 1, k + 2);
   }
 
   lamp(x: number, y: number, z: number, size: number): void {
@@ -270,17 +353,22 @@ export class Kit {
     }
   }
 
+  get empty(): boolean {
+    return !this.lit.n && !this.glow.n && !this.blobs.length;
+  }
+
   /** Gộp thành lưới. */
   bake(mats: KitMaterials): THREE.Group {
     const g = new THREE.Group();
     for (const [p, mat, order] of [[this.lit, mats.lit, 10], [this.glow, mats.glow, 11]] as const) {
-      if (!p.pos.length) continue;
+      if (!p.n) continue;
       const b = new THREE.BufferGeometry();
-      b.setAttribute('position', new THREE.Float32BufferAttribute(p.pos, 3));
-      b.setAttribute('normal', new THREE.BufferAttribute(Int8Array.from(p.nor, (x) => x * 127), 3, true));
-      b.setAttribute('color', new THREE.BufferAttribute(Uint8Array.from(p.col, (x) => Math.min(255, Math.sqrt(x) * 255)), 3, true));
-      b.setAttribute('uv', new THREE.Float32BufferAttribute(p.uv, 2));
-      b.setAttribute('aMat', new THREE.BufferAttribute(Uint8Array.from(p.mat), 1));
+      b.setAttribute('position', new THREE.BufferAttribute(p.pos.slice(0, 3 * p.n), 3));
+      b.setAttribute('normal', new THREE.BufferAttribute(p.nor.slice(0, 4 * p.n), 4, true));
+      b.setAttribute('color', new THREE.BufferAttribute(p.col.slice(0, 4 * p.n), 4, true));
+      b.setAttribute('uv', new THREE.BufferAttribute(p.uv.slice(0, 2 * p.n), 2));
+      b.setIndex(new THREE.BufferAttribute(p.n < 65536 ? Uint16Array.from(p.idx.subarray(0, p.m)) : p.idx.slice(0, p.m), 1));
+      b.computeBoundingSphere();
       const mesh = new THREE.Mesh(b, mat);
       mesh.renderOrder = order;
       mesh.castShadow = p === this.lit;
