@@ -9,7 +9,6 @@ import * as THREE from 'three';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
-import { CSS2DObject, CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
 import { bvToRgb, catalogArrays, catalogIndexByHip } from '../../data/catalog';
 import { BODY_IDS, type BodyId, type BodyState } from '../../history/bodies';
 import { limitingMagnitude, type Moment, type StarSet } from '../../history/model';
@@ -23,9 +22,11 @@ import { sizeForMagnitude } from '../starMaterial';
 import { buildLandscape, type LandKind } from './landscape';
 import { rng, type KitMaterials } from './kit';
 import { blobMaterial, propLight, propMaterial } from './propShader';
+import milkyUrl from '../../assets/story/milkyway.webp';
 import moonUrl from '../../assets/story/moon.webp';
+import faintUrl from '../../assets/story/stars.bin?url';
 import { buildSet, type SetState, type StageSet } from './sets';
-import { birdMaterial, fireflyMaterial, glowMaterial, groundMaterial, lampMaterial, landMaterial, mistMaterial, moonMaterial, skyMaterial, starfieldMaterial, sunMaterial } from './shaders';
+import { birdMaterial, faintStarMaterial, fireflyMaterial, glowMaterial, groundMaterial, lampMaterial, landMaterial, mistMaterial, moonMaterial, skyMaterial, starfieldMaterial, sunMaterial } from './shaders';
 
 const R = 400;
 const DEG = Math.PI / 180;
@@ -33,6 +34,8 @@ const DEG = Math.PI / 180;
 const GNOMON = 2;
 const TAC = GNOMON / 80;
 const MAX_LABELS = 26;
+/** Phần trên màn hình (px) bị thanh nút che. */
+const TOP = 60;
 
 /** Nguyệt thực: tâm bóng Trái Đất so với tâm Mặt Trăng (độ; phải, lên, theo mắt người nhìn) và các bán kính. */
 export interface UmbraState {
@@ -102,7 +105,7 @@ export interface StagePick {
 const unit = (ra: number, dec: number): THREE.Vector3 => new THREE.Vector3(Math.cos(dec * DEG) * Math.cos(ra * DEG), Math.cos(dec * DEG) * Math.sin(ra * DEG), Math.sin(dec * DEG));
 const GAL_N = unit(192.85948, 27.12825);
 const GAL_C = unit(266.40499, -28.93617);
-const GAL = [GAL_N, GAL_C, GAL_N.clone().cross(GAL_C)] as const;
+const GAL_Q = GAL_N.clone().cross(GAL_C);
 
 const raw = (name: string): THREE.Vector3 => {
   const c = cssColor(name, '#888888').convertLinearToSRGB();
@@ -164,9 +167,54 @@ class Segments {
   }
 }
 
+/**
+ * Chữ đặt trên một điểm của cảnh. Mỗi khung hình chỉ ghi vào DOM khi chữ thật sự dời đi từ 1/4 điểm ảnh trở lên, hoặc khi nó hiện
+ * hay ẩn, nên máy quay trôi nhẹ không kéo theo hàng chục lần ghi.
+ */
+class Label {
+  readonly el = document.createElement('div');
+  readonly at = new THREE.Vector3();
+  /** Điểm neo của chữ so với khung của nó (0..1; ngoài khoảng là đẩy ra xa). */
+  cx = 0.5;
+  cy = 0.5;
+  visible = false;
+  private shown = true;
+  private x = NaN;
+  private y = NaN;
+  private ax = NaN;
+
+  constructor(cls: string, text = '') {
+    this.el.className = cls;
+    this.el.textContent = text;
+    this.el.style.position = 'absolute';
+  }
+
+  /** p: điểm đã chiếu lên màn hình (-1..1). */
+  place(p: THREE.Vector3, w: number, h: number): void {
+    const on = this.visible && p.z > -1 && p.z < 1 && Math.abs(p.x) < 1.15 && Math.abs(p.y) < 1.15;
+    if (on !== this.shown) {
+      this.shown = on;
+      this.el.style.display = on ? '' : 'none';
+    }
+    if (!on) return;
+    const x = Math.round((p.x + 1) * w * 2) / 4;
+    const y = Math.round((1 - p.y) * h * 2) / 4;
+    const a = this.cx * 1000 + this.cy;
+    if (x === this.x && y === this.y && a === this.ax) return;
+    this.x = x;
+    this.y = y;
+    this.ax = a;
+    this.el.style.transform = `translate(${-100 * this.cx}%,${-100 * this.cy}%) translate(${x}px,${y}px)`;
+  }
+}
+
+/** Hình tí hon để đẩy trước hình học lên card đồ hoạ mà không vẽ gì ra màn hình. */
+const warmMaterial = (): THREE.ShaderMaterial =>
+  new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, vertexShader: 'void main() { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); }', fragmentShader: 'void main() { gl_FragColor = vec4(0.0); }' });
+
 export class StoryStage {
   private readonly renderer: THREE.WebGLRenderer;
-  private readonly labelRenderer = new CSS2DRenderer();
+  private readonly labelLayer = document.createElement('div');
   private readonly scene = new THREE.Scene();
   private readonly camera = new THREE.PerspectiveCamera(50, 1, 0.05, 4000);
   /** Mọi thứ trên trời: đi theo máy ảnh khi nhìn từ mặt đất, để hướng luôn đúng. */
@@ -188,6 +236,12 @@ export class StoryStage {
     blob: blobMaterial(),
   };
   private readonly sets = new Map<LandKind, StageSet>();
+  /** Bối cảnh đang dựng dở, và hình học đã dựng xong còn chờ đẩy lên card đồ hoạ. */
+  private readonly jobs = new Map<LandKind, Generator<void, StageSet>>();
+  private readonly uploads = new Map<LandKind, THREE.BufferGeometry[]>();
+  private readonly warmMat = warmMaterial();
+  private readonly warmMesh = new THREE.Mesh<THREE.BufferGeometry>(new THREE.BufferGeometry(), this.warmMat);
+  private readonly warmTarget = new THREE.WebGLRenderTarget(1, 1);
   private set: StageSet | null = null;
   private readonly props = new THREE.Group();
   private readonly fireMat = fireflyMaterial(this.time, raw('--story-firefly'), this.scale);
@@ -205,6 +259,8 @@ export class StoryStage {
   private motion = false;
   private readonly stars: PointSet;
   private readonly planets: PointSet;
+  private readonly faintMat = faintStarMaterial();
+  private faint: THREE.Points | null = null;
   private readonly mags: ArrayLike<number>;
   private readonly baseCol: Float32Array;
   private readonly skyMat = skyMaterial();
@@ -218,7 +274,7 @@ export class StoryStage {
   private readonly sun: THREE.Mesh;
   private readonly glow: THREE.Mesh;
   private readonly moon: THREE.Mesh;
-  private moonTex: THREE.Texture | null = null;
+  private readonly textures: THREE.Texture[] = [];
   private readonly figure = new Segments(64, COLORS.figure, 2.4, 0.95);
   private readonly halo = new Segments(64, COLORS.figure, 9, 0.16);
   private readonly ring = new Segments(120, COLORS.figure, 1.8, 0.85);
@@ -231,11 +287,11 @@ export class StoryStage {
   private readonly shadow: THREE.Mesh;
   private readonly tip: THREE.Mesh;
   private readonly sunLight = new THREE.DirectionalLight(COLORS.zenith, 2.6);
-  private readonly labels: CSS2DObject[] = [];
+  private readonly labels: Label[] = [];
   /** Vị trí trên màn hình của các tên đã đặt trong khung hình này. */
   private readonly spots = new Float32Array(128);
   private readonly axis = new THREE.Vector3();
-  private readonly rulerLabels: CSS2DObject[] = [];
+  private readonly rulerLabels: Label[] = [];
   private readonly landCache = new Map<LandKind, THREE.BufferGeometry>();
   private landKind: LandKind | null = null;
   private readonly bodyColors = new Map<BodyId, THREE.Color>();
@@ -263,6 +319,8 @@ export class StoryStage {
   // Đồ nháp, dùng lại giữa các lần vẽ.
   private readonly strip = new Float32Array(3 * 181);
   private readonly pair = new Float32Array(6);
+  /** J2000 sang bầu trời lúc này (có tuế sai). */
+  private readonly turn = new THREE.Matrix3();
   private readonly v = new THREE.Vector3();
   private readonly right = new THREE.Vector3();
   private readonly up = new THREE.Vector3();
@@ -276,6 +334,9 @@ export class StoryStage {
   private h = 0;
   private inset = 0;
   private insetTo = 0;
+  /** Bề ngang (px) bị khung ảnh bên phải chiếm; cảnh lùi sang trái một nửa. */
+  private aside = 0;
+  private asideTo = 0;
   private disposed = false;
 
   /** ends: chữ ghi hướng ở hai đầu thước đo bóng. */
@@ -291,8 +352,10 @@ export class StoryStage {
     const dom = this.renderer.domElement;
     dom.className = 'story-gl';
     dom.setAttribute('aria-hidden', 'true');
-    this.labelRenderer.domElement.className = 'label-layer';
-    host.append(dom, this.labelRenderer.domElement);
+    this.labelLayer.className = 'label-layer';
+    this.labelLayer.style.overflow = 'hidden';
+    host.append(dom, this.labelLayer);
+    this.warmMesh.frustumCulled = false;
 
     const dome = new THREE.Mesh(new THREE.SphereGeometry(R * 1.02, 48, 32), this.skyMat);
     dome.renderOrder = -20;
@@ -305,13 +368,19 @@ export class StoryStage {
     this.sun = new THREE.Mesh(quad, this.sunMat);
     this.glow = new THREE.Mesh(quad, this.glowMat);
     this.moon = new THREE.Mesh(quad, this.moonMat);
-    new THREE.TextureLoader().load(moonUrl, (tex) => {
-      if (this.disposed) return tex.dispose();
-      this.moonTex = tex;
+    this.picture(moonUrl, (tex) => {
       this.moonMat.uniforms.uTex.value = tex;
       this.moonMat.uniforms.uHasTex.value = 1;
-      if (this.last) this.draw(this.last);
     });
+    this.picture(milkyUrl, (tex) => {
+      // Dải chạy trọn 360 độ: nối hai mép, không dùng mipmap để khỏi hiện đường nối.
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.generateMipmaps = false;
+      tex.minFilter = THREE.LinearFilter;
+      this.skyMat.uniforms.uMilkyTex.value = tex;
+      this.skyMat.uniforms.uHasTex.value = 1;
+    });
+    this.loadFaint();
     this.glow.renderOrder = -13;
     this.sun.renderOrder = -12;
     this.moon.renderOrder = -11;
@@ -414,18 +483,10 @@ export class StoryStage {
       this.yard.add(o);
     });
     for (const k of [-80, -60, -40, -20, -10, -5, 5, 10, 20, 40, 60, 80]) {
-      const o = makeLabel('lbl lbl--catalog story-lbl--ruler', String(Math.abs(k)));
-      o.position.set(0.24, 0, k * TAC);
-      this.rulerLabels.push(o);
-      this.yard.add(o);
+      this.ruler('lbl lbl--catalog story-lbl--ruler', String(Math.abs(k)), k);
     }
     for (const [text, dir] of [[ends.n, -1], [ends.s, 1]] as const) {
-      for (const k of [23, 92]) {
-        const o = makeLabel('lbl lbl--dir', text);
-        o.position.set(0.24, 0, dir * k * TAC);
-        this.rulerLabels.push(o);
-        this.yard.add(o);
-      }
+      for (const k of [23, 92]) this.ruler('lbl lbl--dir', text, dir * k);
     }
     this.sunLight.castShadow = true;
     this.sunLight.shadow.mapSize.set(1536, 1536);
@@ -434,11 +495,54 @@ export class StoryStage {
     this.scene.add(this.sunLight, this.sunLight.target, this.hemi);
 
     for (let i = 0; i < MAX_LABELS; i++) {
-      const o = makeLabel('lbl', '');
-      o.visible = false;
+      const o = new Label('lbl');
       this.labels.push(o);
-      this.sky.add(o);
+      this.labelLayer.append(o.el);
     }
+    this.compile();
+  }
+
+  /** Chữ trên thước đo bóng, ở tấc thứ k (Nam dương). */
+  private ruler(cls: string, text: string, k: number): void {
+    const o = new Label(cls, text);
+    o.at.set(0.24, 0, k * TAC);
+    this.rulerLabels.push(o);
+    this.labelLayer.append(o.el);
+  }
+
+  private picture(url: string, use: (t: THREE.Texture) => void): void {
+    new THREE.TextureLoader().load(url, (tex) => {
+      if (this.disposed) return tex.dispose();
+      this.textures.push(tex);
+      use(tex);
+      this.renderer.initTexture(tex);
+      if (this.last) this.draw(this.last);
+    });
+  }
+
+  /** Các sao mờ (cấp 4,8 tới 6,5) là dữ liệu thật; card đồ hoạ tự xoay chúng nên không tốn công tính ở mỗi khung hình. */
+  private loadFaint(): void {
+    fetch(faintUrl)
+      .then((r) => r.arrayBuffer())
+      .then((buf) => {
+        if (this.disposed) return;
+        const g = new THREE.BufferGeometry();
+        g.setAttribute('aStar', new THREE.BufferAttribute(new Int16Array(buf), 4, true));
+        g.setDrawRange(0, buf.byteLength / 8);
+        this.faint = new THREE.Points(g, this.faintMat);
+        this.faint.renderOrder = -14;
+        this.faint.frustumCulled = false;
+        this.sky.add(this.faint);
+        if (this.last) this.draw(this.last);
+      })
+      .catch(() => undefined); // thiếu sao mờ thì trời chỉ thưa hơn
+  }
+
+  /** Biên dịch trước chương trình của người, nhà, đèn: trình duyệt làm việc này ở luồng khác nên không khựng lúc mở chặng. */
+  private compile(): void {
+    const all = new THREE.Group();
+    for (const m of Object.values(this.kit) as THREE.Material[]) all.add(new THREE.Mesh(this.warmMesh.geometry, m));
+    void this.renderer.compileAsync(all, this.camera, this.scene).catch(() => undefined);
   }
 
   private segments(): Segments[] {
@@ -449,10 +553,14 @@ export class StoryStage {
     return this.renderer.domElement;
   }
 
-  /** Phần đáy (px) bị phụ đề và thử thách che; cảnh trượt lên dần để tâm nhìn nằm giữa phần còn trống. */
-  setInset(px: number): void {
+  /**
+   * Phần đáy (px) bị phụ đề và thử thách che, và bề ngang bị khung ảnh bên phải chiếm: cảnh trượt dần để tâm nhìn nằm giữa phần
+   * còn trống.
+   */
+  setInset(px: number, aside: number): void {
     this.insetTo = px;
-    if (!this.motion) this.inset = px;
+    this.asideTo = aside;
+    if (!this.motion) [this.inset, this.aside] = [px, aside];
     if (!this.motion && this.last) this.draw(this.last);
   }
 
@@ -460,22 +568,68 @@ export class StoryStage {
     this.w = Math.max(120, Math.floor(w));
     this.h = Math.max(120, Math.floor(h));
     this.renderer.setSize(this.w, this.h);
-    this.labelRenderer.setSize(this.w, this.h);
+    this.labelLayer.style.width = `${this.w}px`;
+    this.labelLayer.style.height = `${this.h}px`;
     if (this.last) this.draw(this.last);
+  }
+
+  /** Dựng tiếp một bối cảnh cho tới mốc `until` (performance.now()). Trả về true khi đã đủ mọi món. */
+  private build(kind: LandKind, until: number): boolean {
+    if (this.sets.has(kind)) return true;
+    let job = this.jobs.get(kind);
+    if (!job) {
+      if (!this.landCache.has(kind)) this.landCache.set(kind, buildLandscape(kind, R * 0.96));
+      this.jobs.set(kind, (job = buildSet(kind, this.kit)));
+    }
+    do {
+      const r = job.next();
+      if (!r.done) continue;
+      const set = r.value;
+      this.jobs.delete(kind);
+      this.sets.set(kind, set);
+      set.root.visible = false;
+      this.props.add(set.root);
+      const wait = [this.landCache.get(kind)!];
+      set.root.traverse((o) => (o as THREE.Mesh).geometry && wait.push((o as THREE.Mesh).geometry));
+      this.uploads.set(kind, wait);
+      if (set.mirror) {
+        set.mirror.visible = false;
+        this.props.add(set.mirror);
+      }
+      return true;
+    } while (performance.now() < until);
+    return false;
+  }
+
+  /**
+   * Chuẩn bị trước bối cảnh của một nơi trong chừng `ms` mili giây rồi trả quyền lại: dựng hình, sau đó đẩy từng khối lên card đồ
+   * hoạ. Trả về true khi nơi ấy đã sẵn sàng, mở ra không phải chờ.
+   */
+  prepare(kind: LandKind, ms: number): boolean {
+    if (this.disposed) return true;
+    const until = performance.now() + ms;
+    if (!this.build(kind, until)) return false;
+    const wait = this.uploads.get(kind);
+    if (!wait) return true;
+    const keep = this.renderer.getRenderTarget();
+    this.renderer.setRenderTarget(this.warmTarget);
+    while (wait.length && performance.now() < until) {
+      this.warmMesh.geometry = wait.pop()!;
+      this.renderer.render(this.warmMesh, this.camera);
+    }
+    this.renderer.setRenderTarget(keep);
+    if (wait.length) return false;
+    this.uploads.delete(kind);
+    return true;
   }
 
   private setLand(kind: LandKind): void {
     if (this.landKind === kind) return;
     this.landKind = kind;
-    let g = this.landCache.get(kind);
-    if (!g) this.landCache.set(kind, (g = buildLandscape(kind, R * 0.96)));
-    this.land.geometry = g;
-    let set = this.sets.get(kind);
-    if (!set) {
-      this.sets.set(kind, (set = buildSet(kind, this.kit)));
-      this.props.add(set.root);
-      if (set.mirror) this.props.add(set.mirror);
-    }
+    // Thường đã dựng xong từ trước (prepare); chưa thì dựng nốt ngay.
+    this.build(kind, Infinity);
+    this.land.geometry = this.landCache.get(kind)!;
+    const set = this.sets.get(kind)!;
     for (const x of this.sets.values()) {
       x.root.visible = x === set;
       if (x.mirror) x.mirror.visible = x === set;
@@ -526,21 +680,33 @@ export class StoryStage {
     out[3 * i + 2] = -(z * cP - X * sP) * R * 0.99;
   }
 
+  /** Tang của nửa góc nhìn dọc thật sự dùng để vẽ. */
+  private halfTan(fov: number, outsideDist: number): number {
+    const aspect = this.w / this.h;
+    const free = Math.max(150, this.h - this.inset - TOP);
+    // Khung dọc (điện thoại): góc nhìn tính theo chiều hẹp, nới một phần để cảnh không quá chật.
+    let tan = Math.tan((fov / 2) * DEG);
+    if (aspect < 1) tan /= Math.pow(aspect, 0.75);
+    // Nhìn từ ngoài: cả vòm trời phải lọt vào phần màn hình còn trống (trừ phụ đề và thanh trên).
+    if (outsideDist) return Math.max(tan, (R / Math.sqrt(outsideDist * outsideDist - R * R)) * 1.08 * (this.h / Math.min(this.w - 24 - this.aside, free)));
+    // Thử thách mở ra chiếm nửa màn hình: lùi góc nhìn một chút để hình sao vẫn nằm trọn trong phần trống.
+    return tan * Math.min(1.45, Math.max(1, (0.68 * this.h) / free));
+  }
+
+  /** Độ cao hướng nhìn (độ) để chân trời nằm ở `part` (0 = trên cùng, 1 = dưới cùng) của phần màn hình còn trống. */
+  horizonAt(fov: number, part: number): number {
+    if (!this.w) return 0;
+    const free = (this.h - this.inset - TOP) / this.h;
+    return Math.atan(this.halfTan(fov, 0) * free * (2 * part - 1)) / DEG;
+  }
+
   /** Đặt máy quay. Khi có chuyển động nền, máy trôi rất nhẹ như người cầm, để cảnh gần và trời xa tách lớp. */
   private aim(f: StageFrame): void {
     const outside = f.dist > R;
-    const aspect = this.w / this.h;
-    // Khung dọc (điện thoại): góc nhìn tính theo chiều hẹp, nới một phần để cảnh không quá chật.
-    const half = Math.tan((f.fov / 2) * DEG);
-    let tan = aspect < 1 ? half / Math.pow(aspect, 0.75) : half;
-    // Nhìn từ ngoài: cả vòm trời phải lọt vào phần màn hình còn trống (trừ phụ đề và thanh trên).
-    if (outside) {
-      const free = Math.max(160, Math.min(this.w - 24, this.h - this.inset - 90));
-      tan = Math.max(tan, (R / Math.sqrt(f.dist * f.dist - R * R)) * 1.06 * (this.h / free));
-    }
+    const tan = this.halfTan(f.fov, outside ? f.dist : 0);
     this.camera.fov = (2 * Math.atan(tan)) / DEG;
-    this.camera.aspect = aspect;
-    this.camera.setViewOffset(this.w, this.h, 0, this.inset / 2, this.w, this.h);
+    this.camera.aspect = this.w / this.h;
+    this.camera.setViewOffset(this.w, this.h, this.aside / 2, (this.inset - TOP) / 2, this.w, this.h);
     this.scale.value = (this.h * this.renderer.getPixelRatio()) / (2 * tan);
     const t = this.time.value;
     const sway = this.motion ? smooth(8, 45, f.fov) * (f.dist > 0.5 && !outside ? 0.35 : 1) : 0;
@@ -569,7 +735,17 @@ export class StoryStage {
     this.light.uShadowM.value = sh.matrix;
     this.light.uShadowOn.value = this.sunLight.castShadow && sh.map ? 1 : 0;
     this.renderer.render(this.scene, this.camera);
-    this.labelRenderer.render(this.scene, this.camera);
+    for (const o of this.labels) this.placeLabel(o, true);
+    for (const o of this.rulerLabels) this.placeLabel(o, false);
+  }
+
+  private placeLabel(o: Label, sky: boolean): void {
+    this.v.copy(o.at);
+    if (o.visible) {
+      if (sky) this.v.add(this.sky.position);
+      this.v.project(this.camera);
+    }
+    o.place(this.v, this.w, this.h);
   }
 
   /** Chuyển động nền: t là số giây từ lúc mở. */
@@ -583,12 +759,13 @@ export class StoryStage {
     this.motion = true;
     this.time.value = t;
     this.inset += (this.insetTo - this.inset) * 0.05;
+    this.aside += (this.asideTo - this.aside) * 0.05;
   }
 
   /** Máy yếu: giảm độ phân giải. */
   setPixelRatio(k: number): void {
     this.renderer.setPixelRatio(k);
-    this.starMat.uniforms.uPixelRatio.value = this.mirrorMat.uniforms.uPixelRatio.value = k;
+    this.starMat.uniforms.uPixelRatio.value = this.mirrorMat.uniforms.uPixelRatio.value = this.faintMat.uniforms.uPixelRatio.value = k;
   }
   get pixelRatio(): number {
     return this.renderer.getPixelRatio();
@@ -635,17 +812,17 @@ export class StoryStage {
     const label = (text: string, at: THREE.Vector3, cls: string, cy: number): void => {
       if (n >= this.labels.length) return;
       const o = this.labels[n++];
-      if (o.element.textContent !== text) o.element.textContent = text;
-      if (o.element.className !== cls) o.element.className = cls;
-      o.position.copy(at);
+      if (o.el.textContent !== text) o.el.textContent = text;
+      if (o.el.className !== cls) o.el.className = cls;
+      o.at.copy(at);
       // Hai tên sát nhau trên màn hình: tên đến sau nằm xuống dưới, tên nữa thì lên cao hơn.
-      const s = this.axis.copy(at).project(this.camera);
+      const s = this.axis.copy(at).add(this.sky.position).project(this.camera);
       const [x, y] = [(s.x * this.w) / 2, (s.y * this.h) / 2];
       let near = 0;
       if (cy > 1) for (let i = 0; i < n - 1; i++) if (Math.abs(this.spots[2 * i] - x) < 80 && Math.abs(this.spots[2 * i + 1] - y) < 26) near++;
       this.spots[2 * (n - 1)] = cy > 1 ? x : 1e6;
       this.spots[2 * (n - 1) + 1] = y;
-      o.center.set(0.5, near === 1 ? -0.9 : near > 1 ? cy + 1.2 : cy);
+      o.cy = near === 1 ? -0.9 : near > 1 ? cy + 1.2 : cy;
       o.visible = true;
     };
 
@@ -681,6 +858,12 @@ export class StoryStage {
     }
     if (f.pin) for (const i of groupStars(f.pin)) if (st.alt[i] > 0) S.alpha[i] = 1;
     touch(S);
+    if (this.faint) {
+      this.faint.visible = !outside && limit > 4.2;
+      const u = this.faintMat.uniforms;
+      u.uLimit.value = limit;
+      u.uBoost.value = boost;
+    }
 
     // Đường nối và vòng khoanh của các nhóm sao.
     const key = f.draw.join();
@@ -746,7 +929,15 @@ export class StoryStage {
     }
     const under = (b: BodyState, d: THREE.Vector3): void => {
       const text = f.bodyLabels[b.id];
-      if (text && (outside || f.through || b.alt > 0.5)) label(text, this.v.copy(d).multiplyScalar(reach), 'lbl lbl--star story-lbl', outside ? 2 : 2.6);
+      if (!text || !(outside || f.through || b.alt > 0.5)) return;
+      // Sát một nhóm sao đang được khoanh (tên nhóm nằm phía trên vòng): tên của đĩa xuống phía dưới để hai chữ không đè nhau.
+      let crowded = false;
+      for (const id of f.show) {
+        if (!RINGED.has(id)) continue;
+        const c = centroidOf(id, st);
+        if (horVec(c.alt, c.az, 1, this.v).dot(d) > Math.cos(0.12 * f.fov * DEG)) crowded = true;
+      }
+      label(text, this.v.copy(d).multiplyScalar(reach), 'lbl lbl--star story-lbl', crowded ? -1.7 : outside ? 2 : 2.6);
     };
     under(sun, sunDir);
     under(moon, moonDir);
@@ -785,7 +976,7 @@ export class StoryStage {
 
     const pr = this.renderer.getPixelRatio();
     const su = this.starMat.uniforms;
-    su.uPixelRatio.value = this.mirrorMat.uniforms.uPixelRatio.value = pr;
+    su.uPixelRatio.value = this.mirrorMat.uniforms.uPixelRatio.value = this.faintMat.uniforms.uPixelRatio.value = pr;
     su.uBelowDim.value = outside ? 0.45 : 1;
     su.uTwinkle.value = this.mirrorMat.uniforms.uTwinkle.value = this.motion && !outside ? 1 : 0;
     this.mirrorMat.uniforms.uBelowDim.value = 0;
@@ -819,18 +1010,21 @@ export class StoryStage {
     this.halo.flush();
   }
 
-  /** Hướng của cực và tâm Ngân Hà trên bầu trời lúc này (có tuế sai). */
+  /** Phép xoay từ toạ độ J2000 sang bầu trời lúc này (có tuế sai), cho sao mờ và cho dải Ngân Hà. */
   private galaxy(f: StageFrame): void {
     const m = f.m.rot;
     const [sT, cT] = [Math.sin(f.m.lst * DEG), Math.cos(f.m.lst * DEG)];
     const [sP, cP] = [Math.sin(f.lat * DEG), Math.cos(f.lat * DEG)];
+    const e = this.turn.elements;
+    for (let i = 0; i < 3; i++) {
+      this.toSky(m[i], m[i + 3], m[i + 6], sT, cT, sP, cP, this.pair, 0);
+      for (let k = 0; k < 3; k++) e[3 * i + k] = this.pair[k] / (R * 0.99);
+    }
     const u = this.skyMat.uniforms;
-    GAL.forEach((g, i) => {
-      this.toSky(m[0] * g.x + m[1] * g.y + m[2] * g.z, m[3] * g.x + m[4] * g.y + m[5] * g.z, m[6] * g.x + m[7] * g.y + m[8] * g.z, sT, cT, sP, cP, this.pair, 0);
-      vec(i === 0 ? u.uGalN : i === 1 ? u.uGalC : u.uGalQ)
-        .fromArray(this.pair)
-        .normalize();
-    });
+    vec(u.uGalN).copy(GAL_N).applyMatrix3(this.turn);
+    vec(u.uGalC).copy(GAL_C).applyMatrix3(this.turn);
+    vec(u.uGalQ).copy(GAL_Q).applyMatrix3(this.turn);
+    (this.faintMat.uniforms.uTurn.value as THREE.Matrix3).copy(this.turn);
   }
 
   /** Ánh sáng lên người, nhà, cây; sương, đom đóm, chim. */
@@ -954,7 +1148,7 @@ export class StoryStage {
   private drawYard(f: StageFrame, outside: boolean, sunAlt: number, sunAz: number, dim: number): void {
     this.yard.visible = f.gnomon;
     for (const o of this.rulerLabels) {
-      const k = Math.abs(o.position.z / TAC);
+      const k = Math.abs(o.at.z / TAC);
       // Nhìn xa chỉ ghi vài số; cúi sát mới ghi đủ.
       o.visible = f.gnomon && (f.dist < 2.6 ? k < 25 : k >= 20 && Math.round(k) !== 23);
     }
@@ -1029,7 +1223,12 @@ export class StoryStage {
 
   dispose(): void {
     this.disposed = true;
-    this.moonTex?.dispose();
+    for (const t of this.textures) t.dispose();
+    this.faint?.geometry.dispose();
+    this.faintMat.dispose();
+    this.warmMat.dispose();
+    this.warmTarget.dispose();
+    this.jobs.clear();
     for (const g of this.landCache.values()) g.dispose();
     this.props.traverse((o) => (o as THREE.Mesh).geometry?.dispose());
     for (const m of Object.values(this.kit)) (m as THREE.Material).dispose();
@@ -1037,7 +1236,7 @@ export class StoryStage {
     this.renderer.dispose();
     this.renderer.forceContextLoss();
     this.renderer.domElement.remove();
-    this.labelRenderer.domElement.remove();
+    this.labelLayer.remove();
   }
 }
 
@@ -1046,10 +1245,3 @@ export const ringRadius = (f: { fov: number; dist: number }): number => (f.dist 
 
 /** Nhóm quá nhỏ để nối: khoanh một vòng. */
 export const RINGED: ReadonlySet<GroupId> = new Set<GroupId>(['tua', 'canopus', 'polaris']);
-
-function makeLabel(cls: string, text: string): CSS2DObject {
-  const el = document.createElement('div');
-  el.className = cls;
-  el.textContent = text;
-  return new CSS2DObject(el);
-}

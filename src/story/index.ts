@@ -21,7 +21,7 @@ import { fromJdUt, type SolarPeak } from './ephem';
 import { buildPanel, type Panel } from './panels';
 import { groupStars, Sky } from './sky';
 import { StorySound } from './sound';
-import { newMoons1817, sceneAt, SITES, STOP_IDS, STOPS, type Dial, type Level, type PanelId, type Scene, type StopId } from './stops';
+import { DEFAULT_SCENE, newMoons1817, sceneAt, SITES, STOP_IDS, STOPS, type Dial, type Level, type PanelId, type Scene, type StopId } from './stops';
 import { beatText, captionMs, captions, clockText, dateText, fmt, groupName, num, T, type ActText } from './text';
 
 type PhotoId = keyof typeof T.photo;
@@ -93,6 +93,10 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
   let drag = { az: 0, alt: 0, zoom: 1 };
   let dial: DialState | null = null;
   let picking = false;
+  /** Đang ở cảnh mở chặng: máy quay còn nhìn thấp vào người và nhà. */
+  let opening = false;
+  /** Màn đang kín, chờ dựng xong bối cảnh: không vẽ để dành sức cho việc dựng. */
+  let loading = false;
   let free = false;
   let freeDay = 0;
   const freeOpt = { lines: true, names: true, guides: false };
@@ -262,6 +266,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     clearTimeout(photoTimer);
     if (!id) {
       photoBox.classList.remove('is-on');
+      measure();
       photoTimer = window.setTimeout(() => (photoBox.hidden = true), 450);
       return;
     }
@@ -273,6 +278,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     setText(photoCredit, p.credit);
     photoBox.hidden = false;
     photoTimer = window.setTimeout(() => photoBox.classList.add('is-on'), 30);
+    measure();
   }
   /** Ảnh chụp thật của vật đang ở giữa khung hình, khi đã phóng đủ gần. */
   function photoNow(az: number, alt: number, fov: number, outside: boolean): PhotoId | null {
@@ -361,7 +367,9 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     const fov = fovNow();
     const [lo0, hi] = altRange(cur);
     const skyFirst = !free && !outside && !cur.follow && !cur.gnomon && !cur.through && !cur.filter && cur.xray < 0.4 && cur.dist < 1;
-    const lo = skyFirst ? Math.max(lo0, fov * 0.26 - 2) : lo0;
+    // Kể chuyện thì chân trời nằm sát phụ đề, trời chiếm hết phần trên; riêng cảnh mở chặng nhìn người trước rồi mới ngước lên.
+    const lift = opening ? (tween ? ease(clamp((performance.now() - tween.t0) / tween.ms, 0, 1)) : 0) : 1;
+    const lo = skyFirst ? Math.max(lo0, stage.horizonAt(fov, 0.62 + 0.26 * lift)) : lo0;
     const bodyLabels: Partial<Record<keyof typeof T.bodies, string>> = {};
     if (fov > 3) for (const id of free ? (Object.keys(T.bodies) as (keyof typeof T.bodies)[]) : cur.bodies) bodyLabels[id] = T.bodies[id];
     let arc = null;
@@ -413,7 +421,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     wake();
   }
   function wake(): void {
-    if (!raf && !disposed) raf = requestAnimationFrame(frame);
+    if (!raf && !disposed && !loading) raf = requestAnimationFrame(frame);
   }
   /** Có chuyển động nền không: không khi giảm chuyển động, đang mở bản đồ, hoặc thẻ bị ẩn. */
   const alive = () => !reduced && !!stage && !disposed && !mapOpen && !document.hidden;
@@ -432,6 +440,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
 
   function frame(now: number): void {
     raf = 0;
+    if (loading) return;
     const dt = Math.min(0.1, (now - lastT) / 1000);
     if (alive()) {
       pace(now - lastT);
@@ -452,6 +461,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
       if (k >= 1) {
         cur = { ...target };
         tween = null;
+        opening = false;
       }
       busy = true;
     } else if (dial && !pending && !free) {
@@ -489,6 +499,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
       isOutside(next) !== isOutside(cur) ||
       (!opts.glide && (Math.abs(next.day - cur.day) > 0.5 || Math.abs(next.lat - cur.lat) > 3 || Math.abs(next.hour - cur.hour) > 3));
     target = next;
+    opening = false;
     const apply = () => {
       pending = false;
       if (disposed) return;
@@ -529,8 +540,65 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     return next < 0 ? 0 : next;
   }
 
+  // ------------------------------------------------------------ Dựng trước bối cảnh
+  // Dựng một nơi tốn vài trăm mili giây: chia nhỏ, làm lúc trình duyệt rảnh, ngay khi người xem còn ở bản đồ hoặc ở chặng trước.
+  const landsOf = (i: number): Scene['land'][] => {
+    const s = STOPS[i];
+    return s ? [s.base.land ?? DEFAULT_SCENE.land, ...s.beats.flatMap((b) => b.scene?.land ?? [])] : [];
+  };
+  const idle = (f: (ms: number) => void): void => {
+    if (window.requestIdleCallback) window.requestIdleCallback((d) => f(Math.min(6, d.timeRemaining())), { timeout: 1500 });
+    else window.setTimeout(() => f(4), 40);
+  };
+  let warming = false;
+  function warm(): void {
+    if (warming || !stage || disposed) return;
+    warming = true;
+    idle((ms) => {
+      warming = false;
+      if (disposed) return;
+      const now = mapOpen ? (hinted ?? resumeIdx()) : stopIdx;
+      const next = [...landsOf(now), ...landsOf(now + 1)].find((l) => !ready.has(l));
+      if (!next) return;
+      if (stage!.prepare(next, Math.max(2, ms))) ready.add(next);
+      warm();
+    });
+  }
+  const ready = new Set<Scene['land']>();
+  /** Chặng mà con trỏ hoặc tiêu điểm đang đặt trên bản đồ: rất có thể sắp được mở. */
+  let hinted: number | null = null;
+  nodes.forEach(({ el }, i) => {
+    const hint = () => {
+      hinted = i;
+      warm();
+    };
+    el.addEventListener('pointerenter', hint);
+    el.addEventListener('focusin', hint);
+  });
+  /** Dựng nốt nơi `land` dưới màn kín, mỗi khung hình một ít để chữ mở chặng vẫn chạy êm, rồi gọi `then`. */
+  function whenReady(land: Scene['land'], then: () => void): void {
+    const token = ++waiting;
+    loading = true;
+    const go = () => {
+      if (disposed || token !== waiting) return;
+      if (stage && !ready.has(land)) {
+        if (!stage.prepare(land, 9)) return void requestAnimationFrame(go);
+        ready.add(land);
+      }
+      loading = false;
+      then();
+      wake();
+      warm();
+    };
+    go();
+  }
+  let waiting = 0;
+
   function goStop(i: number, quiet = false): void {
     clearTimers();
+    waiting++;
+    loading = false;
+    hinted = null;
     leaveFree();
     sources.hidden = true;
     srcBtn.setAttribute('aria-expanded', 'false');
@@ -548,6 +616,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     if (quiet) {
       moveTo(first, { cut: true });
       showBeat();
+      warm();
       return focusCard();
     }
     sound.cue('bell');
@@ -559,7 +628,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     root.classList.add('is-chapter');
     showBeat();
     focusCard();
-    // Lần đầu tới một nơi phải dựng bối cảnh (tới vài giây): tên chặng hiện trên nền tối trước, dựng xong mới mở màn.
+    // Bối cảnh thường đã dựng sẵn từ trước; chưa xong thì tên chặng hiện trên nền tối trong lúc dựng nốt, rồi mới mở màn.
     pending = true;
     tween = null;
     target = first;
@@ -569,13 +638,20 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
       pending = false;
       // Người xem đã bấm đi tiếp hoặc mở chế độ tự khám phá trước khi màn kịp mở.
       if (beat || free) return veil.classList.remove('is-on');
-      moveTo({ ...first, ...open }, { cut: true });
-      later(() => {
-        veil.classList.remove('is-on');
-        // Cảnh mở: máy quay vào từ khung cảnh có người, rồi ngước lên trời.
-        if (open && !beat && !free) moveTo(first, { ms: 8500, glide: true });
-        later(endChapter, 4600);
-      }, 60);
+      whenReady(first.land, () => {
+        if (beat || free) return veil.classList.remove('is-on');
+        moveTo({ ...first, ...open }, { cut: true });
+        opening = !!open;
+        later(() => {
+          veil.classList.remove('is-on');
+          // Cảnh mở: máy quay vào từ khung cảnh có người, rồi ngước lên trời.
+          if (open && !beat && !free) {
+            moveTo(first, { ms: 8500, glide: true });
+            opening = true;
+          }
+          later(endChapter, 4600);
+        }, 60);
+      });
     }, 420);
   }
   function syncTitle(): void {
@@ -923,8 +999,9 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
 
   function openMap(): void {
     clearTimers();
-    if (pending) {
-      pending = false;
+    waiting++;
+    if (pending || loading) {
+      pending = loading = false;
       cur = { ...target };
     }
     chapter.hidden = true;
@@ -949,6 +1026,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     map.scrollTop = 0;
     goBtn.focus({ preventScroll: true });
     measure();
+    warm();
   }
   function hideMap(): void {
     mapOpen = false;
@@ -1160,7 +1238,8 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
       box = size;
       stage.resize(w, ht);
     }
-    stage.setInset(inset);
+    // Có ảnh bên phải: cảnh lùi sang trái để thiên thể đang nói tới không bao giờ nằm sau ảnh.
+    stage.setInset(inset, photoShown ? photoBox.offsetWidth + 16 : 0);
     schedule();
   }
   const ro = new ResizeObserver(measure);

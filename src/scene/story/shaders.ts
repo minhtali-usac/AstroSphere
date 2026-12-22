@@ -26,10 +26,10 @@ export const skyMaterial = () =>
   new THREE.ShaderMaterial({
     ...FLAT,
     side: THREE.BackSide,
-    uniforms: { uZenith: V(), uHorizon: V(), uGlow: V(), uSun: V(), uDusk: F(), uOut: F(), uHalo: F(), uMilky: F(), uGalN: V(), uGalC: V(), uGalQ: V() },
+    uniforms: { uZenith: V(), uHorizon: V(), uGlow: V(), uSun: V(), uDusk: F(), uOut: F(), uHalo: F(), uMilky: F(), uGalN: V(), uGalC: V(), uGalQ: V(), uMilkyTex: { value: null as THREE.Texture | null }, uHasTex: F() },
     vertexShader: /* glsl */ `varying vec3 vDir; void main() { vDir = position; ${PROJECT} }`,
     fragmentShader: /* glsl */ `
-      uniform vec3 uZenith, uHorizon, uGlow, uSun; uniform float uDusk, uOut, uHalo, uMilky; uniform vec3 uGalN, uGalC, uGalQ; varying vec3 vDir; ${DITHER} ${NOISE}
+      uniform vec3 uZenith, uHorizon, uGlow, uSun; uniform float uDusk, uOut, uHalo, uMilky; uniform vec3 uGalN, uGalC, uGalQ; uniform float uHasTex; uniform sampler2D uMilkyTex; varying vec3 vDir; ${DITHER}
       void main() {
         vec3 d = normalize(vDir);
         if (uOut > 0.5 && d.y < 0.0) discard;
@@ -39,17 +39,12 @@ export const skyMaterial = () =>
         c = mix(c, uGlow, uDusk * exp(-up * 5.5) * pow(toward, 3.0));
         float near = max(dot(d, uSun), 0.0);
         c += uHalo * (0.30 * pow(near, 350.0) + 0.12 * pow(near, 24.0)) * vec3(1.0, 0.93, 0.78);
-        // Dải Ngân Hà: vị trí tính từ toạ độ thiên hà; mây sao và khe tối chỉ là minh hoạ.
+        // Dải Ngân Hà: một lần đọc ảnh theo toạ độ thiên hà (dựng từ dữ liệu thật, scripts/build-story-sky.py).
         float b = dot(d, uGalN);
-        if (uMilky > 0.004 && abs(b) < 0.5) {
-          float core = 0.5 + 0.5 * dot(d, uGalC);
-          vec3 g = vec3(dot(d, uGalC), dot(d, uGalQ), b * 2.2);
-          float n = fbm(g * 5.0 + 3.0);
-          float w = 0.10 + 0.10 * core * core;
-          float band = exp(-(b * b) / (w * w));
-          float rift = smoothstep(0.42, 0.66, fbm(g * 7.0 + vec3(9.0, 2.0, 0.0))) * exp(-(b * b) / (w * w * 0.16)) * smoothstep(0.35, 0.8, core);
-          float k = band * (0.35 + 1.1 * n) * (0.42 + 1.1 * core * core * core) * (1.0 - 0.75 * rift);
-          c += uMilky * k * mix(vec3(0.20, 0.25, 0.36), vec3(0.36, 0.31, 0.27), core * core) * smoothstep(-0.02, 0.22, d.y + uOut);
+        if (uMilky * uHasTex > 0.004 && abs(b) < 0.53) {
+          vec2 g = vec2(0.5 + atan(dot(d, uGalQ), dot(d, uGalC)) / 6.2831853, 0.5 + asin(b) / 1.1170107);
+          vec3 m = textureLod(uMilkyTex, g, 0.0).rgb;
+          c += uMilky * 0.40 * m * (0.55 + 0.45 * m) * smoothstep(-0.02, 0.2, d.y + uOut);
         }
         gl_FragColor = vec4(c + dither(gl_FragCoord.xy), mix(1.0, 0.62, uOut));
       }`,
@@ -239,6 +234,27 @@ export const starfieldMaterial = (time: THREE.IUniform<number>, mirror = false) 
         float ray = vG * pow(1.0 - d, 2.0) * max(exp(-abs(p.x) * 26.0), exp(-abs(p.y) * 26.0));
         gl_FragColor = vec4(mix(vC, vec3(1.0), 0.45 * core), vA * clamp(core + 0.5 * halo + 0.45 * ray, 0.0, 1.0));
       }`,
+  });
+
+/** Sao mờ (stars.bin): vị trí J2000 xoay trong card đồ hoạ; w gói cấp sao (byte cao) và chỉ số màu (byte thấp). */
+export const faintStarMaterial = () =>
+  new THREE.ShaderMaterial({
+    ...ADD,
+    depthTest: false,
+    uniforms: { uTurn: { value: new THREE.Matrix3() }, uLimit: F(), uBoost: F(1), uPixelRatio: F(1) },
+    vertexShader: /* glsl */ `
+      attribute vec4 aStar; uniform mat3 uTurn; uniform float uLimit, uBoost, uPixelRatio; varying vec4 vC;
+      void main() {
+        float w = floor(aStar.w * 32767.0 + 0.5);
+        float mag = floor(w / 256.0) / 30.0 + 3.0;
+        float bv = mod(w, 256.0) / 100.0 - 0.4;
+        vec3 d = normalize(uTurn * aStar.xyz);
+        vC.rgb = mix(vec3(0.72, 0.82, 1.0), vec3(1.0, 0.78, 0.55), clamp((bv + 0.1) / 1.7, 0.0, 1.0));
+        vC.a = d.y < -0.01 ? 0.0 : clamp((uLimit + 0.6 - mag) / 1.6, 0.0, 1.0) * min(1.0, 0.35 + d.y * 4.0) * 0.9;
+        gl_PointSize = max(1.6, (2.9 - 0.32 * (mag - 4.8)) * uBoost) * uPixelRatio;
+        gl_Position = vC.a > 0.0 ? projectionMatrix * modelViewMatrix * vec4(d * 398.0, 1.0) : vec4(2.0, 2.0, 2.0, 1.0);
+      }`,
+    fragmentShader: /* glsl */ `varying vec4 vC; void main() { float d = length(gl_PointCoord - 0.5) * 2.0; gl_FragColor = vec4(vC.rgb, vC.a * smoothstep(1.0, 0.25, d)); }`,
   });
 
 export const landMaterial = () =>

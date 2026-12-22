@@ -235,7 +235,7 @@ export const STOPS: readonly Stop[] = [
       { scene: { day: dayOf(1902, 3, 1), hour: 4.4, follow: null, az: 158, alt: 31, fov: 60, show: ['phong'], draw: ['phong', 'tam', 'vi'] } },
       {
         level: 'B',
-        scene: { fov: 44, az: 157, alt: 34 },
+        scene: { fov: 50, az: 156, alt: 31 },
         act: {
           kind: 'switch',
           options: [
