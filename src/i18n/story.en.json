@@ -931,6 +931,16 @@
       "title": "Total lunar eclipse, 27 September 2015",
       "text": "Wholly inside Earth's shadow, the Moon does not go dark but turns copper red: sunlight passing through Earth's atmosphere is reddened on the way.",
       "credit": "Image: NASA/Aubrey Gemignani"
+    },
+    "canopus": {
+      "title": "Canopus, the Old Man Star",
+      "text": "The second brightest star of the night sky, some 310 light years away. The rays around it come from the camera lens; to the eye the star is white.",
+      "credit": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center (ISS006-E-28068, Donald R. Pettit)"
+    },
+    "crux": {
+      "title": "The Southern Cross (Crux)",
+      "text": "Four bright stars form the kite. The dark patch below is the Coalsack, a cloud of dust that hides the stars behind it.",
+      "credit": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center (ISS006-E-28028, Donald R. Pettit)"
     }
   }
 }

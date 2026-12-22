@@ -372,8 +372,8 @@ export const STOPS: readonly Stop[] = [
     base: { lat: 20.6, lon: 106.9, place: 'sea', land: 'sea', day: dayOf(724, 9, 18), hour: 4.6, az: 165, alt: 14, fov: 58, names: 'duong' },
     open: { az: 208, alt: 8, fov: 66 },
     beats: [
-      { act: { kind: 'find', group: 'canopus', after: { show: ['canopus'], arc: 'canopus' } } },
-      {},
+      { act: { kind: 'find', group: 'canopus', after: { show: ['canopus'], arc: 'canopus', az: 168, alt: 13, fov: 36 } } },
+      { scene: { show: ['canopus'], arc: 'canopus', az: 165, alt: 14, fov: 58 } },
       {
         scene: { arc: null, show: [], day: dayOf(724, 3, 10), hour: 23.6, az: 176, alt: 15, fov: 64, limitLat: 34.6, lat: 34.6, place: 'road' },
         act: {

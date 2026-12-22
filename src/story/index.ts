@@ -6,6 +6,8 @@
 // Không đổi trạng thái của mô phỏng chính; ngừng vẽ khi mở bản đồ hoặc khi thẻ trình duyệt bị ẩn.
 
 import './story.css';
+import canopusUrl from '../assets/story/canopus.webp';
+import cruxUrl from '../assets/story/crux.webp';
 import lunarUrl from '../assets/story/lunar.webp';
 import orionUrl from '../assets/story/orion.webp';
 import pleiadesUrl from '../assets/story/pleiades.webp';
@@ -25,8 +27,8 @@ import { DEFAULT_SCENE, newMoons1817, sceneAt, SITES, STOP_IDS, STOPS, type Dial
 import { beatText, captionMs, captions, clockText, dateText, fmt, groupName, num, T, type ActText } from './text';
 
 type PhotoId = keyof typeof T.photo;
-const PHOTO_URL: Record<PhotoId, string> = { pleiades: pleiadesUrl, orion: orionUrl, rho: rhoUrl, solar: solarUrl, lunar: lunarUrl };
-const PHOTO_OF: Partial<Record<GroupId, PhotoId>> = { tua: 'pleiades', cay: 'orion', ba: 'orion', orion: 'orion', ruong: 'orion', tam: 'rho', scorpius: 'rho' };
+const PHOTO_URL: Record<PhotoId, string> = { pleiades: pleiadesUrl, orion: orionUrl, rho: rhoUrl, solar: solarUrl, lunar: lunarUrl, canopus: canopusUrl, crux: cruxUrl };
+const PHOTO_OF: Partial<Record<GroupId, PhotoId>> = { tua: 'pleiades', cay: 'orion', ba: 'orion', orion: 'orion', ruong: 'orion', tam: 'rho', scorpius: 'rho', canopus: 'canopus', liet: 'crux' };
 const PHOTO_GROUPS = Object.keys(PHOTO_OF) as GroupId[];
 const RAD = Math.PI / 180;
 

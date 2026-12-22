@@ -931,6 +931,16 @@
       "title": "Nguyệt thực toàn phần, 27/9/2015",
       "text": "Nằm trọn trong bóng Trái Đất, trăng không tắt mà đỏ như đồng: ánh nắng lọt qua khí quyển quanh Trái Đất rồi đỏ đi.",
       "credit": "Ảnh: NASA/Aubrey Gemignani"
+    },
+    "canopus": {
+      "title": "Sao Lão Nhân (Canopus)",
+      "text": "Ngôi sáng thứ hai của bầu trời đêm, cách ta chừng 310 năm ánh sáng. Các tia quanh sao do ống kính máy ảnh tạo ra; nhìn bằng mắt, sao này màu trắng.",
+      "credit": "Ảnh ISS006-E-28068: Donald R. Pettit; Đơn vị Khoa học Trái Đất và Viễn thám, Trung tâm Vũ trụ Johnson của NASA"
+    },
+    "crux": {
+      "title": "Sao Cá Liệt (Crux)",
+      "text": "Bốn sao sáng làm nên hình cánh diều. Mảng tối phía dưới là Túi Than: một đám mây bụi che khuất những sao ở sau nó.",
+      "credit": "Ảnh ISS006-E-28028: Donald R. Pettit; Đơn vị Khoa học Trái Đất và Viễn thám, Trung tâm Vũ trụ Johnson của NASA"
     }
   }
 }
