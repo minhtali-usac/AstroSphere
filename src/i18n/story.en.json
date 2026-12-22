@@ -34,7 +34,8 @@
     "soundOff": "Turn sound off",
     "play": "Keep telling",
     "hold": "Hold the story",
-    "photo": "Real photograph"
+    "photo": "Real photograph",
+    "book": "Page numbers cited from Pham Vu Loc: Chapter 1, Ngang trong thien tuong, in Luoc su khoa hoc va ki thuat Viet Nam tien hien dai (A Short History of Science and Technology in Premodern Vietnam), by Tran Trong Duong, Pham Vu Loc and Nguyen Ngoc Phuong Dong."
   },
   "map": {
     "kicker": "A journey in twelve stops",
@@ -348,7 +349,7 @@
       "sources": [
         "Sao Cay and Sao Ba: Huinh-Tinh Paulus Cua, Dai Nam quac am tu vi (1895), vol. I, p. 91. Use of Sao Ba by fishermen: Duong Hoang Loc (2020). Cited from Pham Vu Loc, pp. 28-29.",
         "Sao Than Nong: verses and reading in Pham Vu Loc, pp. 31-32; Dang Xuan Bang, Nam phuong danh vat bi khao (1902), book 1, f. 4a.",
-        "The figures of Than Nong and the duck: modern illustrations made with AI, laid out after a sketch by Nguyen Cao Viet in Pham Vu Loc's book, p. 32.",
+        "The figures of Than Nong and the duck: modern illustrations made with AI, laid out after a sketch by Nguyen Cao Viet printed in Luoc su khoa hoc va ki thuat Viet Nam tien hien dai, p. 32.",
         "Sam and Thuong (Shen and Shang): Zuo Commentary, Duke Zhao, year 1."
       ],
       "caveat": "How the body of Than Nong maps to single stars is not settled. The tale of the two brothers is legend. Sam and Thuong are names from classical Chinese books, not farmers' names."

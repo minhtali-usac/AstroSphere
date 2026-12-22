@@ -1037,7 +1037,9 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
   function fillSources(): void {
     const x = T.stops[stopNow().id];
     clear(srcBody);
-    srcBody.append(h('ul', null, ...x.sources.map((s) => h('li', { text: s }))), h('p', { class: 'story-src__caveat', text: x.caveat }));
+    // Chặng nào dẫn trang theo Phạm Vũ Lộc thì ghi thêm tên đầy đủ của cuốn sách chung.
+    const list = x.sources.some((s) => /(Lộc|Loc)[,.]/.test(s)) ? [...x.sources, T.ui.book] : x.sources;
+    srcBody.append(h('ul', null, ...list.map((s) => h('li', { text: s }))), h('p', { class: 'story-src__caveat', text: x.caveat }));
   }
   function openSources(on: boolean): void {
     if (sources.hidden !== on) return;

@@ -34,7 +34,8 @@
     "soundOff": "Tắt tiếng",
     "play": "Kể tiếp",
     "hold": "Dừng kể",
-    "photo": "Ảnh chụp thật"
+    "photo": "Ảnh chụp thật",
+    "book": "Số trang dẫn theo Phạm Vũ Lộc: Chương 1, «Ngẩng trông thiên tượng», trong sách «Lược sử khoa học và kĩ thuật Việt Nam tiền hiện đại» của nhóm tác giả Trần Trọng Dương, Phạm Vũ Lộc, Nguyễn Ngọc Phương Đông."
   },
   "map": {
     "kicker": "Hành trình mười hai chặng",
@@ -348,7 +349,7 @@
       "sources": [
         "Sao Cày, Sao Ba: Huình-Tịnh Paulus Của, Đại Nam quấc âm tự vị (1895), tập I, tr. 91. Ngư dân dùng Sao Ba: Dương Hoàng Lộc (2020). Dẫn theo Phạm Vũ Lộc, tr. 28-29.",
         "Sao Thần Nông: ca dao và cách đọc ở Phạm Vũ Lộc, tr. 31-32; Đặng Xuân Bảng, Nam phương danh vật bị khảo (1902), quyển Thượng, tờ 4a.",
-        "Hình Thần Nông và con vịt: tranh minh hoạ ngày nay, tạo bằng AI, bố cục theo phác hoạ của Nguyễn Cao Việt trong sách của Phạm Vũ Lộc, tr. 32.",
+        "Hình Thần Nông và con vịt: tranh minh hoạ ngày nay, tạo bằng AI, bố cục theo phác hoạ của Nguyễn Cao Việt in trong sách «Lược sử khoa học và kĩ thuật Việt Nam tiền hiện đại», tr. 32.",
         "Sâm và Thương: Tả truyện, Chiêu công năm 1."
       ],
       "caveat": "Cách ứng thân hình Thần Nông với từng ngôi sao chưa thống nhất. Chuyện hai anh em là truyền thuyết. «Sâm» và «Thương» là tên trong sách chữ Hán, không phải tên nhà nông gọi."
