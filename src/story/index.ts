@@ -29,6 +29,14 @@ import { beatText, captionMs, captions, clockText, dateText, fmt, groupName, num
 type PhotoId = keyof typeof T.photo;
 const PHOTO_URL: Record<PhotoId, string> = { pleiades: pleiadesUrl, orion: orionUrl, rho: rhoUrl, solar: solarUrl, lunar: lunarUrl, canopus: canopusUrl, crux: cruxUrl };
 const PHOTO_OF: Partial<Record<GroupId, PhotoId>> = { tua: 'pleiades', cay: 'orion', ba: 'orion', orion: 'orion', ruong: 'orion', tam: 'rho', scorpius: 'rho', canopus: 'canopus', liet: 'crux' };
+/**
+ * Ảnh có hình sao nhận ra được thì xoay theo bầu trời đang hiện. `north`: hướng Bắc trong tệp ảnh, độ,
+ * từ phía trên theo chiều kim đồng hồ; `x`, `y`: tâm nhóm sao; `size`: bề ngang ảnh so với khung (%).
+ */
+const PHOTO_SKY: Partial<Record<PhotoId, { group: GroupId; north: number; x: number; y: number; size: number }>> = {
+  pleiades: { group: 'tua', north: 0.6, x: 47.2, y: 46, size: 128 },
+  crux: { group: 'liet', north: 0, x: 50, y: 50, size: 108 },
+};
 const PHOTO_GROUPS = Object.keys(PHOTO_OF) as GroupId[];
 const RAD = Math.PI / 180;
 
@@ -258,9 +266,10 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
   const photoTitle = h('p', { class: 'story-photo__title' });
   const photoText = h('p', { class: 'story-photo__text' });
   const photoCredit = h('p', { class: 'story-photo__credit' });
-  const photoBox = h('figure', { class: 'story-photo', hidden: true }, photoImg, h('figcaption', null, h('p', { class: 'story-photo__kicker', text: T.ui.photo }), photoTitle, photoText, photoCredit));
+  const photoBox = h('figure', { class: 'story-photo', hidden: true }, h('div', { class: 'story-photo__frame' }, photoImg), h('figcaption', null, h('p', { class: 'story-photo__kicker', text: T.ui.photo }), photoTitle, photoText, photoCredit));
   let photoShown: PhotoId | null = null;
   let photoTimer = 0;
+  let photoTurn = NaN;
   function showPhoto(id: PhotoId | null): void {
     if (id === photoShown) return;
     photoShown = id;
@@ -273,6 +282,9 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     }
     const p = T.photo[id];
     photoImg.setAttribute('src', PHOTO_URL[id]);
+    photoBox.classList.toggle('is-sky', !!PHOTO_SKY[id]);
+    photoTurn = NaN;
+    turnPhoto();
     photoImg.setAttribute('alt', p.title);
     setText(photoTitle, p.title);
     setText(photoText, p.text);
@@ -280,6 +292,22 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     photoBox.hidden = false;
     photoTimer = window.setTimeout(() => photoBox.classList.add('is-on'), 30);
     measure();
+  }
+  /** Xoay ảnh cho hướng Bắc của ảnh trùng hướng Bắc tại chỗ nhóm sao trong khung cảnh. */
+  function turnPhoto(): void {
+    const k = photoShown && PHOTO_SKY[photoShown];
+    if (!k) {
+      if (photoImg.style.transform) photoImg.style.transform = photoImg.style.width = '';
+      return;
+    }
+    const w = sky.where(k.group);
+    const [f, a, z] = [cur.lat * RAD, w.alt * RAD, w.az * RAD];
+    const north = Math.atan2(-Math.sin(z) * Math.cos(f), Math.sin(f) * Math.cos(a) - Math.cos(f) * Math.sin(a) * Math.cos(z)) / RAD;
+    const turn = Math.round(north - k.north);
+    if (turn === photoTurn) return;
+    photoTurn = turn;
+    photoImg.style.width = `${k.size}cqmin`;
+    photoImg.style.transform = `rotate(${turn}deg) translate(${-k.x}%, ${-k.y}%)`;
   }
   /** Ảnh chụp thật của vật đang ở giữa khung hình, khi đã phóng đủ gần. */
   function photoNow(az: number, alt: number, fov: number, outside: boolean): PhotoId | null {
@@ -412,6 +440,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
       bodyLabels,
     });
     showPhoto(photoNow(view.az + drag.az, clamp(view.alt + drag.alt, lo, hi), fov, outside));
+    turnPhoto();
     setText(place, fmt(T.places[cur.place], { lat: fmtLat(cur.lat, 1) }));
     setText(when, `${dateText(cur.day, cur.hour)} · ${clockText(cur.hour)}`);
     panel?.update(cur.hour, beat);

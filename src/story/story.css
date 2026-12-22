@@ -1016,6 +1016,30 @@
   border-radius: calc(var(--radius) - 2px);
   background: var(--bg);
 }
+.story-photo.is-sky .story-photo__frame {
+  position: relative;
+  aspect-ratio: 1;
+  width: min(100%, 34vh);
+  margin: 0 auto;
+  overflow: hidden;
+  container-type: size;
+  /* Khung tròn như nhìn qua ống kính: ảnh xoay góc nào cũng không lộ cạnh. */
+  border: 1px solid var(--story-sand);
+  border-radius: 50%;
+  background: var(--bg);
+}
+.story-photo.is-sky img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: none;
+  max-height: none;
+  border-radius: 0;
+  transform-origin: 0 0;
+  /* Mép ảnh tan vào nền ở chỗ ảnh hẹp hơn khung. */
+  mask-image: linear-gradient(to right, transparent, var(--bg) 7%, var(--bg) 93%, transparent), linear-gradient(to bottom, transparent, var(--bg) 7%, var(--bg) 93%, transparent);
+  mask-composite: intersect;
+}
 .story-photo figcaption {
   padding: 8px 4px 0;
 }
