@@ -128,3 +128,10 @@ export function historyIcon(): SVGSVGElement {
   svg.append(glass);
   return svg;
 }
+
+/** Năm ngôi sao nối nhau (nút «Chuyện trời Việt»), nét 1,6 px trên khung 16 × 16. */
+export function storyIcon(): SVGSVGElement {
+  const svg = historyIcon();
+  svg.firstElementChild!.setAttribute('d', 'M2.5 12.5l3.2-5 4 2.2 3.8-6.2M2.5 12.5h0M5.7 7.5h0M9.7 9.7h0M13.5 3.5h0M12.5 13h0');
+  return svg;
+}

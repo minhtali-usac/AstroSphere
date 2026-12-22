@@ -39,7 +39,9 @@
     "history": "Ancient Skies",
     "historyTip": "Pick a place and a date in the past to see the sky people saw back then",
     "handbook": "Handbook",
-    "handbookTip": "Read every USACodex entry as a web page, with pictures (opens a new tab)"
+    "handbookTip": "Read every USACodex entry as a web page, with pictures (opens a new tab)",
+    "story": "Sky Stories",
+    "storyTip": "The sky of the ancient Vietnamese: find stars, measure shadows, wait for eclipses"
   },
   "pwa": {
     "install": "⬇ Install AstroSphere (works without an internet connection)",
@@ -684,7 +686,29 @@
       "historyIntro": "Read the introduction again: why the sky changes over the years and how to explore it.",
       "historyMode": "Switch between a 3D dome like the main horizon diagram and a flat map looking straight up.",
       "historyCamera": "Returns the 3D view to its starting position.",
-      "historyFirstPerson": "Stand where Usui-chan is and look up as the ancients did. Drag to look around."
+      "historyFirstPerson": "Stand where Usui-chan is and look up as the ancients did. Drag to look around.",
+      "story": "Twelve stories about the sky of the ancient Vietnamese. At every stop you try it yourself on the sky of that very date.",
+      "storyClose": "Closes “Vietnamese Sky Stories” and returns to the simulation. The Esc key does the same.",
+      "storyView": "Drag to look around, scroll or pinch to zoom. Tap a star to see its name.",
+      "storyMap": "Opens the map of twelve stops so you can jump to any story. Shortcut: M.",
+      "storyNode": "Goes straight to this stop. A filled dot marks a stop you have visited.",
+      "storyStart": "Starts the first stop, or continues from the one you left unfinished.",
+      "storySources": "Shows what this story is based on and how far it can be trusted.",
+      "storyFree": "Leaves the narration so you can change the time and enjoy this sky. Press again to return.",
+      "storySound": "Turns the crickets, waves and gongs of each place on or off.",
+      "storyBack": "Goes back one beat. The left arrow key works too.",
+      "storyNext": "Shows the next line. The right arrow key works too.",
+      "storyReplay": "Tells this stop again from its first beat.",
+      "storyPlay": "Holds the story so you can read, or lets it run by itself.",
+      "storyHelp": "Shows the answer and turns the sky to it.",
+      "storyDial": "Drag slowly and watch the sky change.",
+      "storyChoice": "Pick your guess. A wrong one is fine.",
+      "storySwitch": "Press each button in turn to compare names and readings.",
+      "storyMonth": "Shows how the Moon passes near the Sun on the first day of this month.",
+      "storyHour": "Drag to change the time of day and watch the sky turn.",
+      "storyDay": "Moves up to half a year either side of the story’s date.",
+      "storyLayers": "Choose what appears in the sky: folk star figures, modern star names, the celestial equator and the ecliptic.",
+      "storyFreeReset": "Puts the date, time and view back as in the story."
     }
   },
   "flight": {
@@ -703,5 +727,10 @@
     "closeTip": "Close “Ancient Skies” and return to the simulation (Esc)",
     "wait": "Rebuilding the ancient sky…",
     "failed": "“Ancient Skies” could not be opened in this browser."
+  },
+  "story": {
+    "title": "Vietnamese Sky Stories",
+    "wait": "Taking you back to an old night…",
+    "failed": "“Vietnamese Sky Stories” could not be opened in this browser. Press Esc to go back."
   }
 }

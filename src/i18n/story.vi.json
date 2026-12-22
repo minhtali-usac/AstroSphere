@@ -1,0 +1,937 @@
+{
+  "ui": {
+    "title": "Chuyện trời Việt",
+    "next": "Tiếp",
+    "back": "Lùi",
+    "replay": "Xem lại chặng này",
+    "map": "Hành trình",
+    "sources": "Nguồn",
+    "free": "Tự khám phá",
+    "freeOff": "Về lại chuyện",
+    "close": "Đóng",
+    "skip": "Bỏ qua",
+    "helpMe": "Xem đáp án",
+    "nextStop": "Chặng {n}: {title}",
+    "finish": "Về bản đồ hành trình",
+    "stopOf": "Chặng {n}/{total}",
+    "beatOf": "Nhịp {n} trên {total}",
+    "narrator": "Lời kể",
+    "stageAria": "Bầu trời của câu chuyện. Kéo để nhìn quanh, cuộn để phóng to.",
+    "viewAria": "{place}, {date}, {time}",
+    "solarTime": "giờ mặt trời tại chỗ",
+    "tapped": "{name}",
+    "tappedWith": "{folk} ({name})",
+    "unnamed": "Một ngôi sao không có tên riêng",
+    "noGl": "Trình duyệt này không dựng được cảnh 3D nên chưa xem được Chuyện trời Việt. Bạn thử trình duyệt khác nhé.",
+    "cardinal": {
+      "n": "B",
+      "e": "Đ",
+      "s": "N",
+      "w": "T"
+    },
+    "recentre": "Đưa góc nhìn về lời kể",
+    "soundOn": "Bật tiếng",
+    "soundOff": "Tắt tiếng",
+    "play": "Kể tiếp",
+    "hold": "Dừng kể",
+    "photo": "Ảnh chụp thật",
+    "book": "Số trang dẫn theo Phạm Vũ Lộc: Chương 1, «Ngẩng trông thiên tượng», trong sách «Lược sử khoa học và kĩ thuật Việt Nam tiền hiện đại» của nhóm tác giả Trần Trọng Dương, Phạm Vũ Lộc, Nguyễn Ngọc Phương Đông."
+  },
+  "map": {
+    "kicker": "Hành trình mười hai chặng",
+    "lede": "Trước khi có đồng hồ và tờ lịch treo tường, người trên đất này đã nhìn trời mà cấy lúa, vượt biển, đo bóng nắng và tính ngày trăng khuyết. Mười hai chặng sau đây đưa bạn về đúng nơi, đúng đêm ấy, để tự mình ngẩng lên mà xem.",
+    "real": "Bầu trời ở mỗi chặng được tính lại theo đúng ngày, giờ và nơi chốn. Đất, nhà, thuyền chỉ là hình minh hoạ.",
+    "start": "Bắt đầu từ chặng 1",
+    "resume": "Đi tiếp: {title}",
+    "again": "Đi lại từ đầu",
+    "progress": "Đã đi {n}/{total} chặng",
+    "done": "Bạn đã đi hết mười hai chặng. Bấm vào chặng nào cũng xem lại được.",
+    "doneMark": "đã xem",
+    "folkGroup": "Chuyện truyền đời",
+    "datedGroup": "Chuyện có ngày tháng"
+  },
+  "layer": {
+    "folk": "Bầu trời dân gian",
+    "court": "Bầu trời sử sách",
+    "peoples": "Bầu trời các dân tộc",
+    "west": "Ghi chép của giáo sĩ"
+  },
+  "places": {
+    "delta": "Đồng bằng Bắc Bộ",
+    "muongbi": "Mường Bi, Hoà Bình",
+    "luoyang": "Lạc Dương",
+    "road": "Trên đường về phương Nam, vĩ độ {lat}",
+    "khutuc": "Khu Túc (vị trí giả định)",
+    "giaochau": "Giao Châu",
+    "sea": "Vùng biển Giao Châu",
+    "thanglong": "Thăng Long",
+    "nuocman": "Nước Mặn, gần Quy Nhơn",
+    "hue": "Huế",
+    "anywhere": "Vòm trời nhìn từ bên ngoài"
+  },
+  "groups": {
+    "kinh": {
+      "tua": "Tua Rua",
+      "cay": "Sao Cày",
+      "ba": "Sao Ba",
+      "phong": "Sao Thần Nông",
+      "orion": "Sao Cày",
+      "scorpius": "Sao Thần Nông",
+      "liet": "Sao Cá Liệt",
+      "vi": "Sao Vịt"
+    },
+    "cach1": {
+      "phong": "Lưng",
+      "tam": "Cái cày",
+      "vi": "Sao Vịt"
+    },
+    "cach2": {
+      "phong": "Mũ",
+      "tam": "Vai",
+      "vi": "Sao Vịt"
+    },
+    "muong": {
+      "tua": "Sao Đoi"
+    },
+    "cham": {
+      "tua": "bituk bingu rung",
+      "orion": "bituk lingal",
+      "scorpius": "bituk caow"
+    },
+    "van": {
+      "orion": "Sâm",
+      "scorpius": "Thương"
+    },
+    "duong": {
+      "canopus": "Lão Nhân"
+    },
+    "nay": {
+      "polaris": "Polaris"
+    }
+  },
+  "bodies": {
+    "sun": "Mặt Trời",
+    "moon": "Mặt Trăng",
+    "mercury": "Sao Thủy",
+    "venus": "Sao Kim",
+    "mars": "Sao Hỏa",
+    "jupiter": "Sao Mộc",
+    "saturn": "Sao Thổ"
+  },
+  "arc": {
+    "pole": "Thiên cực Bắc {alt}",
+    "other": "{alt}"
+  },
+  "limit": "Dưới vạch này: không bao giờ mọc ở Lạc Dương",
+  "read": {
+    "tua": "Vắng mặt {n} ngày · Tua Rua {alt}",
+    "tuaUp": "cao {alt}",
+    "tuaDown": "còn dưới chân trời",
+    "both": "Sao Ba: {a} · Antares: {b}",
+    "bothUp": "cao {alt}",
+    "bothDown": "đã lặn",
+    "moonTua": "Rằm {date} · trăng cách Sao Đoi {sep}",
+    "century": "Năm {year} · Sao Đoi cao {alt}",
+    "shadow": "Vĩ độ {lat} · bóng {len} tấc, ngả về {side}",
+    "shadowNone": "Vĩ độ {lat} · gần như không có bóng",
+    "toNorth": "Bắc",
+    "toSouth": "Nam",
+    "fresh": "Vĩ độ {lat} · thêm {n} sao sáng",
+    "sunCover": "{time} · Mặt Trời bị che {pct}",
+    "moonCover": "{time} · Mặt Trăng bị che {pct} · cao {alt}",
+    "polaris": "{time} · sao cao {alt}",
+    "clocks": "Giờ Huế {time}"
+  },
+  "free": {
+    "title": "Tự khám phá",
+    "lede": "Đổi giờ, đổi ngày, xoay trời theo ý bạn. Câu chuyện vẫn chờ ở nhịp này.",
+    "hour": "Giờ trong ngày",
+    "days": "Ngày",
+    "daysValue": "{n} ngày so với lời kể",
+    "daysZero": "đúng ngày trong lời kể",
+    "lines": "Đường nối sao dân gian",
+    "linesHint": "Của người Kinh. Chưa đủ tư liệu để vẽ chòm sao Mường và Chăm.",
+    "names": "Tên sao ngày nay",
+    "guides": "Xích đạo trời và hoàng đạo",
+    "reset": "Trả về như lời kể"
+  },
+  "panel": {
+    "calendars": {
+      "aria": "Hai tờ lịch cho cùng một ngày",
+      "ly": "Lịch nhà Lý",
+      "song": "Lịch nhà Tống",
+      "lyMonth": "Tháng Bảy",
+      "songMonth": "Tháng Tám",
+      "day": "mồng 1",
+      "ganzhi": "Giáp Tý",
+      "same": "Cùng là 24/8/1188"
+    },
+    "latitudes": {
+      "aria": "Vĩ độ năm tỉnh theo Khâm Thiên Giám và theo ngày nay",
+      "old": "Khâm Thiên Giám",
+      "now": "Ngày nay (gần đúng)",
+      "diff": "thấp hơn {n}′",
+      "rows": {
+        "caobang": "Cao Bằng",
+        "hanoi": "Hà Nội",
+        "nghean": "Nghệ An",
+        "hue": "Huế",
+        "giadinh": "Gia Định"
+      }
+    },
+    "clocks": {
+      "aria": "Đồng hồ ở Huế và ở Bắc Kinh vào cùng một lúc",
+      "hue": "Huế",
+      "beijing": "Bắc Kinh",
+      "day21": "21 tháng 12",
+      "day22": "22 tháng 12",
+      "real": "Đông chí thật",
+      "ktg": "Khâm Thiên Giám Huế tính",
+      "qing": "Nhà Thanh tính",
+      "midnight": "nửa đêm"
+    },
+    "syzygy": {
+      "month": "Tháng {n}",
+      "far": "Trăng đi lệch, cách {sep}",
+      "hit": "Che {pct}",
+      "gather": "Đã tìm được {n}/2"
+    }
+  },
+  "stops": {
+    "tuarua": {
+      "title": "Chùm sao gọi mùa cấy",
+      "hook": "Vì sao cả làng chờ một chùm sao bé xíu?",
+      "when": "Trước bình minh, mùa hạ",
+      "beats": [
+        {
+          "t": "Trời chưa rạng mà ngoài đồng đã rộn tiếng người. Không đồng hồ, không tờ lịch, người nông dân chỉ ngước nhìn phía Đông một lúc rồi quay lại giục cả nhà: cấy cho mau, sắp hết vụ.\nTrên nền trời ấy, ông vừa thấy điều gì?",
+          "act": {
+            "q": "Tìm và chạm vào chùm sao nhỏ túm tụm ở phía Đông.",
+            "ok": "Chính là Tua Rua. Thiên văn học ngày nay gọi chùm sao này là Pleiades, hay M45.",
+            "far": "Chưa phải. Hãy tìm một nhóm năm, sáu sao mờ nằm sát nhau, hơi chếch về bên trái."
+          }
+        },
+        {
+          "t": "Tua Rua đi vào biết bao câu ca của nhà nông. Điều lạ là nó vừa nhỏ vừa mờ. Để hiểu vì sao người xưa đặt trọn niềm tin vào nó, hãy lùi lại ba tháng, về những buổi tối mùa xuân.",
+          "quote": {
+            "text": "Đi cày mà muốn được mùa,\nThì con phải lấy Sao Tua làm chừng.",
+            "src": "Ca dao"
+          }
+        },
+        {
+          "t": "Tối nào cũng vào giờ ấy, Tua Rua lại xế thấp hơn một chút về phía Tây. Tháng Ba nó còn lưng chừng trời, tháng Tư đã ngang ngọn tre. Sang đầu tháng Năm…"
+        },
+        {
+          "t": "Mất hút. Đêm nay không thấy, đêm sau cũng không. Cả chùm sao như biến khỏi bầu trời.",
+          "act": {
+            "q": "Tua Rua đã đi đâu?",
+            "options": [
+              {
+                "a": "Lặn luôn dưới đất cho tới năm sau",
+                "r": "Không phải. Ngày nào nó cũng mọc rồi lặn như mọi ngôi sao, chỉ là mọc cùng lúc với Mặt Trời. Ánh sáng ban ngày vừa được tạm tắt để bạn thấy điều ấy."
+              },
+              {
+                "a": "Ở ngay cạnh Mặt Trời nên bị chói",
+                "r": "Đúng vậy. Khi tạm tắt ánh sáng ban ngày, ta thấy Tua Rua đứng ngay cạnh Mặt Trời, cùng mọc cùng lặn, nên chẳng ai nhìn thấy."
+              },
+              {
+                "a": "Mờ đi rồi sáng trở lại",
+                "r": "Các sao ấy vẫn sáng như thường. Tạm tắt ánh sáng ban ngày thì thấy rõ: chúng đang đứng ngay cạnh Mặt Trời."
+              }
+            ]
+          }
+        },
+        {
+          "t": "Mặt Trời mỗi ngày nhích dần về phía Đông, rồi sẽ bỏ Tua Rua lại phía sau. Hãy canh như người xưa: sáng nào cũng ra đồng lúc hơn bốn giờ, và chờ.",
+          "act": {
+            "q": "Kéo ngày tới buổi sáng đầu tiên Tua Rua ló lại trên ngọn cây phía Đông.",
+            "label": "Số ngày từ lúc vắng mặt",
+            "ok": "Nó đã trở lại, sau khoảng bốn mươi ngày vắng bóng. Ca dao đếm đúng như thế: «Tua Rua một tháng mười ngày»."
+          }
+        },
+        {
+          "t": "Dân gian gọi lúc này là Tua Rua «quặt lại». Lúa chiêm đã gặt, mạ mùa đang chờ. Thấy nó trước bình minh là phải cấy cho xong, kẻo lỡ vụ; vì thế nó còn mang tên Sao Mạ, và Sao Mang, theo tiết Mang Chủng.",
+          "quote": {
+            "text": "Bao giờ nắng giữa bàng trôi,\nTua Rua quặt lại, thời thôi cấy mùa.",
+            "src": "Ca dao, Nguyễn Văn Ngọc chép, 1928"
+          }
+        },
+        {
+          "t": "Còn cái tên Tua Rua? Anh Phạm Vũ Lộc cho rằng nó gợi những sợi tua của bông lúa trĩu hạt. Một cách hiểu đẹp, song chưa có thêm chứng cứ ngôn ngữ để khẳng định."
+        },
+        {
+          "t": "Vậy là một chùm sao nhỏ làm trọn việc của cả một tờ lịch: vắng thì chờ, hiện thì cấy.\nNhưng trên trời còn có hẳn một cái cày."
+        }
+      ],
+      "sources": [
+        "Ca dao Tua Rua: Nguyễn Văn Ngọc, Tục ngữ phong dao (1928), tập 2; Huình-Tịnh Paulus Của (1901). Dẫn theo Phạm Vũ Lộc, «Ngẩng trông thiên tượng», tr. 24-27.",
+        "Tên Sao Mang và tiết Mang Chủng: Chỉ nam ngọc âm giải nghĩa; Đại Nam thực lục, Chính biên, kỉ III, quyển 52, tờ 9a. Dẫn theo Phạm Vũ Lộc.",
+        "Ngày vắng và ngày hiện lại: tính cho vĩ độ 20,9° Bắc, năm 1901. Năm chỉ là ví dụ, vì ca dao không ghi năm."
+      ],
+      "caveat": "Cách giải nghĩa tên «Tua Rua» là một giả thuyết. Ngày Tua Rua hiện lại trên thực tế còn tuỳ trời quang hay mù."
+    },
+    "cay": {
+      "title": "Cái cày và ông Thần Nông",
+      "hook": "Hai hình vẽ khổng lồ không chịu gặp nhau",
+      "when": "Một năm trên đồng",
+      "beats": [
+        {
+          "t": "Đêm tháng Chạp, gió bấc, trời trong vắt. Người ta bảo có một cái cày lớn chiếm nửa góc trời, ai đi đêm về cũng trông thấy.",
+          "act": {
+            "q": "Tìm ba sao thẳng hàng, cách đều nhau ở phía Đông Nam, rồi chạm vào.",
+            "ok": "Đó là Sao Cày. Trên bản đồ sao ngày nay, vùng này thuộc chòm Orion.",
+            "far": "Chưa trúng. Hãy tìm ba sao sáng gần bằng nhau, đứng thành một hàng ngắn."
+          }
+        },
+        {
+          "t": "Ba sao thẳng hàng có tên riêng là Sao Ba. Nối thêm dãy sao nhỏ bên cạnh thành lưỡi cày; bốn sao sáng ở bốn góc là bờ của thửa ruộng vuông.\nSao Ba mọc gần đúng hướng Đông, lặn gần đúng hướng Tây, nên người đi biển cũng nhờ nó mà tìm đường vào bờ.",
+          "quote": {
+            "text": "Tên vì sao giống hình cái cày, chung quanh có bốn vì sao làm ranh như đám ruộng vuông.",
+            "src": "Huình-Tịnh Paulus Của, Đại Nam quấc âm tự vị, 1895"
+          }
+        },
+        {
+          "t": "Sang xuân, dậy trước bình minh sẽ gặp một hình khác ở phía Đông Nam: ông Thần Nông cầm cày, mặt quay về hướng Đông, cả tấm thân khom úp xuống phía chân trời.",
+          "quote": {
+            "text": "Sang xuân Thần cúi lom khom,\nLà mùa trồng đậu, dân làng biết chăng?",
+            "src": "Ca dao"
+          }
+        },
+        {
+          "t": "Giữa xuân, cũng vào giờ ấy, Thần đã dời về phía Nam và tấm lưng dựng dần lên. Hình không đổi, chỉ có bầu trời xoay. Phía dưới ông, một con vịt bơi giữa dải Ngân Hà: Sao Vịt."
+        },
+        {
+          "t": "Phải tới tháng Chín âm lịch, người ta mới gặp lại ông vào buổi tối. Vừa tắt nắng, ông đã ngả về phía Tây, lưng không còn khom nữa.",
+          "quote": {
+            "text": "Bước sang tháng chín rõ trăng,\nLưng Thần hơi đứng là đang gặt mùa.",
+            "src": "Ca dao"
+          }
+        },
+        {
+          "t": "Sao Thần Nông nằm ở vùng trời ngày nay gọi là Scorpius, điều đó không ai bàn cãi. Nhưng đâu là lưng, đâu là mũ thì sách vở chép mỗi nơi một khác. Hãy xem cả hai cách nhìn.",
+          "act": {
+            "q": "Lần lượt xem hai cách nhìn.",
+            "options": [
+              {
+                "a": "Đọc theo ca dao",
+                "r": "Anh Phạm Vũ Lộc đọc theo ca dao: Thần quay mặt về Đông, bốn sao ở đầu con bọ cạp (trong sách là Sao Phòng) là tấm lưng, ba sao có Antares đỏ (Sao Tâm) là cái cày."
+              },
+              {
+                "a": "Theo sách năm 1902",
+                "r": "Đặng Xuân Bảng chép năm 1902: bốn sao phía trên là cái mũ, ba sao giữa là đôi vai, còn cái đuôi cong là một chòm riêng, Sao Vịt."
+              }
+            ],
+            "ok": "Hai cách đọc, hai hình. Cả hai được giữ nguyên, vì chưa có chứng cứ nghiêng hẳn về bên nào."
+          }
+        },
+        {
+          "t": "Tạm rời ruộng đồng để nghe một chuyện trong sách. Tả truyện kể có hai anh em ngày ngày đánh nhau, đến nỗi phải đưa mỗi người đi một phương. Người em gắn với sao Sâm, người anh gắn với sao Thương. Từ đó hai ngôi sao chẳng bao giờ nhìn mặt nhau."
+        },
+        {
+          "t": "Sâm chính là vùng Sao Cày, Thương là vùng có Antares đỏ. Nhìn từ bên ngoài vòm trời, hai vùng sao nằm gần như ở hai đầu đối diện.",
+          "act": {
+            "q": "Xoay trời trọn một vòng, tìm lúc cả hai cùng lên cao.",
+            "label": "Xoay bầu trời trong một ngày",
+            "ok": "Không có lúc nào như thế. Suốt một ngày đêm, chỉ chừng hai mươi phút cả hai cùng nhô khỏi mặt đất, mỗi bên sát một chân trời, chưa tới 3°; ngoài trời thật, sương và cây cối đã che mất."
+          }
+        },
+        {
+          "t": "Bởi vậy người xưa mượn đôi sao này để nói về những cuộc chia lìa.",
+          "quote": {
+            "text": "Sâm Thương chẳng vẹn chữ tòng",
+            "src": "Nguyễn Du, Truyện Kiều"
+          }
+        },
+        {
+          "t": "Với nhà nông, đó lại là điều tiện lợi: mùa lạnh có Sao Cày, mùa nóng có Thần Nông, quanh năm trên trời luôn có người nhắc việc.\nNgược lên miền núi, Tua Rua không báo mùa cấy nữa, mà định ngày hết năm."
+        }
+      ],
+      "sources": [
+        "Sao Cày, Sao Ba: Huình-Tịnh Paulus Của, Đại Nam quấc âm tự vị (1895), tập I, tr. 91. Ngư dân dùng Sao Ba: Dương Hoàng Lộc (2020). Dẫn theo Phạm Vũ Lộc, tr. 28-29.",
+        "Sao Thần Nông: ca dao và cách đọc ở Phạm Vũ Lộc, tr. 31-32; Đặng Xuân Bảng, Nam phương danh vật bị khảo (1902), quyển Thượng, tờ 4a.",
+        "Hình Thần Nông và con vịt: tranh minh hoạ ngày nay, tạo bằng AI, bố cục theo phác hoạ của Nguyễn Cao Việt in trong sách «Lược sử khoa học và kĩ thuật Việt Nam tiền hiện đại», tr. 32.",
+        "Sâm và Thương: Tả truyện, Chiêu công năm 1."
+      ],
+      "caveat": "Cách ứng thân hình Thần Nông với từng ngôi sao chưa thống nhất. Chuyện hai anh em là truyền thuyết. «Sâm» và «Thương» là tên trong sách chữ Hán, không phải tên nhà nông gọi."
+    },
+    "muong": {
+      "title": "Đêm trăng tròn gặp Sao Đoi",
+      "hook": "Mười hai thẻ tre và một khấc đặc biệt",
+      "when": "Một năm của người Mường",
+      "beats": [
+        {
+          "t": "Trong gian nhà sàn, ông mo mở xâu mười hai thẻ tre. Mỗi thẻ là một tháng, khắc ba mươi khấc; trên mỗi thẻ có một khấc đánh dấu riêng, ứng với ngày Mặt Trăng đi qua một chùm sao.\nBộ lịch ấy mang tên Khách Đoi, sách Sao Đoi."
+        },
+        {
+          "t": "Sao Đoi chính là chùm sao người Kinh gọi là Tua Rua. Một chùm sao, hai cách dùng: dưới xuôi nhìn nó bên Mặt Trời, trên núi nhìn nó bên Mặt Trăng.\nHãy dõi theo vầng trăng qua bốn đêm."
+        },
+        {
+          "t": "Mỗi đêm trăng dời về phía Đông chừng 13°, hơn hai mươi bảy ngày thì đi giáp một vòng và gặp lại Sao Đoi. Nhưng từ rằm này tới rằm sau lại mất hơn hai mươi chín ngày, nên ngày trăng qua Sao Đoi cứ đến sớm hơn chừng hai ngày sau mỗi tháng."
+        },
+        {
+          "t": "Cứ sớm dần như thế, mỗi năm chỉ có một lần trăng qua Sao Đoi đúng đêm rằm. Tháng ấy là tháng Chiêng, tháng mở đầu năm mới.",
+          "act": {
+            "q": "Hãy làm ông mo của năm 1896: trăng rằm nào gặp Sao Đoi?",
+            "label": "Chuyển qua từng đêm rằm",
+            "ok": "Đúng rằm ấy: trăng tròn đứng sát bên Sao Đoi. Năm mới bắt đầu từ đây, chẳng cần ai ở kinh đô ban lịch xuống."
+          }
+        },
+        {
+          "t": "Cách làm lịch này có một hệ quả âm thầm. Trục Trái Đất lắc rất chậm, nên Sao Đoi cũng trễ dần so với bốn mùa. Cùng là đêm thứ bốn mươi bốn trước Đông chí, cùng lúc chín giờ tối, hãy cho mười thế kỷ trôi qua.",
+          "act": {
+            "q": "Kéo từ năm 1000 tới năm 2000.",
+            "label": "Năm",
+            "ok": "Sao Đoi tụt xuống rõ rệt: mười thế kỷ trễ đi chừng hai tuần. Anh Phạm Vũ Lộc nhận xét tháng Chiêng Mường đã trôi từ tháng Mười sang tháng Mười Một âm lịch của người Kinh; phép tính ở đây cho cùng chiều trôi ấy."
+          }
+        },
+        {
+          "t": "Sử nhà Nguyễn cũng lưu tâm chuyện này. Đại Nam nhất thống chí chép rằng ở Bất Bạt và Mỹ Lương, dân sở tại lấy tháng Mười Một làm đầu năm, lấy ngày mồng Hai làm đầu tháng. Lịch nhà dùng hằng ngày; lịch quan chỉ dùng khi có việc quan.",
+          "quote": {
+            "text": "Cơm đồ nhà gác,\nNước vác lọn thui,\nNgày lui tháng tới.",
+            "src": "Tục ngữ Mường"
+          }
+        },
+        {
+          "t": "Ở chặng này không có hình chòm sao Mường nào được vẽ: tư liệu hiện có chưa đủ để vẽ, nên bầu trời được để trống.\nGiờ hãy lùi ra thật xa, để thấy ba cộng đồng cùng ngước lên một bầu trời."
+        }
+      ],
+      "sources": [
+        "Khách Đoi: Chu Văn Khánh (2001), tr. 54-63. Dẫn theo Phạm Vũ Lộc, tr. 72-75.",
+        "Quy tắc tháng Chiêng: Phạm Vũ Lộc & Lê Thành Lân (2021), trong tuyển tập về lịch sử thiên văn Đông Nam Á, nhà xuất bản Springer.",
+        "Bất Bạt, Mỹ Lương: Đại Nam nhất thống chí, bản dịch 2006, tập 4, tr. 236.",
+        "Các đêm rằm năm 1896 và độ trễ qua mười thế kỷ: tính lại trong ứng dụng."
+      ],
+      "caveat": "Số chấm đánh dấu ngày trăng qua Sao Đoi chưa thống nhất giữa các tài liệu (7 hay 5). Năm 1896 chỉ là ví dụ."
+    },
+    "bamoc": {
+      "title": "Ba dân tộc, một bầu trời",
+      "hook": "Ba thứ tiếng gọi tên cùng những ngôi sao",
+      "when": "Quanh năm",
+      "beats": [
+        {
+          "t": "Từ bên ngoài vòm trời nhìn vào, ba vùng sao màu cát nổi lên: Pleiades, Orion và Scorpius."
+        },
+        {
+          "t": "Mỗi cộng đồng gọi chúng bằng tiếng nói của mình.",
+          "act": {
+            "q": "Lần lượt nghe ba cách gọi.",
+            "options": [
+              {
+                "a": "Người Kinh",
+                "r": "Tua Rua báo mùa cấy; Sao Cày và Sao Thần Nông thay nhau qua mùa lạnh, mùa nóng."
+              },
+              {
+                "a": "Người Mường",
+                "r": "Sao Đoi định tháng đầu năm. Tên Mường của hai vùng sao kia chưa thấy trong tư liệu, nên không ghi."
+              },
+              {
+                "a": "Người Chăm",
+                "r": "Lịch Chăm dùng cả ba làm mốc năm: bituk bingu rung, bituk lingal, bituk caow. Cách viết theo một nguồn tiếng Anh."
+              }
+            ],
+            "ok": "Ba tiếng nói, dưới cùng một vòm trời."
+          }
+        },
+        {
+          "t": "Ba ngôn ngữ khác hẳn nhau, vậy mà cùng chọn trúng những ngôi sao này.",
+          "act": {
+            "q": "Điều gì khiến chúng thành mốc mùa tốt?",
+            "options": [
+              {
+                "a": "Dễ nhận ra và thay nhau lên trời theo mùa",
+                "r": "Đúng hướng. Pleiades và Orion ở gần nhau, Scorpius ở gần phía đối diện: bên này lặn thì bên kia lên, vừa đủ chia đôi một năm."
+              },
+              {
+                "a": "Vì chúng sáng nhất bầu trời",
+                "r": "Chưa hẳn. Pleiades khá mờ, còn ngôi sáng nhất trời đêm là Sirius lại không nằm trong bộ này. Điều cốt yếu là chúng dễ nhận và thay nhau lên trời theo mùa."
+              },
+              {
+                "a": "Vì ba dân tộc chép của nhau",
+                "r": "Có thể đã có giao lưu, nhưng không có chứng cứ cho biết ai học của ai. Điều chắc chắn là chúng dễ nhận và thay nhau lên trời theo mùa."
+              }
+            ]
+          }
+        },
+        {
+          "t": "Cho một năm trôi qua, lúc nào cũng nhìn vào chín giờ tối. Đông và xuân là Pleiades, Orion; hè là Scorpius; rồi lại quay về. Một chiếc đồng hồ mỗi năm quay một vòng, ai ngẩng đầu cũng đọc được."
+        },
+        {
+          "t": "Ba cộng đồng, ba thứ tiếng, cùng chọn một bộ sao làm mốc: đó là điều thấy được khi đặt các tư liệu cạnh nhau, và mới chỉ là một giả thuyết.\nTừ đây là những câu chuyện có ngày tháng. Câu hỏi đầu tiên đến từ một ông vua."
+        }
+      ],
+      "sources": [
+        "Ba chòm sao mốc năm của lịch Chăm: Sakaya (2016), tr. 87-96. Dẫn theo Phạm Vũ Lộc & Lê Thành Lân (2021).",
+        "So sánh ba cộng đồng: rút ra từ các tư liệu trên (giả thuyết).",
+        "Bầu trời tính cho vĩ độ 20,9° Bắc, 9 giờ tối, năm 1901."
+      ],
+      "caveat": "Với người Mường, tư liệu chỉ nói rõ về Sao Đoi. Tên sao Chăm viết theo một nguồn tiếng Anh; cách phiên có thể khác."
+    },
+    "nhatnam": {
+      "title": "Nơi bóng nắng đổ về Nam",
+      "hook": "Vua hỏi: ở đó phải quay mặt về Bắc mới thấy Mặt Trời ư?",
+      "when": "Thế kỷ 1 và năm 442",
+      "beats": [
+        {
+          "t": "Lạc Dương, ngày đầu năm, đời Hán Minh Đế. Trong buổi đại triều có Trương Trọng, viên lại từ quận Nhật Nam nơi tận cùng phương Nam lên dâng sổ sách. Cái tên quận, nghe như «phía Nam Mặt Trời», khiến nhà vua tò mò.",
+          "quote": {
+            "han": "日南郡北向視日邪？",
+            "text": "Ở quận Nhật Nam, người ta quay về Bắc mà nhìn Mặt Trời ư?",
+            "src": "Thuỷ kinh chú, quyển 36"
+          }
+        },
+        {
+          "t": "Đây là cây biểu, một cột thẳng cao tám thước. Giữa trưa, người ta đo bóng nó trên thước đá đặt dọc hướng Bắc Nam. Ở Lạc Dương, quanh năm bóng trưa đều ngả về Bắc.",
+          "act": {
+            "q": "Còn ở Nhật Nam, giữa trưa ngày hạ chí, bóng ngả về đâu?",
+            "options": [
+              {
+                "a": "Vẫn về Bắc, chỉ ngắn hơn",
+                "r": "Ai ở Lạc Dương cũng sẽ đoán như vậy. Hãy mang cây biểu đi một chuyến rồi sẽ rõ."
+              },
+              {
+                "a": "Ngả về Nam",
+                "r": "Một câu trả lời ngược hẳn với mọi điều thấy ở Lạc Dương. Hãy mang cây biểu đi mà thử."
+              },
+              {
+                "a": "Không có bóng",
+                "r": "Trên đường đi có một nơi như thế, nhưng Nhật Nam còn xa hơn nữa. Hãy mang cây biểu đi mà xem."
+              }
+            ]
+          }
+        },
+        {
+          "t": "Giữa trưa hạ chí. Vạch trên thước chia theo tấc, mười tấc là một thước. Sách xưa chép ở thành Khu Túc bóng ngả về Nam đúng tám tấc.",
+          "act": {
+            "q": "Mang cây biểu về phương Nam cho tới khi bóng ngả về Nam tám tấc.",
+            "label": "Đi về phương Nam",
+            "ok": "Tám tấc về phía Nam: cây biểu đã vượt qua chí tuyến. Từ đây, trưa hạ chí Mặt Trời đứng ở phía Bắc đỉnh đầu. Vĩ độ tìm được là khoảng 18°, hợp với miền Trung Việt Nam."
+          }
+        },
+        {
+          "t": "Thuỷ kinh chú giải nghĩa tên quận bằng chính cái bóng này. Khu Túc là một thành của Lâm Ấp; nó ở đâu thì giới khảo cổ còn bàn, nên chỗ đứng ở đây chỉ là vị trí giả định.",
+          "quote": {
+            "han": "區粟建八尺表，日影度南八寸。自此影以南，在日之南，故以名郡。",
+            "text": "Ở Khu Túc dựng biểu tám thước, bóng nắng ngả về Nam tám tấc. Từ chỗ có bóng như vậy trở vào Nam là ở phía nam Mặt Trời, nên lấy đó đặt tên quận.",
+            "src": "Thuỷ kinh chú, quyển 36"
+          }
+        },
+        {
+          "t": "Ban đêm cũng có dấu hiệu. Ở Lạc Dương, thiên cực cao hơn 34°; ở đây nó tụt xuống gần 18°. Với người phương Bắc, cái tâm của bầu trời như sắp chạm đất.",
+          "quote": {
+            "han": "望北辰星，落在天際。",
+            "text": "Trông sao Bắc Thần, thấy rơi xuống tận chân trời.",
+            "src": "Thuỷ kinh chú, quyển 36"
+          }
+        },
+        {
+          "t": "Năm 442, sứ nhà Lưu Tống đo bóng ở Giao Châu và chép lại vỏn vẹn một con số: hạ chí, bóng ngả về Nam ba tấc hai phân. Không có vĩ độ, vì khi ấy chưa ai dùng tới vĩ độ.",
+          "act": {
+            "q": "Tìm nơi bóng dài đúng 3,2 tấc về phía Nam.",
+            "label": "Đi về phương Nam",
+            "ok": "Khoảng 21,3° Bắc. Trị sở Giao Châu khi ấy ở vùng Hà Nội, Bắc Ninh ngày nay, quanh 21°. Một cây cọc và một cây thước, mà chỉ lệch chừng một phần ba độ."
+          }
+        },
+        {
+          "t": "Trương Trọng tâu vua thế nào? Ông đáp rằng tên đất chẳng nhất thiết đúng như mặt chữ; Mặt Trời ở quê ông cũng mọc đằng Đông, chỉ là nắng ấm và bóng đứng ngay dưới chân.\nGần ba trăm năm sau phép đo năm 442, lại có người được sai xuống phương Nam, và lần này ông ngẩng nhìn lên trời đêm."
+        }
+      ],
+      "sources": [
+        "Khu Túc và Trương Trọng: Lịch Đạo Nguyên, Thuỷ kinh chú, quyển 36.",
+        "Niên đại Trương Trọng thời Hán Minh Đế: Khâm định Việt sử thông giám cương mục, Tiền biên, quyển 2. An Nam chí lược chép nhầm thành Tấn Minh Đế.",
+        "Số đo năm 442: Tuỳ thư, Thiên văn chí: 「影出表南三寸二分」.",
+        "Vĩ độ: tính từ biểu 80 tấc và độ nghiêng hoàng đạo của năm đo."
+      ],
+      "caveat": "Vị trí Khu Túc là giả định. Hình cây biểu và thước chỉ là minh hoạ."
+    },
+    "nam724": {
+      "title": "Những ngôi sao không có trong sách",
+      "hook": "Giữa biển đêm, quan đo bóng gặp cả một vùng trời lạ",
+      "when": "Tháng Tám âm lịch, năm 724",
+      "beats": [
+        {
+          "t": "Ngoài khơi Giao Châu, trời gần sáng. Nhà Đường đang cho đo bóng, đo trời suốt từ Bắc chí Nam, và người được sai tới tận cùng phương Nam là Nguyên Thái. Ông nhìn về Nam và thấy ngôi sao mà ở kinh thành gần như chẳng bao giờ rời mặt đất.",
+          "act": {
+            "q": "Chạm vào ngôi sao sáng nhất ở thấp phía Nam.",
+            "ok": "Đó là sao Lão Nhân, tên ngày nay là Canopus, ngôi sáng thứ hai của bầu trời đêm. Ở Lạc Dương nó chỉ nhô lên được chừng 3°.",
+            "far": "Không phải sao ấy. Hãy tìm ngôi sáng nhất ở thấp, gần chính Nam."
+          }
+        },
+        {
+          "t": "Và đây mới là điều khiến ông sững sờ.",
+          "quote": {
+            "han": "老人星下，眾星粲然，其明大者甚眾，圖所不載，莫辨其名。",
+            "text": "Dưới sao Lão Nhân, sao sáng rực cả vùng, ngôi to và sáng nhiều lắm, bản đồ không vẽ, chẳng biết tên là gì.",
+            "src": "Đường hội yếu, quyển 42"
+          }
+        },
+        {
+          "t": "Vì sao bản đồ để trống? Vạch đỏ là ranh giới: sao nằm dưới vạch không bao giờ mọc ở Lạc Dương, người vẽ bản đồ ở đó chưa từng thấy chúng.",
+          "act": {
+            "q": "Đi từ Lạc Dương xuống Giao Châu và xem các sao lạ nhô lên.",
+            "label": "Đi về phương Nam",
+            "ok": "Cả một vùng trời mới. Mỗi độ đi về Nam, chân trời phía Nam lại hạ xuống một độ. Những sao màu xanh là các sao sáng chưa từng mọc ở Lạc Dương."
+          }
+        },
+        {
+          "t": "Có một điều cần nói cho đúng. Tháng Tám năm ấy, trước bình minh, Nguyên Thái chỉ thấy Lão Nhân và những sao quanh nó. Vùng sao rực rỡ nhất phương Nam, có Chữ Thập Phương Nam, khi ấy mọc vào ban ngày; muốn gặp nó phải chờ thêm mấy tháng."
+        },
+        {
+          "t": "Sang tháng Chạp, trời vừa hửng, một hình cánh diều nhỏ đứng trên mặt biển.",
+          "act": {
+            "q": "Tìm bốn sao xếp thành hình cánh diều, thấp ở phía Nam.",
+            "ok": "Sao Cá Liệt. Ngư dân Việt thấy ở đây con cá liệt mình dẹt; bản đồ sao ngày nay gọi là Crux, Chữ Thập Phương Nam.",
+            "far": "Chưa phải. Cánh diều nhỏ hơn ta tưởng, nằm bên phải hai ngôi sao rất sáng."
+          }
+        },
+        {
+          "t": "Chòm sao không có tên trong sách nhà Đường lại có tên trong lời ngư dân: Sao Cá Liệt, còn gọi là Sao Nam Tào. Từ điển năm 1895 chép cả câu dặn người cầm lái. Cái tên ấy có từ bao giờ, tư liệu không cho biết.\nGiã biệt biển khơi. Chặng tới, giữa trưa mà trời tối sầm.",
+          "quote": {
+            "text": "Ra Nam Tào, vào Bắc Đẩu",
+            "src": "Câu dặn của người đi biển, Đại Nam quấc âm tự vị"
+          }
+        }
+      ],
+      "sources": [
+        "Lời Nguyên Thái: Vương Bồ, Đường hội yếu, quyển 42.",
+        "Sao Cá Liệt, Sao Nam Tào: Huình-Tịnh Paulus Của, Đại Nam quấc âm tự vị (1895-1896), I: 283-284, 567; II: 65. Dẫn theo Phạm Vũ Lộc, tr. 38.",
+        "Ranh giới không mọc ở Lạc Dương: xích vĩ nhỏ hơn 34,6° - 90° = −55,4°. Không tính khúc xạ."
+      ],
+      "caveat": "Sử chỉ ghi «tháng Tám»; ngày 18/9/724 được chọn để dựng cảnh. Nam Tào của ngư dân không phải là Nam Đẩu trong sách Trung Hoa."
+    },
+    "nam1188": {
+      "title": "Một ngày, hai tháng",
+      "hook": "Trưa tối sầm, và hai tờ lịch cãi nhau",
+      "when": "24 tháng 8 năm 1188",
+      "beats": [
+        {
+          "t": "Thăng Long, gần trưa, trời không một gợn mây. Chợ vẫn đông người. Nhưng có điều gì bất thường: nắng nhạt dần, bóng người sắc lại, lũ chim lục tục bay về tổ."
+        },
+        {
+          "t": "Kính lọc đã được lắp để nhìn thẳng vào Mặt Trời. Ngoài đời, đừng bao giờ nhìn bằng mắt trần.",
+          "act": {
+            "q": "Kéo tới lúc Mặt Trời bị che nhiều nhất.",
+            "label": "Giờ trong buổi sáng 24/8/1188",
+            "ok": "10 giờ 38: gần 94% Mặt Trời đã bị che, chỉ còn một lưỡi liềm mảnh. Mặt Trời khi ấy cao 67°, gần như trên đỉnh đầu; cả kinh thành không ai có thể bỏ lỡ."
+          }
+        },
+        {
+          "t": "Sử quan chép ngay, ngắn gọn như mọi lần.",
+          "quote": {
+            "han": "秋七月甲子，朔，日食。",
+            "text": "Mùa thu, tháng Bảy, ngày Giáp Tý, mồng Một, có nhật thực.",
+            "src": "Đại Việt sử ký toàn thư, Bản kỷ, quyển 4"
+          }
+        },
+        {
+          "t": "Nhưng giở lịch nhà Tống, cũng ngày Giáp Tý ấy lại là mồng Một tháng Tám. Nhật thực chỉ có một, không ai dời nó đi được.",
+          "act": {
+            "q": "Vậy ai chép sai?",
+            "options": [
+              {
+                "a": "Sử quan Đại Việt chép nhầm tháng",
+                "r": "Chưa chắc. Sử Việt những năm quanh đó nhiều lần lệch tháng với lịch Tống. Nhầm một lần thì có thể; lệch có hệ thống thì phải có nguyên do khác."
+              },
+              {
+                "a": "Nhà Tống tính sai",
+                "r": "Lịch Tống vẫn đúng theo phép tính của họ. Lời giải nằm ở chỗ khác."
+              },
+              {
+                "a": "Không ai sai, đó là hai bộ lịch",
+                "r": "Đúng vậy. Mỗi triều đình có một bộ lịch, và họ đặt tháng nhuận vào những chỗ khác nhau."
+              }
+            ]
+          }
+        },
+        {
+          "t": "Mười hai tuần trăng ngắn hơn một năm chừng mười một ngày, nên vài năm lại phải thêm một tháng nhuận. Thêm sớm hay muộn là tuỳ phép tính. Nhà Lý thêm khác chỗ nhà Tống, nên tháng hai bên lệch nhau một bậc. Học giả Hoàng Xuân Hãn cho rằng lịch Đại Việt đã đi đường riêng từ khoảng năm 1080."
+        },
+        {
+          "t": "Mặt Trăng đi qua, nắng trở lại, để lại một chữ ký trên trời: bằng chứng rằng Thăng Long đã có người tự tính lịch cho mình.\nTính lịch đã khó; đoán trước một lần che khuất còn khó hơn, và có người suýt mất cả thanh danh vì đoán đúng."
+        }
+      ],
+      "sources": [
+        "Đại Việt sử ký toàn thư, Bản kỷ, quyển 4, tờ 21a.",
+        "So lịch Lý và lịch Tống: Hoàng Xuân Hãn, Lịch và lịch Việt Nam (1982); bảng ở Phạm Vũ Lộc, tr. 86-87.",
+        "Nhật thực 24/8/1188 tại Thăng Long: tính lại trong ứng dụng, che 93,8% diện tích đĩa, cực đại 10 giờ 38."
+      ],
+      "caveat": "Mốc năm 1080 là nhận định của Hoàng Xuân Hãn; anh Phạm Vũ Lộc còn dè dặt với năm ấy, dù các sai khác ở thế kỷ 12 là rõ. Cảnh chợ và đàn chim là phần dựng thêm."
+    },
+    "nam1448": {
+      "title": "Lời tâu bị chê là nói càn",
+      "hook": "Cả triều chờ trăng bị che. Không ai thấy gì.",
+      "when": "Rạng sáng 13 tháng 9 năm 1448",
+      "beats": [
+        {
+          "t": "Cửa Thừa Thiên, chưa tới canh năm. Bá quan đứng thành hàng, sẵn sàng làm lễ cứu nguyệt. Quan Thái sử Bùi Thì Hanh đã tâu: giờ Mão hôm nay sẽ có nguyệt thực. Giờ Mão là từ năm tới bảy giờ sáng.",
+          "act": {
+            "q": "Giả như đứng trong hàng quan ấy, bạn có tin lời ông?",
+            "options": [
+              {
+                "a": "Tin. Sẽ có nguyệt thực.",
+                "r": "Vậy là đứng về phía ông Hanh. Hãy cùng chờ."
+              },
+              {
+                "a": "Không. Trăng đang tròn và sáng thế kia.",
+                "r": "Nhiều vị quanh đó cũng nghĩ thế. Hãy cùng chờ."
+              }
+            ]
+          }
+        },
+        {
+          "t": "Trăng đang xế dần về phía Tây; bên kia trời, bình minh đang tới.",
+          "act": {
+            "q": "Kéo thời gian, tìm lúc Mặt Trăng bị che nhiều nhất.",
+            "label": "Giờ trước bình minh",
+            "ok": "5 giờ 17, đúng giờ Mão. Trăng có bị che thật. Nhưng mắt có nhận ra chỗ khuyết không?"
+          }
+        },
+        {
+          "t": "Phóng thật gần mới thấy: bóng Trái Đất chỉ gặm vào mép trăng một miếng rất nhỏ, chưa tới 5% bề mặt."
+        },
+        {
+          "t": "Trở lại chỗ các quan đứng. Trăng chỉ còn cao 7° trên chân trời, trời phía Tây đang sáng dần, mà miếng khuyết thì bé tí. Ai dám quả quyết là đã trông thấy?"
+        },
+        {
+          "t": "Trăng lặn gần đúng lúc bóng tối rời khỏi nó. Các quan lui về. Và sử quan hạ một chữ rất nặng: 「妄」, càn bậy.",
+          "quote": {
+            "han": "時亨妄奏是月十六日卯時月食，詔百官詣承天門救月，不見食。",
+            "text": "Thì Hanh tâu càn rằng ngày 16 tháng này, giờ Mão có nguyệt thực. Vua sai trăm quan tới cửa Thừa Thiên cứu Mặt Trăng, không thấy bị ăn.",
+            "src": "Đại Việt sử ký toàn thư, năm 1448"
+          }
+        },
+        {
+          "t": "Gần sáu trăm năm sau, phép tính trả lại công bằng cho ông: đúng ngày, đúng giờ. Điều thiếu hôm ấy chỉ là một bầu trời tối hơn và một miếng khuyết lớn hơn.\nChặng sau cũng là một đêm chờ nguyệt thực. Lần này trăng ở ngay đỉnh đầu, và người ta tranh cãi về ngày."
+        }
+      ],
+      "sources": [
+        "Đại Việt sử ký toàn thư, Bản kỷ, quyển 11, năm 1448.",
+        "Phân tích trường hợp này: Phạm Vũ Lộc, tr. 92.",
+        "Nguyệt thực một phần 13/9/1448 tại Thăng Long: tính lại, cực đại 5 giờ 17, pha bóng tối từ khoảng 4 giờ 43 tới 5 giờ 51."
+      ],
+      "caveat": "Sử không ghi trời hôm ấy quang hay mây. Phép tính ở đây không kể khúc xạ khí quyển, nên lúc trăng lặn có thể lệch vài phút."
+    },
+    "nam1620": {
+      "title": "Đánh thức thế tử lúc nửa đêm",
+      "hook": "Mười lăm hay mười sáu? Cả phủ chờ trăng đỏ",
+      "when": "Đêm 9 tháng 12 năm 1620",
+      "beats": [
+        {
+          "t": "Cảng Nước Mặn, gần mười một giờ đêm. Người hầu của thế tử Nguyễn Phúc Kỳ chạy vào: phải đánh thức ngài ngay, một giáo sĩ báo Mặt Trăng sắp bị che.\nNgười thuật lại chuyện này là Christoforo Borri, giáo sĩ người Ý từng sống ở Đàng Trong."
+        },
+        {
+          "t": "Nhà thiên văn của thế tử cũng đã tính ra lần nguyệt thực này, nhưng định nó vào ngày Rằm, mười lăm. Nhà thiên văn của chúa thì không tính ra.",
+          "act": {
+            "q": "Nguyệt thực chỉ xảy ra khi trăng tròn nhất. Tháng ấy trăng tròn nhất vào ngày nào?",
+            "options": [
+              {
+                "a": "Đúng Rằm, ngày 15",
+                "r": "Ai cũng nghĩ vậy. Nhưng trăng tròn có khi rơi vào ngày mười sáu, thậm chí mười bảy, vì đường đi của nó lúc nhanh lúc chậm. Tháng ấy là đêm mười sáu."
+              },
+              {
+                "a": "Ngày 16",
+                "r": "Đúng, như câu «trăng mười sáu tròn hơn mười lăm». Đường đi của trăng lúc nhanh lúc chậm nên ngày tròn nhất xê dịch. Borri cũng chép là ngày mười sáu."
+              }
+            ]
+          }
+        },
+        {
+          "t": "Trăng cao hơn 70°, trời đêm quang đãng. Không ai phải nheo mắt như ở cửa Thừa Thiên.",
+          "act": {
+            "q": "Kéo tới khi bóng Trái Đất nuốt trọn Mặt Trăng.",
+            "label": "Giờ trong đêm",
+            "ok": "Trăng không tắt hẳn mà đỏ như đồng. Ánh nắng lọt qua lớp khí quyển quanh rìa Trái Đất nhuộm đỏ nó: đó là ánh hoàng hôn của cả thế giới hắt lên Mặt Trăng."
+          }
+        },
+        {
+          "t": "Borri kể người ta tin có con rồng đang nuốt Mặt Trăng. Thế là súng nổ, chiêng trống, kèn, xoong nồi cùng vang lên để xua rồng."
+        },
+        {
+          "t": "Đầu rồng và đuôi rồng có chỗ đứng hẳn hoi trong phép tính: đó là hai điểm nơi đường đi của Mặt Trăng cắt đường đi của Mặt Trời, sách lịch gọi là La Hầu và Kế Đô. Trăng tròn gần hai điểm ấy mới có nguyệt thực."
+        },
+        {
+          "t": "Hơn một giờ rưỡi sau, bóng tối rút đi từng chút. Rồng nhả trăng ra. Cả thảy chín mươi sáu phút trăng nằm trọn trong bóng.",
+          "quote": {
+            "text": "Borri ghi nguyệt thực bắt đầu khoảng 11 giờ đêm. Phép tính cho 22 giờ 46.",
+            "src": "So với Borri, Relatione, Roma, 1631"
+          }
+        },
+        {
+          "t": "Cũng nên nhớ Borri là giáo sĩ, muốn cho thấy phép tính của mình hơn người; vài đoạn về nghi lễ có thể ông chỉ nghe kể lại.\nSai một ngày hay một giờ đều có thể mất mặt. Vậy mà hai trăm năm sau, có người dám báo trước hai lần nhật thực, trước tận hai năm."
+        }
+      ],
+      "sources": [
+        "Christoforo Borri, Relatione della nuova missione (Roma, 1631), tr. 179-192. Theo trích dịch của Phạm Vũ Lộc, tr. 107-112.",
+        "Phê bình nguồn Borri: Volkov (2008). Dẫn theo Phạm Vũ Lộc, tr. 112.",
+        "Nguyệt thực toàn phần 9-10/12/1620: tính lại, bắt đầu 22 giờ 46, cực đại 0 giờ 33, toàn phần 96 phút."
+      ],
+      "caveat": "Thời điểm khớp với phép tính; phần phong tục có thể Borri chỉ nghe kể lại. Nước Mặn xưa thuộc vùng Tuy Phước, Bình Định; từ năm 2025 thuộc tỉnh Gia Lai."
+    },
+    "nam1817": {
+      "title": "Hai lần báo trước",
+      "hook": "Hai năm trước khi Mặt Trời bị che, ông đã ghi sẵn hai tháng",
+      "when": "Huế, 1815 và 1817",
+      "beats": [
+        {
+          "t": "Huế, năm 1815. Nguyễn Hữu Thận từng đi sứ sang Trung Hoa, mang về một bộ sách lịch dày bốn mươi hai quyển. Nay ông tâu với vua Gia Long một điều dễ kiểm chứng, mà cũng dễ bẽ mặt.",
+          "quote": {
+            "text": "Thần suy tính thiên tượng đến tháng 4 và tháng 10 năm Đinh Sửu đều có nhật thực.",
+            "src": "Đại Nam liệt truyện, quyển 26, bản dịch Viện Sử học"
+          }
+        },
+        {
+          "t": "Nhật thực chỉ có thể rơi vào ngày mồng Một. Nhưng không phải mồng Một nào trăng cũng che Mặt Trời: thường nó đi chếch phía trên hoặc phía dưới. Ở đây có thể nhìn xuyên cả ánh nắng lẫn mặt đất.",
+          "act": {
+            "q": "Đây là mười hai ngày mồng Một của năm Đinh Sửu. Tìm hai ngày có nhật thực ở Huế.",
+            "ok": "Tháng Tư và tháng Mười, đúng hai tháng ông Thận đã tâu. Ở đây chỉ cần lướt qua từng tháng; còn ông phải tính bằng tay, trước hai năm."
+          }
+        },
+        {
+          "t": "Ngày 16 tháng 5 năm 1817, mồng Một tháng Tư. Quá trưa, cả triều đình hướng mắt về phía Tây."
+        },
+        {
+          "t": "Đúng hẹn. 15 giờ 40, Mặt Trời chỉ còn một lưỡi liềm: 88% đã bị che."
+        },
+        {
+          "t": "Năm chưa hết. Ngày 9 tháng 11, mồng Một tháng Mười, Mặt Trời vừa lên khỏi mái phố."
+        },
+        {
+          "t": "7 giờ 29 sáng, ba phần tư Mặt Trời biến mất. Lần thứ hai, lại đúng."
+        },
+        {
+          "t": "Cùng với phép tính mới, từ năm 1813 triều Nguyễn có bộ lịch mang tên Hiệp Kỷ, dùng mãi tới năm 1945.\nTính giỏi rồi, vẫn còn một câu hỏi: kinh thành Huế nằm ở đâu trên mặt Trái Đất? Muốn biết, lại phải nhìn lên trời."
+        }
+      ],
+      "sources": [
+        "Lời tâu: Đại Nam liệt truyện, Chính biên sơ tập, quyển 26.",
+        "Hai nhật thực tại Huế, tính lại: 16/5/1817 che 88%, cực đại 15 giờ 40; 9/11/1817 che 75%, cực đại 7 giờ 29.",
+        "Lịch Hiệp Kỷ: Đại Nam thực lục, Chính biên, kỉ I, quyển 45, tờ 17a. Dẫn theo Phạm Vũ Lộc, tr. 126."
+      ],
+      "caveat": "Sử cho biết hai lần nhật thực có thật, không tả chi tiết cảnh triều đình quan sát."
+    },
+    "docuc": {
+      "title": "Đo kinh thành bằng một ngôi sao",
+      "hook": "Không vệ tinh, không bản đồ. Chỉ có cái tâm của bầu trời",
+      "when": "Đời Minh Mạng",
+      "beats": [
+        {
+          "t": "Vua Minh Mạng muốn biết chính xác kinh thành nằm ở đâu, và tự mình đứng ra đo.\nBí quyết rất gọn: thiên cực Bắc cao bao nhiêu độ thì nơi đứng ở bấy nhiêu độ vĩ Bắc. Nhưng thiên cực chỉ là một điểm trống, không có ngôi sao nào nằm đúng ở đó."
+        },
+        {
+          "t": "Ngôi gần nhất là Polaris, và thời ấy nó còn lệch chừng 1,6°. Nó đi một vòng tròn nhỏ quanh thiên cực, có lúc lên cao nhất, nửa vòng sau xuống thấp nhất. Lấy trung bình hai lần đo là ra.",
+          "act": {
+            "q": "Lúc này sao đang ở chỗ cao nhất. Kéo suốt đêm tới khi nó xuống thấp nhất.",
+            "label": "Thời gian trong đêm",
+            "ok": "Cao nhất 18,0°, thấp nhất 14,9°. Cộng lại chia đôi: 16,5°. Vĩ độ của Huế, đo bằng một ngôi sao."
+          }
+        },
+        {
+          "t": "Nhà vua công bố con số 16°22′30″. Kinh thành Huế thật ở khoảng 16°28′: lệch chừng sáu phút góc, trên mặt đất là hơn mười cây số. Với khí cụ thời ấy, như thế là rất tốt."
+        },
+        {
+          "t": "Sử không chép nhà vua ngắm sao nào, dùng khí cụ gì; cách đo hai lần ở trên chỉ là một cách làm khả dĩ. Năm đo cũng chưa rõ: có tài liệu ghi 1828, có tài liệu ghi 1837."
+        },
+        {
+          "t": "Khâm Thiên Giám lập luôn bảng vĩ độ cho các tỉnh. Huế và Gia Định rất sát; càng ra Bắc càng lệch, tới ba bốn mươi phút góc. Rất có thể các tỉnh xa được suy từ đường sá chứ không đo tại chỗ."
+        },
+        {
+          "t": "Từ năm 1839, lịch nước ta được tính theo đúng kinh tuyến Huế, không mượn giờ của kinh đô nào khác.\nNghe thì hợp lẽ. Nhưng bốn mươi hai năm sau, chính điều hợp lẽ ấy khiến cả Khâm Thiên Giám cứng họng trước mặt vua."
+        }
+      ],
+      "sources": [
+        "Phép đo và bảng vĩ độ: Khâm định Đại Nam hội điển sự lệ, quyển 259; Đặng Xuân Bảng, Sử học bị khảo, tr. 91-93. Dẫn theo Phạm Vũ Lộc, tr. 150, và Phạm Vũ Lộc & Lê Thành Lân (2021), bảng 3.11.",
+        "Vị trí Polaris quanh năm 1837: tính lại có tuế sai và chuyển động riêng."
+      ],
+      "caveat": "Năm đo là 1837 hoặc 1828, chưa xác định. Cách đo hai lần trong phần thử thách không có trong sử; vĩ độ ngày nay của các tỉnh lấy gần đúng ở trị sở."
+    },
+    "nam1881": {
+      "title": "Đông chí rơi vào hai ngày",
+      "hook": "Vua hỏi một câu, cả Khâm Thiên Giám im lặng",
+      "when": "21 tháng 12 năm 1881",
+      "beats": [
+        {
+          "t": "Huế, đời Tự Đức. Trên án vua có hai cuốn lịch: lịch ta ghi Đông chí ngày 21 tháng 12, lịch nhà Thanh ghi ngày 22. Vua hỏi vì sao. Các quan Khâm Thiên Giám không trả lời được, và bị quở trách.",
+          "act": {
+            "q": "Nếu là quan Khâm Thiên Giám, bạn sẽ tâu thế nào?",
+            "options": [
+              {
+                "a": "Lịch nhà Thanh tính sai",
+                "r": "Nhà Thanh tính lệch chừng 45 phút, nhưng bên ta cũng lệch gần 40 phút. Sai số ngang nhau, chưa giải thích được."
+              },
+              {
+                "a": "Chúng thần tính sai",
+                "r": "Khoan nhận tội. Sai số hai bên gần như nhau; nguyên do nằm ở chỗ khác."
+              },
+              {
+                "a": "Vì hai kinh đô lệch giờ nhau",
+                "r": "Chính là chỗ ấy. Hãy xem tận mắt."
+              }
+            ]
+          }
+        },
+        {
+          "t": "Bắc Kinh ở phía Đông Huế gần 9° kinh độ, nên Mặt Trời tới đó sớm hơn ba mươi lăm phút. Nửa đêm cũng vậy.",
+          "act": {
+            "q": "Tìm một thời điểm mà Huế vẫn là ngày 21, còn Bắc Kinh đã sang 22.",
+            "label": "Giờ ở Huế",
+            "ok": "Khe hở ấy chỉ rộng ba mươi lăm phút. Việc gì rơi vào đó sẽ mang hai ngày khác nhau, dù xảy ra cùng một lúc."
+          }
+        },
+        {
+          "t": "Đông chí thật xảy ra lúc 23 giờ 11 theo giờ Huế, tức 23 giờ 46 ở Bắc Kinh: sát nửa đêm, nhưng vẫn là ngày 21 ở cả hai nơi."
+        },
+        {
+          "t": "Hai bên cùng tính muộn đi một chút. Huế ra 23 giờ 49, vẫn trong ngày 21; nhà Thanh ra 0 giờ 31, đã lọt sang ngày 22. Đổi về giờ Huế, con số của nhà Thanh là 23 giờ 56: hai bên chỉ chênh nhau bảy phút.\nHọ tính gần như cùng một thời khắc; chỉ có tờ lịch là khác."
+        },
+        {
+          "t": "Gần một thế kỷ sau, chuyện cũ lặp lại. Từ năm 1968, miền Bắc tính lịch theo giờ Hà Nội thay vì giờ Bắc Kinh, và Tết Mậu Thân ở đó đến sớm hơn Trung Quốc một ngày. Vẫn một vầng trăng, vẫn một nửa đêm; chỉ khác chỗ đứng."
+        },
+        {
+          "t": "Từ người nông dân chờ Tua Rua tới vị quan tính ngày Đông chí, ai cũng hỏi bầu trời một câu như nhau: hôm nay là ngày nào, và ta đang ở đâu?\nĐêm nào trời quang, hãy ra sân mà tìm Tua Rua."
+        }
+      ],
+      "sources": [
+        "Sự việc năm 1881: Đại Nam thực lục, Chính biên, kỉ IV, quyển 66, tờ 29b. Dẫn theo Phạm Vũ Lộc, tr. 150.",
+        "Đông chí thật: tính lại, 16 giờ 01 giờ quốc tế ngày 21/12/1881.",
+        "Lịch theo giờ Hà Nội từ năm 1968: Hoàng Xuân Hãn, Lịch và lịch Việt Nam (1982)."
+      ],
+      "caveat": "Giờ của hai bên đổi từ giờ khắc xưa (Tý sơ 3 khắc 4 phân, Tý chính 2 khắc 1 phân) sang giờ ngày nay."
+    }
+  },
+  "photo": {
+    "pleiades": {
+      "title": "Tua Rua (M45)",
+      "text": "Mắt thường thấy sáu, bảy sao. Ảnh phơi sáng lâu cho thấy hàng trăm sao trẻ, cùng làn bụi phản chiếu ánh xanh của chúng.",
+      "credit": "Ảnh: NASA, ESA, AURA/Caltech, Đài thiên văn Palomar"
+    },
+    "orion": {
+      "title": "Tinh vân Lạp Hộ (M42)",
+      "text": "Ngay dưới Sao Ba có một vệt mờ. Kính Hubble thấy ở đó một vườn ươm sao, cách ta chừng 1.350 năm ánh sáng.",
+      "credit": "Ảnh: NASA, ESA, M. Robberto (STScI/ESA) và nhóm Orion Treasury của kính Hubble"
+    },
+    "rho": {
+      "title": "Mây Rho Ophiuchi, cạnh Antares",
+      "text": "Bên cạnh Antares, sao đỏ ở tim Bọ Cạp, là những đám mây bụi nơi sao mới đang hình thành. Đây là ảnh hồng ngoại của kính WISE.",
+      "credit": "Ảnh: NASA/JPL-Caltech/WISE"
+    },
+    "solar": {
+      "title": "Nhật thực, 21/8/2017",
+      "text": "Khoảnh khắc Mặt Trăng sắp che kín Mặt Trời: ánh sáng chỉ còn lọt qua mép, và vầng hào quang bắt đầu hiện ra.",
+      "credit": "Ảnh: NASA/Aubrey Gemignani"
+    },
+    "lunar": {
+      "title": "Nguyệt thực toàn phần, 27/9/2015",
+      "text": "Nằm trọn trong bóng Trái Đất, trăng không tắt mà đỏ như đồng: ánh nắng lọt qua khí quyển quanh Trái Đất rồi đỏ đi.",
+      "credit": "Ảnh: NASA/Aubrey Gemignani"
+    },
+    "canopus": {
+      "title": "Sao Lão Nhân (Canopus)",
+      "text": "Ngôi sáng thứ hai của bầu trời đêm, cách ta chừng 310 năm ánh sáng. Các tia quanh sao do ống kính máy ảnh tạo ra; nhìn bằng mắt, sao này màu trắng.",
+      "credit": "Ảnh ISS006-E-28068: Donald R. Pettit; Đơn vị Khoa học Trái Đất và Viễn thám, Trung tâm Vũ trụ Johnson của NASA"
+    },
+    "crux": {
+      "title": "Sao Cá Liệt (Crux)",
+      "text": "Bốn sao sáng làm nên hình cánh diều. Mảng tối sát bên là Túi Than: một đám mây bụi che khuất những sao ở sau nó.",
+      "credit": "Ảnh ISS006-E-28028: Donald R. Pettit; Đơn vị Khoa học Trái Đất và Viễn thám, Trung tâm Vũ trụ Johnson của NASA"
+    }
+  }
+}

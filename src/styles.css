@@ -102,6 +102,47 @@
   --hsky-zenith-day: #2c5f98;
   --hsky-horizon-day: #8fb8de;
 
+  /* Chuyện trời Việt (src/story): đất, nước, sân đo bóng theo đêm và ngày; màu cát của tên sao dân gian; giấy lịch. */
+  --story-land-night: #05080a;
+  --story-land-day: #3f5f34;
+  --story-far-day: #6f8f86;
+  --story-water-night: #050b14;
+  --story-water-day: #2f6d86;
+  --story-yard-day: #8c7a5e;
+  --story-gnomon: #8a5a2b;
+  --story-ruler: #cbb98f;
+  --story-shadow: #1a1410;
+  --story-sand: #ecd9a8;
+  --story-paper: #eadfc4;
+  --story-seal: #8c2f24;
+  /* Đạo cụ của các bối cảnh: mái tranh, gỗ, tre, lá, áo, ngói, gạch, đèn... */
+  --story-thatch: #8a6f45;
+  --story-wood: #5b3f28;
+  --story-bamboo: #b09a5e;
+  --story-leaf: #35592f;
+  --story-leaf2: #5f8a3c;
+  --story-skin: #c48d66;
+  --story-brown: #7a4e33;
+  --story-white: #dcd5c3;
+  --story-red: #a83a2c;
+  --story-blue: #33568c;
+  --story-green: #37704f;
+  --story-dark: #2a2624;
+  --story-roof: #a3563a;
+  --story-wall: #b59a73;
+  --story-stone: #8d8a82;
+  --story-sail: #b5784a;
+  --story-buffalo: #4c4744;
+  --story-gold: #d9a441;
+  --story-brick: #8f5a42;
+  --story-lamp: #ffb45c;
+  --story-firefly: #d4f07a;
+  --story-hat: #d8c48e;
+  --story-lacquer: #8f2a1f;
+  --story-hair: #1b1614;
+  --story-iris: #140d0a;
+  --story-lip: #9c5347;
+
   color-scheme: dark;
 }
 
@@ -583,7 +624,7 @@ body.learn-open .layout {
 
 .lbl--dir {
   font-size: calc(17px * var(--lbl-k, 1));
-  font-weight: 800;
+  font-weight: 700;
   color: var(--scene-dir);
 }
 
@@ -650,7 +691,7 @@ body.learn-open .layout {
 
 .lbl--key.is-em {
   background: var(--bg);
-  font-weight: 800;
+  font-weight: 700;
   box-shadow: 0 0 0 1px var(--border-control);
 }
 
@@ -1626,7 +1667,7 @@ kbd {
 
 .learn__badge {
   margin-left: auto;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .learn__badge[data-kind='ok'] {
@@ -5559,6 +5600,35 @@ body.mode-simple .infocard__fly {
 @media (max-width: 900px) {
   .hsky-dlg__hint {
     display: none;
+  }
+}
+
+/* Sáu nút trên một hàng ở điện thoại hẹp: «USACodex» là một từ dài, thu lại cho vừa nút. */
+@media (max-width: 400px) {
+  body.mode-full .topbar__actions .btn--top.btn--codex .btn__text,
+  body.mode-simple .topbar__actions .btn--top.btn--codex .btn__text {
+    font-size: 11px;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* «Chuyện trời Việt» (src/ui/story.ts): cùng khung hộp thoại, không có thanh đầu riêng; bên trong ở src/story/story.css. */
+.story-dlg[open] {
+  display: block;
+}
+
+.story-dlg > .hsky-dlg__body {
+  height: 100%;
+}
+
+@media (max-width: 899px) {
+  .story-dlg > .guide-avatar {
+    bottom: calc(var(--story-inset, 0px) + 10px);
+  }
+
+  /* Bảng nguồn phủ gần kín màn hình: nép xuống góc, dưới phần chữ. */
+  .story-dlg:has(.story-src:not([hidden])) > .guide-avatar {
+    bottom: 18px;
   }
 }
 
