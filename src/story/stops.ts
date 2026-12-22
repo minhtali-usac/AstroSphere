@@ -8,7 +8,6 @@ import type { GroupId } from './asterisms';
 import { apparentNoon, dayOf, fromJdUt, moonPhases, solarPeak, summerSolstice, winterSolstice, type Site, type SolarPeak } from './ephem';
 
 /** Mức tin cậy của tư liệu: A chứng cứ gốc, B nghiên cứu có dẫn nguồn, C giả thuyết, D truyền thuyết. */
-export type Level = 'A' | 'B' | 'C' | 'D';
 /** Ba lớp bầu trời tách riêng, và sử liệu của giáo sĩ. */
 export type Layer = 'folk' | 'court' | 'peoples' | 'west';
 /** Bộ tên dùng cho nhãn sao: không trộn tên của lớp này vào chuyện của lớp kia. */
@@ -100,14 +99,12 @@ export interface Beat {
   panel?: PanelId;
   /** Tiếng vang lên khi nhịp bắt đầu. */
   cue?: 'gong' | 'drum' | 'bell';
-  /** Khi nhịp này khác mức tin cậy hoặc lớp chung của chặng. */
-  level?: Level;
+  /** Khi nhịp này khác lớp chung của chặng. */
   layer?: Layer;
 }
 
 export interface Stop {
   id: StopId;
-  level: Level;
   layer: Layer;
   /** Vị trí trên dòng thời gian (năm); null = chuyện truyền đời, không có năm. */
   year: number | null;
@@ -188,7 +185,6 @@ const NEWYEAR_60 = dayOf(60, 2, 20);
 export const STOPS: readonly Stop[] = [
   {
     id: 'tuarua',
-    level: 'A',
     layer: 'folk',
     year: null,
     base: { ...DELTA, place: 'delta', land: 'paddy', day: dayOf(1901, 6, 20), hour: 4.25, az: 78, alt: 13, fov: 52 },
@@ -218,13 +214,12 @@ export const STOPS: readonly Stop[] = [
         },
       },
       { scene: { day: dayOf(1901, 6, 16), az: 74, alt: 8, fov: 46 }, glide: true, ms: 4000 },
-      { level: 'C', scene: { fov: 20, az: 69, alt: 13 } },
+      { scene: { fov: 20, az: 69, alt: 13 } },
       { scene: { day: dayOf(1901, 6, 22), fov: 58, alt: 15, az: 80 }, glide: true, ms: 3000 },
     ],
   },
   {
     id: 'cay',
-    level: 'A',
     layer: 'folk',
     year: null,
     base: { ...DELTA, place: 'delta', land: 'paddy', day: dayOf(1901, 12, 20), hour: 20.5, az: 105, alt: 34, fov: 62 },
@@ -234,7 +229,6 @@ export const STOPS: readonly Stop[] = [
       { scene: { follow: 'ba', fov: 30, show: ['ba'], draw: ['cay', 'ruong'] } },
       { scene: { day: dayOf(1902, 3, 1), hour: 4.4, follow: null, az: 158, alt: 31, fov: 60, show: ['phong'], draw: ['phong', 'tam', 'vi'] } },
       {
-        level: 'B',
         scene: { fov: 50, az: 156, alt: 31 },
         act: {
           kind: 'switch',
@@ -244,7 +238,7 @@ export const STOPS: readonly Stop[] = [
           ],
         },
       },
-      { level: 'D', layer: 'court', scene: { ...OUTSIDE, place: 'delta', day: dayOf(1902, 3, 1), hour: 22, names: 'van', show: ['orion', 'scorpius'], draw: ['cay', 'ruong', 'phong', 'tam', 'vi'] }, ms: 2600 },
+      { layer: 'court', scene: { ...OUTSIDE, place: 'delta', day: dayOf(1902, 3, 1), hour: 22, names: 'van', show: ['orion', 'scorpius'], draw: ['cay', 'ruong', 'phong', 'tam', 'vi'] }, ms: 2600 },
       {
         layer: 'court',
         act: {
@@ -265,7 +259,6 @@ export const STOPS: readonly Stop[] = [
   },
   {
     id: 'muong',
-    level: 'B',
     layer: 'peoples',
     year: null,
     base: { ...MUONG, place: 'muongbi', land: 'mountain', names: 'muong', day: dayOf(1896, 11, 20), hour: 19.5, az: 78, alt: 22, fov: 60 },
@@ -302,13 +295,12 @@ export const STOPS: readonly Stop[] = [
           read: 'century',
         },
       },
-      { level: 'A', scene: { day: dayOf(1896, 11, 20), hour: 20, arc: null, bodies: ['moon'], follow: 'tua', fov: 34 } },
+      { scene: { day: dayOf(1896, 11, 20), hour: 20, arc: null, bodies: ['moon'], follow: 'tua', fov: 34 } },
       { scene: { follow: null, az: 84, alt: 30, fov: 66 } },
     ],
   },
   {
     id: 'bamoc',
-    level: 'B',
     layer: 'peoples',
     year: null,
     base: { ...DELTA, ...OUTSIDE, place: 'anywhere', land: 'three', day: dayOf(1901, 2, 10), hour: 21, show: ['tua', 'orion', 'scorpius'], draw: [], names: 'kinh' },
@@ -318,12 +310,11 @@ export const STOPS: readonly Stop[] = [
       { act: { kind: 'switch', options: [{ names: 'kinh' }, { names: 'muong', show: ['tua'] }, { names: 'cham', show: ['tua', 'orion', 'scorpius'] }] } },
       { scene: { names: 'kinh', show: ['tua', 'orion', 'scorpius'] }, act: { kind: 'choice', right: 0 } },
       { scene: { day: dayOf(1902, 2, 10) }, glide: true, ms: 16000 },
-      { level: 'C', scene: { az: 330, alt: -14 }, ms: 3000 },
+      { scene: { az: 330, alt: -14 }, ms: 3000 },
     ],
   },
   {
     id: 'nhatnam',
-    level: 'A',
     layer: 'court',
     year: 442,
     base: { ...LUOYANG, ...YARD, place: 'luoyang', day: NEWYEAR_60, hour: apparentNoon(NEWYEAR_60, LUOYANG), names: 'nay' },
@@ -366,7 +357,6 @@ export const STOPS: readonly Stop[] = [
   },
   {
     id: 'nam724',
-    level: 'A',
     layer: 'court',
     year: 724,
     base: { lat: 20.6, lon: 106.9, place: 'sea', land: 'sea', day: dayOf(724, 9, 18), hour: 4.6, az: 165, alt: 14, fov: 58, names: 'duong' },
@@ -395,7 +385,6 @@ export const STOPS: readonly Stop[] = [
   },
   {
     id: 'nam1188',
-    level: 'A',
     layer: 'court',
     year: 1188,
     base: { ...THANGLONG, place: 'thanglong', land: 'citadel', day: dayOf(1188, 8, 24), hour: 9.9, az: 112, alt: 33, fov: 82, bodies: [] },
@@ -425,7 +414,6 @@ export const STOPS: readonly Stop[] = [
   },
   {
     id: 'nam1448',
-    level: 'A',
     layer: 'court',
     year: 1448,
     base: { ...THANGLONG, place: 'thanglong', land: 'citadel', day: dayOf(1448, 9, 13), hour: 4.35, az: 262, alt: 13, fov: 50, bodies: ['moon'] },
@@ -454,7 +442,6 @@ export const STOPS: readonly Stop[] = [
   },
   {
     id: 'nam1620',
-    level: 'A',
     layer: 'west',
     year: 1620,
     base: { ...NUOCMAN, place: 'nuocman', land: 'harbour', day: dayOf(1620, 12, 9), hour: 22.5, az: 92, alt: 14, fov: 62 },
@@ -477,15 +464,14 @@ export const STOPS: readonly Stop[] = [
           read: 'moonCover',
         },
       },
-      { level: 'B', cue: 'gong', scene: { hour: 24.55, follow: null, az: 84, alt: 6, fov: 54 }, ms: 3000 },
-      { level: 'B', scene: { follow: 'moon', fov: 34 }, ms: 3000 },
+      { cue: 'gong', scene: { hour: 24.55, follow: null, az: 84, alt: 6, fov: 54 }, ms: 3000 },
+      { scene: { follow: 'moon', fov: 34 }, ms: 3000 },
       { scene: { hour: 26.4, fov: 1.9 }, glide: true, ms: 9000 },
       { scene: { follow: null, fov: 64, az: 88, alt: 18, hour: 26.6 }, ms: 2600 },
     ],
   },
   {
     id: 'nam1817',
-    level: 'A',
     layer: 'court',
     year: 1817,
     base: { ...HUE, place: 'hue', land: 'hue', day: dayOf(1815, 3, 9), hour: 19.2, az: 122, alt: 16, fov: 64 },
@@ -502,7 +488,6 @@ export const STOPS: readonly Stop[] = [
   },
   {
     id: 'docuc',
-    level: 'A',
     layer: 'court',
     year: 1837,
     base: { ...HUE, place: 'hue', land: 'hue', day: dayOf(1837, 1, 5), hour: 19.2, az: 8, alt: 15, fov: 60, names: 'nay' },
@@ -531,7 +516,6 @@ export const STOPS: readonly Stop[] = [
   },
   {
     id: 'nam1881',
-    level: 'A',
     layer: 'court',
     year: 1881,
     base: { ...HUE, place: 'hue', land: 'hue', day: dayOf(1881, 12, 21), hour: 22.8, az: 132, alt: 18, fov: 66 },

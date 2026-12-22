@@ -197,26 +197,6 @@
   color: var(--text-quiet);
 }
 
-.story-level {
-  padding: 1px 8px;
-  border: 1px solid var(--border-control);
-  border-radius: var(--radius-pill);
-  font-size: 12px;
-  color: var(--text);
-  white-space: nowrap;
-  background: var(--glass);
-}
-
-.story-level--A {
-  border-color: var(--ok);
-}
-
-.story-level--C,
-.story-level--D {
-  border-style: dashed;
-  border-color: var(--accent-hi);
-}
-
 .story-speech {
   display: grid;
   align-content: center;
@@ -997,23 +977,6 @@
   font-size: 12.5px;
   line-height: 1.35;
   color: var(--muted);
-}
-
-.story-map__legend {
-  max-width: 1180px;
-  width: 100%;
-  margin: 0 auto;
-  font-size: 13px;
-}
-
-.story-map__legend summary {
-  min-height: var(--tap);
-  line-height: var(--tap);
-  cursor: pointer;
-}
-
-.story-map__legend p {
-  margin-bottom: 8px;
 }
 
 .story.is-map .story-where,

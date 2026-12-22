@@ -23,7 +23,7 @@ import { fromJdUt, type SolarPeak } from './ephem';
 import { buildPanel, type Panel } from './panels';
 import { groupStars, Sky } from './sky';
 import { StorySound } from './sound';
-import { DEFAULT_SCENE, newMoons1817, sceneAt, SITES, STOP_IDS, STOPS, type Dial, type Level, type PanelId, type Scene, type StopId } from './stops';
+import { DEFAULT_SCENE, newMoons1817, sceneAt, SITES, STOP_IDS, STOPS, type Dial, type PanelId, type Scene, type StopId } from './stops';
 import { beatText, captionMs, captions, clockText, dateText, fmt, groupName, num, T, type ActText } from './text';
 
 type PhotoId = keyof typeof T.photo;
@@ -251,7 +251,6 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
       h('div', { class: 'story-map__go' }, goBtn, progress),
     ),
     h('div', { class: 'story-map__sky' }, lines, h('ol', { class: 'story-map__list' }, ...nodes.map((n) => n.el))),
-    h('details', { class: 'story-map__legend' }, h('summary', { text: T.map.legend }), ...(['A', 'B', 'C', 'D'] as const).map((l) => h('p', null, levelBadge(l), ` ${T.level[l].desc}`))),
   );
 
   // ------------------------------------------------------------ Ảnh thật khi phóng to
@@ -531,9 +530,6 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
   }
 
   // ------------------------------------------------------------ Kể chuyện
-  function levelBadge(l: Level): HTMLElement {
-    return h('span', { class: `story-level story-level--${l}` }, h('b', { text: T.level[l].name }), ` · ${T.level[l].short}`);
-  }
   const stopNow = () => STOPS[stopIdx];
   const actNow = () => stopNow().beats[beat].act;
   function resumeIdx(): number {
@@ -704,7 +700,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     picking = false;
     tip.hidden = true;
     clear(badges);
-    badges.append(h('span', { class: 'story-layer', text: T.layer[b.layer ?? s.layer] }), levelBadge(b.level ?? s.level));
+    badges.append(h('span', { class: 'story-layer', text: T.layer[b.layer ?? s.layer] }));
     caps = reduced ? [h('div', { class: 'story-all' }, ...x.t.split('\n').map((t) => h('p', { text: t })))] : captions(x.t);
     if (x.quote) {
       const q = h(
@@ -987,9 +983,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
   // ------------------------------------------------------------ Nguồn và bản đồ
   function fillSources(): void {
     const x = T.stops[stopNow().id];
-    const levels = [...new Set(stopNow().beats.map((b) => b.level ?? stopNow().level))].sort();
     clear(srcBody);
-    for (const l of levels) srcBody.append(h('p', null, levelBadge(l), ` ${T.level[l].desc}`));
     srcBody.append(h('ul', null, ...x.sources.map((s) => h('li', { text: s }))), h('p', { class: 'story-src__caveat', text: x.caveat }));
   }
   function openSources(on: boolean): void {

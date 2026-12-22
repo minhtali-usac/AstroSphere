@@ -47,30 +47,7 @@
     "done": "You have visited all twelve stops. Pick any of them to see it again.",
     "doneMark": "visited",
     "folkGroup": "Handed down by word of mouth",
-    "datedGroup": "Stories with a date",
-    "legend": "How reliable each source is"
-  },
-  "level": {
-    "A": {
-      "name": "Level A",
-      "short": "primary evidence",
-      "desc": "Found in primary sources; the astronomical figures agree with the computation."
-    },
-    "B": {
-      "name": "Level B",
-      "short": "from research",
-      "desc": "From modern research that cites its sources."
-    },
-    "C": {
-      "name": "Level C",
-      "short": "hypothesis",
-      "desc": "One reading, a hypothesis; other readings exist."
-    },
-    "D": {
-      "name": "Level D",
-      "short": "legend",
-      "desc": "Legend and literature: told for the story, not as evidence."
-    }
+    "datedGroup": "Stories with a date"
   },
   "layer": {
     "folk": "Folk sky",
@@ -288,7 +265,7 @@
         "The name Sao Mang and the term Mang Chung: Chi nam ngoc am giai nghia; Dai Nam thuc luc, Principal Records, reign III, book 52, f. 9a. Cited from Pham Vu Loc.",
         "Days of vanishing and return: computed for latitude 20.9° N in 1901. The year is only an example, since the verses give none."
       ],
-      "caveat": "The explanation of the name Tua Rua is a hypothesis (level C). The actual day of its return also depends on haze and cloud."
+      "caveat": "The explanation of the name Tua Rua is a hypothesis. The actual day of its return also depends on haze and cloud."
     },
     "cay": {
       "title": "The plough and the Divine Farmer",
@@ -361,7 +338,7 @@
         "Sao Than Nong: verses and reading in Pham Vu Loc, pp. 31-32; Dang Xuan Bang, Nam phuong danh vat bi khao (1902), book 1, f. 4a.",
         "Sam and Thuong (Shen and Shang): Zuo Commentary, Duke Zhao, year 1."
       ],
-      "caveat": "How the body of Than Nong maps to single stars is not settled (level B). The tale of the two brothers is legend (level D). Sam and Thuong are names from classical Chinese books, not farmers' names."
+      "caveat": "How the body of Than Nong maps to single stars is not settled. The tale of the two brothers is legend. Sam and Thuong are names from classical Chinese books, not farmers' names."
     },
     "muong": {
       "title": "The night the full Moon meets Sao Doi",
@@ -407,7 +384,7 @@
       "sources": [
         "Khach Doi: Chu Van Khanh (2001), pp. 54-63. Cited from Pham Vu Loc, pp. 72-75.",
         "Rule of the first month: Pham Vu Loc & Le Thanh Lan (2021), in Exploring the History of Southeast Asian Astronomy, Springer.",
-        "Bat Bat and My Luong: Dai Nam nhat thong chi, 2006 translation, vol. 4, p. 236 (level A).",
+        "Bat Bat and My Luong: Dai Nam nhat thong chi, 2006 translation, vol. 4, p. 236.",
         "Full Moons of 1896 and the drift over ten centuries: recomputed in this app."
       ],
       "caveat": "Sources disagree on how many dots mark the day the Moon passes Sao Doi (7 or 5). The year 1896 is only an example."
@@ -465,12 +442,12 @@
           "t": "Let a year pass, always looking at nine in the evening. Winter and spring belong to the Pleiades and Orion, summer to Scorpius, and round again. A clock that turns once a year, readable by anyone who looks up."
         },
         {
-          "t": "Three peoples, three languages, one set of marker stars: this emerges from setting the sources side by side, and so it is ranked here as a hypothesis.\nFrom here on, the stories carry dates. The first question comes from an emperor."
+          "t": "Three peoples, three languages, one set of marker stars: this emerges from setting the sources side by side, and it is still only a hypothesis.\nFrom here on, the stories carry dates. The first question comes from an emperor."
         }
       ],
       "sources": [
         "The three year markers of the Cham calendar: Sakaya (2016), pp. 87-96. Cited from Pham Vu Loc & Le Thanh Lan (2021).",
-        "The comparison of the three peoples: drawn from the sources above (hypothesis, level C).",
+        "The comparison of the three peoples: drawn from the sources above (hypothesis).",
         "Sky computed for latitude 20.9° N, 9 in the evening, year 1901."
       ],
       "caveat": "For the Muong, the sources speak clearly only of Sao Doi. The Cham star names follow one English source; other spellings may exist."
@@ -773,7 +750,7 @@
         "Critique of Borri as a source: Volkov (2008). Cited from Pham Vu Loc, p. 112.",
         "Total lunar eclipse of 9-10 December 1620: recomputed, beginning 22:46, maximum 0:33, total for 96 minutes."
       ],
-      "caveat": "The times are level A; the customs are level B, since Borri may have had them second-hand. Old Nuoc Man lay in the Tuy Phuoc area of Binh Dinh, part of Gia Lai province since 2025."
+      "caveat": "The times agree with the computation; the customs Borri may have had second-hand. Old Nuoc Man lay in the Tuy Phuoc area of Binh Dinh, part of Gia Lai province since 2025."
     },
     "nam1817": {
       "title": "Announced twice",
