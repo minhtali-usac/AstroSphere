@@ -1,6 +1,6 @@
 // Ngôn ngữ giao diện (vi | en), quyết định MỘT lần khi nạp trang; đổi ngôn ngữ thì tải lại trang.
 //
-// Thứ tự ưu tiên: `?lang=vi|en` → lựa chọn đã lưu (`astrosphere.lang.v1`) → ngôn ngữ của trình duyệt (có tiếng Việt
+// Thứ tự ưu tiên: địa chỉ riêng của «Chuyện trời Việt» (mỗi ngôn ngữ một đường dẫn) → `?lang=vi|en` → lựa chọn đã lưu (`astrosphere.lang.v1`) → ngôn ngữ của trình duyệt (có tiếng Việt
 // trong danh sách thì tiếng Việt, còn lại tiếng Anh). Ngoài trình duyệt (Vitest, script Node) luôn là tiếng Việt.
 // Tệp này thuần, không nhập gì, để mô-đun toán (astro/format.ts) dùng được.
 
@@ -10,13 +10,15 @@ export const LANG_STORAGE_KEY = 'astrosphere.lang.v1';
 
 export const isLang = (v: unknown): v is Lang => v === 'vi' || v === 'en';
 
-export function resolveLang(search: string, stored: unknown, browserLangs: readonly string[]): Lang {
-  let url: unknown = null;
-  try {
-    url = new URLSearchParams(search).get('lang');
-  } catch {
-    /* địa chỉ không đọc được: bỏ qua */
-  }
+/** Trang có đang mở ở đường dẫn riêng của «Chuyện trời Việt» không (STORY_BASE trong src/story/paths.ts). Viết gọn vì
+ *  nằm trong gói khởi động; src/seo/story.test.ts giữ cho hai chỗ khớp nhau. */
+export const isStoryPath = (path: string): boolean => /^\/(chuyen-troi-viet|en\/vietnamese-sky-stories)(\/|$)/.test(path);
+
+const langParam = (search: string): unknown => new URLSearchParams(search).get('lang');
+
+export function resolveLang(search: string, stored: unknown, browserLangs: readonly string[], path = ''): Lang {
+  if (isStoryPath(path)) return path[1] === 'e' ? 'en' : 'vi';
+  const url = langParam(search);
   if (isLang(url)) return url;
   if (isLang(stored)) return stored;
   if (!browserLangs.length) return 'vi';
@@ -28,12 +30,7 @@ export function resolveLang(search: string, stored: unknown, browserLangs: reado
 export const SITE_URL = 'https://astrosphere.clbtvusac.com/';
 
 export function canonicalUrl(search: string): string {
-  let url: unknown = null;
-  try {
-    url = new URLSearchParams(search).get('lang');
-  } catch {
-    /* địa chỉ không đọc được: bỏ qua */
-  }
+  const url = langParam(search);
   return isLang(url) ? `${SITE_URL}?lang=${url}` : SITE_URL;
 }
 
@@ -45,7 +42,7 @@ function detect(): Lang {
   } catch {
     /* bộ nhớ trình duyệt bị chặn hoặc hỏng */
   }
-  return resolveLang(window.location?.search ?? '', stored, window.navigator?.languages ?? []);
+  return resolveLang(window.location?.search ?? '', stored, window.navigator?.languages ?? [], window.location?.pathname);
 }
 
 export const LANG: Lang = detect();

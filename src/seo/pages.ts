@@ -72,7 +72,7 @@ export interface Page {
 }
 
 /** Thư mục chứa trang tĩnh và ảnh của chúng trong dist (service worker không lưu sẵn). */
-export const PAGE_DIRS = ['codex/', 'en/', 'sgk/', 'shots/'] as const;
+export const PAGE_DIRS = ['codex/', 'en/', 'sgk/', 'shots/', 'chuyen-troi-viet/'] as const;
 
 // ------------------------------------------------------------------------------------------- Chữ khung trang
 // Giọng văn giáo dục: nói rõ mỗi trang giúp người học điều gì và nên học tiếp thế nào; không quảng cáo.

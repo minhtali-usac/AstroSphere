@@ -18,6 +18,7 @@ import { catalogArrays, getCatalogStar } from '../data/catalog';
 import { RINGED, ringRadius, StoryStage, type StageLabel } from '../scene/story/stage';
 import { button, checkbox, clear, guide, h, setText } from '../ui/dom';
 import { isPlainObject, readJson, writeJson } from '../ui/storage';
+import { storyAddress } from './address';
 import type { ArtId, GroupId } from './asterisms';
 import { fromJdUt, type SolarPeak } from './ephem';
 import { buildPanel, type Panel } from './panels';
@@ -98,6 +99,9 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
   const saved = readJson(STORY_STORAGE_KEY, isStoryState, { done: [], last: null });
   const done = new Set<StopId>(saved.done);
   let last = saved.last;
+  const address = storyAddress();
+  /** Chặng được gửi qua đường dẫn, chờ người xem bấm «Bắt đầu» (trình duyệt chỉ cho phát tiếng sau một lần bấm). */
+  let asked = address.asked ? STOP_IDS.indexOf(address.asked) : null;
   const sound = new StorySound(saved.mute !== true);
   const save = () => writeJson(STORY_STORAGE_KEY, { done: [...done], last, ...(sound.enabled ? {} : { mute: true }), ...(voiceOn ? {} : { silent: true }) });
   let voiceOn = saved.silent !== true;
@@ -197,6 +201,10 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
   const chapTitle = h('p', { class: 'story-chapter__title' });
   const chapHook = h('p', { class: 'story-chapter__hook' });
   const chapter = h('div', { class: 'story-chapter', hidden: true, onclick: () => endChapter() }, chapNo, chapTitle, chapHook);
+
+  // ------------------------------------------------------------ Trang chờ khi vào từ đường dẫn của một chặng
+  const coverBtn = button(T.ui.begin, () => goStop(resumeIdx()), { cls: 'btn--primary story-cover__go', guide: 'storyStart' });
+  const cover = h('div', { class: 'story-cover', hidden: true }, h('div', { class: 'story-cover__btns' }, coverBtn, button(T.ui.map, () => { asked = null; openMap(); }, { guide: 'storyMap' })));
 
   // ------------------------------------------------------------ Nguồn
   const srcBody = h('div', { class: 'story-src__body' });
@@ -350,7 +358,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     return null;
   }
 
-  const root = h('div', { class: 'story' }, top, stageHost, h('div', { class: 'story-cine', 'aria-hidden': 'true' }), where, photoBox, panelHost, card, freeBox, sources, tip, veil, map, chapter);
+  const root = h('div', { class: 'story' }, top, stageHost, h('div', { class: 'story-cine', 'aria-hidden': 'true' }), where, photoBox, panelHost, card, freeBox, sources, tip, veil, map, chapter, cover);
   clear(o.host);
   o.host.append(root);
 
@@ -603,6 +611,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
   const stopNow = () => STOPS[stopIdx];
   const actNow = () => stopNow().beats[beat].act;
   function resumeIdx(): number {
+    if (asked !== null) return asked;
     if (last && !done.has(last)) return STOP_IDS.indexOf(last);
     const next = STOP_IDS.findIndex((id) => !done.has(id));
     return next < 0 ? 0 : next;
@@ -666,7 +675,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     clearTimers();
     waiting++;
     loading = false;
-    hinted = null;
+    hinted = asked = null;
     leaveFree();
     sources.hidden = true;
     srcBtn.setAttribute('aria-expanded', 'false');
@@ -726,6 +735,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
   function syncTitle(): void {
     setText(kicker, mapOpen ? T.map.kicker : fmt(T.ui.stopOf, { n: stopIdx + 1, total: STOPS.length }));
     setText(title, mapOpen ? T.ui.title : T.stops[stopNow().id].title);
+    address.show(cover.hidden ? (mapOpen ? null : stopNow().id) : STOP_IDS[asked!]);
   }
 
   function endChapter(): void {
@@ -1115,6 +1125,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     leaveFree();
     mapOpen = true;
     map.hidden = false;
+    cover.hidden = true;
     sound.hush(true);
     syncVoice();
     root.classList.add('is-map');
@@ -1136,12 +1147,25 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
   }
   function hideMap(): void {
     mapOpen = false;
-    map.hidden = true;
+    map.hidden = cover.hidden = true;
     root.classList.remove('is-map');
     sound.start();
     syncVoice();
     wake();
     mapBtn.setAttribute('aria-pressed', 'false');
+  }
+  /** Vào từ đường dẫn của một chặng: tên chặng và nút bắt đầu, thay cho bản đồ. */
+  function openCover(i: number): void {
+    const x = T.stops[STOP_IDS[i]];
+    cover.prepend(
+      h('p', { class: 'story-chapter__no', text: `${fmt(T.ui.stopOf, { n: i + 1, total: STOPS.length })} · ${x.when}` }),
+      h('p', { class: 'story-chapter__title', text: x.title }),
+      h('p', { class: 'story-chapter__hook', text: x.hook }),
+    );
+    cover.hidden = false;
+    map.hidden = true;
+    syncTitle();
+    coverBtn.focus({ preventScroll: true });
   }
   function closeMap(): void {
     if (!started) return goStop(resumeIdx());
@@ -1373,7 +1397,9 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
 
   // Trang đầu: bản đồ hành trình trên nền trời thật (đêm đông, đồng bằng Bắc Bộ).
   moveTo({ ...sceneAt(STOPS[1], 0), alt: 24, fov: 80 }, { cut: true });
+  const from = asked;
   openMap();
+  if (from !== null) openCover(from);
 
   if (import.meta.env.DEV) {
     (window as unknown as Record<string, unknown>).__story = {
@@ -1413,6 +1439,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     },
     dispose() {
       disposed = true;
+      address.restore();
       clearTimers();
       window.clearTimeout(tipTimer);
       if (raf) cancelAnimationFrame(raf);

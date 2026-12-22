@@ -96,7 +96,7 @@ export function initPwa(footer: HTMLElement): void {
       }),
     );
   const register = () => {
-    sw.register('./sw.js')
+    sw.register('/sw.js')
       .then((reg) => {
         if (reg.waiting && sw.controller) offerUpdate(reg.waiting);
         reg.addEventListener('updatefound', () => {

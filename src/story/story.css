@@ -471,7 +471,8 @@
 }
 
 /* ------------------------------------------------------------ Trang mở chặng */
-.story-chapter {
+.story-chapter,
+.story-cover {
   position: absolute;
   inset: 0;
   z-index: 4;
@@ -492,7 +493,8 @@
   pointer-events: none;
 }
 
-.story-chapter > * {
+.story-chapter > *,
+.story-cover > * {
   animation: story-in 0.9s ease both;
 }
 
@@ -516,6 +518,26 @@
   color: var(--text-quiet);
   text-wrap: balance;
   animation-delay: 0.8s;
+}
+
+/* Trang chờ khi vào từ đường dẫn của một chặng: nằm trên bản đồ, có hai nút. */
+.story-cover {
+  z-index: 5;
+  cursor: auto;
+}
+
+.story-cover__btns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+  animation-delay: 1.1s;
+}
+
+.story-cover__btns .btn {
+  min-height: 48px;
+  padding-inline: 22px;
 }
 
 .story.is-chapter .story-card,
