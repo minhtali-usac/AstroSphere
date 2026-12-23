@@ -32,9 +32,11 @@ function head(k: Kit, hat: NonNullable<Person['hat']>): void {
   k.loft('hair', [[0, -0.09, -0.05, 0.055, 0.05], [0, -0.04, -0.03, 0.09, 0.08], [0, 0.03, -0.024, 0.101, 0.096], [0, 0.075, -0.012, 0.1, 0.106], [0, 0.12, -0.012, 0.076, 0.083], [0, 0.146, -0.014, 0.012, 0.012]], 24, 14, () => 0.012);
   for (const s of [-1, 1]) {
     k.ball('skin', 0.092 * s, -0.012, -0.004, 0.012, 0.028, 0.018, 0.9);
-    k.ball('white', 0.034 * s, 0.006, 0.089, 0.0165, 0.0085, 0.01, 1.25);
-    k.ball('iris', 0.033 * s, 0.006, 0.0965, 0.0078, 0.0085, 0.005);
-    k.limb('hair', [0.014 * s, 0.031, 0.1], [0.054 * s, 0.034, 0.084], 0.0045, 0.003, 6);
+    // Mắt to và có đốm sáng, kiểu nhân vật hoạt hình vẽ tay: đọc được nét mặt cả khi đứng xa.
+    k.ball('white', 0.034 * s, 0.004, 0.088, 0.019, 0.012, 0.011, 1.25);
+    k.ball('iris', 0.033 * s, 0.002, 0.0965, 0.0105, 0.0115, 0.005);
+    k.ball('white', 0.029 * s, 0.007, 0.1005, 0.0032, 0.0032, 0.002, 1.4);
+    k.limb('hair', [0.013 * s, 0.033, 0.1], [0.056 * s, 0.038, 0.083], 0.0062, 0.0036, 6);
     k.limb('hair', [0.018 * s, 0.0155, 0.0985], [0.052 * s, 0.013, 0.087], 0.0026, 0.002, 5);
   }
   k.loft('skin', [[0, 0.022, 0.094, 0.008, 0.008], [0, -0.005, 0.102, 0.01, 0.011], [0, -0.028, 0.107, 0.0165, 0.014], [0, -0.038, 0.1, 0.012, 0.008]], 10);
@@ -122,7 +124,9 @@ export function person(k: Kit, p: Person): void {
   const u = (p.up ?? 0) * DEG;
   const tilt = b * 0.75 - u * 0.85;
   const [c, q] = [Math.cos(tilt), Math.sin(tilt)];
-  k.frame(new THREE.Vector3(...T(0, 0.71, 0.02 - 0.05 * Math.sin(u))), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, c, q), new THREE.Vector3(0, -q, c), () => head(k, p.hat ?? 'none'));
+  // Đầu to hơn người thật một chút (tỉ lệ hoạt hình), nét mặt dễ đọc từ xa.
+  const H = 1.1;
+  k.frame(new THREE.Vector3(...T(0, 0.72, 0.02 - 0.05 * Math.sin(u))), new THREE.Vector3(H, 0, 0), new THREE.Vector3(0, c * H, q * H), new THREE.Vector3(0, -q * H, c * H), () => head(k, p.hat ?? 'none'));
 
   const hands: THREE.Vector3[] = [];
   for (const [s, a] of [[1, p.l ?? [6, 8]], [-1, p.r ?? [6, 8]]] as const) {
