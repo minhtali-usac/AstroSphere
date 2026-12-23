@@ -46,6 +46,14 @@ The browser acceptance checks:
   - State updates are immutable, because layers detect changes by reference.
   - Both 3D views render only from the store, which is what keeps them in sync.
 - **Constellation art** (`toggles.constellationArt`, off by default; checkbox in the Stars panel and in Simple mode): `src/scene/constellationArt.ts` builds ONE mesh (85 pictures, 8×8 grid each) and ONE texture per view, loaded on first use, drawn additively in `COLORS.figureArt`, only on the camera side of the sphere (outer face from outside, inner face in the observer's view). Puppis and Vela are part of the Argo Navis picture (Carina), Serpens of Ophiuchus.
+- **Two clocks: «Mô hình» and «Trời thật»** (`state.clock` = `'teach' | 'sky'`; design and measurements in `docs/realtime-core.md`). The switch is in the Hoạt ảnh panel and in Simple mode; the app always opens in «Mô hình».
+  - In «Mô hình» nothing changed: the sky turns with `gst`, every coordinate is J2000, and the Sun follows `sunDate` (drawn at 12h UT of that day in the J2000 frame).
+  - In «Trời thật», `time` (ms UTC) is the source. `gst` is continuous GAST and `sunDate` is the date of `time` in `tz`. Moving the LST, the hour steps and the date all change `time`. `timeScale` sets the speed and `live` follows the device clock. Change these only through the Actions (`setClock`, `setTime`, `tickTime`, `setTimeScale`, `setTz`, `setNow`, `resyncClock`).
+  - Objects are stored in J2000. Display coordinates go through `toDisplay()` / `displayAlt()` in `src/skyClock.ts`: of date (precession + nutation) in «Trời thật», refracted when `toggles.refraction` is on. Never hard-code J2000 for something shown in that mode.
+  - In the scene, `rot` carries the of-date matrix. Circles drawn on the equator of date (hour circle, equatorial grid, the Sun's daily path, trails) sit in the child group `SkyLayer.dateFrame`. Stars are refracted in the vertex shader (`starMaterial.ts`, uniform `uZenith`), bodies on the CPU.
+  - `src/skyClock.ts` is in the entry chunk and must stay small. Everything needed only in «Trời thật» goes in `src/skyRuntime.ts`, loaded on first use by `bindEphem` (called in `main.ts` before the views subscribe). It holds nutation and GAST (`astro/nutation.ts`, deliberately not exported from `astro/index.ts`), rise and set times by the clock, Moon and planet details, and astronomy-engine through `history/bodies.ts`, shared with «Bầu trời xưa». Until it loads, `gst` uses GMST and the date matrix has precession only.
+  - The Full-mode panel is the lazy chunk `src/ui/skyPanel.ts`. Its strings are `src/i18n/skyPanel.*.json` (key `skyPanel.*`, plus a few `guide.tip.*`, `toggle.*` and `tip.*` keys merged in by `addStrings`, which now merges branch by branch). Tests see them through `mergeStrings`.
+  - Results are in `ephem` (recomputed when `time` moves 10 s or the place changes; `ephem.version` tells layers to redraw). The Moon's phase shader always shows the phase as seen from the centre, also from outside the dome.
 - **Shared scripting helpers** live in `src/scenario.ts`: `ensureConstellation`, `selectHip`, `zones`, `PLACES`. The Ôn tập learning tasks use them.
 - **Render loop:** `src/runtime/frameLoop.ts`. Adaptive quality: `src/runtime/quality.ts`.
 - **Browser storage** goes only through `src/ui/storage.ts` (`readJson` with a type guard, and `writeJson`). Wrap every access in try/catch. Keys in use:
@@ -145,8 +153,8 @@ The brand comes from the club site https://web-usac.vercel.app/.
 
 ## Performance budgets
 
-- Entry JS (boot, `main.ts` and one dictionary) must stay at or below 90 kB gzip (88.2 kB with the two languages). three.js loads only through `import('./scene/boot')`.
-- The «Bầu trời xưa» chunk (with `astronomy-engine`) stays below about 45 kB gzip; the entry chunks stay at or below 90 kB gzip (90.0 kB after adding «Chuyện trời Việt»: almost no room left, so put new strings in a lazy chunk).
+- Entry JS (boot, `main.ts` and one dictionary) must stay at or below 90 kB gzip (89.9 kB after «Trời thật»; star names in `stars.json` are parallel arrays `name[]`/`desig[]` to save room). New code for «Trời thật» goes in `skyRuntime.ts` or `ui/skyPanel.ts`, never in the entry chunk. three.js loads only through `import('./scene/boot')`.
+- The «Bầu trời xưa» chunk (with `astronomy-engine`) stays below about 45 kB gzip; the entry chunks stay at or below 90 kB gzip (89.9 kB after «Trời thật»: almost no room left, so put new strings in a lazy chunk).
 - The «Chuyện trời Việt» chunk plus one language file stays at or below 90 kB gzip (54 kB for the code and all 3D sets, 22 kB for the script; `src/story/boot.ts` loads only the language in use, before `src/story/index.ts`).
 - The flight-mode chunk stays at or below 35 kB gzip and its fetched data at or below 25 kB gzip (both excluding three.js). `docs/redesign/uat/bundle-size.mjs` enforces all three budgets.
 - Nothing in `update()` or `frame()` may allocate: no `new`, `clone()`, or array literals there. Use scratch objects.
