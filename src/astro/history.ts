@@ -13,8 +13,12 @@
 // Độ chính xác giảm dần khi xa hiện tại: đa thức tuế sai là khai triển bậc 5 quanh J2000, và ΔT quá khứ xa chỉ biết
 // qua ghi chép nhật nguyệt thực cổ (sai số hàng trăm giây ở thời Hy Lạp cổ đại).
 
-import { DEG, norm360, type Mat3, type Vec3 } from './math';
-import { J2000, SIDEREAL_RATE_DEG_PER_S } from './time';
+import { DEG, norm360, type Vec3 } from './math';
+import { poly, precessionMatrix } from './precession';
+import { SIDEREAL_RATE_DEG_PER_S } from './time';
+
+// Tuế sai nằm ở precession.ts (dùng chung với khung nhìn chính ở chế độ «Trời thật»).
+export { meanObliquity, precessionAngles, precessionMatrix, type PrecessionAngles } from './precession';
 
 /** JD của 15/10/1582 (Gregory) lúc 0h = ngày đầu tiên của lịch Gregory. */
 export const GREGORIAN_START_JD = 2299160.5;
@@ -82,12 +86,6 @@ export function jdToCalendar(jd: number): CalendarDate {
 export function decimalYear(jd: number): number {
   return 2000 + (jd - 2451544.5) / 365.2425;
 }
-
-const poly = (c: readonly number[], x: number): number => {
-  let r = 0;
-  for (let i = c.length - 1; i >= 0; i--) r = r * x + c[i];
-  return r;
-};
 
 /**
  * ΔT = TT − UT (giây) theo đa thức của Espenak & Meeus (NASA, «Five Millennium Canon of Solar Eclipses»), dựa trên
@@ -165,50 +163,6 @@ export const earthRotationLagDeg = (dtSeconds: number): number => dtSeconds * SI
 export const localMeanToUtJd = (jdLocal: number, lonDeg: number): number => jdLocal - lonDeg / 360;
 
 const ARCSEC = DEG / 3600;
-
-export interface PrecessionAngles {
-  zeta: number;
-  z: number;
-  theta: number;
-}
-
-/** Ba góc tuế sai xích đạo ζ_A, z_A, θ_A (radian) của IAU 2006 tại thời điểm TT `jdTt`. */
-export function precessionAngles(jdTt: number): PrecessionAngles {
-  const t = (jdTt - J2000) / 36525;
-  return {
-    zeta: poly([2.650545, 2306.083227, 0.2988499, 0.01801828, -0.000005971, -0.0000003173], t) * ARCSEC,
-    z: poly([-2.650545, 2306.077181, 1.0927348, 0.01826837, -0.000028596, -0.0000002904], t) * ARCSEC,
-    theta: poly([0, 2004.191903, -0.4294934, -0.04182264, -0.000007089, -0.0000001274], t) * ARCSEC,
-  };
-}
-
-/**
- * Ma trận quay vector xích đạo trung bình J2000 sang xích đạo trung bình của thời điểm `jdTt`
- * (Meeus 21.4: quay ζ quanh trục z, θ quanh trục y, rồi z). Ma trận chuyển vị làm ngược lại.
- */
-export function precessionMatrix(jdTt: number): Mat3 {
-  const { zeta, z, theta } = precessionAngles(jdTt);
-  const [cz, sz] = [Math.cos(zeta), Math.sin(zeta)];
-  const [cZ, sZ] = [Math.cos(z), Math.sin(z)];
-  const [ct, st] = [Math.cos(theta), Math.sin(theta)];
-  // v1 = Rz(ζ) v;  v2 = Ry(θ) v1;  v3 = Rz(z) v2   (Rz theo nghĩa quay vector ngược chiều kim đồng hồ)
-  const a: Mat3 = [cz, -sz, 0, sz, cz, 0, 0, 0, 1];
-  const b: Mat3 = [ct, 0, -st, 0, 1, 0, st, 0, ct];
-  const c: Mat3 = [cZ, -sZ, 0, sZ, cZ, 0, 0, 0, 1];
-  const mul = (p: Mat3, q: Mat3): Mat3 => {
-    const r = new Array(9) as Mat3;
-    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) r[i * 3 + j] = p[i * 3] * q[j] + p[i * 3 + 1] * q[3 + j] + p[i * 3 + 2] * q[6 + j];
-    return r;
-  };
-  return mul(c, mul(b, a));
-}
-
-/** Độ nghiêng trung bình của hoàng đạo ε (độ) theo Laskar (1986), đúng trong ±10 000 năm quanh J2000 (Meeus 22.3). */
-export function meanObliquity(jdTt: number): number {
-  const u = (jdTt - J2000) / 3652500;
-  const arcsec = poly([84381.448, -4680.93, -1.55, 1999.25, -51.38, -249.67, -39.05, 7.12, 27.87, 5.79, 2.45], u);
-  return arcsec / 3600;
-}
 
 /** Vector đơn vị (x, y, z) của (α, δ) theo độ. */
 export function unitVector(raDeg: number, decDeg: number, out: Vec3 = [0, 0, 0]): Vec3 {

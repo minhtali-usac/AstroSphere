@@ -4,3 +4,4 @@ export * from './coords';
 export * from './visibility';
 export * from './ecliptic';
 export * from './format';
+export * from './apparent';

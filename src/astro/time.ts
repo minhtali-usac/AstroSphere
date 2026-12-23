@@ -23,9 +23,17 @@ export function julianDate(date: Date): number {
  * Sai số < 0,1 giây thời gian trong khoảng 1900–2100.
  */
 export function gmstDeg(jd: number): number {
+  return norm360(gmstContDeg(jd));
+}
+
+/**
+ * GMST (độ) không chuẩn hóa: tăng liên tục theo thời gian (≈ 3,4 triệu độ năm 2026), để quãng bầu trời đã quay giữa
+ * hai thời điểm chỉ là một phép trừ (vết sao, «chạy 1 ngày»).
+ */
+export function gmstContDeg(jd: number): number {
   const d = jd - J2000;
   const t = d / 36525;
-  return norm360(280.46061837 + 360.98564736629 * d + 0.000387933 * t * t - (t * t * t) / 38710000);
+  return 280.46061837 + 360.98564736629 * d + 0.000387933 * t * t - (t * t * t) / 38710000;
 }
 
 /** Thời gian thiên văn địa phương: LST = GST + λ (λ dương về phía Đông). */

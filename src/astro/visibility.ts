@@ -56,17 +56,26 @@ export interface RiseSetInfo {
   lowerAlt: number;
 }
 
-/** cos H₀ = −tan φ · tan δ */
-export function riseSet(ra: number, dec: number, lat: number): RiseSetInfo {
-  const visibility = classify(dec, lat);
+/**
+ * cos H₀ = −tan φ · tan δ (mọc/lặn khi tâm vật ở đúng chân trời toán học).
+ * `h0` ≠ 0: mọc/lặn khi độ cao thật bằng h0 (độ), vd. −0,5667° cho sao khi tính khúc xạ, −0,8333° cho mép trên Mặt
+ * Trời: cos H₀ = (sin h0 − sin φ sin δ) / (cos φ cos δ); vùng nhìn thấy cũng theo h0.
+ */
+export function riseSet(ra: number, dec: number, lat: number, h0Alt = 0): RiseSetInfo {
+  let visibility = classify(dec, lat);
   let h0: number;
-  if (visibility === 'circumpolar') h0 = 180;
+  if (h0Alt !== 0) {
+    const den = cosD(lat) * cosD(dec);
+    const c = Math.abs(den) < 1e-12 ? (sinD(lat) * sinD(dec) > sinD(h0Alt) ? -2 : 2) : (sinD(h0Alt) - sinD(lat) * sinD(dec)) / den;
+    visibility = c <= -1 ? 'circumpolar' : c >= 1 ? 'neverRise' : 'riseSet';
+    h0 = visibility === 'circumpolar' ? 180 : visibility === 'neverRise' ? 0 : acosD(c);
+  } else if (visibility === 'circumpolar') h0 = 180;
   else if (visibility === 'neverRise') h0 = 0;
   else h0 = acosD(clamp(-tanD(lat) * tanD(dec), -1, 1));
 
-  // cos A_mọc = sin δ / cos φ  (phương vị mọc nằm ở nửa phía Đông)
-  const cp = cosD(lat);
-  const riseAz = Math.abs(cp) < 1e-9 ? NaN : acosD(clamp(sinD(dec) / cp, -1, 1));
+  // cos A_mọc = (sin δ − sin φ sin h0) / (cos φ cos h0)  (phương vị mọc nằm ở nửa phía Đông)
+  const cp = cosD(lat) * cosD(h0Alt);
+  const riseAz = Math.abs(cp) < 1e-9 ? NaN : acosD(clamp((sinD(dec) - sinD(lat) * sinD(h0Alt)) / cp, -1, 1));
 
   return {
     visibility,
