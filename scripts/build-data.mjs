@@ -75,8 +75,9 @@ const chosen = allStars
   .filter((f) => f.properties.mag <= MAG_LIMIT || figureHips.has(f.id))
   .sort((a, b) => a.properties.mag - b.properties.mag);
 
-const stars = { ra: [], dec: [], mag: [], bv: [], hip: [] };
-const names = {};
+// Tên riêng và ký hiệu Bayer/Flamsteed là hai mảng song song với `hip` (chuỗi rỗng nếu không có): gọn hơn một bảng
+// tra theo số HIP khoảng 4 kB gzip trong gói khởi động.
+const stars = { ra: [], dec: [], mag: [], bv: [], hip: [], name: [], desig: [] };
 for (const f of chosen) {
   const [lon, lat] = f.geometry.coordinates;
   stars.ra.push(toRa(lon));
@@ -85,10 +86,8 @@ for (const f of chosen) {
   stars.bv.push(round(parseFloat(f.properties.bv) || 0.6, 2));
   stars.hip.push(f.id);
   const n = starNames[f.id];
-  if (n) {
-    const desig = [n.bayer || n.flam || '', n.c || ''].filter(Boolean).join(' ').trim();
-    if (n.name || desig) names[f.id] = [n.name || '', desig];
-  }
+  stars.name.push(n?.name || '');
+  stars.desig.push(n ? [n.bayer || n.flam || '', n.c || ''].filter(Boolean).join(' ').trim() : '');
 }
 
 // --- Lục địa -----------------------------------------------------------------
@@ -143,7 +142,7 @@ const write = (name, data) => {
   writeFileSync(join(outDir, name), s);
   console.log(`${name}: ${(s.length / 1024).toFixed(1)} KB`);
 };
-write('stars.json', { magLimit: MAG_LIMIT, ...stars, names });
+write('stars.json', { magLimit: MAG_LIMIT, ...stars });
 write('constellations.json', constellations);
 write('constellation-templates.json', Object.fromEntries(TEMPLATE_IDS.map((id) => [id, constellations[id]])));
 write('land.json', rings);
