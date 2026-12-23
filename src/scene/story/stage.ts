@@ -1127,8 +1127,8 @@ export class StoryStage {
     l.uAmb.value = outside ? 150 : 21 - 19.6 * k.day;
     l.uFog.value = outside ? 0 : 0.0016 + 0.005 * spec.mist * (1 - 0.6 * k.day);
     l.uRim.value = outside ? 0.4 : k.dusk * 1.5 + 0.1 * k.day;
-    // Kiểu tranh vẽ tay (đang làm thử ở cánh đồng): tô mảng, nét mực, mây vẽ.
-    const paint = spec.paint && !outside && !f.through ? 1 : 0;
+    // Kiểu tranh vẽ tay: tô mảng, nét mực, mây vẽ (không dùng khi nhìn từ ngoài vòm trời hay xuyên đất).
+    const paint = !spec.plain && !outside && !f.through ? 1 : 0;
     l.uPaint.value = paint;
     const fu = this.post.final.uniforms;
     fu.uInk.value = paint;

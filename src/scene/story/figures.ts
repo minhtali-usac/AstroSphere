@@ -242,7 +242,7 @@ export function palm(k: Kit, h: number, r: () => number, coconut = false): void 
       const t = j / M;
       const p = P(t);
       const len = L * 0.34 * Math.sin(Math.PI * Math.min(1, 0.18 + 0.86 * t)) * (0.9 + 0.2 * r());
-      const wid = L * 0.02;
+      const wid = L * 0.032;
       for (const sd of [-1, 1]) {
         const tip: P3 = [p[0] - s * sd * len + c * len * 0.55, p[1] - len * (0.3 + 0.35 * t), p[2] + c * sd * len + s * len * 0.55];
         k.leaf(j % 3 ? 'leaf' : 'leaf2', [p[0] - c * wid, p[1], p[2] - s * wid], [p[0] + c * wid, p[1], p[2] + s * wid], tip, [-s * sd * 0.5, 0.85, c * sd * 0.5], 0.8 + 0.35 * r());
