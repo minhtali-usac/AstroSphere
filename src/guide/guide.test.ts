@@ -4,10 +4,11 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import codex from '../i18n/codex.vi.json';
 import { mergeStrings } from '../i18n';
 import skyPanel from '../i18n/skyPanel.vi.json';
+import storyGuide from '../i18n/storyGuide.vi.json';
 import base from '../i18n/vi.json';
 
-/** Chữ tiếng Việt như lúc chạy: vi.json cùng các gói ghép thêm (skyPanel: điều khiển của «Trời thật»). */
-const strings = mergeStrings(structuredClone(base), skyPanel);
+/** Chữ tiếng Việt như lúc chạy: vi.json cùng các gói ghép thêm (skyPanel: điều khiển của «Trời thật»; storyGuide: lớp giảng giải của «Chuyện trời Việt»). */
+const strings = mergeStrings(mergeStrings(structuredClone(base), skyPanel), { guide: storyGuide.guide });
 import { GUIDE_KEY, helloSeen, isGuideState, markHelloSeen } from './state';
 import { codexFor, GUIDE_CODEX, PASSIVE, tipKey } from './tips';
 

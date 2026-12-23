@@ -14,6 +14,8 @@ import skyPanelEn from './skyPanel.en.json';
 import skyPanelVi from './skyPanel.vi.json';
 import storyEn from './story.en.json';
 import storyVi from './story.vi.json';
+import storyGuideEn from './storyGuide.en.json';
+import storyGuideVi from './storyGuide.vi.json';
 import vi from './vi.json';
 import { canonicalUrl, resolveLang } from './locale';
 import { loadAllFigures, constellationName } from '../data/constellations';
@@ -37,6 +39,7 @@ const PAIRS = [
   ['Bầu trời xưa', historyVi, historyEn],
   ['Bay vào vũ trụ', flightVi, flightEn],
   ['Chuyện trời Việt', storyVi, storyEn],
+  ['Chuyện trời Việt: giảng giải', storyGuideVi, storyGuideEn],
   ['Trời thật', skyPanelVi, skyPanelEn],
 ] as const;
 

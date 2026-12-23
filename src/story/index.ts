@@ -24,6 +24,7 @@ import { fromJdUt, type SolarPeak } from './ephem';
 import { buildPanel, type Panel } from './panels';
 import { groupStars, Sky } from './sky';
 import { StorySound } from './sound';
+import type { Page, StoryGuide } from './guide';
 import { DEFAULT_SCENE, newMoons1817, sceneAt, SITES, STOP_IDS, STOPS, type Dial, type PanelId, type Scene, type StopId } from './stops';
 import { beatText, captionMs, captions, clockText, dateText, fmt, groupName, num, T, type ActText } from './text';
 import { StoryVoice } from './voice';
@@ -44,6 +45,10 @@ const RAD = Math.PI / 180;
 
 export const STORY_STORAGE_KEY = 'astrosphere.story.v1';
 interface StoryState {
+  /** «Nghe kể»: không có trang giảng giải (mặc định là «Giảng giải»). */
+  plain?: true;
+  /** Đã xem trang «Trước khi lên đường». */
+  intro?: true;
   done: StopId[];
   last: StopId | null;
   /** Tắt tiếng nền. */
@@ -103,7 +108,15 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
   /** Chặng được gửi qua đường dẫn, chờ người xem bấm «Bắt đầu» (trình duyệt chỉ cho phát tiếng sau một lần bấm). */
   let asked = address.asked ? STOP_IDS.indexOf(address.asked) : null;
   const sound = new StorySound(saved.mute !== true);
-  const save = () => writeJson(STORY_STORAGE_KEY, { done: [...done], last, ...(sound.enabled ? {} : { mute: true }), ...(voiceOn ? {} : { silent: true }) });
+  const save = () =>
+    writeJson(STORY_STORAGE_KEY, { done: [...done], last, ...(sound.enabled ? {} : { mute: true }), ...(voiceOn ? {} : { silent: true }), ...(explain ? {} : { plain: true }), ...(introSeen ? { intro: true } : {}) });
+  /** Lớp giảng giải (src/story/guide.ts, tải lười): bật sẵn; «Nghe kể» chỉ còn lời kể và thuật ngữ bấm được. */
+  let explain = saved.plain !== true;
+  let introSeen = saved.intro === true;
+  let gm: typeof import('./guide') | null = null;
+  let gui: StoryGuide | null = null;
+  /** Đang đọc trang giảng giải hay thẻ thuật ngữ: lời kể đứng chờ. */
+  let held = false;
   let voiceOn = saved.silent !== true;
   const voice = new StoryVoice(voiceOn, (talking, ended) => {
     sound.duck(talking);
@@ -170,8 +183,10 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
   const freeBtn = button(T.ui.free, () => setFree(!free), { cls: 'btn--top story-btn', icon: '◎', title: T.ui.free, guide: 'storyFree' });
   srcBtn.setAttribute('aria-expanded', 'false');
   freeBtn.setAttribute('aria-pressed', 'false');
+  const modeBtn = button('', () => setExplain(!explain), { cls: 'btn--top story-btn', icon: 'ⓘ', guide: 'storyMode' });
+  modeBtn.hidden = true;
   const closeBtn = button(T.ui.close, () => o.close(), { cls: 'btn--top story-btn', icon: '←', title: T.ui.close, guide: 'storyClose' });
-  const top = h('header', { class: 'story-top' }, closeBtn, h('div', { class: 'story-top__text' }, kicker, title), h('div', { class: 'story-top__btns' }, mapBtn, srcBtn, freeBtn));
+  const top = h('header', { class: 'story-top' }, closeBtn, h('div', { class: 'story-top__text' }, kicker, title), h('div', { class: 'story-top__btns' }, modeBtn, mapBtn, srcBtn, freeBtn));
   const panelHost = h('div', { class: 'story-panels' });
 
   // ------------------------------------------------------------ Thẻ lời dẫn
@@ -203,7 +218,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
   const chapter = h('div', { class: 'story-chapter', hidden: true, onclick: () => endChapter() }, chapNo, chapTitle, chapHook);
 
   // ------------------------------------------------------------ Trang chờ khi vào từ đường dẫn của một chặng
-  const coverBtn = button(T.ui.begin, () => goStop(resumeIdx()), { cls: 'btn--primary story-cover__go', guide: 'storyStart' });
+  const coverBtn = button(T.ui.begin, () => enter(resumeIdx()), { cls: 'btn--primary story-cover__go', guide: 'storyStart' });
   const cover = h('div', { class: 'story-cover', hidden: true }, h('div', { class: 'story-cover__btns' }, coverBtn, button(T.ui.map, () => { asked = null; openMap(); }, { guide: 'storyMap' })));
 
   // ------------------------------------------------------------ Nguồn
@@ -254,12 +269,12 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
       { style: { left: `${SPOTS[i][0]}%`, top: `${SPOTS[i][1]}%` } },
       h(
         'button',
-        { type: 'button', class: 'story-node', 'data-guide': 'storyNode', onclick: () => goStop(i) },
+        { type: 'button', class: 'story-node', 'data-guide': 'storyNode', onclick: () => enter(i) },
         h('span', { class: 'story-node__dot', 'aria-hidden': 'true' }),
         h(
           'span',
           { class: 'story-node__text' },
-          h('span', { class: 'story-node__meta', text: `${i + 1} · ${s.year ?? T.map.folkGroup}` }),
+          h('span', { class: 'story-node__meta', text: `${i + 1} · ${(T.map.years as Partial<Record<StopId, string>>)[s.id] ?? s.year ?? T.map.folkGroup}` }),
           h('span', { class: 'story-node__title', text: x.title }),
           h('span', { class: 'story-node__hook', text: x.hook }),
         ),
@@ -278,8 +293,10 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
   path.setAttribute('points', SPOTS.map((p) => p.join(',')).join(' '));
   lines.append(path);
   const progress = h('p', { class: 'story-map__progress' });
-  const goBtn = button(T.map.start, () => goStop(resumeIdx()), { cls: 'btn--primary story-next', guide: 'storyStart' });
+  const goBtn = button(T.map.start, () => enter(resumeIdx()), { cls: 'btn--primary story-next', guide: 'storyStart' });
   const goText = goBtn.querySelector<HTMLElement>('.btn__text')!;
+  const mapGo = h('div', { class: 'story-map__go' }, goBtn, progress);
+  let endBtn: HTMLButtonElement | null = null;
   const map = h(
     'section',
     { class: 'story-map', hidden: true, 'aria-label': T.ui.map },
@@ -287,7 +304,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
       'div',
       { class: 'story-map__intro' },
       h('div', null, h('p', { class: 'story-map__lede', text: T.map.lede }), h('p', { class: 'story-map__real', text: T.map.real })),
-      h('div', { class: 'story-map__go' }, goBtn, progress),
+      mapGo,
     ),
     h('div', { class: 'story-map__sky' }, lines, h('ol', { class: 'story-map__list' }, ...nodes.map((n) => n.el))),
   );
@@ -672,6 +689,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
   let waiting = 0;
 
   function goStop(i: number, quiet = false): void {
+    gui?.dismiss();
     clearTimers();
     waiting++;
     loading = false;
@@ -698,7 +716,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
       return focusCard();
     }
     sound.cue('bell');
-    setText(chapNo, `${fmt(T.ui.stopOf, { n: i + 1, total: STOPS.length })} · ${x.when}`);
+    setText(chapNo, `${gm ? `${gm.actLabel(i)} · ` : ''}${fmt(T.ui.stopOf, { n: i + 1, total: STOPS.length })} · ${x.when}`);
     setText(chapTitle, x.title);
     setText(chapHook, x.hook);
     chapter.hidden = false;
@@ -733,7 +751,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     }, 420);
   }
   function syncTitle(): void {
-    setText(kicker, mapOpen ? T.map.kicker : fmt(T.ui.stopOf, { n: stopIdx + 1, total: STOPS.length }));
+    setText(kicker, mapOpen ? T.map.kicker : `${gm ? `${gm.actLabel(stopIdx)} · ` : ''}${fmt(T.ui.stopOf, { n: stopIdx + 1, total: STOPS.length })}`);
     setText(title, mapOpen ? T.ui.title : T.stops[stopNow().id].title);
     address.show(cover.hidden ? (mapOpen ? null : stopNow().id) : STOP_IDS[asked!]);
   }
@@ -755,17 +773,13 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
   }
 
   function step(d: 1 | -1): void {
-    if (mapOpen || free) return;
+    if (mapOpen || free || gui?.isOpen()) return;
     if (chapterOn()) return endChapter();
     if (d > 0 && line < caps.length - 1) return showLine(line + 1);
     const beats = stopNow().beats;
     if (d < 0 && line > 0) return showLine(line - 1);
     if (d < 0 && beat === 0) return;
-    if (d > 0 && beat === beats.length - 1) {
-      if (stopIdx === STOPS.length - 1) openMap();
-      else goStop(stopIdx + 1);
-      return;
-    }
+    if (d > 0 && beat === beats.length - 1) return enter(stopIdx + 1, stopIdx);
     beat += d;
     const b = beats[beat];
     moveTo(sceneAt(stopNow(), beat), d > 0 ? { ms: b.ms, glide: b.glide } : {});
@@ -783,7 +797,9 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     voice.stop();
     clear(badges);
     badges.append(h('span', { class: 'story-layer', text: T.layer[b.layer ?? s.layer] }));
-    caps = reduced ? [h('div', { class: 'story-all' }, ...x.t.split('\n').map((t) => h('p', { text: t })))] : captions(x.t);
+    const lines = reduced ? x.t.split('\n') : captions(x.t);
+    capTerms = gm ? gm.lineTerms(s.id, beat, lines, explain ? 3 : 2) : [];
+    caps = reduced ? [h('div', { class: 'story-all' }, ...lines.map((t, k) => h('p', null, ...richLine(t, k))))] : lines;
     if (x.quote) {
       const q = h(
         'blockquote',
@@ -821,7 +837,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     const x = caps[i];
     clear(speech);
     const text = typeof x === 'string' ? x : (x.textContent ?? '');
-    speech.append(h('div', { class: 'story-line' }, typeof x === 'string' ? h('p', { text: x }) : x));
+    speech.append(h('div', { class: 'story-line' }, typeof x === 'string' ? h('p', null, ...richLine(x, i)) : x));
     backBtn.disabled = beat === 0 && i === 0;
     const end = i === caps.length - 1;
     const act = !!actNow();
@@ -837,6 +853,9 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     measure();
   }
   let lineMs = 0;
+  /** Thuật ngữ được gạch chân trên từng câu phụ đề của nhịp đang kể. */
+  let capTerms: string[][] = [];
+  const richLine = (t: string, k: number): (string | Node)[] => (gm && gui && capTerms[k]?.length ? gm.termify(t, capTerms[k], gui.openTerm) : [t]);
   /** Câu cuối trước một thử thách hoặc cuối chặng: đứng lại chờ người xem. */
   const waiting4me = () => line === caps.length - 1 && (!!actNow() || beat === stopNow().beats.length - 1);
   function armLine(): void {
@@ -848,10 +867,10 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     nextLineAt = Infinity;
     if (line < caps.length - 1 && voice.past(voiceKey(), line)) showLine(line + 1);
   }
-  const syncVoice = () => voice.hold((!playing && !reduced) || free || mapOpen || !sources.hidden || document.hidden);
+  const syncVoice = () => voice.hold((!playing && !reduced) || free || mapOpen || held || !sources.hidden || document.hidden);
   function autoLine(): void {
     // Người xem đang dừng, đang đọc nguồn, cảnh còn đang lướt hay trời còn đang xoay: đợi thêm.
-    if (!playing || free || mapOpen || !sources.hidden || pending || pointers.size || ((tween || spinning()) && line === caps.length - 1)) {
+    if (!playing || free || mapOpen || held || !sources.hidden || pending || pointers.size || ((tween || spinning()) && line === caps.length - 1)) {
       nextLineAt = performance.now() + 900;
       return;
     }
@@ -1113,6 +1132,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
   }
 
   function openMap(): void {
+    gui?.dismiss();
     clearTimers();
     waiting++;
     if (pending || loading) {
@@ -1131,6 +1151,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
     root.classList.add('is-map');
     mapBtn.setAttribute('aria-pressed', 'true');
     const all = done.size === STOPS.length;
+    if (endBtn) endBtn.hidden = !all;
     syncTitle();
     setText(progress, all ? T.map.done : fmt(T.map.progress, { n: done.size, total: STOPS.length }));
     setText(goText, all ? T.map.again : done.size || last ? fmt(T.map.resume, { title: T.stops[STOPS[resumeIdx()].id].title }) : T.map.start);
@@ -1225,6 +1246,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
   function setFree(on: boolean): void {
     if (free === on || (on && !started)) return;
     if (on) {
+      gui?.dismiss();
       endChapter();
       if (mapOpen) closeMap();
       free = true;
@@ -1347,6 +1369,10 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
   const onKey = (e: KeyboardEvent) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.target instanceof HTMLElement && e.target.closest('input,select,textarea')) return;
+    if (gui?.key(e)) {
+      if (e.key.startsWith('Arrow')) e.preventDefault();
+      return;
+    }
     if (e.key === 'ArrowRight') step(1);
     else if (e.key === 'ArrowLeft') step(-1);
     else if (e.key.toLowerCase() === 'm') {
@@ -1395,6 +1421,69 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
   document.addEventListener('visibilitychange', onHide);
   syncToggles();
 
+  // ------------------------------------------------------------ Giảng giải
+  /** Vào chặng `i` (hoặc kết thúc khi `i` = số chặng): ở chế độ «Giảng giải», trước đó là các trang giảng giải. */
+  function enter(i: number, after: number | null = null): void {
+    const end = i >= STOPS.length;
+    const go = () => (end ? openMap() : goStop(i));
+    if (!gui || !explain) return go();
+    const pages: Page[] = [];
+    if (after !== null) pages.push(gui.pages.keep(after));
+    if (end) pages.push(...gui.pages.ending());
+    else {
+      if (i === 0 && !introSeen) {
+        pages.push(...gui.pages.before());
+        introSeen = true;
+        save();
+      }
+      pages.push(...gui.pages.bridge(i), gui.pages.context(i));
+      hinted = i;
+      warm();
+    }
+    voice.stop();
+    nextLineAt = Infinity;
+    sound.start();
+    gui.open(pages, end ? gm!.G.ui.toMap : fmt(gm!.G.ui.enter, { n: i + 1 }), go);
+  }
+  function hold(on: boolean): void {
+    held = on;
+    syncVoice();
+    if (!on && started && !mapOpen && !free) armLine();
+  }
+  function setExplain(on: boolean): void {
+    explain = on;
+    save();
+    syncMode();
+  }
+  function syncMode(): void {
+    if (!gm) return;
+    const U = gm.G.ui;
+    setText(modeBtn.querySelector<HTMLElement>('.btn__text')!, U.explain);
+    modeBtn.setAttribute('aria-pressed', String(explain));
+    modeBtn.setAttribute('aria-label', U.explain);
+    modeBtn.title = explain ? U.modeOn : U.modeOff;
+    modeBtn.hidden = false;
+  }
+  void import('./guide')
+    .then(async (m) => {
+      const g = await m.loadGuide({ root, hold, refocus: () => (mapOpen ? goBtn : nextBtn).focus({ preventScroll: true }) });
+      if (disposed) return;
+      gm = m;
+      gui = g;
+      const U = m.G.ui;
+      syncMode();
+      map.insertBefore(m.actsLegend(), map.lastChild);
+      endBtn = button(U.ending, () => gui!.open(gui!.pages.ending(), U.toMap, () => undefined), { guide: 'storyEnding' });
+      endBtn.hidden = done.size < STOPS.length;
+      mapGo.append(h('div', { class: 'story-map__more' }, button(U.before, () => {
+        introSeen = true;
+        save();
+        gui!.open(gui!.pages.before(), U.go, () => enter(0));
+      }, { guide: 'storyBefore' }), endBtn));
+      syncTitle();
+    })
+    .catch(() => undefined);
+
   // Trang đầu: bản đồ hành trình trên nền trời thật (đêm đông, đồng bằng Bắc Bộ).
   moveTo({ ...sceneAt(STOPS[1], 0), alt: 24, fov: 80 }, { cut: true });
   const from = asked;
@@ -1430,6 +1519,7 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
 
   return {
     escape() {
+      if (gui?.escape()) return true;
       if (!sources.hidden) openSources(false);
       else if (free) setFree(false);
       else if (mapOpen && started) closeMap();

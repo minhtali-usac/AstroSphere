@@ -51,7 +51,8 @@
     "done": "You have visited all twelve stops. Pick any of them to see it again.",
     "doneMark": "visited",
     "folkGroup": "Handed down by word of mouth",
-    "datedGroup": "Stories with a date"
+    "datedGroup": "Stories with a date",
+    "years": { "docuc": "1828 or 1837" }
   },
   "layer": {
     "folk": "Folk sky",
