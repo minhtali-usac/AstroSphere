@@ -134,7 +134,7 @@ const FRAG = /* glsl */ `
   void main() {
     vec3 V = normalize(vW - cameraPosition);
     #ifdef GLOW
-      vec3 o = mix(sqrt(vC) * 0.16, sqrt(vC) * 1.15, uOn);
+      vec3 o = mix(sqrt(vC) * 0.16, sqrt(vC) * 1.6, uOn);
     #else
       vec3 N = normalize(vN);
       vec2 g = grain(vM, vT, max(length(dFdx(vT)), length(dFdy(vT))));
@@ -153,14 +153,26 @@ const FRAG = /* glsl */ `
       #endif
       // Lá và buồm mỏng để ánh sáng lọt qua.
       float thin = vM > 8.5 && vM < 10.5 ? 0.35 : 0.0;
+      // Da và vải ôm sáng qua khỏi đường ranh sáng tối (ánh sáng tán xạ dưới bề mặt); ở da phần ấy ngả đỏ ấm.
+      bool skin = vM < 0.5, cloth = vM > 0.5 && vM < 1.5, fur = vM > 11.5 && vM < 12.5;
+      float wrap = skin ? 0.55 : cloth ? 0.3 : fur ? 0.25 : 0.0;
+      vec3 scat = skin ? vec3(1.0, 0.48, 0.32) : vec3(0.85);
       vec3 c = lin(mix(uHor * 0.75, mix(uHor, uZen, 0.35), N.y * 0.5 + 0.5)) * uAmb * (0.6 + 0.4 * smoothstep(-0.9, 0.6, N.y));
-      c += uSunCol * max(dot(N, uSun), thin) * sh + uMoonCol * max(dot(N, uMoon), thin) * sh;
+      #define LIT(nl) (max(nl, thin) + scat * (max((nl + wrap) / (1.0 + wrap), 0.0) - max(nl, 0.0)))
+      c += (uSunCol * LIT(dot(N, uSun)) + uMoonCol * LIT(dot(N, uMoon))) * sh;
       vec3 L = uLamp - vW;
       float d2 = dot(L, L);
       vec3 Ln = L / sqrt(d2);
       float fall = 3.4 / (0.8 + d2);
-      c += uLampCol * (0.2 + 0.8 * max(dot(N, Ln), thin)) * fall;
+      c += uLampCol * (0.2 + 0.8 * LIT(dot(N, Ln))) * fall;
+      // Ánh mịn của vải, lông, tóc ở mép nhìn xiên (kiểu nhung).
+      float edge = 1.0 - abs(dot(N, V));
+      float e4 = edge * edge * edge * edge;
+      if (cloth || fur) c += e4 * (cloth ? 0.9 : 0.55) * (lin(uHor) * uAmb * 0.8 + uMoonCol * 0.4 + uLampCol * fall * 0.35);
       c *= vC * g.y;
+      // Viền sáng ngược: trăng hoặc đèn phía sau tách người khỏi nền tối như ánh đèn phim.
+      float actor = skin || cloth || fur || vM > 12.5 && vM < 13.5 ? 1.0 : 0.35;
+      c += actor * e4 * (uMoonCol * (0.12 + 0.9 * pow(max(dot(V, uMoon), 0.0), 2.0)) * 0.55 + uLampCol * fall * (0.1 + 0.5 * max(dot(V, Ln), 0.0))) * (0.4 + 0.6 * sqrt(vC));
       // Mặt bóng: sơn son, đồng, ngói, da, tóc.
       bool metal = vM > 10.5 && vM < 11.5;
       float gloss = metal ? 0.9 : vM > 13.5 ? 0.4 : vM > 4.5 && vM < 5.5 ? 0.12 : vM < 0.5 ? 0.08 : vM > 11.5 && vM < 12.5 ? 0.10 : 0.015;
@@ -171,7 +183,7 @@ const FRAG = /* glsl */ `
     #endif
     o = mix(o, uHor, 1.0 - exp(-length(vW - cameraPosition) * uFog));
     #ifdef MIRROR
-      gl_FragColor = vec4(o * 0.8, 0.5 * exp(0.10 * vW.y));
+      gl_FragColor = vec4(o * 0.8, min(1.0, 0.5 * exp(0.10 * vW.y)));
     #else
       gl_FragColor = vec4(o, 1.0);
     #endif
