@@ -2,18 +2,8 @@
 
 import * as A from 'astronomy-engine';
 import { describe, expect, it } from 'vitest';
-import {
-  airmass,
-  equationOfEquinoxes,
-  extinctionMag,
-  gastContDeg,
-  gastDeg,
-  nutation,
-  ofDateMatrix,
-  refraction,
-  rotateRaDec,
-  sunJ2000,
-} from './apparent';
+import { airmass, extinctionMag, refraction, rotateRaDec, sunJ2000 } from './apparent';
+import { equationOfEquinoxes, gastContDeg, gastDeg, nutation, ofDateMatrix } from './nutation';
 import { angularSeparation, equatorialToHorizontal } from './coords';
 import { riseSet } from './visibility';
 import { gmstDeg, J2000 } from './time';
