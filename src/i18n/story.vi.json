@@ -51,7 +51,8 @@
     "done": "Bạn đã đi hết mười hai chặng. Bấm vào chặng nào cũng xem lại được.",
     "doneMark": "đã xem",
     "folkGroup": "Chuyện truyền đời",
-    "datedGroup": "Chuyện có ngày tháng"
+    "datedGroup": "Chuyện có ngày tháng",
+    "years": { "docuc": "1828 hay 1837" }
   },
   "layer": {
     "folk": "Bầu trời dân gian",

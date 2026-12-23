@@ -1373,3 +1373,308 @@
     transition: none !important;
   }
 }
+
+/* ------------------------------------------------------------ Giảng giải (src/story/guide.ts) */
+/* Trang giảng giải: trên cả bản đồ và trang chờ, lời kể đứng chờ phía dưới. */
+.story-sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 72px var(--space-4) var(--space-4);
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+}
+
+.story.is-sheet .story-card,
+.story.is-sheet .story-panels,
+.story.is-sheet .story-photo {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.story-sheet__box {
+  display: flex;
+  flex-direction: column;
+  width: min(680px, 100%);
+  max-height: 100%;
+  min-height: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  box-shadow: var(--shadow-pop);
+  animation: story-in 0.5s ease both;
+}
+
+.story-sheet__kicker {
+  margin: 0;
+  padding: 18px 24px 0;
+  font-size: 13px;
+  color: var(--story-sand);
+}
+
+.story-sheet__title {
+  margin: 4px 0 0;
+  padding: 0 24px;
+  font-size: clamp(22px, 2.6vw, 28px);
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.story-sheet__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 24px 8px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.story-sheet__body p {
+  margin: 0 0 10px;
+}
+
+.is-read .story-sheet__body {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.story-sheet__body h3 {
+  margin: 14px 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--story-sand);
+}
+
+.story-sheet__q {
+  display: grid;
+  gap: 2px;
+  margin: 0 0 14px !important;
+  padding: 10px 14px;
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--glass);
+}
+
+.story-sheet__q span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.story-sheet__q strong {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.story-sheet__facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 14px;
+  margin: 0;
+}
+
+.story-sheet__facts dt {
+  font-size: 13px;
+  color: var(--muted);
+  padding-top: 2px;
+}
+
+.story-sheet__facts dd {
+  margin: 0;
+}
+
+.story-sheet__facts dd p {
+  margin: 0;
+}
+
+.story-sheet__keep {
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--story-sand);
+}
+
+.story-check {
+  margin: 0 0 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.story-check summary {
+  display: grid;
+  gap: 4px;
+  min-height: var(--tap);
+  padding: 10px 14px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.story-check summary::-webkit-details-marker {
+  display: none;
+}
+
+.story-check__show {
+  font-size: 13px;
+  color: var(--accent-hi);
+}
+
+.story-check[open] .story-check__show {
+  display: none;
+}
+
+.story-check > p {
+  margin: 0 !important;
+  padding: 0 14px 12px;
+  color: var(--text-quiet);
+}
+
+.story-sheet__nav {
+  gap: 8px;
+  padding: 8px 18px 14px;
+}
+
+.story-sheet__nav .btn {
+  min-height: var(--tap);
+}
+
+.story-sheet__nav .story-dots {
+  flex: 1;
+}
+
+/* Chữ gạch chân trong phụ đề và trong trang giảng giải: bấm để đọc giải thích ngắn. */
+.story-term-link {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-shadow: inherit;
+  text-decoration: underline dotted var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.story-term-link:hover {
+  color: var(--accent-hi);
+}
+
+.story-term {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--story-inset, 160px) + 8px);
+  z-index: 8;
+  width: min(460px, calc(100% - 24px));
+  padding: 14px 18px 12px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+  transform: translateX(-50%);
+  animation: story-in 0.3s ease both;
+}
+
+.story.is-sheet .story-term {
+  bottom: auto;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.story-term__word {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--story-sand);
+}
+
+.story-term__text {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.story-term .btn {
+  min-height: var(--tap);
+}
+
+/* Bốn hồi trên bản đồ hành trình. */
+.story-map__acts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.story-map__acts li {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: 8px 12px;
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--glass);
+}
+
+.story-map__actno {
+  font-size: 12px;
+  color: var(--story-sand);
+}
+
+.story-map__actname {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.story-map__actq {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.story-map__more {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.story-map__more .btn {
+  min-height: var(--tap) !important;
+  padding-inline: 14px !important;
+}
+
+@media (max-width: 899px) {
+  .story-map__acts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .story-sheet {
+    padding: 60px 8px 8px;
+  }
+  .story-sheet__kicker,
+  .story-sheet__title,
+  .story-sheet__body {
+    padding-inline: 16px;
+  }
+  .story-sheet__nav {
+    padding-inline: 10px;
+  }
+  .story-sheet__facts {
+    grid-template-columns: 1fr;
+    gap: 0 0;
+  }
+  .story-sheet__facts dd {
+    margin-bottom: 8px;
+  }
+}
+
+@media (max-width: 389px) {
+  .story-map__acts {
+    grid-template-columns: 1fr;
+  }
+}

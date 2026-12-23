@@ -1,0 +1,560 @@
+{
+  "ui": {
+    "explain": "Explain",
+    "modeOn": "Explanations on: a context card before each stop, links between the acts and questions at the end of each stop. Click to only listen.",
+    "modeOff": "Listening only. Click for context cards, links between the acts and questions at the end of each stop.",
+    "before": "Before you set out",
+    "beforeOf": "Before you set out · {n}/{total}",
+    "act": "Act {n}",
+    "actQ": "The question of this act",
+    "stopOf": "Stop {n}/{total}",
+    "where": "Where",
+    "when": "When",
+    "who": "Who",
+    "why": "Why it matters",
+    "keep": "What to remember",
+    "check": "Check yourself",
+    "answer": "Show the answer",
+    "next": "Next",
+    "back": "Back",
+    "skip": "Skip",
+    "enter": "Go to stop {n}",
+    "go": "Set out",
+    "ending": "Closing words",
+    "endingOf": "Closing words · {n}/{total}",
+    "toMap": "Back to the journey map",
+    "close": "Close",
+    "termAria": "Explanation: {word}",
+    "acts": "The four acts of the journey",
+    "actStops": "Stops {from} to {to}"
+  },
+  "acts": [
+    {
+      "name": "A calendar written in the sky",
+      "q": "What season, what month is it?"
+    },
+    {
+      "name": "The land south of the Sun",
+      "q": "Where does this land lie under the sky?"
+    },
+    {
+      "name": "Those who reckoned their own calendar",
+      "q": "What day is it, and can the sky be foretold?"
+    },
+    {
+      "name": "The Hue meridian",
+      "q": "What day is it, and where are we under the sky?"
+    }
+  ],
+  "before": [
+    {
+      "title": "A land south of the tropic",
+      "text": "From the northern mountains to the southern plains, from the Truong Son range out to the East Sea, the land of Vietnam lies wholly south of the Tropic of Cancer. It is a special place on the globe, where on some days the Sun passes almost straight overhead. At noon on the June solstice, when the Sun stands highest in the year, every shadow here leans to the south. And when night falls, the southern sky opens on stars that people in the northern capital could never see. From that position, a sky of its own became part of the life, culture and memory of the people of this land."
+    },
+    {
+      "title": "Nearly two thousand years",
+      "text": "To understand what the Vietnamese of old saw in the sky, we have to go back in time. The journey is told in twelve stops, grouped in four acts, across nearly two thousand years. The first four stops take us into a distant memory, where knowledge of the stars was kept in folk speech, village customs and the lore handed down among mountain peoples. The next eight follow dated landmarks of history: the time of northern rule, the Ly, Tran and Le dynasties, the age of the divided Inner and Outer Regions (Dang Trong and Dang Ngoai), the Tay Son and finally the Nguyen dynasty. And the journey closes at a moment that feels very near to us: the Tet of 1968. Through every age the sky stayed the same; only the people, and the way they looked up at it, kept changing."
+    },
+    {
+      "title": "Three skies, one view",
+      "text": "Not everyone on the same land looks at the sky in the same way. For farmers, the stars are signs of the seasons, the weather and the rhythm of the fields. For fishermen, they are landmarks to steer by at sea. Among peoples such as the Muong and the Cham, the sky is also tied to calendars, beliefs and knowledge of their own, kept over many generations. Meanwhile, in the capital, the court astronomers watched the heavens through the star system of the classical Chinese books, to make the calendar and record what changed in the sky. From the seventeenth century, Western missionaries added another layer of sources, describing the sky of Vietnam through the eyes of outsiders. Three bodies of knowledge, three ways of seeing, under one sky. The history of astronomy in Vietnam is therefore not a single stream, but a place where several traditions of watching and explaining the heavens met, followed one another and enriched each other."
+    },
+    {
+      "title": "The two rhythms of the calendar",
+      "text": "For people of old, time was not only counted in days following one another. It was also read in the phases of the Moon, the sunny season and the turning of the year. The traditional Vietnamese calendar is lunisolar: it uses the cycle of the Moon to set the months and the yearly path of the Sun to keep the years in step with the seasons. A lunar month lasts about 29.5 days, so twelve months make only about 354 days, some eleven days short of a solar year. After a few years, therefore, an extra leap month had to be added to keep the months from drifting away from the farming seasons. Alongside this, the Sun's yearly path was divided into twenty-four solar terms, marking the fine changes of weather and climate. Days were also named in the sexagenary cycle of sixty combinations. From moonlight to the shadow of the Sun, from sowing to harvest, the old calendar was a human effort to find order in the never-ending rhythm of nature."
+    },
+    {
+      "title": "The guiding questions",
+      "text": "From village fields to mountain forests, from river mouths to the capital, people in every age have faced two seemingly simple questions: What day is it today? And where are we under this vast sky?\nThe farmer found the answer in the cycle of the seasons and in familiar stars. The Muong shaman kept knowledge of time in the community's calendar and customs. The sailor read his heading from the constellations to find his way at sea. At court, the calendar officials computed the new-moon days, the first of each month, and predicted and recorded events such as solar and lunar eclipses. Each had a different way to the answer, but all began from the same need: to understand how people, time and the heavens fit together. The twelve stops ahead take you back to those places and moments, where records in the chronicles, tales passed down and astronomical notes together bring back a seldom-told history: the history of the Vietnamese looking up at the sky."
+    }
+  ],
+  "bridges": {
+    "nhatnam": {
+      "title": "The land south of the Sun",
+      "q": "Where does this land lie under the sky?",
+      "text": "The knowledge of stars, seasons and calendars handed down so far shows that the Vietnamese long did more than gaze at the sky: they tried to read its movements. From here the story moves into another age: an age of written records, of measurements and of questions about geography and the heavens. While the land was still under the rule of northern dynasties, the position of this southern land mattered in setting the order of the realm. Curiously, the first landmark of this act comes from an emperor in the north, who wanted to know where that distant land lay under the same sky."
+    },
+    "nam1188": {
+      "title": "Those who reckoned their own calendar",
+      "q": "What day is it, and can the sky be foretold?",
+      "text": "From the measurements made under northern rule to the time the country won its independence, a new question took shape: could the Vietnamese compute time themselves and foretell what would happen in the sky? More than four centuries after the survey of 724, Thang Long had become the capital of an independent state. For a long time the Vietnamese calendar still shared its leap months with China's. The historian Hoang Xuan Han placed the turning point of that separation in 1080, though the date still needs further study. From the twelfth century, the chronicles show signs that the court of Dai Viet was taking the calendar into its own hands. And each time a solar or lunar eclipse came, the sky set the calendar makers a test: did the figures on the page really match what was happening above?"
+    },
+    "nam1817": {
+      "title": "Those who reckoned their own calendar (continued)",
+      "q": "What day is it, and can the sky be foretold?",
+      "text": "Calendars do not stand still. While the dynasties of East Asia kept adjusting their methods to follow the movements of the heavens, errors could still creep in, even in strong traditions of astronomy. The error of 1620 was not peculiar to the Inner Region: at the same time, Ming officials using the old method also got it wrong and answered for it at court. In 1645 the Qing adopted the Shixian method, opening a new period in Chinese calendar-making, while Vietnam kept the old method for more than another century. By the Tay Son period the Shixian method had been taken up, though the calendar did not always agree exactly with the Qing one. When the Nguyen dynasty began, new knowledge reached the court through an official who had served the Tay Son, bringing a set of calendar books in forty-two volumes and calculations able to foretell solar eclipses. From then on, making the calendar was no longer just inheriting a ready-made method, but a constant dialogue between mathematics, observation and the real sky."
+    },
+    "docuc": {
+      "title": "The Hue meridian",
+      "q": "What day is it, and where are we under the sky?",
+      "text": "Having a good method of calculation does not mean having an accurate calendar for every part of the country. However refined, the figures need a fixed point on the ground to be checked against the sky. Under the Nguyen dynasty, the story of astronomy therefore came back to a question first raised more than a thousand years earlier, when Nhat Nam and Giao Chau still appeared in the old records: where does this land lie in the wide world? This time the question was sharper. At what latitude do the capital, Hue, and the provinces lie, to place the stars correctly in their sky, and at what longitude, to fix the exact moment of midnight? Two questions that seem separate, time and place, finally meet at one point. To know exactly what day it is, you must first know where you stand on the Earth."
+    }
+  },
+  "stops": {
+    "tuarua": {
+      "where": "The plains of northern Vietnam (the Red River delta).",
+      "when": "From early May to early June, at daybreak before sunrise.",
+      "who": "Farmers who grow wet rice.",
+      "why": "Long before printed calendars were common, farmers already knew how to read the farming year from the movements of the sky. The cluster Tua Rua became the sign that it was time to plant the main rice crop, an experience of watching nature kept over many generations in the folk songs of the fields.",
+      "keep": "Tua Rua disappears for about forty days and then returns to the sky before dawn, marking the planting season in the experience of the farmer.",
+      "check": [
+        {
+          "q": "Why, around the middle of May, can you not see Tua Rua in the night sky?",
+          "a": "At that time the Sun lies close to the direction of Tua Rua in the sky. So the cluster rises and sets almost together with the Sun and is hidden in daylight."
+        },
+        {
+          "q": "What length of time does the folk song «Tua Rua, one month and ten days» speak of?",
+          "a": "It is the forty or so days when Tua Rua is missing from the night sky, before it shows again on the eastern horizon at daybreak. Folk speech calls that moment Tua Rua «turning back», the signal to plant the main crop."
+        }
+      ]
+    },
+    "cay": {
+      "where": "The plains of northern Vietnam.",
+      "when": "All year round; the story opens on an early winter night.",
+      "who": "Farmers, and the authors of the classical Chinese books.",
+      "why": "In the sky of a farming people, the groups of stars shaped like a plough and the figure of the Divine Farmer are bound to the rhythm of work and to beliefs about the harvest. Notably, the figure of the Divine Farmer has come down in two readings: one in folk songs, one in a book of 1902. Set beside the star system of the Chinese classics, those two nearly opposite regions of the sky also call up the allusion of Sam and Thuong, where astronomy and literature meet.",
+      "keep": "Sao Cay and Sao Than Nong lie on nearly opposite sides of the sky: they mark the seasons and, through the allusion of Sam and Thuong, enter literature as well.",
+      "check": [
+        {
+          "q": "Why can the three stars of Sao Ba help sailors find east and west?",
+          "a": "The three stars lie almost in a row, close to the celestial equator, so they rise near due east and set near due west. Fishermen can follow their path across the sky to keep their heading at sea."
+        },
+        {
+          "q": "In the line of the Tale of Kieu «Sam and Thuong, never true to her vow», which regions of the sky do Sam and Thuong mean?",
+          "a": "Sam is the region of Orion, which folk speech calls Sao Cay; Thuong is the region of Scorpius, marked by the red star Antares. The two lie nearly opposite each other and are hard to see high in the sky on the same night. That image became an allusion for separation in classical Chinese literature."
+        }
+      ]
+    },
+    "muong": {
+      "where": "Muong Bi, Hoa Binh, in the northern mountains.",
+      "when": "Over one year of the Muong calendar, with the moonlit nights rebuilt from records of 1896.",
+      "who": "Muong shamans and the Muong community.",
+      "why": "In the mountains of Hoa Binh, the Muong kept a calendar of their own called Khach Doi, recorded on twelve bamboo slips. The new year was set by the night the full Moon passes Sao Doi, a remarkable blend of watching the sky and organising the time of a community. The custom was also noted in the books of the Nguyen court, making it a notable trace of a folk calendar in Vietnam.",
+      "keep": "For the Muong, the night the full Moon meets Sao Doi, the stars of the Tua Rua cluster, opens a new year, recorded on twelve bamboo slips.",
+      "check": [
+        {
+          "q": "Why is there only one night a year when the full Moon is near Sao Doi?",
+          "a": "The Moon takes about 27.32 days to go once round the background of stars, but about 29.53 days to come back to full. That gap of more than two days moves the full Moon to a different region of stars each month. So only once a year does the full Moon pass close to Sao Doi."
+        },
+        {
+          "q": "In a Muong saying, what does «the day held back» tell us about the first day of the month?",
+          "a": "The Muong start the month from the evening the new crescent is seen, while the Kinh calendar takes the new-moon day, when the Moon can hardly be seen, as the first. So the first day of the month in this Muong reckoning usually falls on the second day of the Kinh calendar."
+        }
+      ]
+    },
+    "bamoc": {
+      "where": "The northern plains, the mountains of Hoa Binh and the central coast.",
+      "when": "Through the nights of the year, season after season.",
+      "who": "The Kinh, Muong and Cham communities.",
+      "why": "In different lands, three communities looked up at one sky and found landmarks of time in the regions around Tua Rua, Orion and Scorpius. Those likenesses open a hypothesis about shared folk knowledge of the sky. It remains a comparison to handle with care, since the sources are not enough to rebuild the exact shapes of the constellations in the Muong and Cham traditions.",
+      "keep": "Different in their words and customs, the Kinh, Muong and Cham all looked for landmarks of time in the stars around Tua Rua, Orion and Scorpius.",
+      "check": [
+        {
+          "q": "Why does this journey draw no constellation figures for the Muong and the Cham?",
+          "a": "The sources mostly record the names of the stars and their role in keeping time, not enough evidence to rebuild the shapes these two communities imagined. To avoid going beyond the records, the story gives the names without joining the stars into figures."
+        },
+        {
+          "q": "Which star groups on today's maps match the three groups that mark the year in the Cham calendar?",
+          "a": "They are Tua Rua (bituk bingu rung), Scorpius (bituk caow) and the three belt stars of Orion (bituk lingal). Comparing these landmarks across the Kinh, Muong and Cham is still a hypothesis that needs more research."
+        }
+      ]
+    },
+    "nhatnam": {
+      "where": "Luoyang, the northern capital; the city of Khu Tuc (assumed location); and the land of Giao Chau.",
+      "when": "From the first century, under Emperor Ming of Han, to the measurement of 442 and a record of the early sixth century.",
+      "who": "The clerk Zhang Zhong (Truong Trong), Emperor Ming of Han, and the people who measured shadows under northern rule.",
+      "why": "Lying south of the Tropic of Cancer, the land of Nhat Nam has a notable feature: at noon on the June solstice, shadows fall to the south. That feature is tied to the name Nhat Nam in the old geography. Later shadow measurements in Giao Chau gave a latitude of about 21.3° N in 442, a result that fits the location of the old seat of Giao Chau. From a shadow on the ground, people worked out the position of a whole territory.",
+      "keep": "In Vietnam, the noon shadow on the June solstice leans south; a feature of the sky that helped give the name Nhat Nam in the chronicles.",
+      "check": [
+        {
+          "q": "Why was Emperor Ming of Han puzzled by the name of the commandery Nhat Nam?",
+          "a": "In Luoyang, the noon Sun is always in the south, all year round. So the name «Nhat Nam», which can be read as «south of the Sun», surprised the emperor: he thought the people there must face north to see the Sun."
+        },
+        {
+          "q": "From a shadow 3 tac 2 phan long on a gnomon 80 tac high in Giao Chau in 442, what can later people work out?",
+          "a": "The ratio between the length of the shadow and the height of the gnomon gives the latitude of the place, about 21.3° N. The result fits the known location of the seat of Giao Chau at the time."
+        }
+      ]
+    },
+    "nam724": {
+      "where": "The sea off Giao Chau, at the southern end of the shadow survey of the Tang dynasty.",
+      "when": "The eighth lunar month of 724; the story then moves on to the sky of the twelfth month.",
+      "who": "Yuan Tai (Nguyen Thai), sent by the Tang court to take measurements, and Vietnamese fishermen at sea.",
+      "why": "The astronomical survey of 724 left a trace of southern stars that people in the northern capital could not see. Yet the stars missing from those star maps were familiar to the people of the Vietnamese coast, with names such as Sao Ca Liet and Sao Nam Tao. This stop shows the difference between the sky of the books and the sky known from the experience of local people.",
+      "keep": "The farther south you go, the more the sky shows stars missing from the northern books, yet familiar to fishermen as Ca Liet and Nam Tao.",
+      "check": [
+        {
+          "q": "Why do the star maps drawn in Luoyang have no Southern Cross?",
+          "a": "At the latitude of Luoyang, the region of sky deep toward the south celestial pole always stays below the horizon. So the people who watched and drew star maps there could never see those stars."
+        },
+        {
+          "q": "Which star groups does the sailors' rule «Out by Nam Tao, home by Bac Dau» speak of?",
+          "a": "For fishermen, Nam Tao is the Southern Cross in the south, and Bac Dau is the seven stars of the Big Dipper in Ursa Major in the north. This folk Nam Tao is Sao Ca Liet, not to be confused with Nan Dou (Nam Dau) in the Chinese star system."
+        }
+      ]
+    },
+    "nam1188": {
+      "where": "The capital, Thang Long, today's Hanoi.",
+      "when": "Noon, 24 August 1188, the first day of the seventh month in the Ly calendar and of the eighth month in the Song calendar.",
+      "who": "The Ly court and its historians.",
+      "why": "A solar eclipse that covered about 94% of the Sun's disc left a special trace in the records: the same day Giap Ty, the same event in the sky, yet the Vietnamese and the Song chronicles name two different months. The difference reflects different ways of setting the calendar, and is strong evidence that the Ly court computed its own calendar with its own leap months, no longer wholly the same as the Song calendar.",
+      "keep": "For the same solar eclipse of 1188, two chronicles give two different months, a sign that Dai Viet had its own calendar under the Ly.",
+      "check": [
+        {
+          "q": "How do we know that «seventh month, day Giap Ty» in the Vietnamese record and «eighth month, day Giap Ty» in the Song record mean the same day?",
+          "a": "The cycle of sixty day names runs on without a break, whatever each dynasty calls its months. Both records are also tied to one real solar eclipse, at noon on 24 August 1188."
+        },
+        {
+          "q": "Why were the Ly and Song calendars a whole month apart in 1188?",
+          "a": "The two courts computed their own calendars and placed their leap months differently. That difference is an important sign that the Ly had a calendar of their own instead of using the Song calendar unchanged."
+        }
+      ]
+    },
+    "nam1448": {
+      "where": "The Thua Thien Gate of the capital, Thang Long.",
+      "when": "Daybreak, 13 September 1448, the sixteenth day of the eighth lunar month, in the hour of the Cat (5 to 7 a.m.).",
+      "who": "The court astronomer Bui Thi Hanh and the court of the early Le dynasty.",
+      "why": "A correct astronomical prediction can still be dismissed because of the limits of what people can see. In 1448 Bui Thi Hanh foretold a lunar eclipse, but only a tiny part of the Moon was covered, low on the horizon at daybreak, so no one saw it. His report was therefore recorded as «reckless talk». Modern calculation shows he had both the day and the hour right, a case worth thinking about on the link between scientific prediction and what is actually seen.",
+      "keep": "In 1448 Bui Thi Hanh correctly foretold a lunar eclipse, but because no one saw it, the chronicles called his report «reckless».",
+      "check": [
+        {
+          "q": "If the astronomer Bui Thi Hanh was right, why did the officials at the Thua Thien Gate not see the eclipse?",
+          "a": "That night Earth's shadow covered less than 5% of the Moon's diameter, very hard to notice with the naked eye. And the Moon had already sunk close to the western horizon as dawn was breaking."
+        },
+        {
+          "q": "Is the word «reckless» in the chronicle an astronomical fact or the judgement of people at the time?",
+          "a": "It is the judgement of the historian, based on not seeing the eclipse with the naked eye. Modern calculations show that Bui Thi Hanh's prediction was in fact right in both day and hour."
+        }
+      ]
+    },
+    "nam1620": {
+      "where": "The port of Nuoc Man, in the Inner Region (old Binh Dinh, part of Gia Lai province since 2025).",
+      "when": "The night of 9 December 1620, the night of the sixteenth day of the eleventh lunar month.",
+      "who": "The heir Nguyen Phuc Ky, the astronomers of the Inner Region, and the Jesuit missionaries Cristoforo Borri and Francisco de Pina.",
+      "why": "In a busy port of the Inner Region in the early seventeenth century, Eastern and Western knowledge of the sky met. The astronomers serving the heir Nguyen Phuc Ky computed a lunar eclipse in advance but were one day off, the same kind of error that Ming officials using the old method also made. The missionaries' notes also show how the folk idea of a dragon swallowing the Moon stood beside the knowledge of La Hau and Ke Do in the calendar books. One event in the sky thus became a meeting point of calendars, beliefs and the astronomy of several cultures.",
+      "keep": "The dragon that swallows the Moon in folk belief and La Hau and Ke Do in the calendar books reflect one geometric fact: the two points where the Moon's orbit crosses the plane of the Sun's path.",
+      "check": [
+        {
+          "q": "Was the error in predicting the lunar eclipse of 1620 made only by the calendar makers of the Inner Region?",
+          "a": "No. At the same time, the Ming court astronomers, using the same method, also got it wrong and were punished. This shows the error was not peculiar to the Inner Region but reflected the limits of the calendar method of the time."
+        },
+        {
+          "q": "Why does the fullest Moon sometimes fall on the sixteenth day of the lunar month instead of the fifteenth?",
+          "a": "The Moon moves round the Earth at a speed that is not quite even, so the true moment of full Moon does not always fall on the calendar's fifteenth. The Moon can therefore be fullest on the sixteenth, as on the night of the eclipse of 1620."
+        }
+      ]
+    },
+    "nam1817": {
+      "where": "The capital, Hue.",
+      "when": "Books bought in 1809, calendar issued in 1812 for use from 1813, report of 1815, and two solar eclipses on 16 May and 9 November 1817.",
+      "who": "Nguyen Huu Than, Emperor Gia Long and the Nguyen court.",
+      "why": "From the books of the Lixiang kaocheng, based on the Shixian method, Nguyen Huu Than took up a new system of astronomical calculation and used it in the work of the court calendar. In 1815 he foretold the two solar eclipses of 1817, on the first day of the fourth and of the tenth lunar month; both happened as predicted. That achievement marked an important step in the Nguyen court's ability to foretell the sky. The Shixian method was then used in the Hiep Ky calendar from 1813 to 1945.",
+      "keep": "Using the Shixian method, Nguyen Huu Than foretold the two solar eclipses of 1817; the sky bore out both predictions.",
+      "check": [
+        {
+          "q": "Solar eclipses always happen on a new-moon day, so why were there eclipses in only two months of 1817?",
+          "a": "On most new-moon days the Moon passes a little above or below the Sun as seen from Earth, so it cannot cover it. A solar eclipse happens only when the Moon is close enough to one of the two points where its orbit crosses the plane of the Sun's path, the points called La Hau and Ke Do."
+        },
+        {
+          "q": "What was the official calendar of the Nguyen dynasty called, and until when was it used?",
+          "a": "It was called Hiep Ky, issued in 1812 and used from 1813. The Hiep Ky calendar went on being compiled and used until 1945."
+        }
+      ]
+    },
+    "docuc": {
+      "where": "The capital, Hue, and the provinces listed in the coordinate table of the Imperial Observatory (Kham Thien Giam).",
+      "when": "Under Emperor Minh Mang, in 1828 or 1837 (the sources disagree on the year of the measurement); calendar computed for the Hue meridian from 1839.",
+      "who": "Emperor Minh Mang and the officials of the Imperial Observatory.",
+      "why": "The Nguyen court did not only compute the movements of the heavens: it also measured the position of the capital and of places across the country. The latitude of Hue was found to be 16°22′30″, only about six minutes of arc from the true value. The results were gathered into a table of coordinates for the provinces. From 1839 the Hiep Ky calendar began to reckon its hours for the Hue meridian, a shift from using the time of the northern capital to setting time by the position of the Vietnamese capital itself.",
+      "keep": "Under Minh Mang, measuring the coordinates of the capital and the provinces opened the way to a calendar that took the Hue meridian as its standard of time.",
+      "check": [
+        {
+          "q": "If latitude is measured with Polaris, why can you not sight it once, at any hour, and take the result at once?",
+          "a": "In Minh Mang's time Polaris was still more than one and a half degrees from the north celestial pole, so through the night it traced a small circle round the pole. To find the height of the pole exactly, one has to sight the star at its highest and lowest points and take the average of the two."
+        },
+        {
+          "q": "What did it mean to compute the Hiep Ky calendar for the Hue meridian from 1839?",
+          "a": "From then on, the moments of the solar terms and the new-moon days in the calendar were computed by the solar time of the capital, Hue. The Nguyen calendar thus took the position of its own capital as the standard, instead of going on with Beijing time."
+        }
+      ]
+    },
+    "nam1881": {
+      "where": "The capital, Hue, and Beijing.",
+      "when": "The night of 21 December 1881, day Ky Suu in the Vietnamese calendar and day Canh Dan in the Qing calendar.",
+      "who": "Emperor Tu Duc and the officials of the Imperial Observatory.",
+      "why": "The courts of Hue and of the Qing both computed the moment of the winter solstice, with results only about seven minutes apart. But because the moment fell close to midnight and the two capitals lie on different meridians, the same instant was written down as two different days. It shows that dates depend not only on the cycles of the heavens but also on geography and on each place's convention of time. The same principle appears in modern history: in 1968 the Tet of Mau Than in northern Vietnam came one day before China's, because of the difference in time zones.",
+      "keep": "Where an observer stands on the Earth decides not only which stars appear before their eyes, but can also make one moment in the sky fall on two different days in the calendar.",
+      "check": [
+        {
+          "q": "In 1881 the two sides' times for the winter solstice were only 7 minutes apart; why were they written as two different days?",
+          "a": "Beijing lies east of Hue, so its local time is about 35 minutes ahead. Because that year's solstice fell close to midnight, it was still 21 December by Hue time but already the 22nd by Beijing time."
+        },
+        {
+          "q": "What does the winter solstice of 1881 help us understand about the Tet of Mau Than in 1968?",
+          "a": "From 1968 northern Vietnam computed its lunar calendar on Hanoi time instead of Beijing time. When the new Moon falls close to midnight, the difference in time can put the start of the new year on different days, so Tet in Vietnam and in China were one day apart."
+        }
+      ]
+    }
+  },
+  "terms": {
+    "tua-rua": {
+      "word": "Tua Rua",
+      "match": "Tua Rua",
+      "text": "Tua Rua is the Pleiades cluster (M45): to the naked eye, five to seven small points of light close together. The journey opens with it because, after about forty days out of sight, it reappears before dawn to announce the planting season."
+    },
+    "cay": {
+      "word": "transplanting rice",
+      "match": "planting",
+      "text": "Transplanting means pulling up young rice seedlings from the nursery bed and setting them evenly in a flooded field, where they grow into a crop. It has to be done in time, so when Tua Rua reappeared before dawn, farmers knew the last days for planting the main crop had come."
+    },
+    "vu-chiem": {
+      "word": "spring rice crop",
+      "match": "spring rice",
+      "text": "The spring crop (vu chiem) is the rice crop of the northern plains harvested around early summer, before the main crop. At the first stop, the spring rice has just been cut as farmers wait for Tua Rua to reappear and hurry to plant the next crop."
+    },
+    "vu-mua": {
+      "word": "main crop",
+      "match": "main crop",
+      "text": "The main crop (vu mua) is the rice crop planted right after the spring harvest, around early June. Folk songs remind farmers to watch for Tua Rua «turning back» to plant it in time; too slow, and the whole crop is lost."
+    },
+    "tiet-khi": {
+      "word": "solar terms",
+      "match": "solar terms|solar term",
+      "text": "The solar terms are twenty-four markers dividing the Sun's path through the year, tracking the changes of weather and of the farming seasons. From Mang Chung through the June solstice to the winter solstice, they are a shared measure by which farmers and the court alike followed the seasons."
+    },
+    "mang-chung": {
+      "word": "Mang Chung",
+      "match": "Mang Chung|Sao Mang",
+      "text": "Mang Chung is the solar term around early June; the Nguyen court renamed it Mang Hien, then Mang Thuc, to avoid the personal name of an emperor. Tua Rua reappears as the term Tieu Man gives way to Mang Chung, so folk speech also calls the cluster Sao Mang."
+    },
+    "sao-cay": {
+      "word": "Sao Cay",
+      "match": "Sao Cay",
+      "text": "Sao Cay, «the Plough», is the folk name for the region of Orion: the three belt stars and the row below them are the ploughshare, and the four stars around mark the banks of a square field. The belt stars are also called Sao Ba; they rise near due east and help fishermen steer for the shore."
+    },
+    "sao-than-nong": {
+      "word": "Sao Than Nong",
+      "match": "Sao Than Nong|Divine Farmer|Than Nong",
+      "text": "Sao Than Nong, the Divine Farmer, is the region of Scorpius, read in two ways: in folk songs, the four head stars are his back and the three middle stars with Antares are the plough; in a book of 1902, the four head stars are his hat, the three middle ones his shoulders, and the tail is Sao Vit, the Duck. The second stop shows both readings, because the sources do not agree."
+    },
+    "sam-thuong": {
+      "word": "Sam and Thuong",
+      "match": "Sam and Thuong",
+      "text": "Sam and Thuong is an allusion from the Zuo Zhuan about two stars, Sam (the region of Orion) and Thuong (the region of Antares), nearly opposite each other so they are never high at the same time. The second stop recalls it to keep the names of the classical books apart from the names farmers gave the same stars."
+    },
+    "nguoi-muong": {
+      "word": "the Muong",
+      "match": "the Muong|Muong",
+      "text": "The Muong are a people who have long lived in the northern mountains, around Muong Bi in Hoa Binh, for instance. They appear at the third and fourth stops through their own calendar, Khach Doi, which opens the new year on the night the full Moon meets Sao Doi."
+    },
+    "thay-mo": {
+      "word": "shaman (thay mo)",
+      "match": "shaman",
+      "text": "The thay mo is the keeper of traditional knowledge, rites and the Khach Doi calendar slips among the Muong. At the third stop, he reads the notches on twelve bamboo slips to know the day the Moon meets the stars and the first month of the year."
+    },
+    "sao-doi": {
+      "word": "Sao Doi",
+      "match": "Sao Doi",
+      "text": "Sao Doi is the Muong name for the Pleiades, the cluster the Kinh call Tua Rua. The third stop follows the full-moon night when the Moon passes Sao Doi, the sign the Muong use to choose the first month of the new year."
+    },
+    "thang-nhuan": {
+      "word": "leap month",
+      "match": "leap months|leap month",
+      "text": "A leap month is an extra month added in some years of a lunisolar calendar, to make up the eleven or so days the lunar year falls short of the solar year. At the seventh stop, the two courts placed their leap months differently, so the Ly and Song calendars were a whole month apart."
+    },
+    "nguoi-cham": {
+      "word": "the Cham",
+      "match": "the Cham|Cham",
+      "text": "The Cham are a people who have long lived on the central coast, in two main groups, the Cham Bani and the Cham Balamon. The fourth stop mentions the Cham calendar with its three star groups that mark the year, though the sources are not enough to draw their constellations."
+    },
+    "lich-sakawi": {
+      "word": "Sakawi calendar",
+      "match": "Sakawi|the Cham calendar",
+      "text": "The Sakawi is the calendar the Cham have used since after the fifteenth century, combining the Indian Saka calendar with the Jawi calendar, in a purely lunar and a lunisolar form. It appears at the fourth stop to show that several calendars once ran side by side in Vietnam."
+    },
+    "bac-thuoc": {
+      "word": "northern rule",
+      "match": "northern rule",
+      "text": "Northern rule (Bac thuoc) is the period from 207 BC to AD 938, when the north of today's Vietnam was a set of commanderies of the northern dynasties. The second act opens in this period because the earliest shadow measurements and notes on southern stars are found in the northern chronicles."
+    },
+    "nhat-nam": {
+      "word": "Nhat Nam",
+      "match": "Nhat Nam",
+      "text": "Nhat Nam was a commandery in the south under northern rule; the name means «south of the Sun», because the solstice shadow there leans south. The fifth stop begins with Emperor Ming of Han asking the clerk Zhang Zhong about this very name."
+    },
+    "giao-chau": {
+      "word": "Giao Chau",
+      "match": "Giao Chau",
+      "text": "Giao Chau (Jiaozhou) was the main administrative unit of the Vietnamese land under northern rule, with its seat in the Red River delta. It is where the shadow was measured in 442 at the fifth stop, and the sea where Yuan Tai saw strange stars in 724 at the sixth."
+    },
+    "lam-ap": {
+      "word": "Lam Ap",
+      "match": "Lam Ap",
+      "text": "Lam Ap (Linyi) is the name Chinese histories gave to the kingdom on the central coast of today's Vietnam, later called Champa. It appears at the fifth stop because of the shadow measured at its city of Khu Tuc."
+    },
+    "khu-tuc": {
+      "word": "Khu Tuc",
+      "match": "Khu Tuc",
+      "text": "Khu Tuc was an important city of Lam Ap, recorded in the Shui Jing Zhu, but its location is still debated. The fifth stop sets the scene at an assumed location of the city, where the shadow of an eight-foot gnomon fell eight inches to the south."
+    },
+    "cay-bieu": {
+      "word": "gnomon",
+      "match": "gnomon",
+      "text": "A gnomon is an upright post, eight feet (eighty tac) high, used to measure the length of the noon shadow. The fifth stop raises one to show how people of old measured the solstice shadow and from it worked out where they were, before any idea of latitude."
+    },
+    "chi-tuyen-bac": {
+      "word": "Tropic of Cancer",
+      "match": "Tropic of Cancer|tropic",
+      "text": "The Tropic of Cancer is the farthest parallel north where the Sun can stand straight overhead at noon, on the June solstice. It is the key to the second act: it explains why, in Vietnam, the solstice shadow leans to the south."
+    },
+    "ha-chi": {
+      "word": "June solstice",
+      "match": "June solstice|summer solstice",
+      "text": "The June solstice (ha chi) is the solar term around 21 June, the longest day of the year. At noon that day the Sun reaches its highest point in the north, so in Vietnam the shadow of a gnomon leans to the south."
+    },
+    "nha-duong": {
+      "word": "Tang dynasty",
+      "match": "Tang dynasty|Tang",
+      "text": "The Tang was the Chinese dynasty that ruled Giao Chau and Annam for nearly three centuries of northern rule. In 724 the Tang launched a survey of noon shadows from north to south, leaving the records of the sky at the sixth stop."
+    },
+    "sao-ca-liet": {
+      "word": "Sao Ca Liet",
+      "match": "Sao Ca Liet|Ca Liet",
+      "text": "Sao Ca Liet is the name Vietnamese fishermen gave to the Southern Cross (Crux): four stars in a kite shape; the ca liet is a small, flat-bodied fish. It closes the sixth stop, linking a region of sky without names in the Tang books to the seafaring knowledge of the Vietnamese."
+    },
+    "nam-tao": {
+      "word": "Nam Tao",
+      "match": "Nam Tao",
+      "text": "Nam Tao is another folk name for Sao Ca Liet, not to be confused with Nan Dou (Nam Dau) in the Chinese books, which lies in Sagittarius. The sixth stop quotes the rule «Out by Nam Tao, home by Bac Dau» to tell how fishermen kept their heading on the night sea."
+    },
+    "thang-long": {
+      "word": "Thang Long",
+      "match": "Thang Long",
+      "text": "Thang Long was the capital of Dai Viet under the Ly, Tran and Le dynasties; today it is Hanoi. It is the setting of the seventh and eighth stops, where the court kept the hours, made the calendar and awaited eclipses."
+    },
+    "nha-ly": {
+      "word": "Ly dynasty",
+      "match": "Ly dynasty|the Ly",
+      "text": "The Ly dynasty ruled from Thang Long and built the Chinh Duong tower in 1029 to keep the hours. The seventh stop shows, through the eclipse of 1188, that the Ly computed their own calendar, linked to the date of 1080 proposed by Hoang Xuan Han."
+    },
+    "ngay-soc": {
+      "word": "new-moon day",
+      "match": "new-moon days|new-moon day|new Moon",
+      "text": "The new-moon day (ngay soc) is the first day of the lunar month, when the Moon stands on the same side as the Sun and no one can see it. A solar eclipse can only happen on that day, which makes it a key date at the seventh and tenth stops."
+    },
+    "can-chi": {
+      "word": "sexagenary cycle",
+      "match": "sexagenary cycle|sixty day names",
+      "text": "The sexagenary cycle (can chi) combines ten stems and twelve branches into a round of sixty names, such as Giap Ty, that runs on day after day. Because the day Giap Ty does not depend on the name of the month, the seventh stop can tell that the Ly and Song records describe one and the same eclipse."
+    },
+    "quan-thai-su": {
+      "word": "court astronomer",
+      "match": "court astronomer",
+      "text": "The court astronomer (quan Thai su) was the official in charge of watching the sky, making the calendar and recording events in the heavens. The eighth stop tells of Bui Thi Hanh in 1448, who computed a lunar eclipse correctly yet was recorded as reckless."
+    },
+    "gio-mao": {
+      "word": "hour of the Cat",
+      "match": "hour of the Cat",
+      "text": "The hour of the Cat (gio Mao) is the fourth of the twelve double hours of day and night, roughly 5 to 7 a.m. today. At the eighth stop, Bui Thi Hanh announced an eclipse in this hour, and modern calculation puts its greatest phase at 5:17 a.m."
+    },
+    "canh": {
+      "word": "watch",
+      "match": "fifth watch",
+      "text": "A watch (canh) was one of the five parts into which the night was divided of old, longer or shorter with the seasons. The eighth stop opens before the fifth watch, as the officials stand in court dress, ready for the rite of rescuing the Moon."
+    },
+    "le-cuu-nhat-nguyet": {
+      "word": "rite of rescuing the Sun and Moon",
+      "match": "rescuing the Moon|rescue the Sun|rescuing the Sun",
+      "text": "The rite of rescuing the Sun and Moon was held during solar and lunar eclipses: the court performed a ceremony while people beat gongs and drums, blew horns and banged pots and pans to «save» the Sun or the Moon. It appears at the Thua Thien Gate in 1448 and at Nuoc Man in 1620; in 1840 Emperor Minh Mang remarked that beating drums to rescue the Sun was unreasonable."
+    },
+    "dang-trong": {
+      "word": "Inner Region (Dang Trong)",
+      "match": "Inner Region|Dang Trong",
+      "text": "The Inner Region (Dang Trong) was the southern land governed by the Nguyen lords in the seventeenth and eighteenth centuries, with its own calendar office. It is the setting of the ninth stop, at the port of Nuoc Man, where the local calendar met the reckoning of Western missionaries."
+    },
+    "dang-ngoai": {
+      "word": "Outer Region (Dang Ngoai)",
+      "match": "Outer Region|Dang Ngoai",
+      "text": "The Outer Region (Dang Ngoai) was the northern land ruled by the Le kings and the Trinh lords in the seventeenth and eighteenth centuries, using the Kham Thu calendar. It is named beside the Inner Region to show that for a time the land had two calendars side by side."
+    },
+    "giao-si-dong-ten": {
+      "word": "Jesuit missionaries",
+      "match": "Jesuit missionaries|Jesuits|missionary",
+      "text": "The Jesuits were European Catholic priests who came to preach from the seventeenth century, many of them skilled in mathematics and astronomy. They add a layer of sources seen from outside, such as the accounts of Borri and de Pina at the ninth stop."
+    },
+    "la-hau-ke-do": {
+      "word": "La Hau and Ke Do",
+      "match": "La Hau|Ke Do",
+      "text": "La Hau and Ke Do (Rahu and Ketu) are two names of Indian origin in the old calendar books for the two points where the Moon's path crosses the Sun's. The ninth stop shows that these points are the «dragon's head» and «dragon's tail» of the folk tale about eclipses."
+    },
+    "kham-thien-giam": {
+      "word": "Imperial Observatory",
+      "match": "Imperial Observatory|Observatory",
+      "text": "The Kham Thien Giam was the court office that watched the sky, made the calendar and kept the hours; under the Nguyen it was in Hue. It appears in the last three stops, from the prediction of 1817 and the measured latitudes of the provinces to the winter solstice of 1881."
+    },
+    "lich-hiep-ky": {
+      "word": "Hiep Ky calendar",
+      "match": "Hiep Ky",
+      "text": "The Hiep Ky was the calendar of the Nguyen dynasty, issued in 1812 and used from 1813 to 1945, reviving the name of a calendar of the Tran period. It runs through the last three stops, from the Shixian method to the switch to the Hue meridian in 1839."
+    },
+    "phep-thi-hien": {
+      "word": "Shixian method",
+      "match": "Shixian",
+      "text": "The Shixian method was the calendar method the Qing used from 1645, drawing on Western astronomy. The Tay Son already computed with it, and under the Nguyen it became the basis of the Hiep Ky calendar at the tenth stop."
+    },
+    "lich-tuong-khao-thanh": {
+      "word": "Lixiang kaocheng",
+      "match": "Lixiang kaocheng|forty-two volumes",
+      "text": "The Lixiang kaocheng is a set of calendar books in forty-two volumes compiled under the Kangxi emperor, setting out the Shixian method in full. In 1809 Nguyen Huu Than bought it on his embassy to China, and it underpinned his two eclipse predictions at the tenth stop."
+    },
+    "vi-do": {
+      "word": "latitude",
+      "match": "latitude",
+      "text": "Latitude is the angle that tells how many degrees a place lies north or south of the equator. It links the fifth and sixth stops to the eleventh, through measuring the noon shadow and the height of the north pole of the sky."
+    },
+    "kinh-tuyen": {
+      "word": "meridian",
+      "match": "meridian",
+      "text": "A meridian is a line joining the North Pole to the South Pole on the Earth's surface; each meridian has its own solar time. From 1839 the Vietnamese calendar was computed for the Hue meridian, which led to the solstice on two days at the twelfth stop."
+    },
+    "dong-chi": {
+      "word": "winter solstice",
+      "match": "winter solstice",
+      "text": "The winter solstice (dong chi) is the solar term around 21 or 22 December, the longest night of the year. At the twelfth stop, the solstice of 1881 fell close to midnight, so the Hue and Beijing calendars wrote two different days."
+    },
+    "khac": {
+      "word": "khac",
+      "match": "",
+      "text": "The khac was an old unit for dividing time: under the Han a day and night had 100 khac, later changed to 96, each equal to 15 minutes. At the twelfth stop, the time of the solstice of 1881 is written in double hours and khac, so it must be converted to modern time to compare."
+    }
+  },
+  "ending": [
+    {
+      "title": "Two questions become one",
+      "text": "The twelve stops have come to an end. The two questions that opened the journey, what day is it, and where does this land lie under the sky, have now met.\nTo fix the date, calendar makers had to follow the movements of both the Sun and the Moon. But for the calendar to match the rhythm of the sky over their own land, they also had to know exactly where they stood on the Earth. Latitude tells the path of the noon shadow and which stars can be seen; longitude tells the local time, and so the exact hour of midnight.\nCalendars and geography, seemingly two separate fields, turn out to be always bound together. A correct calendar needs not only an understanding of the sky but also the position of the person looking up at it."
+    },
+    {
+      "title": "The four acts looking back",
+      "text": "Looking back on the four acts, we see that knowledge of the sky in Vietnam was built up over many ages, many communities and many ways of watching. Each later layer did not erase the one before, but carried on, added to and widened what had been gathered.\nThe first act took us to the farmers, the Muong shaman and the Cham, communities who read the seasons from the rising and setting of the stars, knowing when to plant, when to harvest and when the new year begins.\nThe second act widened the view with measurements of the noon shadow, placing the land south of the tropic, and revealed a southern sky whose stars fishermen recognised and named.\nThe third act followed the calendar through memorable events: the different months in the Vietnamese and Song chronicles in 1188, the lunar eclipse prediction called «reckless» in 1448, the moonlit night of 1620 and the two solar eclipses foretold for 1817.\nThe fourth act brought the journey to the measured coordinates of the capital under the Nguyen, the Hue meridian as the standard of the calendar from 1839, and the winter solstice of 1881, when one moment in the sky was written as two different days in two places.\nFrom lore handed down to systematic calculation, from knowing the seasons to setting local time, each stop adds a part to the history of the Vietnamese watching and seeking to understand the sky."
+    },
+    {
+      "title": "Old traces in today's life",
+      "text": "Today clocks and printed calendars are everyday objects. We rarely need to look at the stars to know the season, or measure a shadow to tell the time of day. Yet traces of the old knowledge of the sky are still around us.\nKham Thien Street in Hanoi recalls the Kham Thien Giam, the office that once watched the heavens and made the court calendar. In Hue, the bell cast in 1822 at the Noon Gate still bears the twenty-eight lunar mansions of East Asian astronomy.\nThe calendar story of 1881 did not stay in the history books either. That the Tet of Mau Than in 1968 came one day earlier in Vietnam than in China shows that longitude and local time still shape how people set their dates in modern life.\nAnd when Pham Tuan flew into space in 1980, folk names such as Sao Cay, Sao Than Nong and Sao Vit were still recalled in the messages sent to him. Those simple names are part of the memory of how the Vietnamese once looked at the sky, named the stars and passed knowledge down the generations."
+    },
+    {
+      "title": "Onward under the stars",
+      "text": "This journey need not end on the last page. You can return to the map to choose another stop, or try «Ancient Skies» to rebuild a historical sky for any date and place.\nBut perhaps the simplest way to go on is to watch the sky yourself.\nThe sky above Vietnam today is still the sky that farmers, fishermen and calendar makers looked up at long ago. The stars that watched over so many generations keep moving, even if their names and the way people explain them may change.\nOn a clear evening, step away from the lights and take a moment to look up. Perhaps, among countless stars, you will spot the Tua Rua cluster or the three stars of Sao Ba, landmarks that once helped people read the seasons, find their way and understand the world they lived in."
+    }
+  ],
+  "guide": {
+    "tip": {
+      "storyMode": "Turn the explanations on or off: a context card before each stop, links between the acts and questions at the end. The narration stays the same.",
+      "storyTerm": "Click an underlined word for a short explanation; the narration pauses while you read.",
+      "storyTermClose": "Close the explanation and carry on.",
+      "storyBefore": "Read five short pages on the land, the eras and the old calendar before stop 1.",
+      "storyEnding": "Read the closing words of the journey.",
+      "storyGuideSkip": "Skip these pages and carry on.",
+      "storyAnswer": "Show the answer."
+    }
+  }
+}

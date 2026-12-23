@@ -1,0 +1,560 @@
+{
+  "ui": {
+    "explain": "Giảng giải",
+    "modeOn": "Đang giảng giải: có thẻ bối cảnh đầu chặng, câu nối giữa các hồi và câu hỏi cuối chặng. Bấm để chỉ nghe kể.",
+    "modeOff": "Đang chỉ nghe kể. Bấm để có thêm thẻ bối cảnh, câu nối giữa các hồi và câu hỏi cuối chặng.",
+    "before": "Trước khi lên đường",
+    "beforeOf": "Trước khi lên đường · {n}/{total}",
+    "act": "Hồi {n}",
+    "actQ": "Câu hỏi của hồi",
+    "stopOf": "Chặng {n}/{total}",
+    "where": "Ở đâu",
+    "when": "Khi nào",
+    "who": "Ai",
+    "why": "Vì sao đáng nhớ",
+    "keep": "Điều đọng lại",
+    "check": "Tự kiểm tra",
+    "answer": "Xem đáp án",
+    "next": "Tiếp",
+    "back": "Lùi",
+    "skip": "Bỏ qua",
+    "enter": "Vào chặng {n}",
+    "go": "Lên đường",
+    "ending": "Lời kết",
+    "endingOf": "Lời kết · {n}/{total}",
+    "toMap": "Về bản đồ hành trình",
+    "close": "Đóng",
+    "termAria": "Giải thích: {word}",
+    "acts": "Bốn hồi của hành trình",
+    "actStops": "Chặng {from} đến {to}"
+  },
+  "acts": [
+    {
+      "name": "Cuốn lịch trên nền trời",
+      "q": "Bây giờ là mùa nào, tháng nào?"
+    },
+    {
+      "name": "Vùng đất phía Nam Mặt Trời",
+      "q": "Mảnh đất này nằm ở đâu dưới gầm trời?"
+    },
+    {
+      "name": "Những người tự tính lịch",
+      "q": "Hôm nay là ngày nào, và có thể đoán trước bầu trời hay không?"
+    },
+    {
+      "name": "Kinh tuyến Huế",
+      "q": "Hôm nay là ngày nào, và ta đang ở đâu dưới bầu trời?"
+    }
+  ],
+  "before": [
+    {
+      "title": "Dải đất phía Nam chí tuyến",
+      "text": "Từ miền núi phía Bắc đến những đồng bằng phương Nam, từ dãy Trường Sơn hướng ra biển Đông, đất Việt nằm trọn dưới đường chí tuyến Bắc. Đó là một vị trí địa lý đặc biệt, nơi Mặt Trời có những ngày đi qua gần như thẳng đỉnh đầu. Vào chính ngọ ngày hạ chí, khi Mặt Trời đạt vị trí cao nhất trong năm, bóng của vạn vật lại nghiêng về phương Nam. Và khi đêm xuống, bầu trời phương Nam mở ra những vùng sao mà người ở kinh đô phương Bắc không thể cùng nhìn thấy. Cũng từ vị trí ấy, một bầu trời riêng đã trở thành một phần trong đời sống, văn hóa và ký ức của cư dân đất Việt."
+    },
+    {
+      "title": "Gần hai nghìn năm",
+      "text": "Muốn hiểu người Việt xưa đã nhìn thấy gì trên bầu trời, có lẽ phải bắt đầu bằng việc lần ngược thời gian. Hành trình này được kể qua mười hai chặng, chia thành bốn hồi, trải dài gần hai nghìn năm lịch sử. Bốn chặng đầu đưa ta về một miền ký ức xa xưa, nơi tri thức về sao trời được lưu giữ qua lời kể dân gian, tập quán làng quê và những kinh nghiệm truyền đời của cư dân miền núi. Tám chặng tiếp theo lần theo những dấu mốc lịch sử có thể xác định, từ thời Bắc thuộc, qua các triều đại Lý, Trần, Lê, thời Đàng Trong – Đàng Ngoài, Tây Sơn đến triều Nguyễn. Và rồi, hành trình khép lại ở một thời điểm tưởng như rất gần với chúng ta: cái Tết năm 1968. Qua từng thời đại, bầu trời vẫn ở đó, chỉ có con người và cách họ nhìn lên bầu trời là không ngừng đổi thay."
+    },
+    {
+      "title": "Ba bầu trời, một góc nhìn",
+      "text": "Không phải mọi người trên cùng một dải đất đều nhìn bầu trời theo cùng một cách. Với người nông dân, những vì sao là dấu hiệu của mùa màng, thời tiết và nhịp vận hành của ruộng đồng. Với ngư dân, chúng trở thành những cột mốc định hướng giữa biển khơi. Trong các cộng đồng dân tộc như người Mường hay người Chăm, bầu trời còn gắn với những hệ thống lịch pháp, tín ngưỡng và tri thức riêng được gìn giữ qua nhiều thế hệ. Trong khi đó, tại kinh thành, các nhà thiên văn của triều đình quan sát thiên tượng theo hệ thống tinh tú trong thư tịch chữ Hán, phục vụ việc làm lịch và ghi chép những biến đổi trên trời. Từ thế kỷ XVII, những giáo sĩ phương Tây lại mang đến một lớp tư liệu khác, ghi nhận bầu trời xứ Việt qua góc nhìn của những người đến từ bên ngoài. Ba lớp tri thức, ba cách nhìn, nhưng cùng tồn tại trên một bầu trời. Lịch sử thiên văn Việt Nam vì thế không phải một dòng chảy đơn nhất, mà là nơi nhiều truyền thống quan sát và lý giải vũ trụ gặp gỡ, tiếp nối và bồi đắp lẫn nhau."
+    },
+    {
+      "title": "Hai nhịp quay của tờ lịch",
+      "text": "Với người xưa, thời gian không chỉ được đếm bằng những ngày nối tiếp nhau. Nó còn được nhận biết qua tuần trăng, mùa nắng và nhịp chuyển mình của đất trời. Lịch Việt truyền thống là lịch âm dương, kết hợp chu kỳ của Mặt Trăng để xác định tháng với chu kỳ biểu kiến của Mặt Trời để điều hòa năm và mùa. Một tháng trăng kéo dài khoảng 29,5 ngày, khiến mười hai tháng chỉ có khoảng 354 ngày, ngắn hơn năm Mặt Trời chừng mười một ngày. Bởi vậy, sau một số năm, người xưa phải thêm tháng nhuận để giữ cho lịch tháng không rời xa vòng tuần hoàn của mùa vụ. Bên cạnh đó, vòng chuyển động biểu kiến của Mặt Trời được chia thành hai mươi bốn tiết khí, đánh dấu những biến chuyển tinh tế của thời tiết và khí hậu. Ngày tháng lại được ghi bằng hệ Can Chi, vận hành theo chu kỳ sáu mươi tổ hợp. Từ ánh trăng đến bóng nắng, từ mùa gieo hạt đến ngày thu hoạch, tờ lịch xưa là nỗ lực của con người nhằm tìm thấy trật tự trong nhịp vận hành không ngừng của tự nhiên."
+    },
+    {
+      "title": "Câu hỏi dẫn đường",
+      "text": "Từ những cánh đồng làng quê đến núi rừng, từ cửa biển đến kinh thành, con người ở mọi thời đại đều từng đối diện với hai câu hỏi tưởng chừng giản dị: Hôm nay là ngày nào? Và ta đang ở đâu dưới bầu trời rộng lớn này?\nNgười nông dân tìm câu trả lời trong chu kỳ mùa vụ và những vì sao quen thuộc. Thầy mo lưu giữ tri thức về thời gian qua lịch tục và những quan niệm của cộng đồng. Người đi biển đọc phương hướng từ các chòm sao để tìm đường giữa đại dương. Còn trong triều đình, các quan làm lịch tính toán ngày sóc, ngày mồng Một, dự báo và ghi chép những hiện tượng như nhật thực, nguyệt thực. Mỗi người có một cách tìm lời giải, nhưng tất cả đều bắt đầu từ cùng một nhu cầu: hiểu được mối liên hệ giữa con người, thời gian và vũ trụ. Mười hai chặng đường phía trước sẽ đưa chúng ta trở lại những không gian và thời khắc ấy, nơi từng dấu tích trong sử sách, từng lời truyền kể và từng ghi chép thiên văn cùng góp phần tái hiện một lịch sử ít được kể: lịch sử người Việt nhìn lên bầu trời."
+    }
+  ],
+  "bridges": {
+    "nhatnam": {
+      "title": "Vùng đất phía Nam Mặt Trời",
+      "q": "Mảnh đất này nằm ở đâu dưới gầm trời?",
+      "text": "Những tri thức truyền đời về sao trời, mùa vụ và lịch pháp đã cho thấy người Việt từ lâu không chỉ ngước nhìn bầu trời, mà còn tìm cách đọc hiểu những chuyển động của nó. Nhưng từ đây, câu chuyện bước sang một thời đại khác: thời đại của những ghi chép lịch sử, những phép đo và những câu hỏi mang tính địa lý thiên văn. Khi đất Việt còn nằm dưới quyền cai trị của các triều đại phương Bắc, vị trí của vùng đất phương Nam đã trở thành một vấn đề đáng quan tâm trong việc xác lập trật tự của thiên hạ. Thật thú vị, dấu mốc đầu tiên của hành trình này lại bắt nguồn từ một vị hoàng đế ở phương Bắc, người muốn biết mảnh đất xa xôi ấy nằm ở đâu dưới cùng một vòm trời."
+    },
+    "nam1188": {
+      "title": "Những người tự tính lịch",
+      "q": "Hôm nay là ngày nào, và có thể đoán trước bầu trời hay không?",
+      "text": "Từ những phép đo dưới thời Bắc thuộc đến khi đất nước giành được quyền tự chủ, một câu hỏi mới dần hình thành: liệu người Việt có thể tự mình tính toán thời gian và dự báo những biến đổi trên bầu trời? Hơn bốn thế kỷ sau chuyến đo năm 724, Thăng Long đã trở thành kinh đô của một quốc gia độc lập. Trong một thời gian dài, lịch Việt vẫn còn chung những mốc tháng nhuận với Trung Hoa. Hoàng Xuân Hãn từng xác định năm 1080 là dấu mốc quan trọng cho sự tách biệt ấy, dù vấn đề niên đại vẫn còn cần được khảo cứu thêm. Từ thế kỷ XII, sử sách đã để lại những dấu hiệu cho thấy triều đình Đại Việt từng bước tự đảm nhận việc tính lịch. Và mỗi lần nhật thực, nguyệt thực xuất hiện, bầu trời lại đặt trước những người làm lịch một phép thử: liệu những con số trên tờ lịch có thực sự khớp với những gì đang diễn ra trên cao?"
+    },
+    "nam1817": {
+      "title": "Những người tự tính lịch",
+      "q": "Hôm nay là ngày nào, và có thể đoán trước bầu trời hay không?",
+      "text": "Lịch pháp không đứng yên cùng thời gian. Trong khi các triều đại phương Đông liên tục điều chỉnh phương pháp tính toán để theo kịp chuyển động của thiên thể, những sai lệch vẫn có thể xuất hiện ngay cả ở những nền thiên văn phát triển. Sai số năm 1620 không chỉ xảy ra tại Đàng Trong; cùng thời điểm ấy, các quan nhà Minh sử dụng phép lịch cũ cũng tính sai và chịu trách nhiệm trước triều đình. Năm 1645, nhà Thanh chuyển sang phép Thì Hiến, mở ra một giai đoạn mới trong lịch pháp Trung Hoa, trong khi nước Việt tiếp tục sử dụng phép cũ thêm hơn một thế kỷ. Đến thời Tây Sơn, phép Thì Hiến đã được tiếp nhận, nhưng việc tính lịch vẫn chưa phải lúc nào cũng hoàn toàn trùng khớp với lịch Thanh. Khi triều Nguyễn bắt đầu, những tri thức mới tiếp tục được đưa vào triều đình qua một vị quan từng phục vụ nhà Tây Sơn, mang theo bộ sách lịch gồm bốn mươi hai quyển và những phép tính có thể báo trước nhật thực. Từ đây, làm lịch không còn đơn thuần là kế thừa một phương pháp có sẵn, mà trở thành cuộc đối thoại liên tục giữa toán học, quan sát và bầu trời thực tế."
+    },
+    "docuc": {
+      "title": "Kinh tuyến Huế",
+      "q": "Hôm nay là ngày nào, và ta đang ở đâu dưới bầu trời?",
+      "text": "Có được một phép tính tốt chưa có nghĩa là đã có một tờ lịch chính xác cho mọi miền đất nước. Những con số dù tinh vi đến đâu cũng cần một điểm tựa trên mặt đất để đối chiếu với bầu trời. Dưới triều Nguyễn, câu chuyện thiên văn vì thế quay trở lại một vấn đề từng được đặt ra từ hơn một nghìn năm trước, thuở Nhật Nam và Giao Châu còn hiện diện trong những ghi chép cổ: đất Việt nằm ở đâu trong không gian rộng lớn? Lần này, câu hỏi được đặt ra cụ thể hơn. Kinh thành Huế và các vùng đất trong nước nằm ở vĩ độ nào để xác định vị trí các thiên thể trên bầu trời, và ở kinh độ nào để xác định chính xác thời điểm giữa đêm? Hai câu hỏi tưởng chừng tách biệt – thời gian và không gian – cuối cùng gặp nhau tại một điểm. Muốn biết chính xác hôm nay là ngày nào, trước hết phải biết mình đang đứng ở đâu trên Trái Đất."
+    }
+  },
+  "stops": {
+    "tuarua": {
+      "where": "Đồng bằng Bắc Bộ.",
+      "when": "Từ đầu tháng 5 đến đầu tháng 6 dương lịch, vào lúc rạng sáng trước bình minh.",
+      "who": "Những người nông dân trồng lúa nước.",
+      "why": "Từ rất lâu trước khi lịch giấy trở nên phổ biến, người nông dân đã biết đọc mùa vụ qua những chuyển động trên bầu trời. Chùm sao Tua Rua trở thành dấu hiệu báo thời điểm cấy lúa vụ mùa, một kinh nghiệm quan sát thiên nhiên được gìn giữ qua nhiều thế hệ trong lời ca dao đồng ruộng.",
+      "keep": "Tua Rua khuất bóng khoảng bốn mươi ngày rồi trở lại trên nền trời trước bình minh, đánh dấu nhịp mùa cấy trong kinh nghiệm của người nông dân.",
+      "check": [
+        {
+          "q": "Vì sao vào khoảng giữa tháng 5 dương lịch, ngước nhìn bầu trời đêm lại không thấy chùm Tua Rua?",
+          "a": "Vào thời điểm này, Mặt Trời nằm gần hướng của chùm Tua Rua trên bầu trời. Vì thế, chùm sao mọc và lặn gần như cùng lúc với Mặt Trời, bị ánh sáng ban ngày che khuất."
+        },
+        {
+          "q": "Câu ca dao «Tua Rua một tháng mười ngày» nói đến khoảng thời gian nào?",
+          "a": "Đó là khoảng bốn mươi ngày Tua Rua vắng bóng trên bầu trời đêm, trước khi xuất hiện trở lại ở chân trời Đông vào lúc rạng sáng. Dân gian gọi thời điểm ấy là Tua Rua «quặt lại», báo hiệu mùa cấy vụ mùa."
+        }
+      ]
+    },
+    "cay": {
+      "where": "Đồng bằng Bắc Bộ.",
+      "when": "Quanh năm; câu chuyện mở ra trong một đêm đầu mùa đông.",
+      "who": "Những người nông dân và các tác giả thư tịch chữ Hán.",
+      "why": "Trong bầu trời của cư dân nông nghiệp, những vùng sao mang hình dáng chiếc cày và hình tượng Thần Nông gắn liền với nhịp lao động và tín ngưỡng mùa màng. Đáng chú ý, hình tượng Thần Nông được lưu truyền qua hai cách diễn giải: một trong ca dao dân gian, một trong sách năm 1902. Khi đặt cạnh hệ thống sao trong thư tịch chữ Hán, những vùng sao gần đối nhau ấy còn gợi lên điển tích Sâm Thương, nơi thiên văn và văn chương cùng gặp gỡ.",
+      "keep": "Sao Cày và Sao Thần Nông nằm gần hai phía đối nhau trên bầu trời, vừa chỉ dấu mùa vụ, vừa đi vào văn chương qua điển tích Sâm Thương.",
+      "check": [
+        {
+          "q": "Vì sao ba ngôi sao của Sao Ba có thể giúp người đi biển nhận biết hướng Đông và hướng Tây?",
+          "a": "Ba ngôi sao nằm gần thẳng hàng và sát xích đạo trời, nên mọc gần chính Đông và lặn gần chính Tây. Ngư dân có thể dựa vào đường đi biểu kiến của chúng để định hướng khi đi biển."
+        },
+        {
+          "q": "Trong câu Kiều «Sâm Thương chẳng vẹn chữ tòng», hai tên Sâm và Thương chỉ những vùng sao nào?",
+          "a": "Sâm chỉ vùng sao thuộc chòm Orion, nơi dân gian gọi là Sao Cày; Thương chỉ vùng sao thuộc chòm Bọ Cạp, nổi bật với ngôi sao đỏ Antares. Hai vùng sao nằm gần đối nhau trên bầu trời, khó cùng xuất hiện ở vị trí cao trong một đêm. Hình ảnh ấy trở thành điển tích tượng trưng cho sự chia lìa trong văn chương chữ Hán."
+        }
+      ]
+    },
+    "muong": {
+      "where": "Mường Bi, Hòa Bình.",
+      "when": "Theo một vòng năm của lịch Mường, với những đêm trăng được tái dựng từ tư liệu năm 1896.",
+      "who": "Các thầy mo và cộng đồng người Mường.",
+      "why": "Giữa núi rừng Hòa Bình, người Mường từng duy trì một hệ thống lịch riêng mang tên Khách Đoi, được ghi lại trên mười hai thẻ tre. Năm mới được xác định theo đêm trăng tròn đi qua Sao Đoi, cho thấy sự kết hợp độc đáo giữa quan sát thiên thể và cách tổ chức thời gian của cộng đồng. Tập tục này còn được ghi nhận trong sử sách triều Nguyễn, trở thành dấu tích đáng chú ý về lịch pháp dân gian Việt Nam.",
+      "keep": "Với người Mường, đêm trăng tròn gặp Sao Đoi – vùng sao gắn với chùm Tua Rua – mở đầu một năm mới, được ghi dấu trên mười hai thẻ tre.",
+      "check": [
+        {
+          "q": "Vì sao trong một năm chỉ có một đêm trăng tròn ở gần Sao Đoi?",
+          "a": "Mặt Trăng cần khoảng 27,32 ngày để đi hết một vòng so với nền sao, nhưng phải mất khoảng 29,53 ngày để trở lại pha trăng tròn. Sự chênh lệch hơn hai ngày khiến vị trí của trăng rằm dịch chuyển qua các vùng sao qua từng tháng. Vì vậy, chỉ có một thời điểm trong năm trăng tròn đi gần Sao Đoi."
+        },
+        {
+          "q": "Trong tục ngữ Mường, cách gọi «ngày lui» cho biết điều gì về ngày đầu tháng?",
+          "a": "Người Mường xác định ngày đầu tháng từ thời điểm nhìn thấy trăng non, trong khi lịch Kinh lấy ngày sóc – thời điểm Mặt Trăng gần như không thể nhìn thấy – làm ngày mồng Một. Vì vậy, ngày đầu tháng theo cách tính này của người Mường thường tương ứng với ngày mồng Hai trong lịch Kinh."
+        }
+      ]
+    },
+    "bamoc": {
+      "where": "Đồng bằng Bắc Bộ, miền núi Hòa Bình và dải duyên hải miền Trung.",
+      "when": "Qua các mùa đêm nối tiếp trong năm.",
+      "who": "Cộng đồng người Kinh, người Mường và người Chăm.",
+      "why": "Trên những vùng đất khác nhau, ba cộng đồng cùng hướng mắt về một bầu trời, tìm thấy những dấu mốc thời gian trong các vùng sao quanh Tua Rua, Orion và Bọ Cạp. Những điểm tương đồng ấy mở ra giả thuyết về sự giao thoa trong tri thức quan sát thiên văn dân gian. Tuy nhiên, đây vẫn là một hướng đối chiếu cần thận trọng, bởi tư liệu hiện có chưa đủ để phục dựng chính xác hình dạng chòm sao trong truyền thống của người Mường và người Chăm.",
+      "keep": "Khác nhau trong tiếng gọi và tập quán, người Kinh, Mường, Chăm vẫn cùng tìm dấu mốc thời gian trên những vùng sao quanh Tua Rua, Orion và Bọ Cạp.",
+      "check": [
+        {
+          "q": "Vì sao hành trình này không vẽ hình các chòm sao của người Mường và người Chăm?",
+          "a": "Tư liệu hiện có chủ yếu ghi lại tên gọi và vai trò của các ngôi sao trong việc xác định thời gian, chưa đủ chứng cứ để phục dựng hình dạng các chòm sao theo cách hình dung của hai cộng đồng. Vì vậy, để tránh suy diễn vượt quá sử liệu, nội dung chỉ giới thiệu tên gọi mà không tự nối các ngôi sao thành hình."
+        },
+        {
+          "q": "Ba nhóm sao được dùng làm mốc năm trong lịch người Chăm tương ứng với những vùng sao nào trên bản đồ thiên văn hiện nay?",
+          "a": "Đó là Tua Rua (bituk bingu rung), Bọ Cạp (bituk caow) và ba ngôi sao ở thắt lưng chòm Orion (bituk lingal). Tuy nhiên, việc đối chiếu các dấu mốc này giữa ba cộng đồng Kinh, Mường và Chăm hiện vẫn là một giả thuyết cần được tiếp tục nghiên cứu."
+        }
+      ]
+    },
+    "nhatnam": {
+      "where": "Kinh đô Lạc Dương phương Bắc, thành Khu Túc (vị trí giả định) và vùng đất Giao Châu.",
+      "when": "Từ thế kỷ I, dưới thời Hán Minh Đế, đến cuộc đo đạc năm 442 và một ghi chép đầu thế kỷ VI.",
+      "who": "Viên lại Trương Trọng, vua Hán Minh Đế và những người thực hiện phép đo bóng thời Bắc thuộc.",
+      "why": "Nằm về phía Nam chí tuyến Bắc, vùng đất Nhật Nam có một đặc điểm thiên văn đáng chú ý: vào chính ngọ ngày hạ chí, bóng nắng đổ về phương Nam. Chính đặc điểm ấy gắn với tên gọi Nhật Nam trong lịch sử địa lý cổ. Những phép đo bóng về sau tại Giao Châu còn cho phép xác định vĩ độ khoảng 21,3° Bắc trong năm 442, một kết quả phù hợp với vị trí trị sở Giao Châu xưa. Từ bóng nắng trên mặt đất, con người đã tìm cách xác định vị trí của cả một vùng lãnh thổ.",
+      "keep": "Trên đất Việt, bóng nắng giữa trưa hạ chí ngả về phương Nam; một đặc điểm thiên văn đã góp phần làm nên tên gọi Nhật Nam trong sử sách.",
+      "check": [
+        {
+          "q": "Vì sao vua Hán Minh Đế lại thắc mắc khi nghe tên quận Nhật Nam?",
+          "a": "Tại kinh đô Lạc Dương, Mặt Trời vào giữa trưa quanh năm luôn ở phía Nam. Vì thế, tên gọi «Nhật Nam» – có thể hiểu là «phía Nam Mặt Trời» – khiến nhà vua ngạc nhiên, bởi ông cho rằng người sống ở đó hẳn phải quay mặt về phía Bắc mới nhìn thấy Mặt Trời."
+        },
+        {
+          "q": "Từ số đo bóng nắng dài 3 tấc 2 phân trên cây biểu cao 80 tấc ở Giao Châu năm 442, người đời sau có thể xác định điều gì?",
+          "a": "Tỉ lệ giữa chiều dài bóng và chiều cao cây biểu cho phép ước tính vĩ độ địa lý của nơi đo, vào khoảng 21,3° Bắc. Kết quả này phù hợp với vị trí được xác định của trị sở Giao Châu thời bấy giờ."
+        }
+      ]
+    },
+    "nam724": {
+      "where": "Vùng biển Giao Châu, tại đầu mút phía Nam của đợt đo bóng thời nhà Đường.",
+      "when": "Tháng Tám âm lịch năm 724; câu chuyện tiếp nối đến bầu trời tháng Chạp.",
+      "who": "Nguyên Thái, người được triều Đường cử đi đo đạc, và những ngư dân Việt trên biển.",
+      "why": "Cuộc khảo sát thiên văn năm 724 đã để lại dấu vết về những vùng sao phương Nam nằm ngoài khả năng quan sát của người ở kinh đô phương Bắc. Nhưng những ngôi sao vắng mặt trong bản đồ trời ấy lại hiện diện thân thuộc trong đời sống cư dân vùng biển Việt Nam, với những tên gọi như Sao Cá Liệt và Sao Nam Tào. Chặng này mở ra sự khác biệt giữa bầu trời trong thư tịch và bầu trời được nhận biết qua kinh nghiệm quan sát của cư dân bản địa.",
+      "keep": "Càng đi về phương Nam, bầu trời càng mở ra những ngôi sao vắng bóng trong thư tịch phương Bắc, nhưng thân thuộc với ngư dân qua tên gọi Cá Liệt, Nam Tào.",
+      "check": [
+        {
+          "q": "Vì sao các bản đồ sao được vẽ ở kinh đô Lạc Dương không có vùng trời Chữ Thập Phương Nam?",
+          "a": "Ở vĩ độ của Lạc Dương, vùng trời nằm sâu về phía cực Nam luôn ở dưới đường chân trời. Do đó, những người quan sát và vẽ bản đồ sao tại Trung Nguyên không thể nhìn thấy các ngôi sao thuộc khu vực này."
+        },
+        {
+          "q": "Câu dặn đi biển «Ra Nam Tào, vào Bắc Đẩu» nhắc đến những nhóm sao nào?",
+          "a": "Trong cách gọi của ngư dân, Nam Tào chỉ vùng sao Chữ Thập Phương Nam ở hướng Nam, còn Bắc Đẩu là nhóm bảy sao thuộc chòm Đại Hùng ở hướng Bắc. Nam Tào trong cách gọi dân gian này gắn với Sao Cá Liệt, cần phân biệt với chòm Nam Đẩu trong hệ thống thiên văn chữ Hán."
+        }
+      ]
+    },
+    "nam1188": {
+      "where": "Kinh thành Thăng Long, nay là Hà Nội.",
+      "when": "Trưa ngày 24 tháng 8 năm 1188 dương lịch, tương ứng mồng Một tháng Bảy theo lịch Lý và mồng Một tháng Tám theo lịch Tống.",
+      "who": "Triều đình và các sử quan nhà Lý.",
+      "why": "Một lần nhật thực che khuất khoảng 94% đĩa Mặt Trời đã để lại một dấu vết đặc biệt trong sử sách: cùng ngày Giáp Tý, cùng một hiện tượng thiên văn, nhưng sử Việt và sử Tống lại ghi nhận hai tháng khác nhau. Sự sai biệt này phản ánh những khác biệt trong cách xác lập lịch pháp, đồng thời là bằng chứng quan trọng cho thấy triều đình nhà Lý đã tự tính lịch với chu kỳ tháng nhuận riêng, không còn hoàn toàn đồng nhất với lịch nhà Tống.",
+      "keep": "Cùng một lần nhật thực năm 1188, hai bộ sử ghi nhận hai tháng khác nhau – dấu tích cho thấy Đại Việt đã có hệ thống tính lịch riêng dưới triều Lý.",
+      "check": [
+        {
+          "q": "Làm sao biết «tháng Bảy, ngày Giáp Tý» trong sử Việt và «tháng Tám, ngày Giáp Tý» trong sử Tống cùng chỉ một ngày?",
+          "a": "Vòng can chi gồm sáu mươi ngày được đếm liên tục, không phụ thuộc vào cách đặt tên tháng của từng triều đại. Cả hai ghi chép đều gắn với cùng một lần nhật thực đã xảy ra vào trưa ngày 24 tháng 8 năm 1188 theo dương lịch."
+        },
+        {
+          "q": "Vì sao lịch nhà Lý và lịch nhà Tống năm 1188 lại lệch nhau trọn một tháng?",
+          "a": "Hai triều đình tự tính lịch và xác định vị trí đặt tháng nhuận theo những cách khác nhau. Sự chênh lệch này là một dấu hiệu quan trọng cho thấy nhà Lý đã có hệ thống lịch pháp riêng, thay vì sử dụng nguyên vẹn lịch nhà Tống."
+        }
+      ]
+    },
+    "nam1448": {
+      "where": "Cửa Thừa Thiên, kinh thành Thăng Long.",
+      "when": "Rạng sáng ngày 13 tháng 9 năm 1448 dương lịch, tức ngày 16 tháng Tám âm lịch, vào giờ Mão.",
+      "who": "Quan Thái sử Bùi Thì Hanh và triều đình thời Lê sơ.",
+      "why": "Một dự báo thiên văn chính xác đôi khi vẫn có thể bị phủ nhận bởi giới hạn quan sát của con người. Năm 1448, Bùi Thì Hanh tâu báo trước một lần nguyệt thực, nhưng hiện tượng diễn ra với phần Mặt Trăng bị che khuất rất nhỏ, lại nằm sát chân trời lúc rạng sáng nên không được mọi người nhìn thấy. Lời tâu vì thế bị sử sách ghi là «nói càn». Tuy nhiên, những tính toán thiên văn hiện đại xác nhận ông đã dự báo đúng cả ngày lẫn giờ, tạo nên một trường hợp đáng suy ngẫm về mối quan hệ giữa dự báo khoa học và quan sát thực tế.",
+      "keep": "Năm 1448, Bùi Thì Hanh dự báo đúng một lần nguyệt thực, nhưng vì hiện tượng không được nhìn thấy, lời tâu của ông bị sử sách chép là «nói càn».",
+      "check": [
+        {
+          "q": "Nếu quan Thái sử Bùi Thì Hanh đã tính đúng, vì sao các quan đứng ở cửa Thừa Thiên lại không nhìn thấy nguyệt thực?",
+          "a": "Đêm ấy, bóng Trái Đất chỉ che khuất chưa đến 5% đường kính biểu kiến của Mặt Trăng, nên hiện tượng rất khó nhận ra bằng mắt thường. Hơn nữa, Mặt Trăng đã xuống sát chân trời Tây trong lúc bình minh bắt đầu ló rạng."
+        },
+        {
+          "q": "Cụm từ «nói càn» trong sử sách phản ánh sự thật thiên văn hay là lời phán xét của người đương thời?",
+          "a": "Đó là lời phán xét của người chép sử dựa trên việc không nhìn thấy nguyệt thực bằng mắt thường. Các phép tính thiên văn hiện đại cho thấy dự báo của Bùi Thì Hanh thực chất đúng cả ngày lẫn giờ."
+        }
+      ]
+    },
+    "nam1620": {
+      "where": "Cảng Nước Mặn, Đàng Trong (thuộc Bình Định cũ, từ năm 2025 thuộc tỉnh Gia Lai).",
+      "when": "Đêm ngày 9 tháng 12 năm 1620 dương lịch, tức đêm 16 tháng Mười Một âm lịch.",
+      "who": "Thế tử Nguyễn Phúc Kỳ, các nhà thiên văn Đàng Trong và hai giáo sĩ dòng Tên Cristoforo Borri, Francisco de Pina.",
+      "why": "Tại một thương cảng sôi động của Đàng Trong đầu thế kỷ XVII, tri thức thiên văn phương Đông và phương Tây đã có dịp gặp gỡ. Các nhà thiên văn phục vụ thế tử Nguyễn Phúc Kỳ tính trước một lần nguyệt thực nhưng kết quả lệch một ngày, tương tự sai số mà các quan nhà Minh sử dụng phép lịch cũ cũng gặp phải. Những ghi chép của các giáo sĩ còn hé lộ cách quan niệm dân gian về rồng nuốt trăng được đặt cạnh kiến thức về La Hầu và Kế Đô trong sách lịch. Một hiện tượng trên bầu trời vì thế trở thành điểm gặp gỡ giữa lịch pháp, tín ngưỡng và tri thức thiên văn của nhiều nền văn hóa.",
+      "keep": "Hình tượng rồng nuốt trăng trong dân gian và La Hầu, Kế Đô trong sách lịch cùng phản ánh một hiện tượng hình học: hai giao điểm giữa quỹ đạo Mặt Trăng và mặt phẳng hoàng đạo.",
+      "check": [
+        {
+          "q": "Sai lệch trong dự báo nguyệt thực năm 1620 có phải chỉ xảy ra với những người làm lịch ở Đàng Trong?",
+          "a": "Không. Cùng thời điểm ấy, các quan thiên văn nhà Minh, vốn sử dụng cùng phương pháp tính toán, cũng mắc sai lệch và bị xử phạt. Điều này cho thấy sai số không phải vấn đề riêng của Đàng Trong, mà phản ánh giới hạn của phương pháp tính lịch đương thời."
+        },
+        {
+          "q": "Vì sao thời điểm trăng tròn nhất đôi khi rơi vào ngày 16 âm lịch thay vì đúng ngày rằm?",
+          "a": "Mặt Trăng chuyển động quanh Trái Đất với tốc độ không hoàn toàn đều, nên thời điểm trăng tròn thực tế không nhất thiết trùng với ngày rằm theo lịch. Vì vậy, trăng có thể đạt độ tròn lớn nhất vào ngày 16, như trong đêm nguyệt thực năm 1620."
+        }
+      ]
+    },
+    "nam1817": {
+      "where": "Kinh đô Huế.",
+      "when": "Mua sách năm 1809, ban lịch năm 1812 để sử dụng từ năm 1813, lời tâu năm 1815 và hai lần nhật thực ngày 16 tháng 5, 9 tháng 11 năm 1817 dương lịch.",
+      "who": "Nguyễn Hữu Thận, vua Gia Long và triều đình nhà Nguyễn.",
+      "why": "Từ bộ sách Lịch tượng khảo thành theo phép Thì Hiến, Nguyễn Hữu Thận đã tiếp cận một hệ thống tính toán thiên văn mới và vận dụng vào công việc làm lịch của triều đình. Năm 1815, ông báo trước hai lần nhật thực của năm 1817, tương ứng với ngày mồng Một tháng Tư và tháng Mười âm lịch; cả hai hiện tượng đều xảy ra như dự tính. Thành tựu ấy đánh dấu bước tiến quan trọng trong năng lực dự báo thiên văn của triều Nguyễn. Phép tính Thì Hiến sau đó được sử dụng trong lịch Hiệp Kỷ từ năm 1813 đến năm 1945.",
+      "keep": "Từ những phép tính theo lịch Thì Hiến, Nguyễn Hữu Thận báo trước hai lần nhật thực năm 1817; cả hai dự báo đều được bầu trời xác nhận.",
+      "check": [
+        {
+          "q": "Nhật thực luôn xảy ra vào ngày sóc, vậy vì sao trong năm 1817 chỉ có hai tháng xuất hiện nhật thực?",
+          "a": "Vào phần lớn các ngày sóc, Mặt Trăng đi chếch qua phía trên hoặc phía dưới Mặt Trời khi nhìn từ Trái Đất, nên không thể che khuất Mặt Trời. Nhật thực chỉ xảy ra khi Mặt Trăng ở đủ gần một trong hai giao điểm giữa quỹ đạo của nó và mặt phẳng hoàng đạo, thường được gọi là La Hầu và Kế Đô."
+        },
+        {
+          "q": "Bộ lịch chính thức của triều Nguyễn mang tên gì và được sử dụng đến năm nào?",
+          "a": "Bộ lịch mang tên Hiệp Kỷ, được ban hành năm 1812 và bắt đầu sử dụng từ năm 1813. Lịch Hiệp Kỷ tiếp tục được biên soạn và sử dụng cho đến năm 1945."
+        }
+      ]
+    },
+    "docuc": {
+      "where": "Kinh thành Huế và các tỉnh được ghi trong bảng tọa độ của Khâm Thiên Giám.",
+      "when": "Dưới triều Minh Mạng, vào năm 1828 hoặc 1837 (năm tiến hành đo chưa thống nhất trong sử liệu); lịch sử dụng kinh tuyến Huế từ năm 1839.",
+      "who": "Vua Minh Mạng và các quan Khâm Thiên Giám.",
+      "why": "Không chỉ tính toán chuyển động của các thiên thể, triều Nguyễn còn tiến hành đo đạc vị trí địa lý của kinh thành và các địa phương trong nước. Vĩ độ Huế được xác định là 16°22′30″, chỉ sai khác khoảng sáu phút góc so với giá trị thực tế. Những kết quả này được hệ thống hóa thành bảng tọa độ các tỉnh. Đặc biệt, từ năm 1839, lịch Hiệp Kỷ bắt đầu tính giờ khắc theo kinh tuyến Huế, đánh dấu bước chuyển từ việc sử dụng giờ của kinh đô phương Bắc sang xác lập thời gian theo vị trí thiên văn của chính kinh đô nước Việt.",
+      "keep": "Dưới triều Minh Mạng, việc đo đạc tọa độ kinh thành và các địa phương mở đường cho một nền lịch pháp lấy kinh tuyến Huế làm chuẩn thời gian.",
+      "check": [
+        {
+          "q": "Nếu xác định vĩ độ bằng sao Bắc Cực, vì sao không thể quan sát ngôi sao này một lần vào bất kỳ giờ nào rồi lấy ngay kết quả?",
+          "a": "Vào thời Minh Mạng, sao Bắc Cực vẫn còn cách thiên cực Bắc hơn một độ rưỡi, nên trong đêm nó chuyển động biểu kiến theo một vòng tròn nhỏ quanh cực. Muốn xác định chính xác độ cao của thiên cực, người đo cần quan sát sao ở vị trí cao nhất và thấp nhất rồi lấy trung bình hai kết quả."
+        },
+        {
+          "q": "Việc tính lịch Hiệp Kỷ theo kinh tuyến Huế từ năm 1839 có ý nghĩa gì?",
+          "a": "Từ đó, thời điểm các tiết khí và ngày sóc trên lịch được tính theo giờ Mặt Trời tại kinh thành Huế. Lịch pháp triều Nguyễn vì thế lấy vị trí địa lý của kinh đô làm chuẩn, thay vì tiếp tục sử dụng giờ của Bắc Kinh."
+        }
+      ]
+    },
+    "nam1881": {
+      "where": "Kinh thành Huế và Bắc Kinh.",
+      "when": "Đêm ngày 21 tháng 12 năm 1881 dương lịch, ngày Kỷ Sửu theo lịch Việt và ngày Canh Dần theo lịch nhà Thanh.",
+      "who": "Vua Tự Đức và các quan Khâm Thiên Giám.",
+      "why": "Hai triều đình Huế và nhà Thanh cùng tính toán thời điểm tiết Đông chí, với kết quả chỉ chênh nhau khoảng bảy phút. Tuy nhiên, do thời điểm thiên văn nằm sát nửa đêm và hai kinh đô thuộc những kinh tuyến khác nhau, cùng một thời khắc lại được ghi thành hai ngày riêng biệt trên lịch. Hiện tượng ấy cho thấy việc xác định ngày tháng không chỉ phụ thuộc vào chu kỳ thiên thể, mà còn gắn chặt với vị trí địa lý và quy ước thời gian của từng nơi. Nguyên lý này tiếp tục được thể hiện trong lịch sử hiện đại: năm 1968, Tết Mậu Thân ở miền Bắc Việt Nam đến sớm hơn Trung Quốc một ngày do sự khác biệt về múi giờ.",
+      "keep": "Vị trí của người quan sát trên Trái Đất không chỉ quyết định những vì sao hiện ra trước mắt, mà còn có thể khiến cùng một khoảnh khắc trên bầu trời được ghi thành hai ngày khác nhau trên lịch.",
+      "check": [
+        {
+          "q": "Năm 1881, thời điểm Đông chí do hai bên tính được chỉ chênh nhau 7 phút, vì sao lại được ghi thành hai ngày khác nhau?",
+          "a": "Bắc Kinh nằm về phía Đông Huế nên giờ địa phương tại đây sớm hơn khoảng 35 phút. Vì Đông chí năm ấy xảy ra sát nửa đêm, theo giờ Huế vẫn là ngày 21 tháng 12, trong khi theo giờ Bắc Kinh đã chuyển sang ngày 22."
+        },
+        {
+          "q": "Câu chuyện Đông chí năm 1881 giúp chúng ta hiểu điều gì về Tết Mậu Thân năm 1968?",
+          "a": "Từ năm 1968, miền Bắc Việt Nam tính lịch âm theo giờ Hà Nội thay vì giờ Bắc Kinh. Khi thời điểm sóc rơi sát nửa đêm, chênh lệch múi giờ có thể khiến ngày đầu năm mới ở hai nơi khác nhau, dẫn đến Tết Việt Nam và Trung Quốc lệch nhau một ngày."
+        }
+      ]
+    }
+  },
+  "terms": {
+    "tua-rua": {
+      "word": "Tua Rua",
+      "match": "Tua Rua",
+      "text": "Tua Rua là cụm sao Pleiades (M45), mắt thường trông thấy năm đến bảy đốm sáng nhỏ nằm sát bên nhau. Chùm sao mở đầu hành trình vì sau chừng bốn mươi ngày vắng bóng, nó hiện lại trước bình minh báo mùa cấy."
+    },
+    "cay": {
+      "word": "cấy",
+      "match": "cấy",
+      "text": "Cấy là nhổ từng khóm mạ non từ ruộng gieo, đem cắm đều xuống thửa ruộng ngập nước để lúa lớn thành đồng. Mạ phải cấy cho kịp thời vụ, nên khi thấy Tua Rua hiện lại trước bình minh, nhà nông biết đã đến hạn chót cấy vụ mùa."
+    },
+    "vu-chiem": {
+      "word": "vụ chiêm",
+      "match": "vụ chiêm|lúa chiêm",
+      "text": "Vụ chiêm là vụ lúa ở đồng bằng Bắc Bộ gặt xong vào khoảng đầu hè, trước khi bước sang vụ mùa. Trong chặng đầu, lúa chiêm vừa gặt xong cũng là lúc nhà nông chờ Tua Rua hiện lại để gấp rút cấy vụ sau."
+    },
+    "vu-mua": {
+      "word": "vụ mùa",
+      "match": "vụ mùa",
+      "text": "Vụ mùa là vụ lúa cấy nối tiếp sau khi gặt vụ chiêm, quanh đầu tháng 6 dương lịch. Ca dao nhắc nhà nông trông Tua Rua «quặt lại» để kịp cấy vụ mùa, chậm tay là lỡ cả vụ."
+    },
+    "tiet-khi": {
+      "word": "tiết khí",
+      "match": "tiết khí",
+      "text": "Tiết khí là hai mươi bốn mốc chia vòng đi của Mặt Trời trong năm, đánh dấu nhịp đổi thay của thời tiết và mùa vụ. Từ Mang Chủng, Hạ chí đến Đông chí, các tiết khí là thước đo chung để cả nhà nông lẫn triều đình dõi theo bốn mùa."
+    },
+    "mang-chung": {
+      "word": "Mang Chủng",
+      "match": "Mang Chủng|Sao Mang",
+      "text": "Mang Chủng là tiết khí quanh đầu tháng 6 dương lịch; triều Nguyễn từng đổi tên thành Mang Hiện, rồi Mang Thực, vì kiêng tên huý vua. Tua Rua hiện lại vào lúc chuyển từ tiết Tiểu Mãn sang Mang Chủng, nên dân gian còn gọi chùm sao là Sao Mang."
+    },
+    "sao-cay": {
+      "word": "Sao Cày",
+      "match": "Sao Cày",
+      "text": "Sao Cày là tên dân gian của vùng chòm Orion: ba sao thắt lưng cùng dãy sao bên dưới là lưỡi cày, bốn sao quanh là bờ một đám ruộng vuông. Ba sao thắt lưng còn gọi là Sao Ba, mọc gần chính Đông, giúp ngư dân định hướng về bờ."
+    },
+    "sao-than-nong": {
+      "word": "Sao Thần Nông",
+      "match": "Sao Thần Nông|ông Thần Nông|Thần Nông",
+      "text": "Sao Thần Nông là vùng chòm Bọ Cạp, có hai cách đọc hình: theo ca dao, bốn sao đầu là lưng ông, ba sao giữa có Antares là cái cày; theo một sách năm 1902, bốn sao đầu là mũ, ba sao giữa là vai, còn đuôi là Sao Vịt. Chặng hai cho xem cả hai cách đọc, vì tư liệu chưa thống nhất."
+    },
+    "sam-thuong": {
+      "word": "Sâm Thương",
+      "match": "Sâm Thương",
+      "text": "Sâm Thương là điển tích trong Tả truyện về hai sao Sâm (vùng Orion) và Thương (vùng Antares), gần đối nhau nên chẳng bao giờ cùng lên cao. Chặng hai nhắc điển tích này để tách cách gọi trong sách chữ Hán khỏi tên nhà nông đặt cho cùng vùng sao."
+    },
+    "nguoi-muong": {
+      "word": "người Mường",
+      "match": "người Mường",
+      "text": "Người Mường là cộng đồng sống lâu đời ở miền núi phía Bắc, như vùng Mường Bi, Hoà Bình. Họ có mặt ở chặng ba và chặng bốn nhờ lịch Khách Đoi riêng, mở đầu năm mới theo đêm trăng tròn gặp Sao Đoi."
+    },
+    "thay-mo": {
+      "word": "thầy mo",
+      "match": "thầy mo|ông mo",
+      "text": "Thầy mo là người giữ tri thức truyền thống, nghi lễ và bộ thẻ lịch Khách Đoi của người Mường. Trong chặng ba, ông mo xem khấc trên mười hai thẻ tre để biết ngày trăng gặp sao và tháng đầu năm."
+    },
+    "sao-doi": {
+      "word": "Sao Đoi",
+      "match": "Sao Đoi",
+      "text": "Sao Đoi là tên người Mường gọi chùm Pleiades, tức Tua Rua của người Kinh. Chặng ba dõi theo đêm rằm Mặt Trăng đi ngang Sao Đoi, mốc để người Mường chọn tháng Chiêng mở đầu năm mới."
+    },
+    "thang-nhuan": {
+      "word": "tháng nhuận",
+      "match": "tháng nhuận",
+      "text": "Tháng nhuận là tháng thêm vào một số năm của lịch âm dương, để bù phần hụt chừng mười một ngày so với năm Mặt Trời. Ở chặng bảy, hai triều đặt tháng nhuận vào chỗ khác nhau nên lịch Lý và lịch Tống lệch nhau cả tháng."
+    },
+    "nguoi-cham": {
+      "word": "người Chăm",
+      "match": "người Chăm",
+      "text": "Người Chăm là cộng đồng sống lâu đời ở duyên hải miền Trung, gồm hai nhóm chính là Chăm Bani và Chăm Bà-la-môn. Chặng bốn nhắc lịch riêng của người Chăm với ba nhóm sao mốc năm, dù tư liệu chưa đủ để dựng hình chòm sao."
+    },
+    "lich-sakawi": {
+      "word": "lịch Sakawi",
+      "match": "Sakawi|lịch riêng của người Chăm",
+      "text": "Lịch Sakawi là lịch người Chăm dùng từ sau thế kỷ 15, ghép lịch Saka gốc Ấn Độ với lịch Jawi, có bản thuần âm và bản âm dương. Nó có mặt ở chặng bốn để cho thấy trên đất Việt từng có nhiều phép lịch song song."
+    },
+    "bac-thuoc": {
+      "word": "Bắc thuộc",
+      "match": "Bắc thuộc",
+      "text": "Bắc thuộc là thời kỳ từ năm 207 trước Công nguyên đến năm 938, khi phần đất phía Bắc Việt Nam là quận huyện của các triều phương Bắc. Hồi hai mở đầu ở thời kỳ này vì những phép đo bóng và ghi chép sao phương Nam sớm nhất đều nằm trong sử phương Bắc."
+    },
+    "nhat-nam": {
+      "word": "Nhật Nam",
+      "match": "Nhật Nam",
+      "text": "Nhật Nam là tên một quận ở phía Nam thời Bắc thuộc, nghĩa là «phía Nam Mặt Trời», vì bóng nắng hạ chí ở đó ngả về Nam. Chặng năm bắt đầu từ câu vua Hán Minh Đế hỏi viên lại Trương Trọng về chính tên quận này."
+    },
+    "giao-chau": {
+      "word": "Giao Châu",
+      "match": "Giao Châu",
+      "text": "Giao Châu là đơn vị hành chính lớn của đất Việt thời Bắc thuộc, trị sở ở vùng châu thổ sông Hồng. Đây là nơi đo bóng năm 442 ở chặng năm, và là vùng biển Nguyên Thái thấy sao lạ năm 724 ở chặng sáu."
+    },
+    "lam-ap": {
+      "word": "Lâm Ấp",
+      "match": "Lâm Ấp",
+      "text": "Lâm Ấp là tên sử Trung Hoa gọi vương quốc ở dải đất miền Trung Việt Nam, về sau gọi là Champa. Lâm Ấp có mặt ở chặng năm vì phép đo bóng ở thành Khu Túc của nước này."
+    },
+    "khu-tuc": {
+      "word": "Khu Túc",
+      "match": "Khu Túc",
+      "text": "Khu Túc là một toà thành trọng yếu của Lâm Ấp, được chép trong sách Thuỷ kinh chú, nhưng vị trí nay vẫn còn tranh luận. Chặng năm đặt cảnh ở một vị trí giả định của thành này, nơi bóng cây biểu tám thước ngả về Nam tám tấc."
+    },
+    "cay-bieu": {
+      "word": "cây biểu",
+      "match": "cây biểu",
+      "text": "Cây biểu là chiếc cọc thẳng đứng cao tám thước, tức tám mươi tấc, dùng để đo độ dài bóng nắng giữa trưa. Chặng năm dựng cây biểu để thấy người xưa đo bóng hạ chí và từ đó suy ra vị trí nơi đo, dù chưa có khái niệm vĩ độ."
+    },
+    "chi-tuyen-bac": {
+      "word": "chí tuyến Bắc",
+      "match": "chí tuyến Bắc|chí tuyến",
+      "text": "Chí tuyến Bắc là vĩ tuyến xa nhất về phía Bắc mà Mặt Trời có thể chiếu thẳng đứng lúc giữa trưa, vào ngày hạ chí. Đường ranh ấy là chìa khoá của hồi hai: nó giải thích vì sao trên đất Việt bóng nắng hạ chí ngả về phía Nam."
+    },
+    "ha-chi": {
+      "word": "hạ chí",
+      "match": "hạ chí",
+      "text": "Hạ chí là tiết khí vào khoảng 21 tháng 6 dương lịch, ngày có ban ngày dài nhất trong năm. Trưa hạ chí, Mặt Trời lên cao nhất về phía Bắc, nên ở đất Việt bóng cây biểu ngả về phía Nam."
+    },
+    "nha-duong": {
+      "word": "nhà Đường",
+      "match": "nhà Đường|đời Đường",
+      "text": "Nhà Đường là triều đại Trung Hoa cai trị vùng Giao Châu, An Nam suốt gần ba thế kỷ của thời Bắc thuộc. Năm 724, nhà Đường mở đợt đo bóng nắng từ Bắc xuống Nam, để lại ghi chép bầu trời của chặng sáu."
+    },
+    "sao-ca-liet": {
+      "word": "Sao Cá Liệt",
+      "match": "Sao Cá Liệt|Cá Liệt",
+      "text": "Sao Cá Liệt là tên ngư dân Việt gọi chòm Chữ Thập Phương Nam (Crux), bốn sao xếp hình cánh diều; cá liệt là một loài cá nhỏ thân dẹt. Chòm sao khép lại chặng sáu, nối vùng trời vắng tên trong sách nhà Đường với tri thức đi biển của người Việt."
+    },
+    "nam-tao": {
+      "word": "Nam Tào",
+      "match": "Nam Tào",
+      "text": "Nam Tào là tên dân gian khác của Sao Cá Liệt, khác với Nam Đẩu trong sách chữ Hán (thuộc chòm Nhân Mã). Chặng sáu dẫn câu «Ra Nam Tào, vào Bắc Đẩu» để kể cách ngư dân giữ hướng thuyền giữa biển đêm."
+    },
+    "thang-long": {
+      "word": "Thăng Long",
+      "match": "Thăng Long",
+      "text": "Thăng Long là kinh đô của nước Đại Việt qua các triều Lý, Trần, Lê, nay là Hà Nội. Kinh thành này là nơi diễn ra chặng bảy và chặng tám, nơi triều đình giữ giờ, làm lịch và chờ các lần thiên thực."
+    },
+    "nha-ly": {
+      "word": "nhà Lý",
+      "match": "nhà Lý",
+      "text": "Nhà Lý là triều đại đóng đô ở Thăng Long, từng dựng lầu Chính Dương năm 1029 làm nơi coi giữ giờ khắc. Chặng bảy cho thấy nhà Lý tự tính lịch qua nhật thực năm 1188, nối với mốc năm 1080 mà Hoàng Xuân Hãn nêu."
+    },
+    "ngay-soc": {
+      "word": "ngày sóc",
+      "match": "ngày sóc",
+      "text": "Ngày sóc là ngày mồng Một âm lịch, khi Mặt Trăng đứng cùng phía với Mặt Trời nên không ai trông thấy trăng. Nhật thực chỉ có thể xảy ra vào ngày sóc, nên đây là mốc then chốt ở chặng bảy và chặng mười."
+    },
+    "can-chi": {
+      "word": "can chi",
+      "match": "can chi",
+      "text": "Can chi là cách đếm ghép mười can với mười hai chi thành vòng sáu mươi tên gọi, như Giáp Tý, xoay liên tục từng ngày. Nhờ ngày Giáp Tý không phụ thuộc tên tháng, chặng bảy biết được sử Lý và sử Tống chép cùng một lần nhật thực."
+    },
+    "quan-thai-su": {
+      "word": "quan Thái sử",
+      "match": "quan Thái sử|Thái sử",
+      "text": "Quan Thái sử là chức quan coi việc xem trời, làm lịch và ghi chép thiên tượng của triều đình xưa. Chặng tám kể chuyện quan Thái sử Bùi Thì Hanh năm 1448, người tính đúng nguyệt thực mà bị chép là nói càn."
+    },
+    "gio-mao": {
+      "word": "giờ Mão",
+      "match": "giờ Mão",
+      "text": "Giờ Mão là giờ thứ tư trong mười hai giờ của ngày đêm, ứng với khoảng năm đến bảy giờ sáng ngày nay. Ở chặng tám, Bùi Thì Hanh tâu có nguyệt thực vào giờ Mão, và phép tính ngày nay cho thời khắc che nhiều nhất lúc 5 giờ 17 phút."
+    },
+    "canh": {
+      "word": "canh",
+      "match": "canh năm",
+      "text": "Canh là đơn vị chia ban đêm xưa thành năm khoảng, dài ngắn thay đổi theo mùa. Chặng tám mở ra khi trời chưa sang canh năm, lúc trăm quan đã áo mũ chỉnh tề chờ làm lễ cứu nguyệt."
+    },
+    "le-cuu-nhat-nguyet": {
+      "word": "lễ cứu nhật nguyệt",
+      "match": "cứu nhật|cứu nguyệt|cứu Mặt Trời|cứu trăng",
+      "text": "Lễ cứu nhật nguyệt là nghi thức khi có nhật thực, nguyệt thực: triều đình bày lễ, dân gian khua chiêng trống, kèn, cả xoong nồi để «cứu» Mặt Trời, Mặt Trăng. Lễ hiện lên ở cửa Thừa Thiên năm 1448 và ở Nước Mặn năm 1620; năm 1840, vua Minh Mạng từng phê việc đánh trống cứu nhật là vô lí."
+    },
+    "dang-trong": {
+      "word": "Đàng Trong",
+      "match": "Đàng Trong",
+      "text": "Đàng Trong là vùng đất phía Nam do các chúa Nguyễn cai quản trong thế kỷ 17 và 18, có cơ quan làm lịch riêng. Đây là nơi diễn ra chặng chín, ở cảng Nước Mặn, nơi phép lịch bản xứ gặp phép tính của giáo sĩ phương Tây."
+    },
+    "dang-ngoai": {
+      "word": "Đàng Ngoài",
+      "match": "Đàng Ngoài",
+      "text": "Đàng Ngoài là vùng đất phía Bắc do vua Lê và chúa Trịnh cầm quyền trong thế kỷ 17 và 18, dùng lịch Khâm Thụ. Đàng Ngoài được nhắc cạnh Đàng Trong để thấy một thời đất Việt có hai tờ lịch song song."
+    },
+    "giao-si-dong-ten": {
+      "word": "giáo sĩ dòng Tên",
+      "match": "giáo sĩ dòng Tên|dòng Tên|giáo sĩ",
+      "text": "Giáo sĩ dòng Tên là các tu sĩ Công giáo châu Âu sang truyền đạo từ thế kỷ 17, nhiều người giỏi toán và thiên văn. Họ góp vào chuyện một lớp tư liệu từ góc nhìn người ngoài, như ghi chép của Borri và de Pina ở chặng chín."
+    },
+    "la-hau-ke-do": {
+      "word": "La Hầu và Kế Đô",
+      "match": "La Hầu|Kế Đô",
+      "text": "La Hầu và Kế Đô là hai tên gốc Ấn Độ trong sách lịch xưa, chỉ hai giao điểm giữa đường đi của Mặt Trăng và đường đi của Mặt Trời. Chặng chín cho thấy hai điểm ấy chính là «đầu rồng, đuôi rồng» trong chuyện dân gian về thiên thực."
+    },
+    "kham-thien-giam": {
+      "word": "Khâm Thiên Giám",
+      "match": "Khâm Thiên Giám",
+      "text": "Khâm Thiên Giám là cơ quan xem trời, làm lịch và báo giờ của triều đình, dưới triều Nguyễn đặt ở Huế. Cơ quan này có mặt ở ba chặng cuối, từ lời báo trước năm 1817, phép đo vĩ độ các tỉnh, tới chuyện Đông chí năm 1881."
+    },
+    "lich-hiep-ky": {
+      "word": "lịch Hiệp Kỷ",
+      "match": "lịch Hiệp Kỷ|Hiệp Kỷ",
+      "text": "Lịch Hiệp Kỷ là bộ lịch triều Nguyễn ban năm 1812, dùng từ 1813 đến 1945, lấy lại tên một bộ lịch thời Trần. Bộ lịch đi qua ba chặng cuối, từ phép Thì Hiến tới lúc tính theo kinh tuyến Huế năm 1839."
+    },
+    "phep-thi-hien": {
+      "word": "phép Thì Hiến",
+      "match": "phép Thì Hiến|Thì Hiến",
+      "text": "Phép Thì Hiến là phép tính lịch nhà Thanh dùng từ năm 1645, có tiếp thu thiên văn phương Tây. Thời Tây Sơn đã tự tính theo phép này, rồi sang triều Nguyễn nó làm nền cho lịch Hiệp Kỷ ở chặng mười."
+    },
+    "lich-tuong-khao-thanh": {
+      "word": "Lịch tượng khảo thành",
+      "match": "Lịch tượng khảo thành",
+      "text": "Lịch tượng khảo thành là bộ sách lịch bốn mươi hai quyển soạn đời Khang Hy, hệ thống hoá phép tính Thì Hiến. Năm 1809, Nguyễn Hữu Thận đi sứ mua bộ sách này về, làm nền cho hai lần báo trước nhật thực ở chặng mười."
+    },
+    "vi-do": {
+      "word": "vĩ độ",
+      "match": "vĩ độ",
+      "text": "Vĩ độ là góc cho biết một nơi nằm cách xích đạo về phía Bắc hay phía Nam bao nhiêu độ. Vĩ độ nối chặng năm, chặng sáu với chặng mười một, qua phép đo bóng nắng và đo cực Bắc."
+    },
+    "kinh-tuyen": {
+      "word": "kinh tuyến",
+      "match": "kinh tuyến",
+      "text": "Kinh tuyến là đường nối cực Bắc với cực Nam trên mặt Trái Đất; mỗi kinh tuyến có giờ Mặt Trời riêng. Từ năm 1839, lịch Việt tính theo kinh tuyến Huế, dẫn tới chuyện Đông chí hai ngày ở chặng mười hai."
+    },
+    "dong-chi": {
+      "word": "Đông chí",
+      "match": "Đông chí",
+      "text": "Đông chí là tiết khí vào khoảng ngày 21 hay 22 tháng 12 dương lịch, ngày có ban đêm dài nhất trong năm. Ở chặng mười hai, thời khắc Đông chí năm 1881 rơi sát nửa đêm, khiến lịch Huế và lịch Bắc Kinh ghi hai ngày khác nhau."
+    },
+    "khac": {
+      "word": "khắc",
+      "match": "giờ khắc",
+      "text": "Khắc là đơn vị chia giờ xưa: thời Hán một ngày đêm có 100 khắc, về sau đổi sang 96 khắc, mỗi khắc bằng 15 phút. Ở chặng mười hai, giờ Đông chí năm 1881 chép theo giờ sơ, giờ chính và khắc, nên cần đổi sang giờ ngày nay để so."
+    }
+  },
+  "ending": [
+    {
+      "title": "Hai câu hỏi nhập làm một",
+      "text": "Mười hai chặng đường đã khép lại. Hai câu hỏi từng mở ra hành trình – hôm nay là ngày nào, và mảnh đất này nằm ở đâu dưới gầm trời – giờ đây đã gặp nhau.\nMuốn xác định ngày tháng, người làm lịch phải theo dõi chuyển động của cả Mặt Trời lẫn Mặt Trăng. Nhưng để tờ lịch phản ánh đúng nhịp điệu của bầu trời quê hương, họ còn phải biết chính xác mình đang đứng ở đâu trên Trái Đất. Vĩ độ giúp xác định đường đi của bóng nắng và những vùng sao có thể quan sát; kinh độ giúp xác định thời khắc địa phương, từ đó định đúng giờ nửa đêm.\nLịch pháp và địa lý, tưởng như hai lĩnh vực riêng biệt, hóa ra luôn gắn bó với nhau. Một tờ lịch đúng không chỉ cần hiểu bầu trời, mà còn phải biết vị trí của người đang nhìn lên bầu trời ấy."
+    },
+    {
+      "title": "Bốn hồi nhìn lại",
+      "text": "Nhìn lại bốn hồi, ta thấy tri thức thiên văn trên đất Việt được bồi đắp qua nhiều thời đại, nhiều cộng đồng và nhiều phương pháp quan sát. Lớp tri thức sau không xóa bỏ lớp trước, mà tiếp tục kế thừa, bổ sung và mở rộng những gì đã được tích lũy.\nHồi một đưa ta về với nhà nông, thầy mo và người Chăm – những cộng đồng đọc nhịp mùa qua sự mọc lặn của các vì sao, nhận biết mùa cấy, mùa gặt và thời điểm mở đầu năm mới.\nHồi hai mở rộng tầm nhìn bằng những phép đo bóng nắng, giúp xác định vị trí của vùng đất Việt ở phía Nam chí tuyến, đồng thời hé lộ một bầu trời phương Nam với những ngôi sao được ngư dân nhận diện và đặt tên.\nHồi ba lần theo dấu lịch pháp qua những sự kiện đáng nhớ: tháng lịch khác nhau trong sử Việt và sử Tống năm 1188, lời dự báo nguyệt thực bị chê là «nói càn» năm 1448, đêm trăng năm 1620 và hai lần nhật thực được báo trước năm 1817.\nHồi bốn đưa hành trình đến với phép đo tọa độ kinh thành dưới triều Nguyễn, việc lấy kinh tuyến Huế làm chuẩn tính lịch từ năm 1839 và câu chuyện Đông chí năm 1881 – khi cùng một thời điểm trên bầu trời được ghi thành hai ngày khác nhau ở hai nơi.\nTừ những kinh nghiệm truyền đời đến phép tính có hệ thống, từ việc nhận biết mùa vụ đến xác lập giờ địa phương, mỗi chặng đều góp thêm một phần vào lịch sử con người Việt Nam quan sát và tìm hiểu bầu trời."
+    },
+    {
+      "title": "Dấu xưa giữa đời nay",
+      "text": "Ngày nay, đồng hồ và lịch in đã trở thành những vật dụng quen thuộc. Ta ít khi phải ngước nhìn sao để biết mùa, hay tự tính bóng nắng để xác định thời điểm trong ngày. Thế nhưng, những dấu vết của tri thức thiên văn xưa vẫn còn hiện diện quanh ta.\nTên phố Khâm Thiên ở Hà Nội gợi nhắc đến cơ quan Khâm Thiên Giám – nơi từng đảm trách việc quan sát thiên tượng và làm lịch của triều đình. Tại Huế, chiếc chuông đúc năm 1822 ở Ngọ Môn vẫn lưu lại dấu tích của hệ thống hai mươi tám tú trong văn hóa thiên văn phương Đông.\nCâu chuyện lịch năm 1881 cũng không chỉ nằm lại trong sử sách. Việc Tết Mậu Thân năm 1968 ở Việt Nam sớm hơn Trung Quốc một ngày cho thấy nguyên lý về kinh độ và giờ địa phương vẫn tiếp tục ảnh hưởng đến cách con người xác định ngày tháng trong đời sống hiện đại.\nVà khi Phạm Tuân bay vào vũ trụ năm 1980, những tên gọi dân gian như Sao Cày, Sao Thần Nông, Sao Vịt vẫn được nhắc đến trong lời nhắn gửi ông. Những cái tên tưởng chừng bình dị ấy là một phần ký ức về cách người Việt từng nhìn trời, gọi sao và gửi gắm tri thức qua nhiều thế hệ."
+    },
+    {
+      "title": "Bước tiếp dưới trời sao",
+      "text": "Hành trình này chưa nhất thiết dừng lại ở trang cuối. Bạn có thể trở lại bản đồ để chọn một chặng khác, hoặc thử tính năng «Bầu trời xưa» để tái dựng một bầu trời lịch sử theo thời gian và địa điểm.\nNhưng có lẽ, cách đơn giản nhất để tiếp tục hành trình là tự mình quan sát bầu trời.\nBầu trời trên đầu người Việt hôm nay vẫn là bầu trời mà nhà nông, ngư dân và những người làm lịch thuở trước từng ngước nhìn. Những ngôi sao đã đi qua bao thế hệ vẫn tiếp tục chuyển động, dù tên gọi và cách con người lý giải chúng có thể đổi thay.\nMột tối trời quang, hãy thử bước ra khỏi ánh đèn, dành một chút thời gian ngước nhìn lên. Biết đâu, giữa muôn vàn ánh sao, bạn sẽ nhận ra chùm Tua Rua hay ba ngôi Sao Ba – những dấu mốc từng giúp người xưa đọc mùa, tìm hướng và hiểu thêm về thế giới mình đang sống."
+    }
+  ],
+  "guide": {
+    "tip": {
+      "storyMode": "Bật hay tắt phần giảng giải: thẻ bối cảnh đầu chặng, câu nối giữa các hồi và câu hỏi cuối chặng. Lời kể giữ nguyên.",
+      "storyTerm": "Bấm vào chữ gạch chân để đọc giải thích ngắn; lời kể tạm dừng trong lúc đọc.",
+      "storyTermClose": "Đóng giải thích và kể tiếp.",
+      "storyBefore": "Đọc năm trang giới thiệu đất nước, thời đại và lịch xưa trước khi vào chặng 1.",
+      "storyEnding": "Đọc lời kết của hành trình.",
+      "storyGuideSkip": "Bỏ qua các trang này và đi tiếp.",
+      "storyAnswer": "Mở đáp án của câu hỏi."
+    }
+  }
+}
