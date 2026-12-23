@@ -1061,8 +1061,7 @@ export class FlightView implements QualityTarget {
     let count = 0;
     for (let i = 0; i < this.nStars; i++) {
       if (this.starSize[i] === 0) continue;
-      const hip = cat.hip[i];
-      if (!cat.names[hip]?.[0]) continue;
+      if (!cat.name[i]) continue;
       if (this.behindBody(i)) continue;
       const m = this.starApparent[i];
       if (m > 3.2) continue;
@@ -1083,7 +1082,7 @@ export class FlightView implements QualityTarget {
       s.obj.visible = on;
       if (!on) continue;
       const i = s.index;
-      const text = cat.names[cat.hip[i]][0];
+      const text = cat.name[i];
       if (s.el.textContent !== text) s.el.textContent = text;
       s.obj.position.set(this.starDir[i * 3] * 1e9, this.starDir[i * 3 + 1] * 1e9, this.starDir[i * 3 + 2] * 1e9);
     }

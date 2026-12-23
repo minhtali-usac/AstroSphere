@@ -15,6 +15,7 @@ import { COLORS } from './scene/colors';
 import type { CelestialSphereView } from './scene/celestialSphere';
 import type { HorizonDiagramView } from './scene/horizonDiagram';
 import { Actions, createInitialState, Store, type AppState, type Toggles } from './state';
+import { bindEphem } from './skyClock';
 import { animationPanel } from './ui/animationPanel';
 import { displayPanel } from './ui/displayPanel';
 import { button, clear, h, setText } from './ui/dom';
@@ -511,6 +512,12 @@ scenePromise.then(
   },
 );
 
+// Lịch thiên văn của «Trời thật» (Mặt Trăng, hành tinh): đăng ký trước các khung nhìn để tính lại trước khi vẽ.
+bindEphem(store, () => actions.resyncClock(), () => {
+  sphere?.update(store.state);
+  horizon?.update(store.state);
+  loop.markUiDirty();
+});
 store.subscribe((s) => {
   sphere?.update(s);
   horizon?.update(s);

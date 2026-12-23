@@ -7,6 +7,7 @@ import { DEFAULT_PLACE } from './data/places';
 import { COLORS } from './scene/colors';
 import type { EmphasisKey } from './emphasis';
 import { pick } from './i18n/locale';
+import { deviceTz, SIDEREAL_DEG_PER_MS, skyClockPatch, type SkyBodyId } from './skyClock';
 
 export type { EmphasisKey } from './emphasis';
 
@@ -16,6 +17,13 @@ export type UiMode = 'simple' | 'full';
 export const UI_MODES: readonly UiMode[] = ['simple', 'full'];
 export const isUiMode = (v: unknown): v is UiMode => v === 'simple' || v === 'full';
 export type AnimMode = 'continuous' | 'oneDay' | 'stepHour';
+/**
+ * Đồng hồ của mô phỏng (docs/realtime-core.md). 'teach' = «Mô hình»: bầu trời quay theo gst, tọa độ J2000, Mặt Trời
+ * theo một ngày chọn. 'sky' = «Trời thật»: `time` là thời điểm thật, gst và sunDate suy ra từ nó, tọa độ của ngày.
+ */
+export type ClockMode = 'teach' | 'sky';
+/** Các mức tua thời gian ở «Trời thật» (lần thời gian thật). */
+export const TIME_SCALES = [1, 60, 600, 3600, 86400] as const;
 
 export interface UserStar {
   id: string;
@@ -48,6 +56,7 @@ export type Selection =
   | { kind: 'catalog'; index: number }
   | { kind: 'dso'; index: number }
   | { kind: 'sun' }
+  | { kind: 'body'; id: SkyBodyId }
   | null;
 
 export interface Toggles {
@@ -75,6 +84,10 @@ export interface Toggles {
   galactic: boolean;
   sun: boolean;
   deepSky: boolean;
+  /** «Trời thật»: khúc xạ và độ tắt dần của khí quyển. */
+  refraction: boolean;
+  /** «Trời thật»: Mặt Trăng và năm hành tinh thấy bằng mắt thường. */
+  bodies: boolean;
 }
 
 export interface LabelToggles {
@@ -114,6 +127,16 @@ export interface AppState {
   emphasis: EmphasisKey | null;
   /** Chế độ giao diện: Cơ bản (mặc định cho lần đầu) hoặc Đầy đủ. Lớp `body.mode-*` phản chiếu giá trị này. */
   uiMode: UiMode;
+  /** Đồng hồ: «Mô hình» hoặc «Trời thật». */
+  clock: ClockMode;
+  /** Thời điểm mô phỏng (mili giây UTC). Nguồn của gst và sunDate ở «Trời thật»; ở «Mô hình» giữ lần cuối dùng. */
+  time: number;
+  /** «Trời thật»: số lần thời gian thật (1 = đúng nhịp đồng hồ); âm là chạy lùi. */
+  timeScale: number;
+  /** «Trời thật»: đồng hồ đang bám theo đồng hồ của máy (sau «Bây giờ», ở 1×). */
+  live: boolean;
+  /** Múi giờ để hiện giờ và ngày (phút, Đông dương). Mặc định của máy. */
+  tz: number;
 }
 
 export const TRAIL_LENGTH_DEG: Record<TrailMode, number> = { none: 0, short: 45, long: 359 };
@@ -147,6 +170,8 @@ export const DEFAULT_TOGGLES: Toggles = {
   galactic: false,
   sun: false,
   deepSky: false,
+  refraction: true,
+  bodies: true,
 };
 
 export const DEFAULT_LABELS: LabelToggles = {
@@ -262,6 +287,11 @@ export function createInitialState(): AppState {
     sunDate: todayIso(now),
     emphasis: null,
     uiMode: 'simple',
+    clock: 'teach',
+    time: now.getTime(),
+    timeScale: 1,
+    live: false,
+    tz: deviceTz(now.getTime()),
   };
   // Mặc định chỉ hiện sao thật cùng đường nối và tên chòm sao (tên quốc tế); các lớp khác người dùng tự bật.
   // Cảnh mở đầu chọn sẵn Polaris (HIP 11767) trong danh mục sao thật — tìm theo số Hipparcos, không theo tên.
@@ -276,6 +306,11 @@ export class Actions {
 
   private get s() {
     return this.store.state;
+  }
+
+  /** Các trường suy ra từ thời điểm `time` ở «Trời thật» (gst, sunDate). */
+  private clockAt(time: number): Pick<AppState, 'time' | 'gst' | 'sunDate'> {
+    return skyClockPatch(time, this.s.tz);
   }
 
   setLocation(lat: number, lon: number): void {
@@ -302,9 +337,70 @@ export class Actions {
   }
 
   private moveToLst(target: number): void {
-    const patch: Partial<AppState> = { gst: target - this.s.lon };
-    if (target < this.s.trailStart) patch.trailStart = target;
+    // «Trời thật»: quay bầu trời nghĩa là đổi thời điểm (một vòng LST = một ngày thiên văn).
+    let patch: Partial<AppState>;
+    if (this.s.clock === 'sky') {
+      // Một bước Newton nữa để LST trúng đích (GAST không tăng đúng tuyến tính: chương động, số hạng t²).
+      let time = this.s.time + (target - lstCont(this.s)) / SIDEREAL_DEG_PER_MS;
+      time += (target - this.s.lon - this.clockAt(time).gst) / SIDEREAL_DEG_PER_MS;
+      patch = { ...this.clockAt(time), live: false };
+    } else patch = { gst: target - this.s.lon };
+    const lst = (patch.gst ?? this.s.gst) + this.s.lon;
+    if (lst < this.s.trailStart) patch.trailStart = lst;
     this.store.set(patch);
+  }
+
+  /** Đổi đồng hồ «Mô hình» ↔ «Trời thật». Vào «Trời thật» là tới «Bây giờ» và hiện Mặt Trời, Mặt Trăng, hành tinh. */
+  setClock(clock: ClockMode): void {
+    if (clock === this.s.clock) return;
+    if (clock === 'teach') {
+      this.store.set({ clock, live: false, runStartLst: lstCont(this.s), trailStart: lstCont(this.s) });
+      return;
+    }
+    const now = Date.now();
+    const c = skyClockPatch(now, this.s.tz);
+    const lst = c.gst + this.s.lon;
+    this.store.set({
+      clock,
+      ...c,
+      timeScale: 1,
+      live: true,
+      playing: true,
+      mode: 'continuous',
+      toggles: { ...this.s.toggles, sun: true, bodies: true },
+      trailStart: lst,
+      runStartLst: lst,
+    });
+  }
+
+  /** «Trời thật»: đặt thời điểm (mili giây UTC). Vết sao vẽ lại từ đây. */
+  setTime(time: number): void {
+    if (!Number.isFinite(time)) return;
+    const c = this.clockAt(time);
+    this.store.set({ ...c, live: false, trailStart: c.gst + this.s.lon });
+  }
+
+  /** «Trời thật»: tiến thời điểm `ms` mili giây (vòng lặp khung hình gọi). Giữ `live`. */
+  /** Tính lại gst và ngày từ `time` (khi gói tính của «Trời thật» vừa tải: gst có thêm chương động). */
+  resyncClock(): void {
+    if (this.s.clock === 'sky') this.store.set(this.clockAt(this.s.time));
+  }
+
+  tickTime(ms: number): void {
+    this.store.set(this.clockAt(this.s.time + ms));
+  }
+
+  /** «Trời thật»: tốc độ tua (lần thời gian thật, âm = lùi). Khác 1× thì thôi bám theo đồng hồ của máy. */
+  setTimeScale(timeScale: number): void {
+    if (!Number.isFinite(timeScale) || timeScale === 0) return;
+    this.store.set({ timeScale, live: this.s.live && timeScale === 1 });
+  }
+
+  /** «Trời thật»: múi giờ hiển thị (phút, Đông dương). */
+  setTz(tz: number): void {
+    tz = clamp(Math.round(tz), -720, 840);
+    if (tz === this.s.tz) return;
+    this.store.set({ tz, sunDate: this.s.clock === 'sky' ? skyClockPatch(this.s.time, tz).sunDate : this.s.sunDate });
   }
 
   stepHours(n: number): void {
@@ -316,6 +412,12 @@ export class Actions {
   }
 
   setNow(): void {
+    if (this.s.clock === 'sky') {
+      const c = this.clockAt(Date.now());
+      const lst = c.gst + this.s.lon;
+      this.store.set({ ...c, timeScale: 1, live: true, playing: true, trailStart: lst, runStartLst: lst });
+      return;
+    }
     const now = new Date();
     const gst = gmstDeg(julianDate(now));
     const lst = gst + this.s.lon;
@@ -327,7 +429,7 @@ export class Actions {
   }
 
   pause(): void {
-    this.store.set({ playing: false });
+    this.store.set({ playing: false, live: false });
   }
 
   togglePlay(): void {
@@ -352,7 +454,14 @@ export class Actions {
   }
 
   setSunDate(iso: string): void {
-    if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) this.store.set({ sunDate: iso });
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return;
+    if (this.s.clock === 'sky') {
+      // «Trời thật»: đổi ngày, giữ giờ trong ngày.
+      const days = (Date.parse(iso) - Date.parse(this.s.sunDate)) / 86400000;
+      if (Number.isFinite(days) && days !== 0) this.setTime(this.s.time + days * 86400000);
+      return;
+    }
+    this.store.set({ sunDate: iso });
   }
 
   private addStars(stars: UserStar[], figure?: Figure): boolean {

@@ -336,6 +336,13 @@
       "nameVi": "Vietnamese name: {name}."
     }
   },
+  "sky": {
+    "clockAria": "Simulation clock",
+    "clockTeach": "Model",
+    "clockSky": "Real sky",
+    "j2000": "α, δ (J2000)",
+    "kindSun": "Position now"
+  },
   "toggle": {
     "hourCircle0": "0h hour circle",
     "equator": "Celestial equator",
@@ -707,7 +714,9 @@
       "storyHour": "Drag to change the time of day and watch the sky turn.",
       "storyDay": "Moves up to half a year either side of the story’s date.",
       "storyLayers": "Choose what appears in the sky: folk star figures, modern star names, the celestial equator and the ecliptic.",
-      "storyFreeReset": "Puts the date, time and view back as in the story."
+      "storyFreeReset": "Puts the date, time and view back as in the story.",
+      "clockMode": "«Model» turns the sky so you can learn one idea at a time. «Real sky» shows the sky as it is now, with the Moon and planets.",
+      "simpleClock": "Pick «Real sky» to see the sky right now at the place you chose. «Model» is the turning sky for learning."
     }
   },
   "flight": {

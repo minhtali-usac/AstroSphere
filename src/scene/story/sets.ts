@@ -35,6 +35,8 @@ export interface SetSpec {
   birds: boolean;
   /** Đất khô: có bóng đổ dưới nắng. */
   dry: boolean;
+  /** Tắt kiểu tranh vẽ tay (tô mảng, nét mực, mây vẽ) cho riêng bối cảnh này; mặc định bật. */
+  plain?: boolean;
 }
 
 /** Việc dựng cảnh chia thành nhiều bước ngắn: stage.ts làm từng ít một lúc máy rảnh, nên không khung hình nào bị khựng. */

@@ -2,7 +2,11 @@
 // i18n.test.ts không thấy được. Kiểm tra từng khóa thật sự được dùng đều có trong vi.json.
 
 import { describe, expect, it } from 'vitest';
-import vi from '../i18n/vi.json';
+import { mergeStrings } from '../i18n';
+import skyPanel from '../i18n/skyPanel.vi.json';
+import base from '../i18n/vi.json';
+
+const vi = mergeStrings(structuredClone(base), skyPanel);
 import { DEFAULT_TOGGLES, type Toggles } from '../state';
 import { DISPLAY_GROUPS, HINTED_TOGGLES } from './displayPanel';
 import { DATA_CELLS, INFO_NOTE_KEYS } from './infoCard';
@@ -25,6 +29,8 @@ const missing = (keys: string[]) => keys.filter((k) => str(k) === null);
 
 /** Hộp kiểm nằm ở bảng Sao, không thuộc bảng Hiển thị. */
 const STAR_PANEL_TOGGLES: (keyof Toggles)[] = ['catalog', 'constellationLines', 'constellationArt'];
+/** Hộp kiểm chỉ có nghĩa ở «Trời thật»: nằm trong phần «Trời thật» của bảng Hoạt ảnh (ui/skyControls.ts). */
+const SKY_PANEL_TOGGLES: (keyof Toggles)[] = ['refraction', 'bodies'];
 
 describe('Chữ theo ngữ cảnh (họ khóa động)', () => {
   // review-1 E2: dòng giải thích là MỘT câu ngắn nói nghĩa, không giảng giải ("Để ý: …", câu thứ hai).
@@ -63,7 +69,7 @@ describe('Chữ theo ngữ cảnh (họ khóa động)', () => {
 
   it('mọi hộp kiểm của bảng Hiển thị nằm trong đúng một nhóm (không mất hộp nào)', () => {
     const grouped = DISPLAY_GROUPS.flatMap((g) => g.toggles.map(([k]) => k));
-    const expected = (Object.keys(DEFAULT_TOGGLES) as (keyof Toggles)[]).filter((k) => !STAR_PANEL_TOGGLES.includes(k));
+    const expected = (Object.keys(DEFAULT_TOGGLES) as (keyof Toggles)[]).filter((k) => !STAR_PANEL_TOGGLES.includes(k) && !SKY_PANEL_TOGGLES.includes(k));
     expect([...grouped].sort()).toEqual([...expected].sort());
     expect(new Set(grouped).size).toBe(grouped.length);
     for (const k of grouped) {

@@ -1,6 +1,6 @@
 // Giải nghĩa đối tượng đang chọn (sao người dùng, sao danh mục, thiên thể sâu, Mặt Trời).
 
-import { fmtNum, julianDate, sunPosition } from './astro';
+import { fmtNum, julianDate, type RaDec } from './astro';
 import { getCatalogStar, nameOf, starConstellation, starDesignations } from './data/catalog';
 import { constellationName, constellationNameVi } from './data/constellations';
 import { pick } from './i18n/locale';
@@ -8,6 +8,7 @@ import { DSOS, dsoDesignation, dsoGroup } from './data/deepSky';
 import { COLORS } from './scene/colors';
 import type { AppState, Selection } from './state';
 import { t } from './i18n';
+import { skyRuntime, sunDirJ2000, toDisplay } from './skyClock';
 
 export interface SelectedObject {
   sel: NonNullable<Selection>;
@@ -17,8 +18,12 @@ export interface SelectedObject {
   viName?: string;
   /** Ký hiệu Bayer/Flamsteed (α UMi) nếu khác tên chính. */
   designation?: string;
+  /** Tọa độ hiển thị: J2000 ở «Mô hình», của ngày (thật) ở «Trời thật». Dùng cho mọi phép đổi sang chân trời. */
   ra: number;
   dec: number;
+  /** Tọa độ J2000 (giống ra/dec ở «Mô hình»). */
+  raJ2000: number;
+  decJ2000: number;
   /** Mô tả loại đối tượng */
   kind: string;
   color: string;
@@ -35,8 +40,21 @@ export function sunJd(iso: string): number {
   return julianDate(new Date(Date.UTC(y, (m || 1) - 1, d || 1, 12)));
 }
 
-export function sunEquatorial(s: AppState) {
-  return sunPosition(sunJd(s.sunDate));
+const _sun: RaDec = { ra: 0, dec: 0 };
+
+/**
+ * Mặt Trời theo tọa độ hiển thị (xem SelectedObject.ra): ở «Mô hình» là J2000 lúc 12h UT của ngày chọn (cùng khung với
+ * sao), ở «Trời thật» là tọa độ thật của ngày tại thời điểm mô phỏng. Đối tượng trả về được dùng lại.
+ */
+export function sunEquatorial(s: AppState): RaDec {
+  const j = sunDirJ2000(s, _sun);
+  return toDisplay(s, j.ra, j.dec, j);
+}
+
+/** Thêm tọa độ hiển thị (của ngày ở «Trời thật») cho một đối tượng có tọa độ J2000. */
+export function withDisplay(s: AppState, o: Omit<SelectedObject, 'ra' | 'dec' | 'raJ2000' | 'decJ2000'>, ra: number, dec: number): SelectedObject {
+  const d = toDisplay(s, ra, dec, { ra: 0, dec: 0 });
+  return { ...o, ra: d.ra, dec: d.dec, raJ2000: ra, decJ2000: dec };
 }
 
 /** Các dòng chi tiết của một sao: định danh, chòm sao (tên quốc tế — tên tiếng Việt). */
@@ -75,33 +93,39 @@ export function resolveSelection(s: AppState, sel: Selection = s.selected): Sele
         ? t('info.kindRandom')
         : t('info.kindManual');
     const names = star.hip ? nameOf(star.hip) : undefined;
-    return {
-      sel,
-      name: star.name,
-      viName: names?.viName,
-      designation: names?.designation && names.designation !== star.name ? names.designation : undefined,
-      ra: star.ra,
-      dec: star.dec,
-      kind,
-      color: star.color,
-      mag: star.kind === 'constellation' ? star.mag : undefined,
-      details: starDetails(star.hip, fig?.templateId),
-    };
+    return withDisplay(
+      s,
+      {
+        sel,
+        name: star.name,
+        viName: names?.viName,
+        designation: names?.designation && names.designation !== star.name ? names.designation : undefined,
+        kind,
+        color: star.color,
+        mag: star.kind === 'constellation' ? star.mag : undefined,
+        details: starDetails(star.hip, fig?.templateId),
+      },
+      star.ra,
+      star.dec,
+    );
   }
   if (sel.kind === 'catalog') {
     const c = getCatalogStar(sel.index);
-    return {
-      sel,
-      name: c.label,
-      viName: c.viName,
-      designation: c.designation && c.designation !== c.label ? c.designation : undefined,
-      ra: c.ra,
-      dec: c.dec,
-      kind: t('info.kindCatalog'),
-      color: '#e2e8f0',
-      mag: c.mag,
-      details: starDetails(c.hip),
-    };
+    return withDisplay(
+      s,
+      {
+        sel,
+        name: c.label,
+        viName: c.viName,
+        designation: c.designation && c.designation !== c.label ? c.designation : undefined,
+        kind: t('info.kindCatalog'),
+        color: '#e2e8f0',
+        mag: c.mag,
+        details: starDetails(c.hip),
+      },
+      c.ra,
+      c.dec,
+    );
   }
   if (sel.kind === 'dso') {
     if (!s.toggles.deepSky) return null;
@@ -113,18 +137,24 @@ export function resolveSelection(s: AppState, sel: Selection = s.selected): Sele
     // Chỉ là ước tính thô: làm tròn 2 chữ số có nghĩa để tránh độ chính xác giả.
     if (o.diameterLy) details.push([t('info.diameter'), `≈ ${fmtLightYears(Number(o.diameterLy.toPrecision(2)))}`]);
     const name = o.nameEn ? `${o.id} — ${o.nameEn}` : o.id;
-    return { sel, name, viName: o.nameVi || undefined, ra: o.ra, dec: o.dec, kind: o.typeVi, color: DSO_COLORS[dsoGroup(o.type)], mag: o.mag, details };
+    return withDisplay(s, { sel, name, viName: o.nameVi || undefined, kind: o.typeVi, color: DSO_COLORS[dsoGroup(o.type)], mag: o.mag, details }, o.ra, o.dec);
   }
+  // Mặt Trăng, hành tinh: chỉ có ở «Trời thật», khi gói tính đã tải (skyRuntime.ts).
+  if (sel.kind === 'body') return skyRuntime()?.resolveBody(s, sel) ?? null;
   if (!s.toggles.sun) return null;
-  const p = sunEquatorial(s);
-  return {
-    sel,
-    name: t('scene.sun'),
-    viName: t('info.sunViName'),
-    ra: p.ra,
-    dec: p.dec,
-    kind: t('info.kindSun', { date: pick(s.sunDate.split('-').reverse().join('/'), s.sunDate) }),
-    color: '#ffcc33',
-  };
+  const j = sunDirJ2000(s, { ra: 0, dec: 0 });
+  const date = pick(s.sunDate.split('-').reverse().join('/'), s.sunDate);
+  return withDisplay(
+    s,
+    {
+      sel,
+      name: t('scene.sun'),
+      viName: t('info.sunViName'),
+      kind: s.clock === 'sky' ? t('sky.kindSun') : t('info.kindSun', { date }),
+      color: '#ffcc33',
+    },
+    j.ra,
+    j.dec,
+  );
 }
 

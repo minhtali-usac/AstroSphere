@@ -22,12 +22,13 @@ import { sizeForMagnitude } from '../starMaterial';
 import { buildLandscape, type LandKind } from './landscape';
 import { rng, type KitMaterials } from './kit';
 import { blobMaterial, propLight, propMaterial } from './propShader';
+import { Post, srgbOut } from './post';
 import milkyUrl from '../../assets/story/milkyway.webp';
 import moonUrl from '../../assets/story/moon.webp';
 import faintUrl from '../../assets/story/stars.bin?url';
 import { artMesh, artVec, SKY_ART } from './skyArt';
 import { buildSet, type SetState, type StageSet } from './sets';
-import { birdMaterial, faintStarMaterial, fireflyMaterial, glowMaterial, groundMaterial, lampMaterial, landMaterial, mistMaterial, moonMaterial, skyMaterial, starfieldMaterial, sunMaterial } from './shaders';
+import { birdMaterial, cloudMaterial, faintStarMaterial, fireflyMaterial, glowMaterial, groundMaterial, lampMaterial, landMaterial, mistMaterial, moonMaterial, skyMaterial, starfieldMaterial, sunMaterial } from './shaders';
 
 const R = 400;
 const DEG = Math.PI / 180;
@@ -149,7 +150,7 @@ class Segments {
     this.geom.instanceCount = 0;
     // Vết sao lấy màu sáng nhất (Max) thay vì cộng dồn: chỗ nối hai đoạn không nổi thành hạt.
     const blend = tinted ? { vertexColors: true, blending: THREE.CustomBlending, blendEquation: THREE.MaxEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor } as const : {};
-    this.material = new LineMaterial({ ...blend, color: new THREE.Color(color).getHex(), linewidth: width, transparent: true, opacity, depthTest: false, depthWrite: false });
+    this.material = srgbOut(new LineMaterial({ ...blend, color: new THREE.Color(color).getHex(), linewidth: width, transparent: true, opacity, depthTest: false, depthWrite: false }));
     this.line = new LineSegments2(this.geom, this.material);
     this.line.frustumCulled = false;
   }
@@ -240,6 +241,7 @@ const warmMaterial = (): THREE.ShaderMaterial =>
 
 export class StoryStage {
   private readonly renderer: THREE.WebGLRenderer;
+  private readonly post: Post;
   private readonly labelLayer = document.createElement('div');
   private readonly scene = new THREE.Scene();
   private readonly camera = new THREE.PerspectiveCamera(50, 1, 0.05, 4000);
@@ -290,6 +292,8 @@ export class StoryStage {
   private readonly mags: ArrayLike<number>;
   private readonly baseCol: Float32Array;
   private readonly skyMat = skyMaterial();
+  private readonly cloudMat = cloudMaterial(this.time);
+  private readonly clouds: THREE.Mesh;
   private readonly groundMat = groundMaterial(R, this.time);
   private readonly landMat = landMaterial();
   private readonly sunMat = sunMaterial();
@@ -374,10 +378,12 @@ export class StoryStage {
     // Vẽ đúng độ phân giải của màn hình (tối đa 2): nhẹ máy; máy yếu thì session hạ xuống (setPixelRatio).
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.shadowMap.enabled = true;
+    this.post = new Post(this.renderer);
     this.noShadow.compareFunction = THREE.LessEqualCompare;
     this.noShadow.needsUpdate = true;
     this.light.uShadow.value = this.noShadow;
-    this.scene.background = cssColor('--bg', '#0a0a0a');
+    // Ảnh trung gian giữ giá trị sRGB nguyên như mọi vật liệu riêng: nền cũng vậy.
+    this.scene.background = cssColor('--bg', '#0a0a0a').convertLinearToSRGB();
     const dom = this.renderer.domElement;
     dom.className = 'story-gl';
     dom.setAttribute('aria-hidden', 'true');
@@ -389,6 +395,10 @@ export class StoryStage {
     const dome = new THREE.Mesh(new THREE.SphereGeometry(R * 1.02, 48, 32), this.skyMat);
     dome.renderOrder = -20;
     dome.frustumCulled = false;
+    // Mây vẽ: sau sao (che bớt sao ở chân trời), trước Mặt Trời và Mặt Trăng.
+    this.clouds = new THREE.Mesh(new THREE.SphereGeometry(R * 1.01, 64, 24), this.cloudMat);
+    this.clouds.renderOrder = -13.5;
+    this.clouds.frustumCulled = false;
     this.ground = new THREE.Mesh(new THREE.CircleGeometry(R, 96), this.groundMat);
     this.ground.rotation.x = -Math.PI / 2;
     this.land = new THREE.Mesh(new THREE.BufferGeometry(), this.landMat);
@@ -435,7 +445,7 @@ export class StoryStage {
       p.points.renderOrder = -14;
       this.sky.add(p.points);
     }
-    this.sky.add(dome, this.glow, this.sun, this.moon);
+    this.sky.add(dome, this.clouds, this.glow, this.sun, this.moon);
     // Sao soi trên mặt nước: cùng dữ liệu, lật qua mặt đất.
     for (const src of [this.stars, this.planets]) {
       const m = new THREE.Points(src.points.geometry, this.mirrorMat);
@@ -481,9 +491,9 @@ export class StoryStage {
 
     // Sân đo bóng: cây biểu, thước khuê nằm dọc Bắc - Nam (vạch mỗi tấc), bóng.
     const ink = cssColor('--story-shadow', '#1a1410');
-    const pole = new THREE.Mesh(new THREE.BoxGeometry(0.045, GNOMON, 0.045), new THREE.MeshLambertMaterial({ color: cssColor('--story-gnomon', '#8a5a2b') }));
+    const pole = new THREE.Mesh(new THREE.BoxGeometry(0.045, GNOMON, 0.045), srgbOut(new THREE.MeshLambertMaterial({ color: cssColor('--story-gnomon', '#8a5a2b') })));
     pole.position.y = GNOMON / 2;
-    const ruler = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 8), new THREE.MeshBasicMaterial({ color: cssColor('--story-ruler', '#cbb98f') }));
+    const ruler = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 8), srgbOut(new THREE.MeshBasicMaterial({ color: cssColor('--story-ruler', '#cbb98f') })));
     ruler.rotation.x = -Math.PI / 2;
     ruler.position.y = 0.004;
     const ticks: number[] = [];
@@ -493,13 +503,13 @@ export class StoryStage {
     }
     const tg = new THREE.BufferGeometry();
     tg.setAttribute('position', new THREE.Float32BufferAttribute(ticks, 3));
-    const marks = new THREE.LineSegments(tg, new THREE.LineBasicMaterial({ color: ink }));
+    const marks = new THREE.LineSegments(tg, srgbOut(new THREE.LineBasicMaterial({ color: ink })));
     const strip = new THREE.PlaneGeometry(1, 1);
     strip.translate(0, 0.5, 0);
-    this.shadow = new THREE.Mesh(strip, new THREE.MeshBasicMaterial({ color: ink, transparent: true, opacity: 0.75, depthWrite: false }));
-    this.tip = new THREE.Mesh(new THREE.CircleGeometry(0.028, 24), new THREE.MeshBasicMaterial({ color: cssColor('--accent', '#f26522') }));
+    this.shadow = new THREE.Mesh(strip, srgbOut(new THREE.MeshBasicMaterial({ color: ink, transparent: true, opacity: 0.75, depthWrite: false })));
+    this.tip = new THREE.Mesh(new THREE.CircleGeometry(0.028, 24), srgbOut(new THREE.MeshBasicMaterial({ color: cssColor('--accent', '#f26522') })));
     this.tip.rotation.x = -Math.PI / 2;
-    this.catcher = new THREE.Mesh(new THREE.PlaneGeometry(70, 70), new THREE.ShadowMaterial({ opacity: 0.42, depthWrite: false }));
+    this.catcher = new THREE.Mesh(new THREE.PlaneGeometry(70, 70), srgbOut(new THREE.ShadowMaterial({ opacity: 0.42, depthWrite: false })));
     this.catcher.rotation.x = -Math.PI / 2;
     this.catcher.position.y = 0.002;
     this.catcher.renderOrder = 3;
@@ -597,6 +607,7 @@ export class StoryStage {
     this.w = Math.max(120, Math.floor(w));
     this.h = Math.max(120, Math.floor(h));
     this.renderer.setSize(this.w, this.h);
+    this.post.setSize(this.w * this.renderer.getPixelRatio(), this.h * this.renderer.getPixelRatio());
     this.labelLayer.style.width = `${this.w}px`;
     this.labelLayer.style.height = `${this.h}px`;
     if (this.last) this.draw(this.last);
@@ -765,7 +776,7 @@ export class StoryStage {
     this.light.uShadow.value = sh.map?.depthTexture ?? this.noShadow;
     this.light.uShadowM.value = sh.matrix;
     this.light.uShadowOn.value = this.sunLight.castShadow && sh.map ? 1 : 0;
-    this.renderer.render(this.scene, this.camera);
+    this.post.render(this.scene, this.camera, this.motion ? this.time.value % 97 : 0);
     for (const o of this.labels) this.placeLabel(o, true);
     for (const o of this.rulerLabels) this.placeLabel(o, false);
   }
@@ -796,6 +807,7 @@ export class StoryStage {
   /** Máy yếu: giảm độ phân giải. */
   setPixelRatio(k: number): void {
     this.renderer.setPixelRatio(k);
+    if (this.w) this.post.setSize(this.w * k, this.h * k);
     this.starMat.uniforms.uPixelRatio.value = this.mirrorMat.uniforms.uPixelRatio.value = this.faintMat.uniforms.uPixelRatio.value = k;
   }
   get pixelRatio(): number {
@@ -860,6 +872,7 @@ export class StoryStage {
     // ------------------------------------------------ Sao
     const limit = Math.max(limitingMagnitude(sun.alt), -3 + 9 * Math.max(f.xray, outside ? 1 : 0)) - 4 * lens - (outside ? 0 : 0.9 * moonlight);
     sk.uMilky.value = fadeOf(limit, 4.9) * (outside ? 0.6 : 1) * (1 - 0.7 * moonlight);
+    sk.uNight.value = fadeOf(limit, 5.6) * (1 - moonlight);
     this.galaxy(f);
     const st = f.stars;
     const boost = 1 + 0.5 * (1 - smooth(8, 50, f.fov)) - (outside ? 0.25 : 0);
@@ -1114,6 +1127,22 @@ export class StoryStage {
     l.uAmb.value = outside ? 150 : 21 - 19.6 * k.day;
     l.uFog.value = outside ? 0 : 0.0016 + 0.005 * spec.mist * (1 - 0.6 * k.day);
     l.uRim.value = outside ? 0.4 : k.dusk * 1.5 + 0.1 * k.day;
+    // Kiểu tranh vẽ tay: tô mảng, nét mực, mây vẽ (không dùng khi nhìn từ ngoài vòm trời hay xuyên đất).
+    const paint = !spec.plain && !outside && !f.through ? 1 : 0;
+    l.uPaint.value = paint;
+    const fu = this.post.final.uniforms;
+    fu.uInk.value = paint;
+    fu.uLine.value = Math.max(1, this.renderer.getPixelRatio() * 1.1);
+    fu.uNear.value = this.camera.near;
+    fu.uFar.value = this.camera.far;
+    this.clouds.visible = paint > 0;
+    const cu = this.cloudMat.uniforms;
+    vec(cu.uHor).copy(hor);
+    vec(cu.uZen).copy(zen);
+    vec(cu.uGlow).copy(p.hd).multiplyScalar(1.25);
+    vec(cu.uSun).copy(this.sunDir);
+    cu.uDusk.value = k.dusk;
+    cu.uK.value = 0.92 * (1 - 0.5 * k.day);
 
     // Nhìn từ ngoài vòm trời: bối cảnh thành mô hình đặt giữa đĩa đất.
     const grow = f.land === 'three' ? 9 : 1 + 4.5 * smooth(30, R, f.dist);
@@ -1302,6 +1331,7 @@ export class StoryStage {
     this.props.traverse((o) => (o as THREE.Mesh).geometry?.dispose());
     for (const m of Object.values(this.kit)) (m as THREE.Material).dispose();
     for (const s of this.segments()) s.dispose();
+    this.post.dispose();
     this.renderer.dispose();
     this.renderer.forceContextLoss();
     this.renderer.domElement.remove();

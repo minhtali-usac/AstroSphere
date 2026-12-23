@@ -102,7 +102,7 @@ function labels(): DiagramLabels {
 
 const envOf = (ctx: CodexContext): DiagramEnv => {
   const s = ctx.store.state;
-  return { lat: s.lat, sun: sunEquatorial(s), sunDate: s.sunDate };
+  return { lat: s.lat, sun: { ...sunEquatorial(s) }, sunDate: s.sunDate };
 };
 
 /** Chỉ ghi khi khác (đồng bộ chạy sau mỗi lần khám phá / đọc). */

@@ -4,11 +4,17 @@
 // trong hệ xích đạo đang quay cùng bầu trời ở thời điểm LST, chính là điểm (α + Δ, δ). Vì vậy vết của
 // mỗi sao là một cung cố định trên vòng xích vĩ của nó, kéo dài từ α về phía α tăng. Hình học chỉ cần dựng
 // một lần (khi danh sách sao hoặc độ dài vết đổi); mỗi khung hình chỉ cập nhật uniform `uSpan` (độ dài
-// đã quét). Đối tượng được đặt trong nhóm quay `rot` nên luôn khớp với sao ở cả hai khung nhìn.
+// đã quét). Đối tượng được đặt trong nhóm theo xích đạo của ngày (SkyLayer.dateFrame, trong `rot`) nên luôn khớp với
+// sao ở cả hai khung nhìn; ở «Trời thật» các cung dựng theo tọa độ của ngày (bầu trời quay quanh cực thật của ngày).
 
 import * as THREE from 'three';
 import { cosD, sinD } from '../astro';
+import { toDisplay } from '../skyClock';
 import { lstCont, TRAIL_LENGTH_DEG, type AppState, type TrailMode, type UserStar } from '../state';
+
+const _rd = { ra: 0, dec: 0 };
+/** «Trời thật»: dựng lại vết khi thời điểm đã đổi quá chừng này (tuế sai ≈ 0,14″ mỗi ngày). */
+const REBUILD_MS = 30 * 86400000;
 
 const STEP_DEG = 1.5;
 
@@ -55,6 +61,8 @@ export class TrailLayer {
   private material = createTrailMaterial();
   private stars: UserStar[] | null = null;
   private mode: TrailMode | null = null;
+  private clockKey = '';
+  private builtTime = NaN;
   private readonly R: number;
 
   constructor(R: number) {
@@ -64,9 +72,12 @@ export class TrailLayer {
     this.object.renderOrder = 2;
   }
 
-  private rebuild(stars: UserStar[], mode: TrailMode): void {
+  private rebuild(s: AppState): void {
+    const { stars, trails: mode } = s;
     this.stars = stars;
     this.mode = mode;
+    this.clockKey = s.clock;
+    this.builtTime = s.time;
     const len = TRAIL_LENGTH_DEG[mode];
     this.object.geometry.dispose();
     const g = new THREE.BufferGeometry();
@@ -86,12 +97,13 @@ export class TrailLayer {
     let ii = 0;
     for (const st of stars) {
       c.set(st.color);
-      const cd = cosD(st.dec) * R;
-      const z = sinD(st.dec) * R;
+      const d = toDisplay(s, st.ra, st.dec, _rd);
+      const cd = cosD(d.dec) * R;
+      const z = sinD(d.dec) * R;
       const base = v;
       for (let k = 0; k <= steps; k++) {
         const a = (len * k) / steps;
-        const ra = st.ra + a;
+        const ra = d.ra + a;
         pos[v * 3] = cd * cosD(ra);
         pos[v * 3 + 1] = cd * sinD(ra);
         pos[v * 3 + 2] = z;
@@ -114,7 +126,7 @@ export class TrailLayer {
   }
 
   update(s: AppState): void {
-    if (s.stars !== this.stars || s.trails !== this.mode) this.rebuild(s.stars, s.trails);
+    if (s.stars !== this.stars || s.trails !== this.mode || s.clock !== this.clockKey || (s.clock === 'sky' && !(Math.abs(s.time - this.builtTime) < REBUILD_MS))) this.rebuild(s);
     const len = TRAIL_LENGTH_DEG[s.trails];
     const span = Math.min(len, lstCont(s) - s.trailStart);
     this.object.visible = len > 0 && span > 0.01 && s.stars.length > 0;

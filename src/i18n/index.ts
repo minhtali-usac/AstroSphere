@@ -2,7 +2,8 @@
 //
 // Chỉ bảng của ngôn ngữ đang dùng được tải: src/boot.ts gọi loadDictionary() TRƯỚC khi nhập phần còn lại của ứng
 // dụng. Không dùng top-level await ở đây: nó làm bundler chẻ nhỏ gói khởi động. Chữ của Trợ giúp, Giới thiệu và
-// Danh mục thiên thể (dialogs.*.json) đi cùng chunk hộp thoại và được ghép vào bằng addStrings().
+// Danh mục thiên thể (dialogs.*.json) đi cùng chunk hộp thoại và được ghép vào bằng addStrings(); chữ của «Trời thật»
+// (skyPanel.*.json) đi cùng gói ui/skyPanel và skyRuntime.
 
 import { LANG } from './locale';
 
@@ -10,8 +11,21 @@ type Dict = { [k: string]: string | string[] | Dict };
 
 const dict: Dict = {};
 
+/** Ghép `more` vào `into`, lồng theo từng nhánh (một gói tải động có thể thêm vài khóa vào `guide.tip`, `toggle`…). */
+export function mergeStrings<T extends object>(into: T, more: object): T {
+  const a = into as Dict;
+  for (const [k, v] of Object.entries(more)) {
+    const cur = a[k];
+    // Nhánh mới được chép (không giữ tham chiếu tới tệp JSON nguồn), để lần ghép sau không sửa tệp đó.
+    const branch = v && typeof v === 'object' && !Array.isArray(v);
+    if (branch && cur && typeof cur === 'object' && !Array.isArray(cur)) mergeStrings(cur, v);
+    else a[k] = branch ? mergeStrings({}, v) : v;
+  }
+  return into;
+}
+
 export function addStrings(more: object): void {
-  Object.assign(dict, more);
+  mergeStrings(dict, more);
 }
 
 export async function loadDictionary(): Promise<void> {

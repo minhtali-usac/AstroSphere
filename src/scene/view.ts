@@ -7,7 +7,7 @@ import type { Line2 } from 'three/addons/lines/Line2.js';
 import type { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { emphasisGroup } from '../emphasis';
 import type { QualitySettings, QualityTarget } from '../runtime/quality';
-import { lstOf, type AppState, type Selection, type Store } from '../state';
+import { type AppState, type Selection, type Store } from '../state';
 import { EmphasisFx } from './emphasis';
 import type { ViewKind } from './frames';
 import { setFatLineStyle } from './geom';
@@ -148,7 +148,7 @@ export abstract class View implements QualityTarget {
       this.reducedMotion = null;
     }
     // Vết sao nằm trong nhóm quay cùng bầu trời (xem trails.ts)
-    this.sky.rot.add(this.trails.object);
+    this.sky.dateFrame.add(this.trails.object);
     this.scene.add(this.sky.fixed, this.sky.rot, this.horizon.group);
 
     new ResizeObserver(() => this.resize()).observe(container);
@@ -276,8 +276,8 @@ export abstract class View implements QualityTarget {
   /** Đồng bộ toàn bộ khung nhìn với trạng thái. */
   update(s: AppState): void {
     const group = this.resolveEmphasis(s);
+    this.sky.setTime(s);
     this.sky.update(s, group);
-    this.sky.setTime(s.lat, lstOf(s));
     this.horizon.update(s, group);
     this.trails.update(s);
     this.onUpdate(s, group);
@@ -924,7 +924,7 @@ function estimateWidth(lbl: Label): number {
 
 function isSelectedLabel(ud: LabelData, sel: Selection): boolean {
   if (!sel || ud.selKind !== sel.kind) return false;
-  if (sel.kind === 'user') return ud.selId === sel.id;
+  if (sel.kind === 'user' || sel.kind === 'body') return ud.selId === sel.id;
   if (sel.kind === 'catalog' || sel.kind === 'dso') return ud.selIdx === sel.index;
   return true;
 }
