@@ -1,0 +1,50 @@
+{
+  "skyPanel": {
+    "now": "Now",
+    "nowTip": "Go to your device's time and run in real time",
+    "dateTime": "Date and time",
+    "scale": "Time speed",
+    "scale1": "1×",
+    "scale1Tip": "Real time: one second per second",
+    "scale60": "60×",
+    "scale60Tip": "One minute per second",
+    "scale600": "600×",
+    "scale600Tip": "Ten minutes per second",
+    "scale3600": "3600×",
+    "scale3600Tip": "One hour per second",
+    "scale86400": "1 day/s",
+    "scale86400Tip": "One day per second: watch the Moon change phase and move among the constellations",
+    "reverse": "Run backwards",
+    "reverseTip": "Make time run backwards",
+    "tz": "Time zone",
+    "note": "True positions for the moment shown: precession, nutation, the Moon's parallax, refraction. Accurate to about 1′, close enough to compare with Stellarium; best between 1900 and 2100.",
+    "live": "following your device's clock",
+    "paused": "paused",
+    "running": "running at {x}×",
+    "kindMoon": "Earth's natural satellite",
+    "kindPlanet": "Planet",
+    "phase": "Illuminated"
+  },
+  "guide": {
+    "tip": {
+      "skyNow": "Bring the sky back to your device's time and run in real time.",
+      "skyClock": "The time and date being shown, in the time zone you chose.",
+      "skyTime": "Type any date and time from 1900 to 2100 to see the sky then.",
+      "skyScale": "Make time pass faster to watch the sky turn and the Moon move.",
+      "skyTz": "The time zone used for the clock, the date and rise and set times.",
+      "skyLayers": "Turn on the atmosphere to see refraction and dimmer stars near the horizon; turn on the Moon and planets to see them in the sky."
+    }
+  },
+  "toggle": {
+    "refraction": "Atmosphere (refraction, dimmer stars near the horizon)",
+    "bodies": "Moon and five planets"
+  },
+  "toggleTip": {
+    "refraction": "Refraction lifts objects near the horizon by about half a degree; the thick air low down dims the stars.",
+    "bodies": "The Moon with its phase, Mercury, Venus, Mars, Jupiter, Saturn."
+  },
+  "tip": {
+    "moon": "Moon|The lit side faces the Sun; the position is computed for where you stand (with parallax).",
+    "planet": "Planet|True position right now, on or near the ecliptic; drawn larger so you can see it."
+  }
+}

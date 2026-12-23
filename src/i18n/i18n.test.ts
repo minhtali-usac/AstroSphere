@@ -2,12 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import dialogs from './dialogs.vi.json';
+import skyPanel from './skyPanel.vi.json';
 import base from './vi.json';
 import { DEFAULT_LABELS, DEFAULT_TOGGLES } from '../state';
+import { mergeStrings } from './index';
 
 type Dict = { [k: string]: unknown };
 
-const vi = { ...base, ...dialogs };
+const vi = mergeStrings(mergeStrings(structuredClone(base), dialogs), skyPanel);
 
 function has(key: string): boolean {
   let cur: unknown = vi;

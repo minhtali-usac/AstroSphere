@@ -1,8 +1,9 @@
 // Khung nhìn phải: giản đồ chân trời — người quan sát đứng ở tâm mặt phẳng chân trời.
 
 import * as THREE from 'three';
-import { equatorialToHorizontal, sunPosition } from '../astro';
-import { sunJd } from '../selection';
+import { equatorialToHorizontalInto, type Horizontal } from '../astro';
+import { sunEquatorial } from '../selection';
+import { displayAlt, refracts } from '../skyClock';
 import { lstOf, type AppState, type Store } from '../state';
 import { horVec } from './frames';
 import { COLORS, polylineToSegments, thinSegments } from './geom';
@@ -42,9 +43,7 @@ export class HorizonDiagramView extends View {
   /** Mảng mặt phẳng cắt cấp phát sẵn — gán lại cùng tham chiếu, không tạo mảng mới mỗi lần cập nhật. */
   private readonly noPlanes: THREE.Plane[] = [];
   private readonly clipPlanes: THREE.Plane[];
-  private sunKey = '';
-  private sunRa = 0;
-  private sunDec = 0;
+  private sunHor: Horizontal = { alt: 0, az: 0 };
   /** Mô hình người quan sát (usui-chan.glb, 2,3 MB): 0 = chưa hẹn tải, 1 = đã hẹn/đang tải (xem frame()). */
   private modelState = 0;
   /** Tăng khi mô hình thay hình nhân (cộng vào structureVersion để dựng lại danh sách đích rê chuột). */
@@ -231,18 +230,17 @@ export class HorizonDiagramView extends View {
 
     // Màu nền theo độ cao Mặt Trời (khi bật Mặt Trời) — tính vào màu nháp `bg`, không clone.
     const bg = this.bg.copy(NIGHT);
+    let dayFade = 1;
     if (s.toggles.sun) {
-      if (s.sunDate !== this.sunKey) {
-        this.sunKey = s.sunDate;
-        const p = sunPosition(sunJd(s.sunDate));
-        this.sunRa = p.ra;
-        this.sunDec = p.dec;
-      }
-      const alt = equatorialToHorizontal(this.sunRa, this.sunDec, s.lat, lstOf(s)).alt;
+      const p = sunEquatorial(s);
+      const alt = displayAlt(s, equatorialToHorizontalInto(p.ra, p.dec, s.lat, lstOf(s), this.sunHor).alt);
       if (alt > 0) bg.copy(DAY);
       else if (alt > -12) bg.copy(TWILIGHT).lerp(DAY, ((alt + 12) / 12) * 0.5);
       else if (alt > -18) bg.copy(NIGHT).lerp(TWILIGHT, (alt + 18) / 6);
+      // «Trời thật» có khí quyển: sao nhạt dần từ hoàng hôn dân sự tới ban ngày (còn 30 % để vẫn chọn được).
+      if (refracts(s)) dayFade = 1 - 0.7 * Math.min(1, Math.max(0, (alt + 12) / 12));
     }
+    this.sky.setDayFade(dayFade);
     (this.scene.background as THREE.Color).copy(bg);
   }
 

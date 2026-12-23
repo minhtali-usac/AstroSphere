@@ -4,10 +4,12 @@
 
 import * as THREE from 'three';
 import type { Line2 } from 'three/addons/lines/Line2.js';
-import { equatorialToHorizontalInto, equatorInclination, fmtDeg, fmtDegSigned, poleAltitude, sunPosition, type Horizontal } from '../astro';
+import { equatorialToHorizontalInto, equatorInclination, fmtDeg, fmtDegSigned, poleAltitude, type Horizontal } from '../astro';
 import { t } from '../i18n';
 import { catalogArrays } from '../data/catalog';
-import { resolveSelection, sunJd } from '../selection';
+import { resolveSelection, sunEquatorial } from '../selection';
+import { bodyOf, displayAlt, toDisplay } from '../skyClock';
+import { DSOS } from '../data/deepSky';
 import { lstOf, type AppState, type Selection } from '../state';
 import { horizonFrameMatrix, horVec, type ViewKind } from './frames';
 import {
@@ -108,9 +110,6 @@ export class HorizonLayer {
   /** h, A (độ) của đối tượng chọn ở lần dựng đường thẳng đứng gần nhất — để tính chân đường (verticalFoot). */
   private vAlt = 0;
   private vAz = 0;
-  private sunKey = '';
-  private sunRa = 0;
-  private sunDec = 0;
   private readonly view: ViewKind;
   private readonly R: number;
 
@@ -374,6 +373,8 @@ export class HorizonLayer {
     this.poleAlt.visible = isHorizon && (tg.poleAltitude || emphasis === 'pole');
     const obj = this.selectedRaDec(s);
     const hor = obj ? equatorialToHorizontalInto(obj.ra, obj.dec, s.lat, lstOf(s), _hor) : null;
+    // Khung nhìn vẽ sao ở độ cao biểu kiến (khúc xạ, chỉ ở «Trời thật» khi bật «Khí quyển»): dấu chọn đặt theo cùng độ cao.
+    if (hor) hor.alt = displayAlt(s, hor.alt);
     this.updateVertical(s, hor, emphasis === 'az' || emphasis === 'alt' || emphasis === 'altaz');
     this.updateUnder(s, hor);
   }
@@ -525,34 +526,38 @@ export class HorizonLayer {
   private selectedRaDec(s: AppState): { ra: number; dec: number } | null {
     const sel = s.selected;
     if (!sel) return null;
+    if (sel.kind === 'sun') {
+      if (!s.toggles.sun) return null;
+      const p = sunEquatorial(s);
+      _radec.ra = p.ra;
+      _radec.dec = p.dec;
+      return _radec;
+    }
+    // Tọa độ J2000 rồi đổi sang tọa độ hiển thị (của ngày ở «Trời thật»).
     if (sel.kind === 'user') {
       const stars = s.stars;
-      for (let i = 0; i < stars.length; i++) {
-        if (stars[i].id === sel.id) {
-          _radec.ra = stars[i].ra;
-          _radec.dec = stars[i].dec;
-          return _radec;
-        }
-      }
-      return null;
-    }
-    if (sel.kind === 'catalog') {
+      let i = 0;
+      while (i < stars.length && stars[i].id !== sel.id) i++;
+      if (i === stars.length) return null;
+      _radec.ra = stars[i].ra;
+      _radec.dec = stars[i].dec;
+    } else if (sel.kind === 'catalog') {
       const cat = catalogArrays();
       if (sel.index < 0 || sel.index >= cat.ra.length) return null;
       _radec.ra = cat.ra[sel.index];
       _radec.dec = cat.dec[sel.index];
-      return _radec;
+    } else if (sel.kind === 'dso') {
+      const o = DSOS[sel.index];
+      if (!o || !s.toggles.deepSky) return null;
+      _radec.ra = o.ra;
+      _radec.dec = o.dec;
+    } else {
+      const b = s.clock === 'sky' && s.toggles.bodies ? bodyOf(sel.id) : undefined;
+      if (!b) return null;
+      _radec.ra = b.ra;
+      _radec.dec = b.dec;
     }
-    if (!s.toggles.sun) return null;
-    if (s.sunDate !== this.sunKey) {
-      this.sunKey = s.sunDate;
-      const p = sunPosition(sunJd(s.sunDate));
-      this.sunRa = p.ra;
-      this.sunDec = p.dec;
-    }
-    _radec.ra = this.sunRa;
-    _radec.dec = this.sunDec;
-    return _radec;
+    return toDisplay(s, _radec.ra, _radec.dec, _radec);
   }
 
   /** Cập nhật đường thẳng đứng theo vị trí hiện tại của đối tượng đang chọn. */

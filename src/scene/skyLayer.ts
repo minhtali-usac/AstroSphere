@@ -3,14 +3,16 @@
 
 import * as THREE from 'three';
 import type { Line2 } from 'three/addons/lines/Line2.js';
-import { cosD, eclipticToEquatorial, galacticToEquatorial, sinD, zoneLimits } from '../astro';
+import { cosD, DEG, eclipticToEquatorial, galacticToEquatorial, refraction, sinD, zoneLimits } from '../astro';
 import { bvToRgb, catalogArrays, catalogIndexByHip, getCatalogStar } from '../data/catalog';
 import { loadConstellationArt } from '../data/constellationArt';
 import { constellationName, loadAllFigures, type FigureMap } from '../data/constellations';
 import { DSOS, dsoGroup } from '../data/deepSky';
 import { t } from '../i18n';
+import { bodyName } from '../bodyNames';
 import { DSO_COLORS, sunEquatorial } from '../selection';
-import type { AppState, Selection, UserStar } from '../state';
+import { dateMatrix, ephem, refracts, SKY_BODY_IDS, sunDirJ2000, type SkyBodyId } from '../skyClock';
+import { lstOf, type AppState, type Selection, type UserStar } from '../state';
 import { eqVec, equatorialMatrix, hourFrameMatrix, type ViewKind } from './frames';
 import {
   COLORS,
@@ -38,6 +40,14 @@ export const SEL_RING_SCALE = 0.06;
 export const SEL_RING_OUTER = 26.5 / 64;
 
 type ZoneKey = 'circumpolar' | 'riseSet' | 'neverRise';
+
+const _pn = new THREE.Matrix4();
+const _z = new THREE.Vector3();
+const _t = new THREE.Vector3();
+const _sunRd = { ra: 0, dec: 0 };
+
+/** Cỡ (bán kính, phần của R) của Mặt Trăng và hành tinh: tượng trưng, để thấy được; cỡ thật nhỏ hơn nhiều. */
+const BODY_SIZE: Record<SkyBodyId, number> = { moon: 0.04, mercury: 0.011, venus: 0.017, mars: 0.013, jupiter: 0.016, saturn: 0.014 };
 
 export class SkyLayer {
   /** Nhóm quay theo LST (hệ xích đạo gốc). */
@@ -102,6 +112,22 @@ export class SkyLayer {
   /** Số sao danh mục được vẽ/chọn (danh mục đã sắp theo cấp sao tăng dần). */
   private catalogDrawCount = 0;
   private sunVec = new THREE.Vector3();
+  /** Vị trí vẽ của Mặt Trời (sunVec sau khúc xạ). */
+  private sunDraw = new THREE.Vector3();
+  private sunKeyN = NaN;
+  /**
+   * Nhóm theo xích đạo thật của ngày, đặt trong `rot` với ma trận (N·P)ᵀ: ở «Trời thật» `rot` quay theo J2000 (sao,
+   * chòm sao, hoàng đạo, Mặt Trời…), còn vòng giờ 0h, điểm xuân phân, lưới xích đạo và đường đi trong ngày của Mặt
+   * Trời là của ngày. Ở «Mô hình» hai khung trùng nhau (ma trận đơn vị).
+   */
+  readonly dateFrame = new THREE.Group();
+  /** Thiên đỉnh viết trong hệ của `rot` (J2000), cho khúc xạ (đặt ở setTime). */
+  private zLocal = new THREE.Vector3(0, 0, 1);
+  private refractOn = false;
+  /** «Trời thật»: Mặt Trăng và năm hành tinh (dựng khi cần lần đầu). */
+  private bodies = new THREE.Group();
+  private bodyItems: { id: SkyBodyId; group: THREE.Group; v: THREE.Vector3; draw: THREE.Vector3 }[] = [];
+  private moonMat: THREE.ShaderMaterial | null = null;
   private readonly view: ViewKind;
   private readonly R: number;
   /**
@@ -116,6 +142,10 @@ export class SkyLayer {
     this.catalogK = view === 'sphere' ? 0.55 : 1;
     this.rot.matrixAutoUpdate = false;
     this.fixed.matrixAutoUpdate = false;
+    this.dateFrame.matrixAutoUpdate = false;
+    this.rot.add(this.dateFrame);
+    this.bodies.visible = false;
+    this.rot.add(this.bodies);
 
     // --- Đối tượng cố định (bất biến khi quay quanh trục thiên cực) -------------
     const eqLine = fatLine(decCircle(0, R), COLORS.equator, { width: 2.6 });
@@ -190,7 +220,7 @@ export class SkyLayer {
     const gLabel = makeLabel(t('scene.vernal'), 'circles', { color: '#ffffff' });
     gLabel.position.copy(eqVec(0, -5, R * 1.04));
     this.hourCircle.add(gLabel);
-    this.rot.add(this.hourCircle);
+    this.dateFrame.add(this.hourCircle);
 
     this.buildEqGrid();
     this.buildEcliptic();
@@ -240,7 +270,7 @@ export class SkyLayer {
     // Đường đi trong ngày của Mặt Trời: hình học cấp phát một lần, ghi lại khi đổi ngày.
     this.sunPath = dynamicFatLine(181, COLORS.sun, { width: 1.6, opacity: 0.7, dashed: true, dashSize: R * 0.03, gapSize: R * 0.03, boundsRadius: R });
     this.sunPath.userData.tip = 'sunPath';
-    this.rot.add(this.sunPath);
+    this.dateFrame.add(this.sunPath);
 
     this.selRing = new THREE.Sprite(new THREE.SpriteMaterial({ map: ringTexture('#ffffff'), depthWrite: false, depthTest: false, sizeAttenuation: false }));
     this.selRing.scale.setScalar(SEL_RING_SCALE);
@@ -330,7 +360,7 @@ export class SkyLayer {
     const grid = thinSegments(seg, COLORS.grid, 0.45);
     grid.userData.tip = 'eqGrid';
     this.eqGrid.add(grid);
-    this.rot.add(this.eqGrid);
+    this.dateFrame.add(this.eqGrid);
   }
 
   private buildEcliptic(): void {
@@ -545,16 +575,27 @@ export class SkyLayer {
   }
 
   private updateSun(s: AppState): void {
-    const key = s.sunDate;
-    if (key === this.sunKey) return;
-    this.sunKey = key;
-    const p = sunEquatorial(s);
-    eqVec(p.ra, p.dec, this.R, this.sunVec);
-    this.sun.position.copy(this.sunVec);
+    // «Mô hình»: theo ngày chọn. «Trời thật»: theo lần tính lịch thiên văn, hoặc theo phút khi chưa tải lịch.
+    const sky = s.clock === 'sky';
+    const keyN = sky ? (ephem.ready ? ephem.version : Math.floor(s.time / 60000)) : NaN;
+    const key = sky ? 'sky' : s.sunDate;
+    if (key !== this.sunKey || (sky && keyN !== this.sunKeyN)) {
+      this.sunKey = key;
+      this.sunKeyN = keyN;
+      const j = sunDirJ2000(s, _sunRd);
+      eqVec(j.ra, j.dec, this.R, this.sunVec);
+      this.writeSunPath(sunEquatorial(s).dec);
+    }
+    this.refractInto(this.sunVec, this.sunDraw);
+    this.sun.position.copy(this.sunDraw);
+  }
+
+  /** Vòng xích vĩ δ☉ của ngày (đường đi trong ngày của Mặt Trời, nằm trong dateFrame). */
+  private writeSunPath(dec: number): void {
     // Vòng xích vĩ δ☉ (181 điểm, như decCircle) ghi tại chỗ.
     const r = this.R * 0.998;
-    const cd = cosD(p.dec) * r;
-    const z = sinD(p.dec) * r;
+    const cd = cosD(dec) * r;
+    const z = sinD(dec) * r;
     const a = this.sunPathPts;
     for (let i = 0; i <= 180; i++) {
       const ang = i * 2;
@@ -563,6 +604,89 @@ export class SkyLayer {
       a[i * 3 + 2] = z;
     }
     writeFatLine(this.sunPath, a, 181);
+  }
+
+  /** Hướng vẽ của một điểm (hệ của `rot`) sau khúc xạ, khi bật; nếu không, chép nguyên. Không cấp phát. */
+  private refractInto(v: THREE.Vector3, out: THREE.Vector3): THREE.Vector3 {
+    out.copy(v);
+    if (!this.refractOn) return out;
+    const r = v.length();
+    const z = this.zLocal;
+    const sh = Math.max(-1, Math.min(1, v.dot(z) / r));
+    const h = Math.asin(sh) / DEG;
+    _t.copy(v).multiplyScalar(1 / r).addScaledVector(z, -sh);
+    const lt = _t.length();
+    if (lt < 1e-9) return out;
+    const h2 = (h + refraction(h)) * DEG;
+    return out.copy(_t).multiplyScalar(Math.cos(h2) / lt).addScaledVector(z, Math.sin(h2)).multiplyScalar(r);
+  }
+
+  /** Dựng Mặt Trăng và năm hành tinh (lần đầu vào «Trời thật»). */
+  private buildBodies(): void {
+    const R = this.R;
+    this.moonMat = new THREE.ShaderMaterial({
+      uniforms: { uSun: { value: new THREE.Vector3(1, 0, 0) }, uMoon: { value: new THREE.Vector3(0, 0, 1) }, uColor: { value: new THREE.Color(COLORS.moon) } },
+      vertexShader: /* glsl */ `
+        varying vec3 vN;
+        #include <clipping_planes_pars_vertex>
+        void main() {
+          vN = normal;
+          vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+          gl_Position = projectionMatrix * mvPosition;
+          #include <clipping_planes_vertex>
+        }`,
+      fragmentShader: /* glsl */ `
+        uniform vec3 uSun;
+        uniform vec3 uMoon;
+        uniform vec3 uColor;
+        varying vec3 vN;
+        #include <clipping_planes_pars_fragment>
+        void main() {
+          #include <clipping_planes_fragment>
+          // Pha: nửa quay về Mặt Trời sáng, nửa kia tối (còn 12 % cho ánh sáng tro). Luôn vẽ pha như người quan sát ở
+          // tâm thấy: nửa quay ra ngoài (thấy khi máy quay ở ngoài mái vòm) lấy đối xứng sang nửa quay về tâm.
+          vec3 n = normalize(vN);
+          float k = dot(n, uMoon);
+          if (k > 0.0) n -= 2.0 * k * uMoon;
+          float lit = smoothstep(-0.04, 0.04, dot(n, uSun));
+          gl_FragColor = vec4(uColor * (0.12 + 0.88 * lit), 1.0);
+        }`,
+      clipping: true,
+    });
+    for (const id of SKY_BODY_IDS) {
+      const g = new THREE.Group();
+      const color = COLORS[id];
+      const mesh = new THREE.Mesh(
+        new THREE.SphereGeometry(R * BODY_SIZE[id], id === 'moon' ? 32 : 16, id === 'moon' ? 24 : 12),
+        id === 'moon' ? this.moonMat : new THREE.MeshBasicMaterial({ color }),
+      );
+      mesh.userData.tip = id === 'moon' ? 'moon' : 'planet';
+      g.add(mesh);
+      const lbl = makeLabel(bodyName(id), 'stars', { color, anchor: [-0.3, 0.5], rank: 38, sel: { kind: 'body', id } });
+      g.add(lbl);
+      this.bodies.add(g);
+      this.bodyItems.push({ id, group: g, v: new THREE.Vector3(), draw: new THREE.Vector3() });
+    }
+    this.structureVersion++;
+  }
+
+  /** Đặt Mặt Trăng và hành tinh theo lịch thiên văn chung (skyClock.ephem), có khúc xạ khi bật. */
+  private updateBodies(s: AppState): void {
+    const on = s.clock === 'sky' && s.toggles.bodies && ephem.ready && ephem.bodies.length > 0;
+    this.bodies.visible = on;
+    if (!on) return;
+    if (!this.bodyItems.length) this.buildBodies();
+    for (let i = 0; i < this.bodyItems.length; i++) {
+      const it = this.bodyItems[i];
+      const b = ephem.bodies[i];
+      eqVec(b.ra, b.dec, this.R, it.v);
+      this.refractInto(it.v, it.draw);
+      it.group.position.copy(it.draw);
+    }
+    if (this.moonMat) {
+      this.moonMat.uniforms.uSun.value.copy(this.sunVec).normalize();
+      this.moonMat.uniforms.uMoon.value.copy(this.bodyItems[0].draw).normalize();
+    }
   }
 
   /** Đăng ký các đối tượng của lớp này cho tô sáng liên kết (xem emphasis.ts). */
@@ -635,14 +759,16 @@ export class SkyLayer {
     this.art.visible = tg.constellationArt;
     this.deepSky.visible = tg.deepSky;
     this.sun.visible = tg.sun;
-    if (tg.sun) this.updateSun(s);
+    // Mặt Trăng cần hướng Mặt Trời cho pha, kể cả khi Mặt Trời ẩn.
+    if (tg.sun || s.clock === 'sky') this.updateSun(s);
     this.sunPath.visible = tg.sun;
+    this.updateBodies(s);
 
     // Vòng đánh dấu đối tượng đang chọn, và tên của nó nếu nó không có nhãn riêng
     this.updateSelLabel(s);
     const local = this.selectedLocal(s);
     this.selRing.visible = !!local;
-    if (local) this.selRing.position.copy(local);
+    if (local) this.refractInto(local, this.selRing.position);
   }
 
   /** Nhịp "đã chọn" đang chạy: khung nhìn vẽ lại mỗi khung hình chỉ trong lúc này (≈ 300 ms). */
@@ -675,12 +801,43 @@ export class SkyLayer {
     return true;
   }
 
-  /** Đặt ma trận theo vĩ độ và LST. */
-  setTime(lat: number, lst: number): void {
+  /**
+   * Đặt ma trận theo vĩ độ và LST. Ở «Trời thật» thêm tuế sai + chương động (N·P): mọi thứ trong `rot` theo J2000 hiện
+   * ở vị trí thật của ngày, còn dateFrame quay ngược lại. Không cấp phát. Gọi trước update().
+   */
+  setTime(s: AppState): void {
+    const lat = s.lat;
+    const lst = lstOf(s);
     equatorialMatrix(this.view, lat, lst, this.rot.matrix);
     hourFrameMatrix(this.view, lat, this.fixed.matrix);
+    // Thiên đỉnh: α = LST, δ = φ trong hệ của ngày.
+    eqVec(lst, lat, 1, _z);
+    if (s.clock === 'sky') {
+      const m = dateMatrix(s.time);
+      _pn.set(m[0], m[1], m[2], 0, m[3], m[4], m[5], 0, m[6], m[7], m[8], 0, 0, 0, 0, 1);
+      this.rot.matrix.multiply(_pn);
+      this.dateFrame.matrix.copy(_pn).transpose();
+      // Thiên đỉnh trong J2000 = (N·P)ᵀ · thiên đỉnh của ngày.
+      _z.set(m[0] * _z.x + m[3] * _z.y + m[6] * _z.z, m[1] * _z.x + m[4] * _z.y + m[7] * _z.z, m[2] * _z.x + m[5] * _z.y + m[8] * _z.z);
+    } else this.dateFrame.matrix.identity();
+    this.zLocal.copy(_z);
+    this.refractOn = refracts(s);
+    // Độ tắt dần chỉ ở khung chân trời (người quan sát đứng trong khí quyển); khung thiên cầu nhìn từ ngoài vào.
+    const extinct = this.refractOn && this.view === 'horizon' ? 1 : 0;
+    for (const mat of [this.starMaterial, this.dsoMaterial]) {
+      mat.uniforms.uZenith.value.copy(_z);
+      mat.uniforms.uRefract.value = this.refractOn ? 1 : 0;
+      mat.uniforms.uExtinct.value = extinct;
+    }
     this.rot.matrixWorldNeedsUpdate = true;
     this.fixed.matrixWorldNeedsUpdate = true;
+    this.dateFrame.matrixWorldNeedsUpdate = true;
+  }
+
+  /** Hệ số sáng của sao khi trời sáng (khung chân trời, «Trời thật» có khí quyển): 1 = đêm. */
+  setDayFade(f: number): void {
+    this.starMaterial.uniforms.uDayFade.value = f;
+    this.dsoMaterial.uniforms.uDayFade.value = f;
   }
 
   private selectedLocal(s: AppState): THREE.Vector3 | null {
@@ -689,6 +846,10 @@ export class SkyLayer {
     if (sel.kind === 'user') return this.userVecs.find((u) => u.id === sel.id)?.v ?? null;
     if (sel.kind === 'dso') return s.toggles.deepSky ? (this.dsoVecs[sel.index] ?? null) : null;
     if (sel.kind === 'catalog') return s.toggles.catalog ? (this.catalogVecs[sel.index] ?? null) : null;
+    if (sel.kind === 'body') {
+      if (!this.bodies.visible) return null;
+      return this.bodyItems.find((b) => b.id === sel.id)?.v ?? null;
+    }
     return s.toggles.sun ? this.sunVec : null;
   }
 
@@ -699,7 +860,7 @@ export class SkyLayer {
    */
   pickBest(s: AppState, score: (local: THREE.Vector3, tolerancePx: number, priority: number) => number): NonNullable<Selection> | null {
     let best = Infinity;
-    let kind: 'user' | 'sun' | 'catalog' | 'dso' | null = null;
+    let kind: 'user' | 'sun' | 'catalog' | 'dso' | 'body' | null = null;
     let which = -1;
     for (let i = 0; i < this.userVecs.length; i++) {
       const sc = score(this.userVecs[i].v, 12, 2);
@@ -710,10 +871,20 @@ export class SkyLayer {
       }
     }
     if (s.toggles.sun) {
-      const sc = score(this.sunVec, 16, 3);
+      const sc = score(this.sunDraw, 16, 3);
       if (sc < best) {
         best = sc;
         kind = 'sun';
+      }
+    }
+    if (this.bodies.visible) {
+      for (let i = 0; i < this.bodyItems.length; i++) {
+        const sc = score(this.bodyItems[i].draw, 14, 3);
+        if (sc < best) {
+          best = sc;
+          kind = 'body';
+          which = i;
+        }
       }
     }
     if (s.toggles.deepSky) {
@@ -740,6 +911,7 @@ export class SkyLayer {
     }
     if (kind === 'user') return { kind: 'user', id: this.userVecs[which].id };
     if (kind === 'sun') return { kind: 'sun' };
+    if (kind === 'body') return { kind: 'body', id: this.bodyItems[which].id };
     if (kind === 'catalog') return { kind: 'catalog', index: which };
     if (kind === 'dso') return { kind: 'dso', index: which };
     return null;

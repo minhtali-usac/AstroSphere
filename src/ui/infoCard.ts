@@ -18,6 +18,7 @@ import {
 import { appendTerm, termLink } from '../codex/triggers';
 import { t } from '../i18n';
 import { resolveSelection, sunEquatorial } from '../selection';
+import { displayAlt, ephem, horizonAlt, skyRuntime } from '../skyClock';
 import { lstOf, type Actions, type AppState, type Store } from '../state';
 import { h, setHidden, setText } from './dom';
 import { bindEmphasis } from './emphasis';
@@ -113,6 +114,7 @@ export function infoCard(store: Store, actions: Actions) {
     above: row('above', t('info.hoursAbove'), t('info.hoursAboveTip')),
     lowest: row('lowest', t('info.lowest')),
     highest: row('highest', t('info.highest')),
+    j2000: row('j2000', t('sky.j2000')),
   };
   const status = h('span', { class: 'status' });
   // Chú giải màu chấm (fix-3 #8): lớp vùng mọc – lặn (chú giải màu của nó) tắt theo mặc định, nên chú thích của nút "?"
@@ -134,7 +136,7 @@ export function infoCard(store: Store, actions: Actions) {
     'div',
     { class: 'infocard__body' },
     h('h4', { text: t('info.equatorial') }),
-    h('dl', null, r.ra.el, r.dec.el, r.ha.el),
+    h('dl', null, r.ra.el, r.dec.el, r.ha.el, r.j2000.el),
     h('h4', { text: t('info.horizontal') }),
     h('dl', null, r.az.el, r.alt.el),
     h('h4', { text: t('info.riseSet') }),
@@ -318,13 +320,17 @@ export function infoCard(store: Store, actions: Actions) {
     }
     if (!obj) return;
     const lst = lstOf(s);
-    const { alt, az, ha } = equatorialToHorizontal(obj.ra, obj.dec, s.lat, lst);
+    const hor = equatorialToHorizontal(obj.ra, obj.dec, s.lat, lst);
+    const { az, ha } = hor;
+    // «Trời thật» có khí quyển: độ cao biểu kiến (có khúc xạ).
+    const alt = displayAlt(s, hor.alt);
+    const sky = s.clock === 'sky';
 
-    // Phần phụ thuộc vào đối tượng và vĩ độ (không đổi khi bầu trời quay)
-    const key = `${obj.name}|${obj.viName ?? ''}|${obj.kind}|${obj.ra}|${obj.dec}|${s.lat}`;
+    // Phần phụ thuộc vào đối tượng và vĩ độ (không đổi khi bầu trời quay). «Trời thật»: giờ mọc lặn tính lại mỗi phút.
+    const key = `${obj.name}|${obj.viName ?? ''}|${obj.kind}|${obj.ra}|${obj.dec}|${s.lat}|${sky ? `${s.lon}|${s.tz}|${s.toggles.refraction}|${Math.floor(s.time / 60000)}|${ephem.ready}` : ''}`;
     if (key !== staticKey) {
       staticKey = key;
-      const rs = riseSet(obj.ra, obj.dec, s.lat);
+      const rs = riseSet(obj.ra, obj.dec, s.lat, horizonAlt(s, obj.sel.kind === 'sun'));
       setText(title, obj.name);
       setText(viName, obj.viName ?? '');
       setHidden(viName, !obj.viName);
@@ -349,9 +355,14 @@ export function infoCard(store: Store, actions: Actions) {
       r.transit.el.hidden = rs.visibility === 'neverRise';
       r.lowest.el.hidden = rs.visibility !== 'circumpolar';
       r.highest.el.hidden = rs.visibility !== 'neverRise';
-      setRow(r.rise, `LST ${fmtHMS(rs.riseLst, { seconds: false })}`, azimuthText(rs.riseAz));
-      setRow(r.transit, `LST ${fmtHMS(rs.transitLst, { seconds: false })}`, `h = ${fmtDegSigned(rs.upperAlt, 1)}`);
-      setRow(r.set, `LST ${fmtHMS(rs.setLst, { seconds: false })}`, azimuthText(rs.setAz));
+      // «Trời thật»: giờ đồng hồ (theo múi giờ đã chọn) của lần kế tiếp; «Mô hình»: LST.
+      const ev = sky ? (skyRuntime()?.eventTexts(s, obj) ?? null) : null;
+      const when = (i: number, lstDeg: number) => (ev ? ev[i] : `LST ${fmtHMS(lstDeg, { seconds: false })}`);
+      setRow(r.rise, when(0, rs.riseLst), azimuthText(rs.riseAz));
+      setRow(r.transit, when(1, rs.transitLst), `h = ${fmtDegSigned(rs.upperAlt, 1)}`);
+      setRow(r.set, when(2, rs.setLst), azimuthText(rs.setAz));
+      r.j2000.el.hidden = !sky;
+      if (sky) setRow(r.j2000, fmtHMS(obj.raJ2000, { seconds: false }), fmtDegSigned(obj.decJ2000, 2));
       setRow(r.above, fmtDuration(rs.hoursAbove), t('info.siderealHours'));
       setRow(r.lowest, `h = ${fmtDegSigned(rs.lowerAlt, 1)}`, t('info.lowestNote'));
       setRow(r.highest, `h = ${fmtDegSigned(rs.upperAlt, 1)}`, t('info.highestNote'));
@@ -446,7 +457,8 @@ export function dataBar(store: Store, actions: Actions) {
     }
     const obj = resolveSelection(s);
     if (obj) {
-      const { alt, az } = equatorialToHorizontal(obj.ra, obj.dec, s.lat, lst);
+      const { alt: altTrue, az } = equatorialToHorizontal(obj.ra, obj.dec, s.lat, lst);
+      const alt = displayAlt(s, altTrue);
       // Hai dòng có chủ ý (review-3 D2): "tên: α …, δ …" rồi "A …, h …". Trong mỗi cặp "ký hiệu giá trị" dùng khoảng
       // trắng không ngắt (U+00A0), nên dòng chỉ có thể xuống sau dấu phẩy, không bao giờ giữa "h" và "+20,9°".
       setText(items.selected, selectedValueText(obj.name, obj.ra, obj.dec, az, alt));

@@ -336,6 +336,13 @@
       "nameVi": "Tên tiếng Việt: {name}."
     }
   },
+  "sky": {
+    "clockAria": "Đồng hồ của mô phỏng",
+    "clockTeach": "Mô hình",
+    "clockSky": "Trời thật",
+    "j2000": "α, δ (J2000)",
+    "kindSun": "Vị trí lúc này"
+  },
   "toggle": {
     "hourCircle0": "Vòng giờ 0h",
     "equator": "Xích đạo trời",
@@ -707,7 +714,9 @@
       "storyHour": "Kéo để đổi giờ trong ngày và xem bầu trời quay.",
       "storyDay": "Lùi hoặc tiến tới nửa năm quanh ngày trong lời kể.",
       "storyLayers": "Chọn những gì hiện trên trời: hình sao dân gian, tên sao ngày nay, xích đạo trời và hoàng đạo.",
-      "storyFreeReset": "Trả ngày, giờ và góc nhìn về như trong lời kể."
+      "storyFreeReset": "Trả ngày, giờ và góc nhìn về như trong lời kể.",
+      "clockMode": "«Mô hình» cho bầu trời quay để học từng khái niệm. «Trời thật» cho bầu trời đúng như lúc này, có Mặt Trăng và hành tinh.",
+      "simpleClock": "Chọn «Trời thật» để thấy bầu trời đúng lúc này ở nơi bạn chọn. «Mô hình» là bầu trời quay để học."
     }
   },
   "flight": {

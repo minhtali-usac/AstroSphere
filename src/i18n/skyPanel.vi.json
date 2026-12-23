@@ -1,0 +1,50 @@
+{
+  "skyPanel": {
+    "now": "Bây giờ",
+    "nowTip": "Về đúng giờ của máy và chạy theo thời gian thật",
+    "dateTime": "Ngày giờ",
+    "scale": "Tua thời gian",
+    "scale1": "1×",
+    "scale1Tip": "Thời gian thật: một giây là một giây",
+    "scale60": "60×",
+    "scale60Tip": "Một phút mỗi giây",
+    "scale600": "600×",
+    "scale600Tip": "Mười phút mỗi giây",
+    "scale3600": "3600×",
+    "scale3600Tip": "Một giờ mỗi giây",
+    "scale86400": "1 ngày/s",
+    "scale86400Tip": "Một ngày mỗi giây: thấy Mặt Trăng đổi pha và đi giữa các chòm sao",
+    "reverse": "Chạy lùi",
+    "reverseTip": "Cho thời gian chạy ngược",
+    "tz": "Múi giờ",
+    "note": "Vị trí thật theo thời điểm: tuế sai, chương động, thị sai của Mặt Trăng, khúc xạ. Sai số khoảng 1′, đủ để so với Stellarium; đúng nhất trong khoảng 1900–2100.",
+    "live": "theo giờ của máy",
+    "paused": "đang dừng",
+    "running": "đang tua {x}×",
+    "kindMoon": "Vệ tinh tự nhiên của Trái Đất",
+    "kindPlanet": "Hành tinh",
+    "phase": "Phần được chiếu sáng"
+  },
+  "guide": {
+    "tip": {
+      "skyNow": "Đưa bầu trời về đúng giờ của máy và chạy theo thời gian thật.",
+      "skyClock": "Giờ và ngày đang mô phỏng, theo múi giờ bạn chọn.",
+      "skyTime": "Gõ một ngày giờ bất kỳ từ 1900 đến 2100 để xem bầu trời lúc đó.",
+      "skyScale": "Cho thời gian trôi nhanh hơn để thấy bầu trời quay và Mặt Trăng di chuyển.",
+      "skyTz": "Múi giờ dùng để hiện giờ, ngày và giờ mọc lặn.",
+      "skyLayers": "Bật khí quyển để thấy khúc xạ và sao mờ gần chân trời; bật Mặt Trăng và hành tinh để thấy chúng trên trời."
+    }
+  },
+  "toggle": {
+    "refraction": "Khí quyển (khúc xạ, sao mờ gần chân trời)",
+    "bodies": "Mặt Trăng và năm hành tinh"
+  },
+  "toggleTip": {
+    "refraction": "Khúc xạ nâng vật gần chân trời lên khoảng nửa độ; không khí dày làm sao thấp mờ đi.",
+    "bodies": "Mặt Trăng có pha, Sao Thủy, Sao Kim, Sao Hỏa, Sao Mộc, Sao Thổ."
+  },
+  "tip": {
+    "moon": "Mặt Trăng|Phần sáng quay về phía Mặt Trời; vị trí tính cho đúng nơi bạn đứng (có thị sai).",
+    "planet": "Hành tinh|Vị trí thật lúc này, trên hoặc gần hoàng đạo; kích thước được phóng to để dễ thấy."
+  }
+}

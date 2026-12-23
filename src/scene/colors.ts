@@ -46,4 +46,11 @@ export const COLORS = {
   // Hình vẽ chòm sao (lớp «Hình vẽ chòm sao», ảnh xám vẽ cộng sáng): cùng họ cát, sáng hơn figureSky để nhuộm ảnh
   // xám (độ sáng trung bình ≈ 0,4) mà vẫn chìm dưới đường nối. Độ đục do SkyLayer đặt (0,75 chân trời, 0,5 thiên cầu).
   figureArt: '#d8c6a4',
+  // «Trời thật»: Mặt Trăng xám bạc (mặt tối 12 %), hành tinh theo màu gần đúng mắt thường thấy; chỉ hiện ở chế độ này.
+  moon: '#e7e5e4',
+  mercury: '#d6d3d1',
+  venus: '#fef3c7',
+  mars: '#f87171',
+  jupiter: '#fde4c3',
+  saturn: '#e9d8a6',
 } as const;

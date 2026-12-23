@@ -4,7 +4,7 @@
 
 import type { Vector3 } from 'three';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
-import type { LabelToggles } from '../state';
+import type { LabelToggles, Selection } from '../state';
 
 export type LabelGroup = Exclude<keyof LabelToggles, 'all'>;
 
@@ -27,7 +27,7 @@ export interface LabelData {
   cx0: number;
   cy0: number;
   /** Đối tượng mà nhãn này gọi tên (để nhãn của đối tượng đang chọn được ưu tiên). */
-  selKind: '' | 'user' | 'catalog' | 'dso' | 'sun';
+  selKind: '' | NonNullable<Selection>['kind'];
   selId: string;
   selIdx: number;
   /** Nhóm tô sáng liên kết mà nhãn này thuộc về ('' = không): khi nhóm đang tô sáng, nhãn được xét trước tiên. */
@@ -77,7 +77,7 @@ export interface LabelOpts {
   /** Cấp sao (nhãn tên sao): sao sáng hơn được giữ khi chồng nhau. */
   mag?: number;
   /** Đối tượng mà nhãn gọi tên. */
-  sel?: { kind: 'user'; id: string } | { kind: 'catalog'; index: number } | { kind: 'dso'; index: number } | { kind: 'sun' };
+  sel?: NonNullable<Selection>;
   /** Nhóm tô sáng liên kết của nhãn (vd. 'pole', 'incl'). */
   emph?: string;
   /** Khoảng trống thêm (px) quanh nhãn khi gỡ chồng chéo (xem LabelData.clear). */
@@ -137,7 +137,7 @@ export function makeLabel(text: string, group: LabelGroup, opts: LabelOpts = {})
     cx0: obj.center.x,
     cy0: obj.center.y,
     selKind: sel ? sel.kind : '',
-    selId: sel?.kind === 'user' ? sel.id : '',
+    selId: sel?.kind === 'user' || sel?.kind === 'body' ? sel.id : '',
     selIdx: sel?.kind === 'catalog' || sel?.kind === 'dso' ? sel.index : -1,
     emph: opts.emph ?? '',
     alts: null,

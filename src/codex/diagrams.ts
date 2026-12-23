@@ -53,7 +53,7 @@ export interface DiagramLabels {
 /** Dữ liệu sống của mô phỏng mà vài sơ đồ dùng: vĩ độ đang chọn, vị trí Mặt Trời theo ngày đang chọn. */
 export interface DiagramEnv {
   lat: number;
-  sun: { ra: number; dec: number; lambda: number };
+  sun: { ra: number; dec: number };
   sunDate: string;
 }
 

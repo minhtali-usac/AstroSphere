@@ -11,9 +11,13 @@ import type { Actions, AppState, Store } from '../state';
 import { checkbox, guide, h, setText } from './dom';
 import { HINT_KEY, hintSeen } from './firstHint';
 import { writeJson } from './storage';
+import { clockSwitch, dateText } from './skyControls';
+import { fmtClock, fmtTz } from '../skyClock';
 
 /** Hai mức tốc độ cho người mới (giây cho một ngày thiên văn). */
 export const SIMPLE_RATES = { slow: 60, fast: 15 } as const;
+/** Ở «Trời thật»: Chậm = thời gian thật, Nhanh = 1 giờ mỗi giây. */
+export const SIMPLE_SCALES = { slow: 1, fast: 3600 } as const;
 export type SimpleSpeed = keyof typeof SIMPLE_RATES;
 /** Mức nào đang gần với tốc độ hiện tại nhất (tốc độ chỉnh trong Đầy đủ vẫn hiện đúng một lựa chọn). */
 export const speedOf = (rate: number): SimpleSpeed => (rate >= (SIMPLE_RATES.slow + SIMPLE_RATES.fast) / 2 ? 'slow' : 'fast');
@@ -23,7 +27,7 @@ const ZONE_KEYS = ['zoneCircumpolar', 'zoneRiseSet', 'zoneNeverRise'] as const;
 /** Hai lựa chọn có trỏ tới cùng một thiên thể không (so theo giá trị, không theo tham chiếu). */
 export function sameSelection(a: AppState['selected'], b: AppState['selected']): boolean {
   if (!a || !b || a.kind !== b.kind) return a === b;
-  if (a.kind === 'user' && b.kind === 'user') return a.id === b.id;
+  if ((a.kind === 'user' && b.kind === 'user') || (a.kind === 'body' && b.kind === 'body')) return a.id === b.id;
   if ((a.kind === 'catalog' || a.kind === 'dso') && (b.kind === 'catalog' || b.kind === 'dso')) return a.index === b.index;
   return true; // { kind: 'sun' }
 }
@@ -85,21 +89,29 @@ export function simpleControls(store: Store, actions: Actions): { el: HTMLElemen
       type: 'radio',
       name: 'simple-speed',
       value: k,
-      onchange: () => actions.setRate(SIMPLE_RATES[k]),
+      onchange: () => {
+        if (store.state.clock === 'sky') {
+          if (k === 'slow') actions.setNow();
+          else actions.setTimeScale(SIMPLE_SCALES[k]);
+        } else actions.setRate(SIMPLE_RATES[k]);
+      },
     });
     speedInputs.set(k, input);
     return h('label', { class: 'radio simple__seg', title: t(`simple.${k}Tip`) }, input, h('span', { text: t(`simple.${k}`) }));
   };
+  const clockLine = h('p', { class: 'simple__clock', hidden: true, 'aria-live': 'off' });
   const time = h(
     'fieldset',
     { class: 'simple__group' },
     h('legend', { text: t('simple.timeTitle') }),
+    guide('simpleClock', clockSwitch(store, actions)),
     h(
       'div',
       { class: 'simple__row' },
       playBtn,
       h('div', { class: 'simple__speed', role: 'radiogroup', 'aria-label': t('simple.speedAria'), 'data-guide': 'simpleSpeed' }, speedOpt('slow'), speedOpt('fast')),
     ),
+    clockLine,
   );
 
   // ------------------------------------------------ 3. Hiện trên bầu trời (ba lớp quan trọng nhất cho người mới, và hình vẽ chòm sao)
@@ -169,8 +181,8 @@ export function simpleControls(store: Store, actions: Actions): { el: HTMLElemen
     playBtn.setAttribute('aria-pressed', String(playing));
     playBtn.classList.toggle('btn--primary', !playing);
   };
-  const syncRate = (rate: number) => {
-    const k = speedOf(rate);
+  const syncRate = (s: AppState) => {
+    const k = s.clock === 'sky' ? (Math.abs(s.timeScale) >= 60 ? 'fast' : 'slow') : speedOf(s.rate);
     for (const [key, input] of speedInputs) if (input.checked !== (key === k)) input.checked = key === k;
   };
   const syncLayers = (s: AppState) => {
@@ -185,7 +197,13 @@ export function simpleControls(store: Store, actions: Actions): { el: HTMLElemen
   store.subscribe((s, prev) => {
     if (s.lat !== prev.lat || s.lon !== prev.lon) syncPlace(s);
     if (s.playing !== prev.playing) syncPlay(s.playing);
-    if (s.rate !== prev.rate) syncRate(s.rate);
+    if (s.rate !== prev.rate || s.timeScale !== prev.timeScale || s.clock !== prev.clock) syncRate(s);
+    if (s.clock !== prev.clock) clockLine.hidden = s.clock !== 'sky';
+    // «Trời thật»: một dòng giờ ngắn (đổi theo phút, không theo từng khung hình).
+    if (s.clock === 'sky') {
+      const text = `${fmtClock(s.time, s.tz)} · ${dateText(s)} ${fmtTz(s.tz)}`;
+      if (clockLine.textContent !== text) clockLine.textContent = text;
+    }
     if (s.toggles !== prev.toggles) syncLayers(s);
     // Người dùng đã chọn một thiên thể khác lựa chọn mặc định: lời mời đã làm xong việc của nó.
     if (!cue.hidden && s.selected !== prev.selected && s.selected && !sameSelection(s.selected, startSel)) {
@@ -195,7 +213,7 @@ export function simpleControls(store: Store, actions: Actions): { el: HTMLElemen
   });
   syncPlace(store.state);
   syncPlay(store.state.playing);
-  syncRate(store.state.rate);
+  syncRate(store.state);
   syncLayers(store.state);
   return { el, dock };
 }

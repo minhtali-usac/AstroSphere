@@ -9,6 +9,7 @@ import { decimalYear, deltaT } from '../astro/history';
 import { DEG, type Vec3 } from '../astro/math';
 import { J2000 } from '../astro/time';
 import { IDENTITY, type Moment } from './model';
+import type { SkyBody } from '../skyClock';
 
 export const BODY_IDS = ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn'] as const;
 export type BodyId = (typeof BODY_IDS)[number];
@@ -79,4 +80,36 @@ export function computeBodies(m: Moment, lat: number, lon: number, out: BodyStat
     });
   }
   return out;
+}
+
+/**
+ * Cho chế độ «Trời thật» của hai khung nhìn chính (src/skyClock.ts): Mặt Trời rồi Mặt Trăng, Sao Thủy, Sao Kim,
+ * Sao Hỏa, Sao Mộc, Sao Thổ (đúng thứ tự BODY_IDS = 'sun' + SKY_BODY_IDS) nhìn từ nơi quan sát, hướng J2000 (cùng khung
+ * với danh mục sao), có thị sai và quang sai, ΔT theo mô hình của ứng dụng. Ghi vào các đối tượng đã có trong `out`.
+ */
+export function skyBodies(jdUt: number, lat: number, lon: number, out: SkyBody[]): SkyBody[] {
+  zeroDeltaT = false;
+  const time = new AstroTime(jdUt - J2000);
+  const observer = new Observer(lat, lon, 0);
+  for (let i = 0; i < BODY_IDS.length; i++) {
+    const id = BODY_IDS[i];
+    const eq = Equator(ENGINE_BODY[id], time, observer, false, true);
+    const ill = Illumination(ENGINE_BODY[id], time);
+    const b = out[i] ?? (out[i] = { id, ra: 0, dec: 0, distAu: 0, mag: 0, illum: 1, elong: 0 });
+    b.ra = eq.ra * 15;
+    b.dec = eq.dec;
+    b.distAu = eq.dist;
+    b.mag = ill.mag;
+    b.illum = id === 'sun' ? 1 : ill.phase_fraction;
+    b.elong = id === 'moon' ? MoonPhase(time) : 0;
+  }
+  return out;
+}
+
+/** Một thiên thể của skyBodies tại thời điểm khác (giờ mọc, qua kinh tuyến, lặn). Ghi vào `out`. */
+export function skyBodyAt(id: BodyId, jdUt: number, lat: number, lon: number, out: { ra: number; dec: number }): void {
+  zeroDeltaT = false;
+  const eq = Equator(ENGINE_BODY[id], new AstroTime(jdUt - J2000), new Observer(lat, lon, 0), false, true);
+  out.ra = eq.ra * 15;
+  out.dec = eq.dec;
 }

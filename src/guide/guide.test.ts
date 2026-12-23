@@ -2,7 +2,12 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import codex from '../i18n/codex.vi.json';
-import strings from '../i18n/vi.json';
+import { mergeStrings } from '../i18n';
+import skyPanel from '../i18n/skyPanel.vi.json';
+import base from '../i18n/vi.json';
+
+/** Chữ tiếng Việt như lúc chạy: vi.json cùng các gói ghép thêm (skyPanel: điều khiển của «Trời thật»). */
+const strings = mergeStrings(structuredClone(base), skyPanel);
 import { GUIDE_KEY, helloSeen, isGuideState, markHelloSeen } from './state';
 import { codexFor, GUIDE_CODEX, PASSIVE, tipKey } from './tips';
 

@@ -82,6 +82,7 @@ export function selectedDec(s: AppState): number | null {
     const dec = catalogArrays().dec;
     return sel.index >= 0 && sel.index < dec.length ? dec[sel.index] : null;
   }
+  if (sel.kind !== 'sun') return null;
   return s.toggles.sun ? sunEquatorial(s).dec : null;
 }
 
