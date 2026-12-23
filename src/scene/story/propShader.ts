@@ -38,6 +38,9 @@ const VERT = /* glsl */ `
   #endif
   void main() {
     float aMat = floor(color.a * 255.0 + 0.5);
+    // Ba bit cao: độ bay của vải (kit.ts, Kit.sway).
+    float flow = floor(aMat / 32.0) / 7.0;
+    aMat -= 224.0 * flow;
     vC = color.rgb * color.rgb;
     vT = uv;
     vM = aMat;
@@ -45,6 +48,12 @@ const VERT = /* glsl */ `
     vec4 w = modelMatrix * vec4(position, 1.0);
     // Lá và cỏ đung đưa trong gió.
     if (aMat > 8.5 && aMat < 9.5) w.xz += 0.012 * clamp(w.y, 0.0, 4.0) * vec2(sin(uTime * 1.1 + w.x * 0.7 + w.z * 0.3), cos(uTime * 0.9 + w.z * 0.8));
+    // Vạt áo, ống tay, dải thắt lưng bay theo gió: lệch xuôi gió một chút và phất phơ (đứng yên khi giảm chuyển động).
+    if (flow > 0.0) {
+      float s = sin(uTime * 1.3 + dot(w.xz, vec2(0.6, 0.4)));
+      w.xz += flow * (0.045 * vec2(0.85, 0.5) * (0.55 + 0.45 * s) + 0.013 * vec2(sin(uTime * 3.7 + w.y * 9.0 + w.x * 2.0), cos(uTime * 3.1 + w.y * 7.0 + w.z * 2.0)));
+      w.y += flow * 0.012 * s;
+    }
     #ifdef MIRROR
       w.x += 0.05 * sin(w.y * 5.0 + uTime * 1.7) * clamp(-w.y, 0.0, 1.0);
       vN.y = -vN.y;

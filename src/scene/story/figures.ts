@@ -62,7 +62,18 @@ function head(k: Kit, hat: NonNullable<Person['hat']>): void {
     k.loft('gold', [[0, 0.05, -0.004, 0.1055, 0.1155], [0, 0.062, -0.004, 0.1055, 0.1155]], 28);
     k.ball('gold', 0, 0.082, 0.104, 0.016, 0.016, 0.006);
     for (const s of [-1, 1]) k.loft('dark', [[0.07 * s, 0.1, -0.09, 0.005, 0.01], [0.15 * s, 0.11, -0.095, 0.005, 0.026], [0.27 * s, 0.105, -0.09, 0.005, 0.03], [0.33 * s, 0.1, -0.085, 0.004, 0.012]], 10);
-  } else k.ball('hair', 0, 0.12, -0.075, 0.042, 0.036, 0.04);
+  } else {
+    // Búi tóc và vài lọn buông, bay nhẹ.
+    k.ball('hair', 0, 0.12, -0.075, 0.046, 0.04, 0.044);
+    k.sway = (_x, y) => (0.1 - y) * 2.2;
+    for (const [x, z, l] of [[-0.05, -0.1, 0.17], [0.045, -0.105, 0.15], [0.0, -0.12, 0.2]] as const) k.limb('hair', [x, 0.1, z], [x * 1.3, 0.1 - l, z - 0.03], 0.012, 0.003, 6);
+    k.sway = null;
+  }
+  if (hat === 'non') {
+    // Tóc vấn thấp sau gáy dưới vành nón, hai lọn mai.
+    k.ball('hair', 0, -0.02, -0.098, 0.05, 0.042, 0.038);
+    for (const sd of [-1, 1]) k.limb('hair', [0.085 * sd, 0.02, 0.03], [0.09 * sd, -0.07, 0.04], 0.009, 0.003, 5);
+  }
 }
 
 /** Bàn tay: lòng tay, bốn ngón hơi khép, ngón cái. D: hướng cẳng tay, side: 1 tay trái, −1 tay phải. */
@@ -70,7 +81,8 @@ function hand(k: Kit, at: THREE.Vector3, D: THREE.Vector3, side: number): void {
   const up = Math.abs(D.y) > 0.9 ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(0, 1, 0);
   const X = new THREE.Vector3().crossVectors(up, D).normalize();
   const U = new THREE.Vector3().crossVectors(D, X);
-  k.frame(at, X, U, D, () => {
+  // To hơn tay thật một chút (tỉ lệ hoạt hình) để cử chỉ đọc được từ xa.
+  k.frame(at, X.multiplyScalar(1.18), U.multiplyScalar(1.18), D.clone().multiplyScalar(1.18), () => {
     k.ball('skin', 0, 0, 0.04, 0.036, 0.018, 0.05);
     for (let i = 0; i < 4; i++) {
       const x = (i - 1.5) * 0.0165;
@@ -103,20 +115,33 @@ export function person(k: Kit, p: Person): void {
     k.loft(c, [[0, 0.02, -0.02, 0.2, 0.17], [0, 0.12, -0.02, 0.2, 0.17], [0, 0.24, 0, 0.165, 0.13]], 22, 7, () => 0.02);
   } else if (p.robe) {
     // Áo dài chấm gót: nếp vải sâu dần xuống gấu, viền gấu khác màu, mũi giày ló ra.
-    k.loft(p.cloth, [[0, 0.035, 0, 0.275, 0.245], [0, 0.12, 0, 0.262, 0.232], [0, 0.3, 0, 0.235, 0.2], [0, 0.5, 0, 0.208, 0.172], [0, 0.7, 0, 0.18, 0.145], [0, hip + 0.06, 0.004, 0.165, 0.125]], 44, 9, (t) => 0.05 * (1 - t));
-    k.loft(trim, [[0, 0.028, 0, 0.279, 0.249], [0, 0.075, 0, 0.274, 0.244]], 44, 9, () => 0.049, 0.95);
+    k.sway = (_x, y) => 0.95 * Math.pow(Math.max(0, (hip - y) / hip), 1.4);
+    k.loft(p.cloth, [[0, 0.035, 0, 0.29, 0.26], [0, 0.12, 0, 0.27, 0.24], [0, 0.3, 0, 0.238, 0.203], [0, 0.5, 0, 0.208, 0.172], [0, 0.7, 0, 0.18, 0.145], [0, hip + 0.06, 0.004, 0.165, 0.125]], 48, 9, (t) => 0.06 * (1 - t));
+    k.loft(trim, [[0, 0.028, 0, 0.294, 0.264], [0, 0.075, 0, 0.288, 0.258]], 48, 9, () => 0.059, 0.95);
+    k.sway = null;
     for (const s of [-1, 1]) k.ball('dark', 0.095 * s, 0.04, 0.22, 0.042, 0.035, 0.09);
   } else
     for (const s of [-1, 1]) {
       // Quần xắn quá gối, chân trần.
-      k.loft(legs, [[0.1 * s, 0.42, 0.02, 0.085, 0.088], [0.1 * s, 0.46, 0.02, 0.088, 0.092], [0.097 * s, 0.6, 0.012, 0.092, 0.1], [0.09 * s, hip + 0.04, 0, 0.1, 0.118]], 18, 6, (t) => 0.035 * (1 - t * 0.6));
+      // Phần trên nằm trong vạt áo: thon lại để không thò qua nếp vạt.
+      k.loft(legs, [[0.1 * s, 0.42, 0.02, 0.085, 0.088], [0.1 * s, 0.46, 0.02, 0.088, 0.092], [0.094 * s, 0.6, 0.012, 0.086, 0.094], [0.08 * s, hip - 0.04, 0, 0.082, 0.096]], 18, 6, (t) => 0.035 * (1 - t * 0.6));
       k.loft(legs, [[0.1 * s, 0.395, 0.02, 0.092, 0.095], [0.1 * s, 0.43, 0.02, 0.095, 0.098]], 18, 0, undefined, 0.8);
       k.loft('skin', [[0.1 * s, 0.03, -0.012, 0.034, 0.038], [0.1 * s, 0.12, -0.01, 0.036, 0.04], [0.1 * s, 0.28, -0.014, 0.053, 0.06], [0.1 * s, 0.43, 0.015, 0.052, 0.056]], 14);
       k.ball('skin', 0.103 * s, 0.03, 0.06, 0.042, 0.03, 0.12);
     }
 
   // Thân áo, thắt lưng, cổ áo chéo.
-  k.loft(p.cloth, [ring(-0.04, 0.168, 0.128), ring(0.06, 0.152, 0.115), ring(0.17, 0.15, 0.112), ring(0.3, 0.172, 0.124), ring(0.41, 0.186, 0.12), ring(0.475, 0.168, 0.1), ring(0.515, 0.105, 0.078), ring(0.535, 0.062, 0.06)], 32, 7, (t) => 0.022 * (1 - t));
+  // Áo người làm đồng dài quá hông, vạt xoè và bay nhẹ; áo dài thì thân áo nối liền vạt dưới.
+  const hem = !p.robe && !p.sit;
+  if (hem) k.sway = (_x, y) => (hip - 0.02 - y) / 0.22;
+  k.loft(p.cloth, [...(hem ? [ring(-0.22, 0.21, 0.172), ring(-0.13, 0.19, 0.152)] : []), ring(-0.04, 0.168, 0.128), ring(0.06, 0.152, 0.115), ring(0.17, 0.15, 0.112), ring(0.3, 0.172, 0.124), ring(0.41, 0.186, 0.12), ring(0.475, 0.168, 0.1), ring(0.515, 0.105, 0.078), ring(0.535, 0.062, 0.06)], 32, 7, (t) => (hem ? 0.034 : 0.022) * (1 - t));
+  k.sway = null;
+  if (hem) {
+    // Hai dải thắt lưng buông trước bụng, phất phơ theo gió.
+    k.sway = (_x, y) => (hip + 0.12 - y) / 0.3;
+    for (const sd of [-1, 1]) k.loft(trim, ([[0.04, 0.125, 0.13], [0.05, 0.03, 0.142], [0.058, -0.07, 0.15], [0.064, -0.16, 0.152]] as const).map(([x, y, z], i): Ring => [...T(x * sd, y, z), 0.022 - 0.002 * i, 0.006]), 8);
+    k.sway = null;
+  }
   k.loft(trim, [ring(0.1, 0.154, 0.119), ring(0.115, 0.16, 0.124), ring(0.15, 0.16, 0.124), ring(0.165, 0.152, 0.117)], 30);
   for (const s of [-1, 1]) k.loft(trim, ([[0.064, 0.535, 0.02], [0.05, 0.49, 0.098], [0.026, 0.43, 0.121], [-0.006, 0.36, 0.126], [-0.05, 0.29, 0.122]] as const).map(([x, y, z]): Ring => [...T(x * s, y, z + (s > 0 ? 0.004 : 0)), 0.016, 0.009]), 8);
   k.limb('skin', T(0, 0.48, 0), T(0, 0.61, 0.008), 0.056, 0.048, 14);
@@ -142,8 +167,10 @@ export function person(k: Kit, p: Person): void {
     k.ball(p.cloth, sh.x, sh.y, sh.z, 0.074);
     if (p.robe) {
       // Tay áo thụng, ống tay rộng dần.
-      k.loft(p.cloth, [R(sh, 0.074), R(mid(sh, el, 0.5), 0.074), R(el, 0.08), R(mid(el, wr, 0.5), 0.098), R(wr, 0.125)], 22, 6, (t) => 0.02 + 0.04 * t);
-      k.loft(trim, [R(mid(el, wr, 0.9), 0.122), R(wr.clone().addScaledVector(d1, 0.012), 0.13)], 22, 6, () => 0.058);
+      k.sway = (x, y, z) => (Math.hypot(x - sh.x, y - sh.y, z - sh.z) - 0.3) * 1.6;
+      k.loft(p.cloth, [R(sh, 0.074), R(mid(sh, el, 0.5), 0.074), R(el, 0.082), R(mid(el, wr, 0.5), 0.104), R(wr, 0.135)], 22, 6, (t) => 0.02 + 0.05 * t);
+      k.loft(trim, [R(mid(el, wr, 0.9), 0.132), R(wr.clone().addScaledVector(d1, 0.012), 0.14)], 22, 6, () => 0.068);
+      k.sway = null;
       k.limb('skin', mid(el, wr, 0.6).toArray(), wr.toArray(), 0.034, 0.027, 10);
     } else {
       k.loft(p.cloth, [R(sh, 0.073), R(mid(sh, el, 0.6), 0.062), R(mid(el, wr, 0.1), 0.06), R(mid(el, wr, 0.25), 0.062)], 18, 6, (t) => 0.04 * t);

@@ -112,6 +112,11 @@ export class Kit {
   /** Khối đang ghi và màu, chất liệu của nó. */
   private out = this.lit;
   private readonly rgbm = new Uint8Array(4);
+  /**
+   * Vải bay theo gió: khi có, mỗi đỉnh mang một độ bay 0..1 tính từ toạ độ trong hệ đang dựng (gấu áo bay nhiều, vai đứng yên);
+   * propShader đọc nó ở ba bit cao của kênh chất liệu và lay đỉnh theo gió.
+   */
+  sway: ((x: number, y: number, z: number) => number) | null = null;
 
   private within(m: THREE.Matrix4, f: () => void): void {
     const keep = this.m;
@@ -166,7 +171,7 @@ export class Kit {
     o.col[q] = this.rgbm[0];
     o.col[q + 1] = this.rgbm[1];
     o.col[q + 2] = this.rgbm[2];
-    o.col[q + 3] = this.rgbm[3];
+    o.col[q + 3] = this.rgbm[3] + (this.sway ? 32 * Math.round(7 * Math.min(1, Math.max(0, this.sway(x, y, z)))) : 0);
     o.uv[2 * i] = u;
     o.uv[2 * i + 1] = v;
   }
