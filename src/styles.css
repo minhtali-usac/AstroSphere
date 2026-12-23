@@ -5673,6 +5673,20 @@ body.mode-simple .infocard__fly {
   }
 }
 
+/* ≤ 480 px, Đầy đủ: tám nút (thêm «Bay vào vũ trụ», «Bầu trời xưa», «Chuyện trời Việt») không vừa một hàng: mỗi nút
+   ≥ 44 px cộng khe hở là ~396 px, hơn 359 px còn trống ở 375 px, nên trang bị cuộn ngang. Dải nút xuống hai hàng bốn
+   nút: mỗi nút ~87 px, chú thích nằm trên một dòng, nên thanh chỉ cao thêm ~25 px (một hàng tám nút cũ cao 71 px vì
+   chú thích gãy ba dòng). Cơ bản (sáu nút) vẫn một hàng. */
+@media (max-width: 480px) {
+  body.mode-full .topbar__actions {
+    flex-wrap: wrap;
+  }
+
+  body.mode-full .topbar__actions .btn--top {
+    flex: 1 1 calc(25% - var(--space-1));
+  }
+}
+
 /* 901–1535 px: logo thứ hai chiếm thêm chỗ, nên Trình chiếu, Đặt lại, Trợ giúp và Giới thiệu chỉ còn biểu tượng (vẫn
    có tên truy cập và chú thích) để thanh trên một dòng và tên ứng dụng không bị cắt. */
 @media (min-width: 901px) and (max-width: 1535px) {
