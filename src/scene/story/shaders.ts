@@ -26,10 +26,21 @@ export const skyMaterial = () =>
   new THREE.ShaderMaterial({
     ...FLAT,
     side: THREE.BackSide,
-    uniforms: { uZenith: V(), uHorizon: V(), uGlow: V(), uSun: V(), uDusk: F(), uOut: F(), uHalo: F(), uMilky: F(), uGalN: V(), uGalC: V(), uGalQ: V(), uMilkyTex: { value: null as THREE.Texture | null }, uHasTex: F() },
+    uniforms: { uZenith: V(), uHorizon: V(), uGlow: V(), uSun: V(), uDusk: F(), uOut: F(), uHalo: F(), uMilky: F(), uGalN: V(), uGalC: V(), uGalQ: V(), uMilkyTex: { value: null as THREE.Texture | null }, uHasTex: F(), uNight: F() },
     vertexShader: /* glsl */ `varying vec3 vDir; void main() { vDir = position; ${PROJECT} }`,
     fragmentShader: /* glsl */ `
-      uniform vec3 uZenith, uHorizon, uGlow, uSun; uniform float uDusk, uOut, uHalo, uMilky; uniform vec3 uGalN, uGalC, uGalQ; uniform float uHasTex; uniform sampler2D uMilkyTex; varying vec3 vDir; ${DITHER}
+      uniform vec3 uZenith, uHorizon, uGlow, uSun; uniform float uDusk, uOut, uHalo, uMilky, uNight; uniform vec3 uGalN, uGalC, uGalQ; uniform float uHasTex; uniform sampler2D uMilkyTex; varying vec3 vDir; ${DITHER} ${NOISE}
+      float h13(vec3 p) { p = fract(p * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
+      /** Một lớp bụi sao: mỗi ô một ngôi sao ở chỗ ngẫu nhiên; chấm rộng chừng một điểm ảnh, tắt khi ô nhỏ hơn điểm ảnh. */
+      float dust(vec3 g, float n, float gpx) {
+        vec3 p = g * n;
+        vec3 i = floor(p);
+        float h = h13(i);
+        vec3 q = i + 0.25 + 0.5 * vec3(h, h13(i + 7.1), h13(i + 3.7));
+        float px = gpx * n;
+        float r = length(p - q) / max(px, 1e-4);
+        return pow(h13(i + 1.9), 9.0) * exp(-r * r * 1.6) * (1.0 - smoothstep(0.25, 0.6, px));
+      }
       void main() {
         vec3 d = normalize(vDir);
         if (uOut > 0.5 && d.y < 0.0) discard;
@@ -41,11 +52,29 @@ export const skyMaterial = () =>
         c += uHalo * (0.30 * pow(near, 350.0) + 0.12 * pow(near, 24.0)) * vec3(1.0, 0.93, 0.78);
         // Dải Ngân Hà: một lần đọc ảnh theo toạ độ thiên hà (dựng từ dữ liệu thật, scripts/build-story-sky.py).
         float b = dot(d, uGalN);
+        // Toạ độ thiên hà (xoay theo trời) và cỡ một điểm ảnh trong đó, tính ngoài nhánh để đạo hàm màn hình luôn đúng.
+        vec3 gp = vec3(dot(d, uGalC), dot(d, uGalQ), b);
+        float gpx = length(fwidth(gp));
         if (uMilky * uHasTex > 0.004 && abs(b) < 0.53) {
-          vec2 g = vec2(0.5 + atan(dot(d, uGalQ), dot(d, uGalC)) / 6.2831853, 0.5 + asin(b) / 1.1170107);
+          float lon = atan(dot(d, uGalQ), dot(d, uGalC));
+          vec2 g = vec2(0.5 + lon / 6.2831853, 0.5 + asin(b) / 1.1170107);
           vec3 m = textureLod(uMilkyTex, g, 0.0).rgb;
-          c += uMilky * 0.40 * m * (0.55 + 0.45 * m) * smoothstep(-0.02, 0.2, d.y + uOut);
+          float lum = dot(m, vec3(0.333));
+          // Màu: phần lõi (sao già) ngả vàng kem, xa lõi ngả xanh bạc; chỉ là sắc nhẹ trên độ sáng thật của ảnh.
+          float core = pow(0.5 + 0.5 * cos(lon), 2.0) * exp(-abs(b) * 6.0);
+          vec3 tint = mix(vec3(0.88, 0.91, 1.0), vec3(1.0, 0.85, 0.64), core);
+          // Vệt bụi tối mảnh dọc mặt phẳng thiên hà (chi tiết nhỏ hơn 1 độ chỉ là minh hoạ, như ảnh nền).
+          // Sợi bụi: nhiễu dạng gờ, kéo dài dọc theo dải (dài theo kinh độ hơn theo vĩ độ thiên hà).
+          float ridge = 1.0 - abs(2.0 * fbm(gp * vec3(20.0, 20.0, 36.0) + 4.0) - 1.0);
+          float lane = smoothstep(0.62, 0.9, ridge) * exp(-abs(b) * 14.0) * smoothstep(0.06, 0.3, lum);
+          vec3 mw = m * (0.55 + 0.45 * m) * tint * (1.0 - 0.5 * lane);
+          mw = mix(mw, mw * vec3(1.0, 0.8, 0.62), 0.5 * lane);
+          float grain = 0.75 + 0.5 * noise3(gp * 160.0);
+          float stars = (dust(gp, 520.0, gpx) + dust(gp, 1300.0, gpx) * 0.7) * smoothstep(0.03, 0.5, lum);
+          c += uMilky * smoothstep(-0.02, 0.2, d.y + uOut) * (0.42 * mw * grain + 0.55 * stars * tint);
         }
+        // Ánh trời đêm (airglow): dải lục nhạt rất mờ ở vài độ trên chân trời, chỉ khi trời tối hẳn.
+        c += uNight * (1.0 - uOut) * vec3(0.006, 0.014, 0.008) * exp(-up * 11.0) * smoothstep(-0.01, 0.03, d.y);
         gl_FragColor = vec4(c + dither(gl_FragCoord.xy), mix(1.0, 0.62, uOut));
       }`,
   });
@@ -140,7 +169,7 @@ export const lampMaterial = (l: PropLight, color: THREE.Vector3, scale: THREE.IU
         gl_Position = projectionMatrix * m;
       }`,
     fragmentShader: /* glsl */ `uniform vec3 uColor; uniform float uOn; varying float vK;
-      void main() { float d = length(gl_PointCoord - 0.5) * 2.0; float a = pow(max(0.0, 1.0 - d), 2.4); gl_FragColor = vec4(uColor, a * 0.62 * vK * uOn); }`,
+      void main() { float d = length(gl_PointCoord - 0.5) * 2.0; float a = pow(max(0.0, 1.0 - d), 2.4); gl_FragColor = vec4(uColor * (1.0 + 0.8 * a), a * 0.62 * vK * uOn); }`,
   });
 
 /** Đom đóm bay lượn quanh chỗ đứng. */
@@ -195,14 +224,18 @@ export const mistMaterial = (l: PropLight) =>
       uniform vec3 uHor, uGlow, uSun; uniform float uTime, uDusk, uK; varying vec2 vU; varying vec3 vP; ${NOISE}
       void main() {
         float n = fbm(vec3(vP.xz * 0.045 + vec2(uTime * 0.02, 0.0), vU.y * 2.0 + uTime * 0.015));
-        float a = uK * smoothstep(0.30, 0.75, n) * pow(1.0 - vU.y, 1.6) * smoothstep(0.0, 0.08, vU.y + 0.05);
+        float a = clamp(uK * smoothstep(0.30, 0.75, n) * pow(max(1.0 - vU.y, 0.0), 1.6) * smoothstep(0.0, 0.08, vU.y + 0.05), 0.0, 1.0);
         float toward = 0.5 + 0.5 * dot(normalize(vP.xz), normalize(uSun.xz + 1e-5));
         vec3 c = mix(uHor * 1.25 + 0.02, uGlow, uDusk * 0.5 * pow(toward, 3.0));
         gl_FragColor = vec4(c, a);
       }`,
   });
 
-/** Sao có lõi sáng và quầng mềm, lung linh nhẹ khi gần chân trời. mirror: bóng sao trên mặt nước. */
+/**
+ * Sao: lõi nhỏ sắc và quầng Gauss mềm như ảnh chụp qua ống kính; màu theo chỉ số màu được đẩy rõ hơn một chút (sao nóng xanh
+ * trắng, sao nguội cam). Sao sáng có lõi vượt mức trắng để lớp hậu kỳ (post.ts) toả quầng. Sát chân trời, sao sáng lấp lánh và
+ * đổi màu nhẹ như thật (không khí dày tách màu ánh sao). mirror: bóng sao trên mặt nước.
+ */
 export const starfieldMaterial = (time: THREE.IUniform<number>, mirror = false) =>
   new THREE.ShaderMaterial({
     ...ADD,
@@ -210,29 +243,37 @@ export const starfieldMaterial = (time: THREE.IUniform<number>, mirror = false) 
     uniforms: { uTime: time, uPixelRatio: F(1), uBelowDim: F(1), uTwinkle: F(1), uK: F(1) },
     vertexShader: /* glsl */ `
       attribute float aSize; attribute vec3 aColor; attribute float aAlpha;
-      uniform float uTime, uPixelRatio, uBelowDim, uTwinkle, uK; varying vec3 vC; varying float vA, vG;
+      uniform float uTime, uPixelRatio, uBelowDim, uTwinkle, uK; varying vec3 vC; varying float vA, vG, vH;
       void main() {
         float s = fract(position.x * 12.9898 + position.z * 78.233) * 6.283;
         float up = clamp(position.y / 400.0, 0.0, 1.0);
-        float tw = 1.0 + uTwinkle * (0.12 + 0.30 * (1.0 - up)) * sin(uTime * (2.0 + s * 0.6) + s * 9.0) * sin(uTime * 1.3 + s * 5.0);
-        vC = aColor;
-        vA = aAlpha * uK * tw * (position.y < 0.0 ? uBelowDim : 1.0);
+        float low = pow(1.0 - up, 3.0);
+        float tw = 1.0 + uTwinkle * (0.10 + 0.34 * low) * sin(uTime * (2.0 + s * 0.6) + s * 9.0) * sin(uTime * 1.3 + s * 5.0);
         vG = smoothstep(2.2, 7.0, aSize);
-        gl_PointSize = aSize * uPixelRatio * (1.5 + 2.6 * vG);
+        float l = dot(aColor, vec3(0.299, 0.587, 0.114));
+        vec3 col = clamp(mix(vec3(l), aColor, 1.45), 0.0, 1.0);
+        // Lấp lánh đổi màu: chỉ sao sáng, chỉ sát chân trời, rất nhẹ.
+        float hue = uTime * 7.0 + s * 13.0;
+        col *= 1.0 + uTwinkle * 0.35 * low * vG * vec3(sin(hue), sin(hue + 2.1), sin(hue + 4.2));
+        vC = col;
+        vA = aAlpha * uK * tw * (position.y < 0.0 ? uBelowDim : 1.0);
+        vH = ${mirror ? '1.0' : '1.0 + 1.8 * vG * vG'};
+        gl_PointSize = aSize * uPixelRatio * (1.6 + 2.8 * vG);
         gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
         ${mirror ? 'gl_Position.x += 0.0035 * sin(uTime * 2.1 + s * 8.0 + position.y * 0.1) * gl_Position.w; gl_Position.y += 0.002 * sin(uTime * 1.6 + s * 3.0) * gl_Position.w;' : ''}
       }`,
     fragmentShader: /* glsl */ `
-      varying vec3 vC; varying float vA, vG;
+      varying vec3 vC; varying float vA, vG, vH;
       void main() {
         vec2 p = (gl_PointCoord - 0.5) * 2.0;
-        float d = length(p);
-        if (d > 1.0) discard;
-        float c = mix(0.62, 0.24, vG);
-        float core = 1.0 - smoothstep(c * 0.55, c, d);
-        float halo = pow(1.0 - d, 2.6);
-        float ray = vG * pow(1.0 - d, 2.0) * max(exp(-abs(p.x) * 26.0), exp(-abs(p.y) * 26.0));
-        gl_FragColor = vec4(mix(vC, vec3(1.0), 0.45 * core), vA * clamp(core + 0.5 * halo + 0.45 * ray, 0.0, 1.0));
+        float d2 = dot(p, p);
+        if (d2 > 1.0) discard;
+        // Lõi Gauss hẹp (bề rộng như nhau ở mọi cỡ) và quầng Gauss rộng, mờ dần về 0 ở mép điểm.
+        float w = mix(0.22, 0.09, vG);
+        float core = exp(-d2 / (2.0 * w * w));
+        float halo = exp(-d2 * 5.0) * (1.0 - d2);
+        vec3 c = mix(vC, vec3(1.0), 0.55 * core) * mix(1.0, vH, core);
+        gl_FragColor = vec4(c, vA * clamp(core + mix(0.32, 0.5, vG) * halo, 0.0, 1.0));
       }`,
   });
 
@@ -249,12 +290,13 @@ export const faintStarMaterial = () =>
         float mag = floor(w / 256.0) / 30.0 + 3.0;
         float bv = mod(w, 256.0) / 100.0 - 0.4;
         vec3 d = normalize(uTurn * aStar.xyz);
-        vC.rgb = mix(vec3(0.72, 0.82, 1.0), vec3(1.0, 0.78, 0.55), clamp((bv + 0.1) / 1.7, 0.0, 1.0));
+        float k = clamp((bv + 0.1) / 1.7, 0.0, 1.0);
+        vC.rgb = k < 0.35 ? mix(vec3(0.66, 0.78, 1.0), vec3(1.0, 0.97, 0.93), k / 0.35) : mix(vec3(1.0, 0.97, 0.93), vec3(1.0, 0.70, 0.45), (k - 0.35) / 0.65);
         vC.a = d.y < -0.01 ? 0.0 : clamp((uLimit + 0.6 - mag) / 1.6, 0.0, 1.0) * min(1.0, 0.35 + d.y * 4.0) * 0.9;
         gl_PointSize = max(1.6, (2.9 - 0.32 * (mag - 4.8)) * uBoost) * uPixelRatio;
         gl_Position = vC.a > 0.0 ? projectionMatrix * modelViewMatrix * vec4(d * 398.0, 1.0) : vec4(2.0, 2.0, 2.0, 1.0);
       }`,
-    fragmentShader: /* glsl */ `varying vec4 vC; void main() { float d = length(gl_PointCoord - 0.5) * 2.0; gl_FragColor = vec4(vC.rgb, vC.a * smoothstep(1.0, 0.25, d)); }`,
+    fragmentShader: /* glsl */ `varying vec4 vC; void main() { vec2 p = (gl_PointCoord - 0.5) * 2.0; float d2 = dot(p, p); gl_FragColor = vec4(vC.rgb, vC.a * exp(-d2 * 3.2) * (1.0 - d2) * 1.1); }`,
   });
 
 export const landMaterial = () =>
@@ -279,7 +321,8 @@ export const sunMaterial = () =>
         float k = 1.0 - smoothstep(1.0 - a, 1.0 + a, r);
         if (k <= 0.0) discard;
         float mu = sqrt(max(0.0, 1.0 - r * r));
-        gl_FragColor = vec4(mix(uColor * vec3(1.0, 0.72, 0.42), uColor + vec3(0.08, 0.14, 0.3), pow(mu, 0.5)), k);
+        // Vượt mức trắng một chút để hậu kỳ toả quầng; vẫn giữ sẫm dần ra mép.
+        gl_FragColor = vec4(1.5 * mix(uColor * vec3(1.0, 0.72, 0.42), uColor + vec3(0.08, 0.14, 0.3), pow(mu, 0.5)), k);
       }`,
   });
 

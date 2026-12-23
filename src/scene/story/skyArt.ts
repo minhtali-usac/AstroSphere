@@ -6,6 +6,7 @@
 // đứng là do bầu trời xoay, không phải do hình đổi.
 
 import * as THREE from 'three';
+import { srgbOut } from './post';
 import thanNongUrl from '../../assets/story/than-nong.webp';
 import vitUrl from '../../assets/story/sao-vit.webp';
 import type { ArtId } from '../../story/asterisms';
@@ -37,7 +38,7 @@ export function artMesh(id: ArtId, r: number): THREE.Mesh<THREE.BufferGeometry, 
     artVec(x0 + (x1 - x0) * uv.getX(i), y1 + (y0 - y1) * uv.getY(i), v).multiplyScalar(r);
     pos.setXYZ(i, v.x, v.y, v.z);
   }
-  const mat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthTest: false, depthWrite: false, side: THREE.DoubleSide });
+  const mat = srgbOut(new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthTest: false, depthWrite: false, side: THREE.DoubleSide }));
   mat.color.setScalar(1.4); // nền xanh đậm của hình phải sáng hơn trời đêm một chút
   const mesh = new THREE.Mesh(geo, mat);
   mesh.matrixAutoUpdate = false;
