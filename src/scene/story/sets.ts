@@ -35,6 +35,8 @@ export interface SetSpec {
   birds: boolean;
   /** Đất khô: có bóng đổ dưới nắng. */
   dry: boolean;
+  /** Kiểu tranh vẽ tay: tô mảng, nét mực, mây vẽ sát chân trời (đang làm thử ở cánh đồng). */
+  paint?: boolean;
 }
 
 /** Việc dựng cảnh chia thành nhiều bước ngắn: stage.ts làm từng ít một lúc máy rảnh, nên không khung hình nào bị khựng. */
@@ -573,7 +575,7 @@ function* hue(b: SetBuilder): Steps {
 
 const BUILD: Record<LandKind, (b: SetBuilder) => Steps> = { paddy, mountain, three, yard, sea, citadel, harbour, hue };
 const SPECS: Record<LandKind, SetSpec> = {
-  paddy: { eye: 0.12, mist: 0.75, fireflies: true, birds: false, dry: false },
+  paddy: { eye: 0.12, mist: 0.75, fireflies: true, birds: false, dry: false, paint: true },
   mountain: { eye: 0, mist: 0.9, fireflies: true, birds: false, dry: false },
   three: { eye: 0, mist: 0, fireflies: false, birds: false, dry: true },
   yard: { eye: 0, mist: 0.15, fireflies: false, birds: false, dry: true },

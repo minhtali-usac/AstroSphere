@@ -22,6 +22,8 @@ export const propLight = (time: THREE.IUniform<number>) => ({
   uFog: F(),
   uRim: F(),
   uOn: F(1),
+  /** 1: tô kiểu tranh vẽ tay (mảng sáng tối, vệt cọ, bóng ngả lạnh). */
+  uPaint: F(),
   uShadow: { value: null } as THREE.IUniform<THREE.Texture | null>,
   uShadowM: { value: new THREE.Matrix4() },
   uShadowOn: F(),
@@ -117,7 +119,7 @@ const GRAIN = /* glsl */ `
   }`;
 
 const FRAG = /* glsl */ `
-  uniform vec3 uHor, uZen, uGlow, uSun, uSunCol, uMoon, uMoonCol, uLamp, uLampCol; uniform float uAmb, uFog, uRim, uOn, uTime;
+  uniform vec3 uHor, uZen, uGlow, uSun, uSunCol, uMoon, uMoonCol, uLamp, uLampCol; uniform float uAmb, uFog, uRim, uOn, uTime, uPaint;
   varying vec3 vC, vN, vW; varying vec2 vT; flat varying float vM;
   vec3 lin(vec3 c) { return c * c; }
   ${GRAIN}
@@ -179,7 +181,25 @@ const FRAG = /* glsl */ `
       vec3 R = reflect(V, N);
       c += gloss * (uSunCol * sh * pow(max(dot(R, uSun), 0.0), 36.0) + uLampCol * fall * pow(max(dot(R, Ln), 0.0), 22.0)) * (metal ? vC * 3.0 : vec3(1.0));
       c += lin(uGlow) * uRim * (0.25 + pow(max(dot(V, uSun), 0.0), 3.0)) * pow(1.0 - abs(dot(N, V)), 3.0);
+      if (uPaint > 0.0) {
+        // Kiểu tranh vẽ tay: sáng và tối thành mảng, ranh giới run theo vệt cọ (nhiễu theo vị trí, không theo màn hình,
+        // nên không chạy khi máy quay trôi); phần tối mang màu trời lạnh, phần sáng mang màu đèn ấm; vân vật liệu dịu đi.
+        float brush = f2(vW.xz * 1.6 + vec2(vW.y * 0.9, -vW.y * 0.6));
+        float stroke = n2(vec2(dot(vW.xz, vec2(0.8, 0.6)) * 5.0 + vW.y * 2.0, vW.y * 13.0 - vW.x * 3.0));
+        float bias = (brush - 0.5) * 0.4;
+        #define BAND(nl) smoothstep(-0.06, 0.1, (nl) + bias)
+        vec3 albedo = vC * mix(1.0, g.y, 0.45);
+        vec3 cool = lin(mix(uHor, uZen, 0.6)) * uAmb * (0.82 + 0.18 * N.y);
+        cool *= mix(vec3(1.0), vec3(0.62, 0.68, 1.05), 0.45);
+        vec3 key = (uSunCol * BAND(dot(N, uSun)) + uMoonCol * BAND(dot(N, uMoon))) * sh;
+        key += uLampCol * fall * (0.25 + 0.95 * BAND(dot(N, Ln)));
+        vec3 cp = albedo * (cool + key * vec3(1.06, 1.0, 0.9));
+        cp += actor * smoothstep(0.5, 0.72, edge + 0.15 * (brush - 0.5)) * (uMoonCol * 0.7 * (0.3 + max(dot(V, uMoon), 0.0)) + uLampCol * fall * 0.45 + lin(uGlow) * uRim * 0.35) * (0.5 + 0.5 * sqrt(vC));
+        cp *= 0.9 + 0.2 * stroke;
+        c = mix(c, cp, uPaint);
+      }
       vec3 o = sqrt(max(c, 0.0) / (1.0 + 0.35 * c));
+      o = mix(vec3(dot(o, vec3(0.299, 0.587, 0.114))), o, 1.0 + 0.22 * uPaint);
     #endif
     o = mix(o, uHor, 1.0 - exp(-length(vW - cameraPosition) * uFog));
     #ifdef MIRROR

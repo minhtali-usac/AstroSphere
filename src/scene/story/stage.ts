@@ -28,7 +28,7 @@ import moonUrl from '../../assets/story/moon.webp';
 import faintUrl from '../../assets/story/stars.bin?url';
 import { artMesh, artVec, SKY_ART } from './skyArt';
 import { buildSet, type SetState, type StageSet } from './sets';
-import { birdMaterial, faintStarMaterial, fireflyMaterial, glowMaterial, groundMaterial, lampMaterial, landMaterial, mistMaterial, moonMaterial, skyMaterial, starfieldMaterial, sunMaterial } from './shaders';
+import { birdMaterial, cloudMaterial, faintStarMaterial, fireflyMaterial, glowMaterial, groundMaterial, lampMaterial, landMaterial, mistMaterial, moonMaterial, skyMaterial, starfieldMaterial, sunMaterial } from './shaders';
 
 const R = 400;
 const DEG = Math.PI / 180;
@@ -292,6 +292,8 @@ export class StoryStage {
   private readonly mags: ArrayLike<number>;
   private readonly baseCol: Float32Array;
   private readonly skyMat = skyMaterial();
+  private readonly cloudMat = cloudMaterial(this.time);
+  private readonly clouds: THREE.Mesh;
   private readonly groundMat = groundMaterial(R, this.time);
   private readonly landMat = landMaterial();
   private readonly sunMat = sunMaterial();
@@ -393,6 +395,10 @@ export class StoryStage {
     const dome = new THREE.Mesh(new THREE.SphereGeometry(R * 1.02, 48, 32), this.skyMat);
     dome.renderOrder = -20;
     dome.frustumCulled = false;
+    // Mây vẽ: sau sao (che bớt sao ở chân trời), trước Mặt Trời và Mặt Trăng.
+    this.clouds = new THREE.Mesh(new THREE.SphereGeometry(R * 1.01, 64, 24), this.cloudMat);
+    this.clouds.renderOrder = -13.5;
+    this.clouds.frustumCulled = false;
     this.ground = new THREE.Mesh(new THREE.CircleGeometry(R, 96), this.groundMat);
     this.ground.rotation.x = -Math.PI / 2;
     this.land = new THREE.Mesh(new THREE.BufferGeometry(), this.landMat);
@@ -439,7 +445,7 @@ export class StoryStage {
       p.points.renderOrder = -14;
       this.sky.add(p.points);
     }
-    this.sky.add(dome, this.glow, this.sun, this.moon);
+    this.sky.add(dome, this.clouds, this.glow, this.sun, this.moon);
     // Sao soi trên mặt nước: cùng dữ liệu, lật qua mặt đất.
     for (const src of [this.stars, this.planets]) {
       const m = new THREE.Points(src.points.geometry, this.mirrorMat);
@@ -1121,6 +1127,22 @@ export class StoryStage {
     l.uAmb.value = outside ? 150 : 21 - 19.6 * k.day;
     l.uFog.value = outside ? 0 : 0.0016 + 0.005 * spec.mist * (1 - 0.6 * k.day);
     l.uRim.value = outside ? 0.4 : k.dusk * 1.5 + 0.1 * k.day;
+    // Kiểu tranh vẽ tay (đang làm thử ở cánh đồng): tô mảng, nét mực, mây vẽ.
+    const paint = spec.paint && !outside && !f.through ? 1 : 0;
+    l.uPaint.value = paint;
+    const fu = this.post.final.uniforms;
+    fu.uInk.value = paint;
+    fu.uLine.value = Math.max(1, this.renderer.getPixelRatio() * 1.1);
+    fu.uNear.value = this.camera.near;
+    fu.uFar.value = this.camera.far;
+    this.clouds.visible = paint > 0;
+    const cu = this.cloudMat.uniforms;
+    vec(cu.uHor).copy(hor);
+    vec(cu.uZen).copy(zen);
+    vec(cu.uGlow).copy(p.hd).multiplyScalar(1.25);
+    vec(cu.uSun).copy(this.sunDir);
+    cu.uDusk.value = k.dusk;
+    cu.uK.value = 0.92 * (1 - 0.5 * k.day);
 
     // Nhìn từ ngoài vòm trời: bối cảnh thành mô hình đặt giữa đĩa đất.
     const grow = f.land === 'three' ? 9 : 1 + 4.5 * smooth(30, R, f.dist);

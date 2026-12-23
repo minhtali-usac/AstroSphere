@@ -33,8 +33,17 @@ const UP = /* glsl */ `
   }`;
 
 const FINAL = /* glsl */ `
-  uniform sampler2D tScene, tBloom; uniform vec2 uTexel; uniform float uBloom, uGrain, uVignette, uFringe, uSeed, uAspect; varying vec2 vU;
+  uniform sampler2D tScene, tBloom, tDepth; uniform vec2 uTexel; uniform float uBloom, uGrain, uVignette, uFringe, uSeed, uAspect;
+  uniform float uInk, uLine, uNear, uFar; uniform vec3 uInkCol; varying vec2 vU;
   float hash(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+  float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
+  /** Khoảng cách (m) từ chiều sâu; trời, đất và mặt nước không ghi chiều sâu nên ở rất xa. */
+  float dist(vec2 u) { float d = texture2D(tDepth, u).r; return uNear * uFar / (uFar - d * (uFar - uNear)); }
+  /** Nét mực theo một trục: chỉ ở phía gần của một bờ (vật đứng trước nền), bỏ qua vật mảnh hơn nét (lá lúa, ngọn cỏ). */
+  float rim(float c, float a, float b) {
+    float ea = (a - c) / c, eb = (b - c) / c;
+    return smoothstep(0.08, 0.25, max(ea, eb)) * (1.0 - smoothstep(0.08, 0.25, min(ea, eb)));
+  }
   void main() {
     vec2 o = vU - 0.5;
     float r2 = dot(o * vec2(uAspect, 1.0), o * vec2(uAspect, 1.0));
@@ -50,6 +59,17 @@ const FINAL = /* glsl */ `
     c = min(c, 0.72) + 0.28 * (1.0 - exp(-hi / 0.28));
     float peak = max(max(hi.r, hi.g), hi.b);
     c = mix(c, vec3(max(max(c.r, c.g), c.b)), 0.35 * (1.0 - exp(-peak * 0.6)));
+    if (uInk > 0.0) {
+      // Kiểu tranh vẽ tay: nét mực mỏng quanh người, nhà, cây ở gần (nhạt dần tới 45 m), rồi thớ giấy rất nhẹ.
+      vec2 s = uTexel * uLine;
+      float z = dist(vU);
+      float e = max(rim(z, dist(vU - vec2(s.x, 0.0)), dist(vU + vec2(s.x, 0.0))), rim(z, dist(vU - vec2(0.0, s.y)), dist(vU + vec2(0.0, s.y))));
+      e *= 1.0 - smoothstep(14.0, 45.0, z);
+      c = mix(c, c * 0.3 + uInkCol, e * uInk * 0.8);
+      vec2 px = gl_FragCoord.xy / max(uLine, 1.0);
+      float paper = vn(px * 0.35) * 0.6 + vn(px * 1.3) * 0.4;
+      c *= 1.0 + uInk * 0.07 * (paper - 0.5);
+    }
     c *= 1.0 - uVignette * smoothstep(0.18, 0.95, r2);
     float l = dot(c, vec3(0.299, 0.587, 0.114));
     // Hạt phim rõ nhất ở vùng trung tính, gần như không có ở vùng đen và vùng sáng.
@@ -91,6 +111,12 @@ export class Post {
     uFringe: { value: 1.6 },
     uSeed: { value: 0 },
     uAspect: { value: 1 },
+    tDepth: { value: null },
+    uInk: { value: 0 },
+    uLine: { value: 1 },
+    uNear: { value: 0.05 },
+    uFar: { value: 4000 },
+    uInkCol: { value: new THREE.Vector3(0.012, 0.012, 0.03) },
   });
   private w = 0;
   private h = 0;
@@ -100,7 +126,8 @@ export class Post {
     const ext = renderer.extensions;
     const type = ext.has('EXT_color_buffer_float') || ext.has('EXT_color_buffer_half_float') ? THREE.HalfFloatType : THREE.UnsignedByteType;
     const opt = { type, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: false } as const;
-    this.target = new THREE.WebGLRenderTarget(1, 1, { ...opt, depthBuffer: true, samples: 4 });
+    // Ảnh chiều sâu đi kèm: nét mực của kiểu tranh vẽ tay đọc nó.
+    this.target = new THREE.WebGLRenderTarget(1, 1, { ...opt, depthBuffer: true, samples: 4, depthTexture: new THREE.DepthTexture(1, 1) });
     for (let i = 0; i < LEVELS; i++) this.mips.push(new THREE.WebGLRenderTarget(1, 1, opt));
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3));
@@ -108,6 +135,7 @@ export class Post {
     this.quad.frustumCulled = false;
     this.final.uniforms.tScene.value = this.target.texture;
     this.final.uniforms.tBloom.value = this.mips[0].texture;
+    this.final.uniforms.tDepth.value = this.target.depthTexture;
   }
 
   /** Kích thước tính bằng điểm ảnh thật của màn hình. */

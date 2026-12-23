@@ -79,6 +79,37 @@ export const skyMaterial = () =>
       }`,
   });
 
+/**
+ * Mây vẽ tay sát chân trời (kiểu tranh): mảng phẳng mép mềm, đỉnh mây bắt ánh rạng đông về phía Mặt Trời, thân mây mang màu
+ * trời. Chỉ ở dưới chừng 10 độ, nên không che nhóm sao nào câu chuyện hỏi; trôi rất chậm. Gắn với mặt đất, không xoay theo sao.
+ */
+export const cloudMaterial = (time: THREE.IUniform<number>) =>
+  new THREE.ShaderMaterial({
+    ...FLAT,
+    side: THREE.BackSide,
+    uniforms: { uHor: V(), uZen: V(), uGlow: V(), uSun: V(), uDusk: F(), uK: F(), uTime: time },
+    vertexShader: /* glsl */ `varying vec3 vDir; void main() { vDir = position; ${PROJECT} }`,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uHor, uZen, uGlow, uSun; uniform float uDusk, uK, uTime; varying vec3 vDir; ${NOISE}
+      void main() {
+        vec3 d = normalize(vDir);
+        if (d.y < -0.03 || d.y > 0.14) discard;
+        vec3 p = vec3(d.x * 5.0 + uTime * 0.006, d.y * 34.0, d.z * 5.0);
+        float n = fbm(p) + 0.08 * (noise3(p * 7.0) - 0.5);
+        float shape = n - 0.36 - 0.55 * smoothstep(0.02, 0.12, d.y);
+        float a = smoothstep(0.0, 0.03, shape);
+        if (a < 0.004) discard;
+        // Đỉnh mây (phía trên ít mây hơn) bắt sáng; thân mây tối hơn trời một chút, đậm dần vào trong như lớp màu chồng.
+        float above = fbm(p + vec3(0.0, 0.7, 0.0));
+        float top = smoothstep(0.03, 0.1, n - above);
+        float toward = pow(0.5 + 0.5 * dot(normalize(d.xz + 1e-5), normalize(uSun.xz + 1e-5)), 3.0);
+        vec3 body = mix(uHor, uZen, 0.25) * mix(0.95, 0.7, smoothstep(0.02, 0.2, shape));
+        vec3 lit = mix(uHor * 1.25 + 0.012, uGlow * 0.85, clamp(uDusk * 1.4, 0.0, 1.0) * toward);
+        vec3 c = mix(body, lit, top * (0.25 + 0.75 * toward));
+        gl_FragColor = vec4(c, a * uK);
+      }`,
+  });
+
 /** Mặt đất. uKind: 0 ruộng nước, 1 mặt biển, 2 sân gạch, 3 cát và sàn. Mặt nước soi màu trời, vệt Mặt Trời và vệt trăng. */
 export const groundMaterial = (radius: number, time: THREE.IUniform<number>) =>
   new THREE.ShaderMaterial({
