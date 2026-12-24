@@ -7,7 +7,7 @@ AstroSphere is the USAC astronomy club's celestial-coordinate simulator (CLB Thi
 - There is no UI framework, no web font, and no network access at runtime.
 - It deploys to GitHub Pages (`astrosphere.clbtvusac.com`) on every push to `main`; see `.github/workflows/deploy.yml`.
 
-Read this file before changing code. The product brief is `brief_mo_phong_he_toa_do_thien_cau.md`. Open review findings are in `TODO.md`. Redesign records are in `docs/redesign/`.
+Read this file before changing code. What has been done, why, owner decisions and known pitfalls are in `docs/nhat-ky-du-an.md` (project log; add an entry there after each piece of work). The product brief is `brief_mo_phong_he_toa_do_thien_cau.md`. Open review findings are in `TODO.md`. Redesign records are in `docs/redesign/`.
 
 ## Commands
 
