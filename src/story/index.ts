@@ -9,6 +9,14 @@ import './story.css';
 import canopusUrl from '../assets/story/canopus.webp';
 import cruxUrl from '../assets/story/crux.webp';
 import doiUrl from '../assets/story/doi.webp';
+import ruongUrl from '../assets/story/ruong.webp';
+import cuaUrl from '../assets/story/cua.webp';
+import bangUrl from '../assets/story/bang.webp';
+import kieuUrl from '../assets/story/kieu.webp';
+import dnntcUrl from '../assets/story/dnntc.webp';
+import dvskttUrl from '../assets/story/dvsktt.webp';
+import lich1944Url from '../assets/story/lich1944.webp';
+import mmpheUrl from '../assets/story/mmphe.webp';
 import lunarUrl from '../assets/story/lunar.webp';
 import orionUrl from '../assets/story/orion.webp';
 import pleiadesUrl from '../assets/story/pleiades.webp';
@@ -31,7 +39,7 @@ import { beatText, captionMs, captions, clockText, dateText, fmt, groupName, num
 import { StoryVoice } from './voice';
 
 type PhotoId = keyof typeof T.photo;
-const PHOTO_URL: Record<PhotoId, string> = { pleiades: pleiadesUrl, orion: orionUrl, rho: rhoUrl, solar: solarUrl, lunar: lunarUrl, canopus: canopusUrl, crux: cruxUrl, doi: doiUrl };
+const PHOTO_URL: Record<PhotoId, string> = { pleiades: pleiadesUrl, orion: orionUrl, rho: rhoUrl, solar: solarUrl, lunar: lunarUrl, canopus: canopusUrl, crux: cruxUrl, doi: doiUrl, ruong: ruongUrl, cua: cuaUrl, bang: bangUrl, kieu: kieuUrl, dnntc: dnntcUrl, dvsktt: dvskttUrl, lich1944: lich1944Url, mmphe: mmpheUrl };
 const PHOTO_OF: Partial<Record<GroupId, PhotoId>> = { tua: 'pleiades', cay: 'orion', ba: 'orion', orion: 'orion', ruong: 'orion', tam: 'rho', scorpius: 'rho', canopus: 'canopus', liet: 'crux' };
 /**
  * Ảnh có hình sao nhận ra được thì xoay theo bầu trời đang hiện. `north`: hướng Bắc trong tệp ảnh, độ,
