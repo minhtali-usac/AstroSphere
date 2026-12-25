@@ -14,6 +14,7 @@ Xoay bầu trời ngay trên trình duyệt để hiểu vì sao sao mọc, lặ
 
 [![Mã nguồn: MIT](https://img.shields.io/badge/m%C3%A3%20ngu%E1%BB%93n-MIT-blue)](LICENSE)
 [![Nội dung: CC BY-NC-SA 4.0](https://img.shields.io/badge/n%E1%BB%99i%20dung-CC%20BY--NC--SA%204.0-lightgrey)](LICENSE-CONTENT.md)
+[![Chuyện trời Việt: giữ toàn bộ bản quyền](https://img.shields.io/badge/Chuy%E1%BB%87n%20tr%E1%BB%9Di%20Vi%E1%BB%87t-gi%E1%BB%AF%20b%E1%BA%A3n%20quy%E1%BB%81n-red)](LICENSE-STORY.md)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![Three.js](https://img.shields.io/badge/Three.js-000000?logo=threedotjs&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
@@ -44,6 +45,8 @@ AstroSphere giúp người học hình thành trực giác về ba điều:
 | 🎮 **Thử thách SGK** | 10 hoạt động tương tác theo Bài 4 và Bài 5, chuyên đề «Trái Đất và Bầu Trời». Giáo viên chọn hoạt động, cuối buổi có bảng điểm. |
 | 🚀 **Bay vào vũ trụ** | Rời Trái Đất, bay tới Mặt Trời, tám hành tinh, Mặt Trăng, khoảng 1.300 sao và 60 ngoại hành tinh đã xác nhận, ở đúng vị trí và khoảng cách thật. |
 | ⌛ **Bầu trời xưa** | Chọn nơi và ngày từ 6001 TCN đến năm 3000 để xem bầu trời người xưa đã thấy: tuế sai của trục Trái Đất, chuyển động riêng của sao và Trái Đất quay chậm dần (ΔT), mỗi điều có công tắc để so sánh. Có sẵn các thời điểm như Kim tự tháp Khufu, Cổ Loa, Hipparchus, khách tinh 1054. |
+| 🏮 **Chuyện trời Việt** | Hành trình mười hai chặng qua bầu trời người Việt xưa: sao Thần Nông, Tua Rua, nhật thực trong sử sách, lịch Hiệp Kỷ… Mỗi chặng là một cảnh 3D kiểu tranh vẽ tay, có phụ đề, giọng kể tiếng Việt và lớp «Giảng giải» cho người chưa quen văn hoá Việt. Mỗi chặng có đường dẫn riêng `/chuyen-troi-viet/…`. *Tính năng này được giữ toàn bộ bản quyền, xem [`LICENSE-STORY.md`](LICENSE-STORY.md).* |
+| 🕰️ **Trời thật** | Công tắc «Mô hình \| Trời thật»: bầu trời chạy theo đồng hồ thật, tính cả tuế sai, chương động và khúc xạ; có Mặt Trăng với pha, năm hành tinh, giờ mọc và lặn, tua nhanh hay lùi. |
 | ✏️ **Ôn tập** | 12 nhiệm vụ có gợi ý, giải thích và chấm điểm. |
 | 🖥️ **Trình chiếu** | Phím `F`: toàn màn hình, nét dày, nhãn lớn cho máy chiếu. |
 | 💬 **Usui-chan** | Linh vật của CLB giải thích từng nút bấm khi bạn rê chuột hoặc chạm vào. |
@@ -197,8 +200,9 @@ Chi tiết: [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
 
 | Phần | Giấy phép |
 |---|---|
-| Mã nguồn | [MIT](LICENSE) |
+| Mã nguồn (trừ «Chuyện trời Việt») | [MIT](LICENSE) |
 | Nội dung do CLB biên soạn (USACodex, lời Usui-chan, Thử thách SGK, tài liệu, ảnh chụp) | [CC BY-NC-SA 4.0](LICENSE-CONTENT.md) |
+| **«Chuyện trời Việt»**: mã, lời kể, giảng giải, giọng đọc, hình vẽ, bối cảnh | **Giữ toàn bộ bản quyền.** Mã nguồn công khai chỉ để xem. Cấm sao chép, sửa đổi, chỉnh sửa và dùng ngoài AstroSphere khi chưa có văn bản đồng ý của CLB. Xem [`LICENSE-STORY.md`](LICENSE-STORY.md) |
 | Tên và logo CLB Thiên văn USAC, linh vật Usui-chan | Giữ toàn bộ bản quyền, xem [`LICENSE-CONTENT.md`](LICENSE-CONTENT.md) |
 | Dữ liệu và thư viện bên thứ ba | Giấy phép gốc, xem [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) |
 

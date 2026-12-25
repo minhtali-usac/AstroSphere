@@ -95,6 +95,9 @@ AstroSphere là ứng dụng web tĩnh mô phỏng thiên cầu và các hệ to
 ## 5. Nhật ký thay đổi (mới nhất ở trên)
 
 ### 25/12/2026
+- **docs:** «Chuyện trời Việt» được giữ toàn bộ bản quyền (quyết định của CLB): mã nguồn công khai chỉ để xem; cấm sao chép, sửa đổi và dùng ngoài AstroSphere. Tệp mới `LICENSE-STORY.md` liệt kê các tệp thuộc phạm vi này. `LICENSE` (MIT) có thêm đoạn ghi phạm vi, loại trừ tính năng này. `LICENSE-CONTENT.md`, `README.md`, `README.en.md` có thêm huy hiệu và dòng trong bảng giấy phép. README có thêm tính năng «Chuyện trời Việt» và «Trời thật». `THIRD-PARTY-NOTICES.md` có thêm ảnh NASA và Wikimedia. **Đừng** đưa mã hay chữ của «Chuyện trời Việt» sang dự án khác, và đừng nới phạm vi này.
+
+### 25/12/2026
 - Thêm ảnh tư liệu cho tám nhịp của «Chuyện trời Việt», theo yêu cầu của chủ dự án (dùng chung với 12 video chặng lưu trên máy): ruộng cấy (tuarua 5), Huình-Tịnh Paulus Của (cay 1), cụ Đặng Xuân Bảng (cay 5), trang đầu Truyện Kiều (cay 8), mộc bản Đại Nam nhất thống chí (muong 5), Đại Việt sử ký toàn thư (nam1188 2, nam1448 4), lịch Hiệp Kỷ 1944 (nam1817 6, docuc 5), bút phê vua Minh Mạng (docuc 0). Tất cả từ Wikimedia Commons, phạm vi công cộng hoặc CC BY-SA 3.0 (ruộng cấy), ghi nguồn trên thẻ ảnh. Không dùng chân dung vẽ phỏng đoán (Tự Đức, Nguyễn Du, Hán Minh Đế…): nhân vật không có ảnh thật thì dùng tư liệu gắn với họ. Wikimedia trả 429 khi tải nhiều ảnh gốc liền nhau: tải bản thu nhỏ theo kích cỡ chuẩn (500, 960, 1280, 1920 px).
 - Chặng 3 «Đêm trăng tròn gặp Sao Đoi»: nhịp đầu hiện ảnh thật bộ thẻ tre Khách Đoi (Daderot, Wikimedia Commons, CC0; hiện vật Bảo tàng Dân tộc học Việt Nam), theo góp ý của chủ dự án. Một nhịp có thể giữ ảnh hiện vật bằng trường `photo` của `Beat`. Ảnh trong sách của nhóm anh Phạm Vũ Lộc (Báo Công Thương) có bản quyền nên không dùng.
 

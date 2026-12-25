@@ -6,6 +6,7 @@ giấy phép MIT trong `LICENSE` và CC BY-NC-SA 4.0 trong `LICENSE-CONTENT.md` 
 | Thành phần | Dùng ở đâu | Giấy phép |
 |---|---|---|
 | [d3-celestial](https://github.com/ofrohn/d3-celestial) (Olaf Frohn); dữ liệu sao gốc từ HYG Database | `src/data/generated/*.json`: danh mục sao, đường nối chòm sao, thiên thể sâu | BSD-3-Clause (toàn văn bên dưới) |
+| Ảnh NASA (Pleiades, M42, Rho Ophiuchi, ISS006-E-28068 và 28028, LRO); ảnh và bản quét từ Wikimedia Commons | `src/assets/story/*.webp` của «Chuyện trời Việt»; Ngân Hà và sao mờ (`milkyway.webp`, `stars.bin`) dựng từ d3-celestial | NASA: phạm vi công cộng; Wikimedia Commons: giấy phép tự do của từng tệp, ghi công trong chú thích ứng dụng; d3-celestial: BSD-3-Clause |
 | [Natural Earth](https://www.naturalearthdata.com/) qua gói [world-atlas](https://github.com/topojson/world-atlas) | Đường bờ lục địa của bản đồ chọn vị trí | Phạm vi công cộng (dữ liệu); ISC (gói world-atlas) |
 | Wikipedia tiếng Việt, bài «Danh sách chòm sao» | Tên chòm sao tiếng Việt | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.vi) |
 | Thị sai Hipparcos, bản xử lý mới (van Leeuwen 2007, A&A 474, 653; danh mục I/311), qua CDS VizieR | `src/data/fetched/hip-parallax.json`: khoảng cách sao cho chế độ «Bay vào vũ trụ» | Dữ liệu khoa học công khai; trích dẫn nguồn |
