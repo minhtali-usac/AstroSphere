@@ -8,6 +8,7 @@
 import './story.css';
 import canopusUrl from '../assets/story/canopus.webp';
 import cruxUrl from '../assets/story/crux.webp';
+import doiUrl from '../assets/story/doi.webp';
 import lunarUrl from '../assets/story/lunar.webp';
 import orionUrl from '../assets/story/orion.webp';
 import pleiadesUrl from '../assets/story/pleiades.webp';
@@ -30,7 +31,7 @@ import { beatText, captionMs, captions, clockText, dateText, fmt, groupName, num
 import { StoryVoice } from './voice';
 
 type PhotoId = keyof typeof T.photo;
-const PHOTO_URL: Record<PhotoId, string> = { pleiades: pleiadesUrl, orion: orionUrl, rho: rhoUrl, solar: solarUrl, lunar: lunarUrl, canopus: canopusUrl, crux: cruxUrl };
+const PHOTO_URL: Record<PhotoId, string> = { pleiades: pleiadesUrl, orion: orionUrl, rho: rhoUrl, solar: solarUrl, lunar: lunarUrl, canopus: canopusUrl, crux: cruxUrl, doi: doiUrl };
 const PHOTO_OF: Partial<Record<GroupId, PhotoId>> = { tua: 'pleiades', cay: 'orion', ba: 'orion', orion: 'orion', ruong: 'orion', tam: 'rho', scorpius: 'rho', canopus: 'canopus', liet: 'crux' };
 /**
  * Ảnh có hình sao nhận ra được thì xoay theo bầu trời đang hiện. `north`: hướng Bắc trong tệp ảnh, độ,
@@ -359,7 +360,10 @@ export function startStory(o: { dialog: HTMLDialogElement; host: HTMLElement; cl
   }
   /** Ảnh chụp thật của vật đang ở giữa khung hình, khi đã phóng đủ gần. */
   function photoNow(az: number, alt: number, fov: number, outside: boolean): PhotoId | null {
-    if (outside || fov > 36 || picking || mapOpen) return null;
+    if (picking || mapOpen) return null;
+    const held = free ? undefined : STOPS[stopIdx].beats[beat]?.photo;
+    if (held) return held;
+    if (outside || fov > 36) return null;
     const near = (id: GroupId | 'sun' | 'moon'): boolean => {
       const w = sky.where(id);
       const c = Math.sin(alt * RAD) * Math.sin(w.alt * RAD) + Math.cos(alt * RAD) * Math.cos(w.alt * RAD) * Math.cos((w.az - az) * RAD);

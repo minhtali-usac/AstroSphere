@@ -94,6 +94,9 @@ AstroSphere là ứng dụng web tĩnh mô phỏng thiên cầu và các hệ to
 
 ## 5. Nhật ký thay đổi (mới nhất ở trên)
 
+### 25/12/2026
+- Chặng 3 «Đêm trăng tròn gặp Sao Đoi»: nhịp đầu hiện ảnh thật bộ thẻ tre Khách Đoi (Daderot, Wikimedia Commons, CC0; hiện vật Bảo tàng Dân tộc học Việt Nam), theo góp ý của chủ dự án. Một nhịp có thể giữ ảnh hiện vật bằng trường `photo` của `Beat`. Ảnh trong sách của nhóm anh Phạm Vũ Lộc (Báo Công Thương) có bản quyền nên không dùng.
+
 ### 24/12/2026
 - `1a11f72` **docs:** xuất bản lời kể (docx), lớp giảng giải (docx) và mạch truyện (md) của «Chuyện trời Việt» để CLB duyệt.
 

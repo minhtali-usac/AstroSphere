@@ -52,7 +52,9 @@
     "doneMark": "visited",
     "folkGroup": "Handed down by word of mouth",
     "datedGroup": "Stories with a date",
-    "years": { "docuc": "1828 or 1837" }
+    "years": {
+      "docuc": "1828 or 1837"
+    }
   },
   "layer": {
     "folk": "Folk sky",
@@ -401,6 +403,7 @@
       ],
       "sources": [
         "Khach Doi: Chu Van Khanh (2001), pp. 54-63. Cited from Pham Vu Loc, pp. 72-75.",
+        "Photo of the Khach Doi sticks: Daderot, Wikimedia Commons, public domain (CC0); object held by the Vietnam Museum of Ethnology.",
         "Rule of the first month: Pham Vu Loc & Le Thanh Lan (2021), in Exploring the History of Southeast Asian Astronomy, Springer.",
         "Bat Bat and My Luong: Dai Nam nhat thong chi, 2006 translation, vol. 4, p. 236.",
         "Full Moons of 1896 and the drift over ten centuries: recomputed in this app."
@@ -936,6 +939,11 @@
       "title": "The Southern Cross (Crux)",
       "text": "Four bright stars form the kite. The dark patch beside it is the Coalsack, a cloud of dust that hides the stars behind it.",
       "credit": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center (ISS006-E-28028, Donald R. Pettit)"
+    },
+    "doi": {
+      "title": "Khach Doi, the bamboo calendar of the Muong",
+      "text": "Twelve bamboo sticks on one cord: each stick is a month, and the notches along it are its days. On display at the Vietnam Museum of Ethnology, Hanoi.",
+      "credit": "Photo: Daderot, Wikimedia Commons, public domain (CC0)"
     }
   }
 }

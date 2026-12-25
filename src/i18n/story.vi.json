@@ -52,7 +52,9 @@
     "doneMark": "đã xem",
     "folkGroup": "Chuyện truyền đời",
     "datedGroup": "Chuyện có ngày tháng",
-    "years": { "docuc": "1828 hay 1837" }
+    "years": {
+      "docuc": "1828 hay 1837"
+    }
   },
   "layer": {
     "folk": "Bầu trời dân gian",
@@ -401,6 +403,7 @@
       ],
       "sources": [
         "Khách Đoi: Chu Văn Khánh (2001), tr. 54-63. Dẫn theo Phạm Vũ Lộc, tr. 72-75.",
+        "Ảnh bộ thẻ Khách Đoi: Daderot, Wikimedia Commons, phạm vi công cộng (CC0); hiện vật của Bảo tàng Dân tộc học Việt Nam.",
         "Quy tắc tháng Chiêng: Phạm Vũ Lộc & Lê Thành Lân (2021), trong tuyển tập về lịch sử thiên văn Đông Nam Á, nhà xuất bản Springer.",
         "Bất Bạt, Mỹ Lương: Đại Nam nhất thống chí, bản dịch 2006, tập 4, tr. 236.",
         "Các đêm rằm năm 1896 và độ trễ qua mười thế kỷ: tính lại trong ứng dụng."
@@ -936,6 +939,11 @@
       "title": "Sao Cá Liệt (Crux)",
       "text": "Bốn sao sáng làm nên hình cánh diều. Mảng tối sát bên là Túi Than: một đám mây bụi che khuất những sao ở sau nó.",
       "credit": "Ảnh ISS006-E-28028: Donald R. Pettit; Đơn vị Khoa học Trái Đất và Viễn thám, Trung tâm Vũ trụ Johnson của NASA"
+    },
+    "doi": {
+      "title": "Khách Đoi, lịch tre của người Mường",
+      "text": "Mười hai thẻ tre xâu chung một dây, mỗi thẻ là một tháng, khấc dọc thân là các ngày. Hiện vật trưng bày tại Bảo tàng Dân tộc học Việt Nam, Hà Nội.",
+      "credit": "Ảnh: Daderot, Wikimedia Commons, phạm vi công cộng (CC0)"
     }
   }
 }
