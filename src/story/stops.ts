@@ -106,7 +106,7 @@ export interface Beat {
   /** Khi nhịp này khác lớp chung của chặng. */
   layer?: Layer;
   /** Ảnh hiện vật hiện bên cạnh suốt nhịp này (khoá của `photo` trong story.*.json). */
-  photo?: 'doi';
+  photo?: 'doi' | 'ruong' | 'cua' | 'bang' | 'kieu' | 'dnntc' | 'dvsktt' | 'lich1944' | 'mmphe';
 }
 
 export interface Stop {
@@ -221,7 +221,7 @@ export const STOPS: readonly Stop[] = [
           read: 'tua',
         },
       },
-      { scene: { day: dayOf(1901, 6, 16), az: 74, alt: 8, fov: 46 }, glide: true, ms: 4000 },
+      { photo: 'ruong', scene: { day: dayOf(1901, 6, 16), az: 74, alt: 8, fov: 46 }, glide: true, ms: 4000 },
       { scene: { fov: 20, az: 69, alt: 13 } },
       { scene: { day: dayOf(1901, 6, 22), fov: 58, alt: 15, az: 80 }, glide: true, ms: 3000 },
     ],
@@ -234,13 +234,14 @@ export const STOPS: readonly Stop[] = [
     open: { az: 138, alt: 2, fov: 46 },
     beats: [
       { act: { kind: 'find', group: 'cay', after: { show: ['cay'], draw: ['cay', 'ruong'], fov: 44, alt: 38 } } },
-      { scene: { follow: 'ba', fov: 30, show: ['ba'], draw: ['cay', 'ruong'] } },
+      { photo: 'cua', scene: { follow: 'ba', fov: 30, show: ['ba'], draw: ['cay', 'ruong'] } },
       // Đầu xuân, trước bình minh: Thần còn ở phía Đông, mặt và ngực úp về phía chân trời.
       { scene: { day: dayOf(1902, 2, 10), hour: 4.6, follow: null, az: 140, alt: 30, fov: 48, show: ['phong'], draw: ['phong', 'tam'], art: ['thannong'] } },
       // Cũng giờ ấy, hơn một tháng sau (vừa qua trăng non, Ngân Hà rõ): hình đã xoay dựng lên ở phía Nam.
       { scene: { day: dayOf(1902, 3, 14), az: 171, alt: 38, fov: 56, show: ['phong', 'vi'], draw: ['phong', 'tam', 'vi'], art: ['thannong', 'vit'] }, glide: true, ms: 12000 },
       { scene: { day: dayOf(1902, 10, 10), hour: 18.6, az: 224, alt: 25, fov: 52 } },
       {
+        photo: 'bang',
         scene: { day: dayOf(1902, 3, 14), hour: 4.6, fov: 54, az: 171, alt: 39 },
         act: {
           kind: 'switch',
@@ -265,7 +266,7 @@ export const STOPS: readonly Stop[] = [
           read: 'both',
         },
       },
-      { layer: 'court', scene: { hour: 1 }, glide: true, ms: 2400 },
+      { photo: 'kieu', layer: 'court', scene: { hour: 1 }, glide: true, ms: 2400 },
       { scene: { ...INSIDE, day: dayOf(1901, 12, 20), hour: 21.5, az: 120, alt: 48, fov: 64, names: 'kinh', show: ['cay'], draw: ['cay', 'ruong'] } },
     ],
   },
@@ -307,7 +308,7 @@ export const STOPS: readonly Stop[] = [
           read: 'century',
         },
       },
-      { scene: { day: dayOf(1896, 11, 20), hour: 20, arc: null, bodies: ['moon'], follow: 'tua', fov: 34 } },
+      { photo: 'dnntc', scene: { day: dayOf(1896, 11, 20), hour: 20, arc: null, bodies: ['moon'], follow: 'tua', fov: 34 } },
       { scene: { follow: null, az: 84, alt: 30, fov: 66 } },
     ],
   },
@@ -418,7 +419,7 @@ export const STOPS: readonly Stop[] = [
           read: 'sunCover',
         },
       },
-      { cue: 'drum', scene: { hour: 10.63, follow: null, filter: false, az: 116, alt: 12, fov: 62 }, ms: 2600 },
+      { photo: 'dvsktt', cue: 'drum', scene: { hour: 10.63, follow: null, filter: false, az: 116, alt: 12, fov: 62 }, ms: 2600 },
       { panel: 'calendars', act: { kind: 'choice', right: 2 } },
       { panel: 'calendars' },
       { scene: { hour: 12.3, alt: 14, fov: 66 }, glide: true, ms: 5000 },
@@ -448,7 +449,7 @@ export const STOPS: readonly Stop[] = [
       },
       { scene: { hour: 5.28, ...CLOSE_MOON, bodies: [] }, ms: 2600 },
       { scene: { follow: null, az: 264, alt: 8, fov: 46, bodies: ['moon'] }, ms: 1800 },
-      { scene: { hour: 5.83 }, glide: true, ms: 7000 },
+      { photo: 'dvsktt', scene: { hour: 5.83 }, glide: true, ms: 7000 },
       {},
     ],
   },
@@ -495,7 +496,7 @@ export const STOPS: readonly Stop[] = [
       { scene: { hour: 15.67, ...CLOSE_SUN }, glide: true, ms: 8000 },
       { scene: { day: dayOf(1817, 11, 9), hour: 6.6, follow: null, filter: false, az: 118, alt: 14, fov: 56 } },
       { scene: { hour: 7.48, ...CLOSE_SUN }, glide: true, ms: 7000 },
-      { scene: { follow: null, filter: false, az: 122, alt: 18, fov: 66, hour: 9 }, glide: true, ms: 3000 },
+      { photo: 'lich1944', scene: { follow: null, filter: false, az: 122, alt: 18, fov: 66, hour: 9 }, glide: true, ms: 3000 },
     ],
   },
   {
@@ -505,7 +506,7 @@ export const STOPS: readonly Stop[] = [
     base: { ...HUE, place: 'hue', land: 'hue', day: dayOf(1837, 1, 5), hour: 19.2, az: 8, alt: 15, fov: 60, names: 'nay' },
     open: { az: 2, alt: 2, fov: 50 },
     beats: [
-      {},
+      { photo: 'mmphe' },
       {
         scene: { hour: 18.08, show: ['polaris'], pin: 'polaris', arc: 'polaris', trailFrom: 18.08, az: 0, alt: 14, fov: 34, xray: 0.65 },
         act: {
@@ -523,7 +524,7 @@ export const STOPS: readonly Stop[] = [
       { scene: { hour: 30.06, arc: 'pole' }, ms: 1500 },
       { scene: { hour: 20.5, trailFrom: 19, spin: 29, xray: 0, fov: 52, alt: 18 }, ms: 2200 },
       { panel: 'latitudes', scene: { show: [], trailFrom: null, spin: null, arc: null, pin: null } },
-      { scene: { az: 125, alt: 14, fov: 62 }, ms: 2600 },
+      { photo: 'lich1944', scene: { az: 125, alt: 14, fov: 62 }, ms: 2600 },
     ],
   },
   {

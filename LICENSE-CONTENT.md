@@ -31,8 +31,12 @@ Các tài sản sau **không** thuộc giấy phép MIT hay CC BY-NC-SA ở trê
 
 Nếu bạn phát hành một bản phái sinh của AstroSphere, hãy thay các tài sản này bằng tài sản của riêng bạn.
 
+## «Chuyện trời Việt»: giữ toàn bộ bản quyền
+
+Tính năng «Chuyện trời Việt» (mã, lời kể, giảng giải, giọng đọc, hình vẽ, bối cảnh) **không** thuộc giấy phép MIT hay CC BY-NC-SA. Mã nguồn công khai chỉ để xem. Cấm sao chép, sửa đổi, chỉnh sửa và dùng ngoài AstroSphere khi chưa có văn bản đồng ý của CLB. Xem [`LICENSE-STORY.md`](LICENSE-STORY.md).
+
 ## Mã nguồn và thành phần bên thứ ba
 
-- Mã nguồn: giấy phép MIT, xem [`LICENSE`](LICENSE).
+- Mã nguồn (trừ «Chuyện trời Việt»): giấy phép MIT, xem [`LICENSE`](LICENSE).
 - Dữ liệu và thư viện của bên thứ ba giữ giấy phép gốc, xem [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
   Riêng tên chòm sao tiếng Việt lấy từ Wikipedia tiếng Việt vẫn theo CC BY-SA 4.0.

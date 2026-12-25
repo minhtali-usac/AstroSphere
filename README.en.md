@@ -14,6 +14,7 @@ Spin the sky in your browser to see why stars rise and set, and why Polaris bare
 
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
 [![Content: CC BY-NC-SA 4.0](https://img.shields.io/badge/content-CC%20BY--NC--SA%204.0-lightgrey)](LICENSE-CONTENT.md)
+[![Vietnamese Sky Stories: all rights reserved](https://img.shields.io/badge/Vietnamese%20Sky%20Stories-all%20rights%20reserved-red)](LICENSE-STORY.md)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![Three.js](https://img.shields.io/badge/Three.js-000000?logo=threedotjs&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
@@ -46,6 +47,8 @@ AstroSphere helps learners build intuition for three ideas:
 | 🎮 **Thử thách SGK** (Textbook Challenge) | 10 interactive activities for Lessons 4 and 5 of the Vietnamese physics topic "Earth and Sky". The teacher picks the activities; a scoreboard closes the session. Vietnamese interface only. |
 | 🚀 **Bay vào vũ trụ** (Fly into space) | Leave Earth and fly to the Sun, the eight planets, the Moon, about 1,300 stars and 60 confirmed exoplanets, all at their real positions and distances. |
 | ⌛ **Bầu trời xưa** (Sky of the past) | Pick a place and a date from 6001 BC to AD 3000 and see the sky people saw: axial precession, stellar proper motion and the slowing of Earth's rotation (ΔT), each with a switch to compare. Presets include the Great Pyramid, Cổ Loa, Hipparchus and the 1054 guest star. |
+| 🏮 **Chuyện trời Việt** (Vietnamese Sky Stories) | A twelve-stop journey through the sky of the ancient Vietnamese: the Thần Nông star, the Pleiades, eclipses in the chronicles, the Hiệp Kỷ calendar… Each stop is a hand-painted 3D scene with subtitles, a Vietnamese narrator and an explanation layer for people new to Vietnamese culture. Every stop has its own link under `/chuyen-troi-viet/`. *All rights reserved; see [`LICENSE-STORY.md`](LICENSE-STORY.md).* |
+| 🕰️ **Trời thật** (Real sky) | A «Model \| Real sky» switch: the sky follows the real clock with precession, nutation and refraction, plus the Moon with its phase, five planets, rise and set times, and fast-forward or rewind. |
 | ✏️ **Ôn tập** (Review) | 12 tasks with hints, explanations and scoring. |
 | 🖥️ **Presentation mode** | Press `F`: full screen, thicker lines and larger labels for a projector. |
 | 💬 **Usui-chan** | The club mascot explains every control when you hover or tap it. |
@@ -185,8 +188,9 @@ Details: [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
 
 | Part | License |
 |---|---|
-| Source code | [MIT](LICENSE) |
+| Source code (except «Chuyện trời Việt») | [MIT](LICENSE) |
 | Content written by the club (USACodex, Usui-chan's explanations, Textbook Challenge, documentation, screenshots) | [CC BY-NC-SA 4.0](LICENSE-CONTENT.md) |
+| **«Chuyện trời Việt»** (Vietnamese Sky Stories): code, narration, explanations, voice, artwork, scenes | **All rights reserved.** The source is public for viewing only. Copying it, modifying it or using it outside AstroSphere is forbidden without the club's written permission. See [`LICENSE-STORY.md`](LICENSE-STORY.md) |
 | The USAC Astronomy Club name and logo, and the Usui-chan mascot | All rights reserved; see [`LICENSE-CONTENT.md`](LICENSE-CONTENT.md) |
 | Third-party data and libraries | Their original licenses; see [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) |
 
