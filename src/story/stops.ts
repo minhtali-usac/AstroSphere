@@ -105,6 +105,8 @@ export interface Beat {
   cue?: 'gong' | 'drum' | 'bell';
   /** Khi nhịp này khác lớp chung của chặng. */
   layer?: Layer;
+  /** Ảnh hiện vật hiện bên cạnh suốt nhịp này (khoá của `photo` trong story.*.json). */
+  photo?: 'doi';
 }
 
 export interface Stop {
@@ -274,7 +276,7 @@ export const STOPS: readonly Stop[] = [
     base: { ...MUONG, place: 'muongbi', land: 'mountain', names: 'muong', day: dayOf(1896, 11, 20), hour: 19.5, az: 78, alt: 22, fov: 60 },
     open: { az: 92, alt: 0, fov: 38 },
     beats: [
-      {},
+      { photo: 'doi' },
       { scene: { show: ['tua'], bodies: ['moon'], day: dayOf(1896, 11, 18), hour: 21, az: 85, alt: 42, fov: 70 } },
       { scene: { day: dayOf(1896, 11, 22) }, glide: true, ms: 8000 },
       {
